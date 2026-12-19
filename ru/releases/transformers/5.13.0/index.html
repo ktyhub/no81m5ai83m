@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>transformers v5.13.0 Release review — STAGS NextStack</title><meta name="description" content="This release includes the architecture for Kimi 2.5 which is used by 2.5-2.7"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/transformers/5.13.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="transformers v5.13.0 Release review — STAGS NextStack"><meta property="og:description" content="This release includes the architecture for Kimi 2.5 which is used by 2.5-2.7"><meta property="og:url" content="https://www.stags.cn/ru/releases/transformers/5.13.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/transformers/5.13.0/#article","headline":"transformers v5.13.0 Release review","datePublished":"2026-07-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/transformers"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/transformers/5.13.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/transformers/transformers_v5.13.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/transformers/">transformers</a> </nav> <h1 class="detail-title"> <span class="p">transformers</span> v5.13.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/transformers/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1454 слова · 7 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>3 июл. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/transformers/5.13.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：transformers v5.13.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">transformers v5.13.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New model do</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kimi K2.5</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="270.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45630</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MiMo-V2-F</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45144</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nemotron </text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="504.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46565</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">NemotronA</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46332</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Qwen3 ASR</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="737.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#43838</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ZAYA docs</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Existing </text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hub model</text>
+<text x="1013.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Model loadin</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kimi K2.5</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Architecture f</text>
+<text x="309.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45630</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MiMo-V2-F</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MoE language m</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45144</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nemotron </text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Streaming ASR </text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46565</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Qwen3 ASR</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Forced aligner</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#43838</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generatio</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AutoModel</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core model a</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kimi K2.5</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Native multimo</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45630</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MiMo-V2-F</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MoE architectu</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45144</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nemotron </text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Cache-aware Fa</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46565</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">NemotronA</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Cache-aware Fa</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46332</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Qwen3 ASR</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Whisper-style </text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#43838</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ZAYA1 arc</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">760M active / </text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tokenizer</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trainer e</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Model weight</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">KV-cache </text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Standard globa</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Reduced KV-cac</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#45144</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model wei</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New checkpoint</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model con</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Preproces</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A model-expansion release adding six new model architectures (Kimi K2.5, MiMo-V2-Flash, Nemotron 3.5 ASR, NemotronAsrStreaming, Qwen3 ASR + forced aligner, ZAYA1) with docs and integrations, plus improved KV-cache/streaming efficiency; no removals or fixes reported.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>трансформаторы v5.13.0</h1>
+<h1>Выпуск v5.13.0</h1>
+<h2>Новые дополнения к моделям</h2>
+<h3>КимиК 2.5, 2.6 и 2.7</h3>
+<img width="1097" height="400" alt="image" src="https://github.com/user-attachments/assets/c24d2232-a9b4-413b-a2c8-58d013b6dfbd" />
+Этот выпуск включает в себя архитектуру Kimi 2.5, которую использует 2.5-2.7:
+Kimi K2.5 — это нативная мультимодальная агентная модель с открытым исходным кодом, которая расширяет практические возможности долгосрочного кодирования, проектирования на основе кодирования, упреждающего автономного выполнения и оркестровки задач на основе роя. Модель была предложена в [Kimi K2.5: Visual Agentic Intelligence] (https://www.kimi.com/en/blog/kimi-k2-5) и дополнительно улучшена в [Kimi K2.6: Advance Open-Source Coding] (Kimi K2.5: Visual Agentic Intelligence).
+Kimi K2.5 обеспечивает значительные улучшения в сложных комплексных задачах кодирования, обеспечивая надежное обобщение для языков программирования (Rust, Go, Python) и областей, охватывающих интерфейсную часть, DevOps и оптимизацию производительности. Модель способна преобразовывать простые подсказки и визуальные входные данные в готовые к использованию интерфейсы и легкие полнофункциональные рабочие процессы, генерировать структурированные макеты, интерактивные элементы и насыщенную анимацию с продуманной эстетической точностью.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/kimi_k25)
+* Добавьте новую модель: Kimi2-6 (#45630) от @zucchini-nlp в [#45630](https://github.com/huggingface/transformers/pull/45630).
+### MiMo-V2-Flash
+<img width="6900" height="904" alt="image" src="https://github.com/user-attachments/assets/8bd8d5f0-0381-4f8c-8ada-0203e11ff494" />
+**MiMo-V2-Flash** — это языковая модель Mixture-of-Experts (MoE), разработанная командой Xiaomi MiMo. Разработанная для установления нового баланса между возможностями долгоконтекстного моделирования и эффективностью вывода, модель создана для обеспечения высокой производительности в сложных рассуждениях и агентских задачах. MiMo-V2-Flash, обученный на токенах 27T с собственной длиной последовательности 32 КБ, беспрепятственно поддерживает расширенное **контекстное окно 256 КБ**, при этом значительно сокращая объем KV-кэша по сравнению со стандартными моделями глобального внимания.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/mimo_v2_flash)
+* Добавьте Xiaomi MiMo-V2 (#45144) от @casinca в [#45144](https://github.com/huggingface/transformers/pull/45144)
+### Немотрон 3.5 ASR
+<img width="1632" height="735" alt="image" src="https://github.com/user-attachments/assets/597bbb9c-b046-4e47-b9fd-f242e0a5b04d" />
+Nemotron 3.5 ASR — это многоязычная модель распознавания речи с 600 млн параметров от NVIDIA, созданная для высококачественной транскрипции как при потоковой передаче с малой задержкой, так и при пакетной настройке с высокой пропускной способностью, со встроенной пунктуацией и capiтализацией. Для потоковой передачи он предлагает настраиваемые размеры фрагментов — 80 мс, 160 мс, 560 мс и 1120 мс, что позволяет пользователям выбирать между задержкой и точностью в соответствии с их приложением. Ее архитектура FastConformer-RNNT с поддержкой кэша играет центральную роль в этой возможности: в отличие от традиционной буферизованной потоковой передачи, которая многократно повторно обрабатывает перекрывающиеся аудиоокна, модель обрабатывает только каждый новый входящий фрагмент, повторно используя кэшированный контекст кодировщика из предыдущих фрагментов. Это устраняет избыточные вычисления, значительно повышает эффективность и минимизирует сквозную задержку без ущерба для точности, что делает его хорошо подходящим для рабочих нагрузок транскрипции в реальном времени.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/nemotron3_5_asr)
+* Добавьте Nemotron 3.5 ASR Streaming (#46565) от @eustlb в [#46565](https://github.com/huggingface/transformers/pull/46565)
+### NemotronAsrStreaming
+Nemotron ASR Streaming — это модель распознавания английской речи с 600 млн параметров от NVIDIA, созданная для высококачественной транскрипции как при потоковой передаче с малой задержкой, так и при пакетной настройке с высокой пропускной способностью, со встроенной пунктуацией и capiтализацией. Для потоковой передачи он предлагает настраиваемые размеры фрагментов — 80 мс, 160 мс, 560 мс и 1120 мс, что позволяет пользователям выбирать между задержкой и точностью в соответствии с их приложением. Ее архитектура FastConformer-RNNT с поддержкой кэша играет центральную роль в этой возможности: в отличие от традиционной буферизованной потоковой передачи, которая многократно повторно обрабатывает перекрывающиеся аудиоокна, модель обрабатывает только каждый новый входящий фрагмент, повторно используя кэшированный контекст кодировщика из предыдущих фрагментов. Это устраняет избыточные вычисления, значительно повышает эффективность и минимизирует сквозную задержку без ущерба для точности, что делает его хорошо подходящим для рабочих нагрузок транскрипции в реальном времени.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/nemotron_asr_streaming)
+* Добавьте потоковую передачу Nemotron ASR (#46332) от @eustlb в [#46332](https://github.com/huggingface/transformers/pull/46332)
+### Qwen3 ASR
+<img width="3646" height="2036" alt="image" src="https://github.com/user-attachments/assets/41ed13e3-a0bf-463a-8473-bc6beb8ebd73" />
+Qwen3 ASR — это модель автоматического распознавания речи от команды Qwen из Alibaba, которая сочетает в себе аудиокодер в стиле Whisper с декодером языковой модели Qwen3 для транскрипции речи в текст. Модель поддерживает автоматическое определение языка и многоязычную транскрипцию.
+Также включена модель принудительного выравнивания. Его можно использовать для отметки времени предоставленной расшифровки и ее аудио. Он использует ту же модель аудиокодера с головкой классификации, которая предсказывает длину слова. Эту модель можно использовать с транскриптом любой модели ASR (см. пример ниже с Parakeet CTC).
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/qwen3_asr)
+* Qwen3 ASR и принудительное выравнивание (#43838) от @mbtariq82 в [#43838](https://github.com/huggingface/transformers/pull/43838)
+### ЗАЯ
+<img width="1200" height="628" alt="image" src="https://github.com/user-attachments/assets/2935eba8-ab74-455c-9d44-f088636b2785" />
+ZAYA1 — это языковая модель MoE с 760 млн активных параметров и общим объемом 8,4 млрд, обученная Zyphra. Он сочетает в себе сжатый
+Сверточное внимание (CCA), нелинейный маршрутизатор ZAYA1 и остаточное масштабирование.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/zaya)
+* [новая модель] Добавьте Zyphra/ZAYA1-8B (#45862) от @JJJYmmm в [#45862](https://github.com/huggingface/transformers/pull/45862)
+### ВидеоПризма
+Модель VideoPrism была предложена в статье [VideoPrism: Основополагающий визуальный кодировщик для понимания видео] (https://huggingface.co/papers/2402.13217) компании Google DeepMind ([сообщение в блоге](https://research.google/blog/videoprism-a-foundational-visual-encoder-for-video-understanding/)).
+VideoPrism — это видеокодер общего назначения, который решает разнообразные задачи по распознаванию видео с помощью одной замороженной модели. Модель предварительно обучена на крупномасштабном гетерогенном корпусе, содержащем 36 миллионов пар высококачественных видео-титров и 582 миллиона видео clips с зашумленным параллельным текстом (например, расшифровками ASR). Подход предварительного обучения улучшает маскированное автокодирование за счет глобальной и локальной дистилляции семантических вложений видео и схемы перетасовки токенов, что позволяет модели сосредоточиться в первую очередь на модальности видео, одновременно используя текст, связанный с видео. VideoPrism достигает высочайшего уровня производительности по 31 из 33 тестов понимания видео в четырех широких группах задач: от ответов на вопросы веб-видео до компьютерного зрения для науки.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/videoprism)
+* Добавьте Videoprism (#39895) от @MHRDYN7 в [#39895](https://github.com/huggingface/transformers/pull/39895).
+### РАДИО
+[РАДИО](https://huggingface.co/papers/2312.06709) (сократить все домены в один) — это семейство моделей платформы машинного зрения от NVIDIA, обученных методом многоуровневой дистилляции (например, CLIP, DINOv2, SAM) в единую магистраль ViT. Он производит как встраивание `summary` на уровне изображения, так и плотное пространственное `features`, а также поддерживает переменное входное разрешение с помощью генератора патчей встраивания обрезки положения (CPE).
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/radio)
+* Добавлена поддержка моделей РАДИО (#46425) от @meatybobby в [#46425](https://github.com/huggingface/transformers/pull/46425).
+### Мини-цена за тысячу показов3
+MiniCPM3 — это плотная языковая модель MiniCPM третьего поколения от OpenBMB. Вариант 4Б
+([`openbmb/MiniCPM3-4B`](https://huggingface.co/openbmb/MiniCPM3-4B)) превосходит многие открытые 7B–9B.
+модели на стандартных тестах, оставаясь при этом достаточно легкими для использования на устройстве.
+MiniCPM3 сочетает в себе несколько архитектурных идей:
+- **Multi-head Latet Attention (MLA)** от DeepSeek-V2, который сжимает кеш ключей/значений.
+  в скрытое представление низкого ранга, при этом все еще используя вращающиеся вложения на части
+  головки запросов/ключей.
+- Стандартный SwiGLU MLP (без MoE).
+- Три скалярных коэффициента масштабирования, которые управляют потоком сигналов:
+  - `scale_emb` — масштабирует входные вложения.
+  - `scale_depth / sqrt(num_hidden_layers)` — масштабирует остаточные соединения.
+  - `hidden_size / dim_model_base` — масштабирует скрытые состояния перед заголовком языковой модели.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/minicpm3)
+* Добавьте MiniCPM3 (#41116) от @bzantium в [#41116](https://github.com/huggingface/transformers/pull/41116).
+## Критические изменения
+Был внесен широкий набор изменений в моделировании для стандартизации объявлений слоев, построения маски/кэша и обработки гибридного внимания, что делает многие модели легко экспортируемыми (ONNX, `torch.export`, ExecuTorch) и компилируемыми в полном графе — пользователям, полагающимся на внутреннее моделирование API, возможно, потребуется соответствующим образом обновить свой код.
+* 🚨 Изменения моделирования для экспорта, компиляции и стандартизации гибридного внимания (#46738), автор @IlyasMoutawwakil.
+Исправлено маскирование внимания для токенов изображений в моделях Gemma 3/4, чтобы правильно учитывать границы скользящего окна в локальных слоях, что изменяет поведение модели и может повлиять на воспроизводимость предыдущих результатов.
+* 🚨 [gemma 3/4] Исправлена двунаправленная маскировка внимания, пересекающая границы скользящего окна (# 46850), автор @douglas-reid.
+Контракт маршрутизатора Expert Parallelism (EP) был исправлен для многих моделей, а также исправлена обработка формата шкалы FP8, что требует от пользователей квантования EP или FP8 с затронутыми моделями проверять их конфигурации и, возможно, обновлять сопоставления преобразования.
+* 🚨 EP: исправлен контракт маршрутизатора EP для многих моделей + сохранен формат шкалы FP8 (# 46818) от @IlyasMoutawwakil.
+Интеграция `Kernels` была синхронизирована с последней версией, которая включает в себя критическое изменение, при котором репозитории типа модели больше не принимаются интерфейсом ядра — пользователи должны перейти на обновленный формат репозитория ядра, как показано в обновленных тестах.
+* :rotating_light: [`Kernels`] Синхронизация с последней версией (#46039) от @vasqu.
+## HfExporters: встроенный унифицированный экспорт для PyTorch/ONNX/ExecuTorch
+<img alt="thumbnail" src="https://github.com/user-attachments/assets/3ba5751b-c99e-4945-b5a8-b2b29231f5df" />
+Собственный конвейер экспорта в Transformers — один базовый класс (`HfExporter`), три подкласса для интересующих нас сред выполнения, один унифицированный API:
+| Экспортер | Выход | Время выполнения |
+|---|---|---|
+| `DynamoExporter` | `ExportedProgram` | Любая среда выполнения PyTorch, компиляция AOT |
+| `OnnxExporter` | `ONNXProgram` | Любая среда выполнения ONNX (ORT, TensorRT, OpenVINO,…) |
+| `ExecutorchExporter` | `ExecutorchProgramManager` | Мобильные и периферийные устройства (ExecuTorch) |
+Одинаковая форма вызова для всех трех. Динамические фигуры по умолчанию. Модели в стиле генерации автоматически разделяются на предварительное заполнение + декодирование (+ субкодеры изображения/аудио для VLM).
+```python
+from transformers import AutoModelForMaskedLM, AutoTokenizer
+from transformers.exporters import OnnxExporter, OnnxConfig
+<p>model_id = &quot;hf-internal-testing/tiny-random-BertForMaskedLM&quot;
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForMaskedLM.from_pretrained(model_id).eval()
+inputs = tokenizer([&quot;Hello, my dog is cute&quot;] * 2, return_tensors=&quot;pt&quot;)
+onnx_program = OnnxExporter().export(model, inputs, config=OnnxConfig(dynamic=True))</p>
+<p>new_input = tokenizer(&quot;Hello, my cat is so adorable!&quot;, return_tensors=&quot;pt&quot;)
+torch.testing.assert_close(
+onnx_program.call_reference(**new_input)[0],   # numpy reference
+onnx_program(**new_input)[0],                  # onnxruntime
+rtol=1e-4, atol=1e-4,
+)</p>
+<pre><code>Поменяйте одну строку на другую среду выполнения — `DynamoExporter()`/`DynamoConfig` или `ExecutorchExporter()`/`ExecutorchConfig(backend=...)`.
+Для генеративных моделей разделение предварительного заполнения/декодирования фиксируется автоматически:
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers.exporters import OnnxExporter, OnnxConfig
+
+model_id = &quot;hf-internal-testing/tiny-random-LlamaForCausalLM&quot;
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id).eval()
+inputs = tokenizer([&quot;Hello, my dog is cute&quot;] * 2, return_tensors=&quot;pt&quot;)
+
+artifacts = OnnxExporter().export_for_generation(model, inputs, config=OnnxConfig(dynamic=True))
+# {&quot;prefill&quot;: ONNXProgram, &quot;decode&quot;: ONNXProgram}
+# For VLMs: also vision_encoder, audio_encoder, multi_modal_projector, language_model, lm_head
+</code></pre></section>  <p class="upstream-link"> <a href="https://github.com/huggingface/transformers/releases/tag/v5.13.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/huggingface/transformers/releases/tag/v5.13.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/transformers/5.13.1/"> <span class="k">← Следующий</span> <span class="t">v5.13.1</span> </a> <span></span> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/transformers/releases/tag/v5.13.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener"> <span>huggingface/transformers</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/transformers/transformers_v5.13.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/transformers/5.23.0/"> <span class="v">v5.23.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/transformers/5.22.2/"> <span class="v">v5.22.2</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/transformers/5.22.1/"> <span class="v">v5.22.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/transformers/5.22.0/"> <span class="v">v5.22.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21.1/"> <span class="v">v5.21.1</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21/"> <span class="v">v5.21</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/transformers/5.20.2/"> <span class="v">v5.20.2</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/transformers/5.20.1/"> <span class="v">v5.20.1</span> <span class="d">26-10-16</span> </a> </li> </ul> <a href="/ru/releases/transformers/" class="mono rail-all"> Показать все (20) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

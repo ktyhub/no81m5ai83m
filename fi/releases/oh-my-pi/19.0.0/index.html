@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-pi v19.0.0 Release review — STAGS NextStack</title><meta name="description" content="Added support for excluding custom messages from model context and compaction or branch summaries, while allowing queued steering and follow-up messages to"><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/oh-my-pi/19.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-pi v19.0.0 Release review — STAGS NextStack"><meta property="og:description" content="Added support for excluding custom messages from model context and compaction or branch summaries, while allowing queued steering and follow-up messages to"><meta property="og:url" content="https://www.stags.cn/fi/releases/oh-my-pi/19.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/oh-my-pi/19.0.0/#article","headline":"oh-my-pi v19.0.0 Release review","datePublished":"2026-11-19","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/can1357/oh-my-pi"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/oh-my-pi/19.0.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/oh-my-pi/">oh-my-pi</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-pi</span> v19.0.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/oh-my-pi/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2053 se · 10 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--major">pe</span> <span><span class="k">Julkaistu</span>2026年11月19日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/oh-my-pi/19.0.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：oh-my-pi v19.0.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">oh-my-pi v19.0.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Session life</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="214.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">omp ps</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">project-specif</text>
+<text x="216.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">reports global</text>
+<rect x="244.3" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="276.5" cy="70" r="5" fill="var(--live)"/>
+<text x="258.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/usage an</text>
+<text x="258.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no subscriptio</text>
+<text x="278.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="258.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">include Claude</text>
+<rect x="306.5" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--live)"/>
+<text x="320.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/mcp list</text>
+<text x="320.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no built-in tr</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="320.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">identifies rep</text>
+<rect x="368.8" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="401.1" cy="70" r="5" fill="var(--live)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/wt, proj</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no ovnfs workt</text>
+<text x="403.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">ovnfs worktree</text>
+<rect x="431.1" y="54" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="445.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">artifact:</text>
+<text x="445.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">artifact://N l</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="445.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">readable, list</text>
+<rect x="493.3" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/tan agen</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no names</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model-generate</text>
+<rect x="555.6" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="587.9" cy="70" r="5" fill="var(--live)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">btw mode</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="589.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">drafts beginni</text>
+<rect x="617.9" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="650.1" cy="70" r="5" fill="var(--live)"/>
+<text x="631.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tern live</text>
+<text x="631.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no live view o</text>
+<text x="652.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="631.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">live cards wit</text>
+<rect x="680.1" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--live)"/>
+<text x="694.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">mcp.built</text>
+<text x="694.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="694.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">config entries</text>
+<rect x="742.4" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">task.cros</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">optional cross</text>
+<rect x="804.7" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="836.9" cy="70" r="5" fill="var(--live)"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OMP_DAEMO</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="838.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">optional TCP h</text>
+<rect x="866.9" y="54" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="70" r="5" fill="var(--live)"/>
+<text x="880.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kiro API </text>
+<text x="880.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">model listing,</text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="880.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">works correctl</text>
+<rect x="929.2" y="54" width="50.3" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="961.5" cy="70" r="5" fill="var(--amber)"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">deferSkil</text>
+<text x="943.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">deferSkillDesc</text>
+<text x="963.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="943.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">deferHintCompr</text>
+<rect x="991.5" y="54" width="50.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1005.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="1005.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1053.7" y="54" width="50.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1067.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="1067.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">createAge</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">boolean-style </text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">mode cap "off"</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--amber)"/>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">session.h</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">session.handof</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">session.compac</text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="202" r="5" fill="var(--accent)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backgroun</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">project-specif</text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">one per-user d</text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cache-war</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">basic cache wa</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">auto/keepalive</text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI/print</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">immediate fail</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">30-second retr</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi.sendMe</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">all messages s</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">excludeFromCon</text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="1013.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="223.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-agent-</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">all messages i</text>
+<text x="225.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">support for ex</text>
+<rect x="253.8" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="295.7" cy="334" r="5" fill="var(--live)"/>
+<text x="267.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-ai Ant</text>
+<text x="267.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="297.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="267.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">prewarm option</text>
+<rect x="325.7" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="367.5" cy="334" r="5" fill="var(--live)"/>
+<text x="339.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-ai dis</text>
+<text x="339.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no retry contr</text>
+<text x="369.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="339.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">retryUnreachab</text>
+<rect x="397.5" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="439.4" cy="334" r="5" fill="var(--live)"/>
+<text x="411.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Claude ac</text>
+<text x="411.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">accounts staye</text>
+<text x="441.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="411.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">accounts becom</text>
+<rect x="469.4" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="511.2" cy="334" r="5" fill="var(--live)"/>
+<text x="483.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auth brok</text>
+<text x="483.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">strict field/v</text>
+<text x="513.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="483.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">tolerates unkn</text>
+<rect x="541.2" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="583.1" cy="334" r="5" fill="var(--live)"/>
+<text x="555.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Codex Spa</text>
+<text x="555.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">metered_featur</text>
+<text x="585.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="555.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">correctly scop</text>
+<rect x="613.1" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="654.9" cy="334" r="5" fill="var(--live)"/>
+<text x="627.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Antigravi</text>
+<text x="627.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">failed for eff</text>
+<text x="656.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="627.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">resolves e.g. </text>
+<rect x="684.9" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="726.8" cy="334" r="5" fill="var(--live)"/>
+<text x="698.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-catalo</text>
+<text x="698.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no prewarm cap</text>
+<text x="728.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="698.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">compatibility </text>
+<rect x="756.8" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="798.6" cy="334" r="5" fill="var(--live)"/>
+<text x="770.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-catalo</text>
+<text x="770.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">broken for &gt</text>
+<text x="800.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="770.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">works for Type</text>
+<rect x="828.6" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="870.5" cy="334" r="5" fill="var(--live)"/>
+<text x="842.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">pi-catalo</text>
+<text x="842.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited images</text>
+<text x="872.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="842.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">more images wi</text>
+<rect x="900.5" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="942.3" cy="334" r="5" fill="var(--live)"/>
+<text x="914.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP trans</text>
+<text x="914.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no built-in tr</text>
+<text x="944.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="914.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">built-in MCP t</text>
+<rect x="972.3" y="318" width="59.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="986.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="986.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1044.2" y="318" width="59.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1058.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="1058.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<rect x="182.0" y="450" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="285.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Prompt ca</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">refreshed only</text>
+<text x="287.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">prewarmed with</text>
+<rect x="315.4" y="450" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="418.9" cy="466" r="5" fill="var(--live)"/>
+<text x="329.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Claude us</text>
+<text x="329.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no plan field</text>
+<text x="420.9" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">metadata.subsc</text>
+<rect x="448.9" y="450" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="552.3" cy="466" r="5" fill="var(--accent)"/>
+<text x="462.9" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">dsm:// ha</text>
+<text x="462.9" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">included ?proj</text>
+<text x="554.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="462.9" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">no ?project= p</text>
+<rect x="582.3" y="450" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="685.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="596.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session a</text>
+<text x="596.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">artifact://N l</text>
+<text x="687.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="596.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">local://N.log </text>
+<rect x="715.7" y="450" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="819.1" cy="466" r="5" fill="var(--live)"/>
+<text x="729.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Devin Gem</text>
+<text x="729.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">promotional pr</text>
+<text x="821.1" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">switches to li</text>
+<rect x="849.1" y="450" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="863.1" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="863.1" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="982.6" y="450" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="996.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unchanged</text>
+<text x="996.6" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A substantial upgrade: breaking SDK/session API renames and daemon consolidation, plus strong additions in cache prewarming, MCP transforms, cross-instance tasks, and auth broker resilience.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>oh-my-pi v19.0.0</h1>
+<h2>@oh-my-pi/pi-agent-core</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty tuki mukautettujen viestien poissulkemiselle mallikontekstista ja tiivistämisestä tai haaratiivistelmistä, samalla kun jonossa olevat ohjaus- ja seurantaviestit voivat jatkaa oikein poissuljettujen viestien jälkeen.</li>
+</ul>
+<h2>@oh-my-pi/pi-ai</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty <code>prewarm</code>-virtavaihtoehto Anthropic Messages -pyyntöihin päivittää kehotteet välimuistit luomatta laskutettavaa tulosta; se hylätään budjettiajattelun, pakotetun työkalun valinnan ja strukturoidun tuoton vuoksi.</li>
+<li>Clauden käyttöraportit sisältävät nyt <code>metadata.subscriptionPlan</code>:n tilin tilaussuunnitelman, joka tukee Max 5x-, Max 20x-, Pro-, Team- ja Enterprise-suunnitelmia.</li>
+<li>Lisätty <code>retryUnreachableBroker</code>- ja <code>onBrokerRetry</code>-asetukset <code>discoverAuthStorage</code>:hen, jolloin isännät voivat hallita käynnistyksen uudelleenyrityksiä tilapäisesti poissa oleville todennusvälittäjille ja näyttää uudelleenyritysten tilan.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Korjattu Claude-tilin vikasieto sen jälkeen, kun jaettu viikoittainen käyttöraja palautuu. Näin varmistetaan, että tilit ovat jälleen käytettävissä, kun käyttöraportointi ei enää näytä kyseistä ikkunaa.</li>
+<li>Todennusvälittäjän käynnistys sietää nyt väliaikaiset välittäjän uudelleenkäynnistykset ja yhteyskatkokset yrittämällä uudelleen jopa 30 sekuntia, mutta epäonnistuu silti välittömästi hylättyjen tunnuksien tai virheellisten tilannekuvien tapauksessa.</li>
+<li>Parannettu todennusvälittäjän yhteensopivuus client- ja välittäjäversioissa sietämällä tuntemattomia valtuustietoja, käyttöä ja havaitun käytön kenttiä ja arvoja.</li>
+<li>Kiinteät Codex Spark -käyttömittarit, joten raportit, jotka tunnistavat mittarin vain <code>metered_feature</code>:n perusteella, säilyvät oikein Spark-mallin mukaan.</li>
+<li>Korjatut Antigravity CLI -pyynnöt malleille, joiden käytettävissä olevat tunnukset sisältävät teholiitteitä, kuten <code>gemini-4-hydrogen</code>, kun tarjotaan vain <code>gemini-4-hydrogen-high</code>.</li>
+</ul>
+<h2>@oh-my-pi/pi-luettelo</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty tuki välimuistin esilämmittelylle ensimmäisen osapuolen Anthropic-päätepisteessä <code>isPromptCachePrewarmSupported</code>-yhteensopivuuden kautta.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Korjattiin isännöidyt arviointipyynnöt TypeSafe-, OpenRouter-, Command Code- ja OpenCode Zen -kohdissa arvioitaessa yli 32 kysymystä.</li>
+<li>Parannettu Devin-kuvankäsittely, joka tukee useampia keskustelukuvia palveluntarjoajan rajoissa, ja päivitetty kuvantiivistys Devin Gemini -malleille vastaamaan niiden laskutettua tunnuksen käyttöä.</li>
+<li>Kiinteä Devin Gemini -mallin hinnoittelu, joten mallit siirtyvät tarjoushinnoittelusta listahinnoitteluun, kun tarjoukset päättyvät.</li>
+<li>Korjattu Kiro API -avaintodennus (<code>KIRO_API_KEY</code> ja <code>ksk_…</code>), joten malliluettelo-, chat- ja <code>/usage</code>-pyynnöt toimivat oikein.</li>
+</ul>
+<h2>@oh-my-pi/pi-koodausagentti</h2>
+<h3>Murtavia muutoksia</h3>
+<ul>
+<li>Muutetut SDK-välimuistin lämmityksen säätimet: createAgentSession.cacheWarming hyväksyy nyt tilarajoituksen &quot;off&quot;, &quot;streaming&quot; tai &quot;idle&quot;; alempi arvoista ja tarjoajat.cacheWarming koskee. Käytä sanaa &quot;pois&quot; false sijaan.</li>
+<li>Korvattu artifact://N-linkit luettavissa olevilla, listattavissa olevilla ja täydennettävillä local://N.log-tiedostoilla istunnon local://-juuressa. artifact://-linkkejä olemassa olevissa istunnoissa ei siirretä.</li>
+<li>Korvattu session.handoff(focus) kentällä session.compact(focus, { mode: &quot;handoff&quot; }); peruuta se käyttämällä abortCompaction()-toimintoa.</li>
+<li>Konsolidoitu jaetut taustaprosessit yhden käyttäjäkohtaisen demonin alle projektikohtaisten välittäjien sijaan. Daemoneja ja palveluita vanhemmista versioista ei oteta käyttöön; omp ps raportoi nyt globaalit, projekti- ja istuntoyksiköt yhdessä, poistaa --globalin, muuttaa --json-ulostulon muotoon {daemon, reports}, eikä enää lisää ?project=:ta dsm://-kahvoihin.</li>
+<li>SDK deferSkillDescriptionCompression nimettiin uudelleen muotoon deferHintCompression ja startSkillDescriptionCompression() muotoon startHintCompression(); nämä asetukset ja menetelmät kattavat nyt myös MCP-nimiavaruusvinkit.</li>
+</ul>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty sisäänrakennetut MCP-muunnokset, mukaan lukien Codex Desktop node_repl -korvaus. Sisäänrakennetut ohjelmat voidaan poistaa käytöstä komennolla mcp.builtinTransforms; /mcp-luettelo tunnistaa korvatut palvelimet ja /mcp enable node_repl voi yhdistää sellaisen.</li>
+<li>Lisätty valinnaisia ​​MCP eval -nimiavaruuksia mcp.evalNamespaces -palvelun kautta, jolloin palvelimet paljastuvat JavaScript- ja Python-nimiavaruuksiksi sekä dokumentaatio osoitteessa xd://eval/<palvelin>. Tulokset säilyttävät tekstin ja jäsennellyt tiedot, ja binaariresurssit tallennetaan local://-tiedostoina.</li>
+<li>Lisätty mallin luomat nimet /tan-agenteille ja niiden lokerokorteille, joissa on luettava satunnainen varoitustoiminto, kun nimeäminen epäonnistuu tai aikakatkaisu.</li>
+<li>Lisätty konfiguroitavia välimuistin lämmitysstrategioita (automaattinen, säilytettävä ja kompakti), mukaan lukien pitkän työkalukutsun säilyttäminen ja vanhenemista edeltävä tiivistys. Välimuistin lämmitystapahtumat raportoivat nyt valitun menetelmän ja kustannukset.</li>
+<li>Lisätty valinnainen instanssien välinen tehtävähaku ja viestit task.crossInstance-sovelluksella, paljastaen saman kansion ilmentymät agent://peers:n kautta.</li>
+<li>Lisätty btw-tila: luonnokset alkavat ? lähetä /btw-kysymyksinä ja saat selkeän käyttöliittymän.</li>
+<li>Lisätty Tern live-kortit aliagenttien ja taustatöiden suorittamiseen, mukaan lukien edistyminen, työkalumäärät, tila, ohjaimet, transkriptit ja palautettu pääsy valmiisiin agentteihin.</li>
+<li>Lisätty daemonpäivitysten selviytyminen ja valinnainen TCP-isännöinti OMP_DAEMON_TCP:n kautta, mikä säilyttää käynnissä olevat palvelut, PTY:t ja kielipalvelimet daemonpäivitysten välillä.</li>
+<li>Ladattu puhe tekstiksi ja tekstistä puheeksi -mallit kerran konetta kohden, ja ne puretaan 15 minuutin käyttämättömyyden jälkeen.</li>
+<li>Lisätty ovnfs-työpuutuki tiedostoon /wt, projektin jatkamisen poimija ja omp-työpuuluettelo/tyhjennys, samalla kun istunnon jatkaminen säilytettiin lähdearkistosta kassan poistamisen jälkeen.</li>
+<li>Lisätty Claude-tilaussuunnitelmat omp-käyttöön ja /usage-lähtöön.</li>
+<li>Lisätty edistymisraportointi taustataitojen kuvaukseen ja MCP-nimitilan vihjeiden luomiseen.</li>
+<li>Pi.sendMessage-hyötykuormiin on lisätty includeFromContext, jotta laajennukset voivat näyttää ja tallentaa vuorokohtaisia ​​viestejä lähettämättä niitä malliin.</li>
+<li>Lisätty 30 sekunnin uudelleenyritysikkuna CLI:lle ja tulostustilan komentoille, kun todennusvälittäjä käynnistyy uudelleen tai on hetkellisesti poissa käytöstä.</li>
+<li>Lisätty ilmoitusvaihtoehto bash-työkaluun taustakomentojen ja nimettyjen palvelujen vastaavien tulosteiden raportoimiseksi, lepotilan herättämisestä tai estettyjen odotusten lopettamisesta.</li>
+</ul>
+<h3>Muutettu</h3>
+<ul>
+<li>Parannettu välimuistin lämpeneminen Anthropic-yhteensopiville palveluntarjoajille ilman lähdön esilämmitystä, jos tuettu, ja laskutus perustuu todellisiin toistokustannuksiin; tehtäväaliagentit pitävät nyt välimuistit lämpimänä pitkien työkalukutsujen aikana, kun suoratoiston lämmitys on käytössä.</li>
+<li>Luotiin taitokuvauksia ja MCP-nimiavaruusvinkkejä kerran konetta kohden, jakaen tuloksia ja edistystä omp-ikkunoiden välillä.</li>
+<li>Ajattelutasot säilytetään mallia vaihdettaessa, säätö vain silloin, kun valittu malli ei tue nykyistä tasoa; mallin oletusasetukset ovat voimassa vain, kun tasoa ei ole asetettu.</li>
+<li>Jatkettu toistuvien vastausten ja aliagentin odotukset käyttääkseen istunnon kehotteen välimuistin käyttöikää, ja aliagentin odotukset seuraavat elävän vanhemman seuraavaa viestiä tarvittaessa.</li>
+<li>Ajettu /handoff taustatiivistyksenä säilyttäen samalla nykyisen vastauksen ja uudet saapuvat viestit.</li>
+<li>Uudelleen suunnitellut kyselykehotteet yhdeksi vieritettäväksi lomakkeeksi säveltäjän yläpuolella, säilyttäen osittaiset vastaukset ja antaa käyttäjille mahdollisuuden ohittaa odottavat kysymykset lähettämällä viestin.</li>
+<li>Oletusarvoisesti käytössä säveltäjäennusteet, jotka näyttävät aktiivisen mallin ehdottaman seuraavan viestin suoritettujen käännösten jälkeen; poista ne käytöstä kohdassa Asetukset → Vuorovaikutus.</li>
+<li>Työkalukutsujen jäljitys oletuksena poistettu käytöstä tulostus-, RPC-, ACP- ja SDK-istunnoissa; Ota se käyttöön työkaluilla.intentTracing tai PI_INTENT_TRACING.</li>
+<li>Päivitetyt ovnfs checkout -ohjeet ja git-suojaviestit, jotka selittävät, kuinka muutokset lasketaan, vedetään tai hylätään.</li>
+<li>Parannetut aliagentin valmistumisanturit ja sivupyynnöt, jotta ne keskittyvät suoritteisiin eivätkä sisällä still-streaming-perusteluja pelkkänä historiana.</li>
+<li>Standardoitu odotuskäyttäytyminen 5 sekunnin ensimmäiseen joutokäyntiin, jota seuraa neljän minuutin peräkkäinen odotus.</li>
+<li>Käytä aina aliagentteja jaetulla LSP-työkalulla; task.enableLsp hallitsee nyt vain LSP-muotoilua ja muokkausten diagnostiikkaa.</li>
+<li>Parannetut bash-palvelut, PTY:t ja sulautetut kuoret istuntoympäristön perinnöllä, istuntotiedoston URL-osoitteen tuki, selkeämpi valmiuden tarkistus ja läpinäkyvämpi minimoitu tulos.</li>
+<li>Nimetty hallituksi Chromiumiksi selkeästi, kun se suoritetaan ikkunassa, ja parannettu selain, kuvakaappaus, lataus, kehys, valitsin, verkko ja CDP-käyttäytyminen välilehdissä ja selaimen taustaohjelmissa.</li>
+<li>Parannettu hashline-muokkaus sanatarkasti korvaavilla rungoilla, turvallisempi alueen ja polun validointi, selkeämpi jäsennys- ja syntaksidiagnostiikka, tuki suurempille tiedostoille ja SSH-tiedostoille sekä ennakoitavammat raakalukemat ja rivivalitsimet.</li>
+<li>Parannettu MCP:n luotettavuus: kymmenen minuutin työkalukutsun määräajat, pidemmät määräajat edistymisen raportoinnissa, selkeämmät aikakatkaisut ja yhteysvirheet sekä yksi uudelleenyritys vanhentuneiden HTTP-istuntojen jälkeen.</li>
+<li>Laajennettiin sulautettua kuorta kannettavilla sisäänrakennetuilla osilla ja sisäisen URL-osoitteen tuella yleisille työnkulkuille, mukaan lukien tiedostojen tarkastus, arkistointi, prosessinhallinta, ympäristön lataaminen, tiedostojen katselu, lukitus, puhe, tiedostojen avaaminen ja korjaustiedostosovellus.</li>
+<li>Parannettu LSP- ja virheenkorjausdiagnostiikka, kielikattavuus, työtilan tunnistus, viittaukset, uudelleennimeäminen, kooditoiminnot ja palvelimen elinkaariraportointi.</li>
+<li>Parannettu eval-työkalut Python 3.9+ -tarkistuksella, UTF-8-suoritus, paketin asennuksen päivitykset, täydelliset työkalutulokset, protokollatiedostojen käyttö, kierteitetyt Python-apuohjelmat ja selkeämmät ytimen katoamis- ja aikakatkaisuviestit.</li>
+<li>Parannetut sitoumusluonnokset ja yhteenvedot käsittelemään koukkuja, muokkaamaan operaatioita, työpuita, suodattimia, rivien päätteitä, suuria jäljittämättömiä puita, tarkistustiedostoja ja JavaScript/Python API pariteettia tarkemmin.</li>
+<li>Parannettu URL-osoite, arkisto, GitHub, Terraform-rekisteri, pakettidokumentaatio, verkkohaku ja tiedostojen etäkäsittely, mukaan lukien suodatus, sivutus, binäärimuunnos, arkiston jäsenten pääsy ja selkeämmät palveluntarjoajan virheet.</li>
+<li>Parannettu käyttö- ja tilikäytäntöraportointi, jotta tilausrajat ja laajuinen loppuminen tunnistavat suunnitelman tai mittarin tarkasti.</li>
+<li>Parannettu työpuu, prosessi, odotus, agenttiviestit, istunnon palautus, muistin säilyttäminen, Spotlight, Windows-kuori ja macOS-suorituskyky.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Korjattu MCP-resurssilinkit ja binaariresurssit, jotta ne pysyvät luettavissa tiedostoina tai tekstin sisäisinä sisältöinä sen sijaan, että ne jätettäisiin pois tai näkyisivät vain paikkamerkkinä.</li>
+<li>Korjattu toimitusluonnokset esisitoumusten koukkujen ja osittaisten aikaisempien sitoumusten jälkeen, joten indeksi, erotus, valitut lohkot, muutettu ylätaso, tarkistustiedostot ja luodut yhteenvedot pysyvät oikeina.</li>
+<li>Korjattu automaattinen Hindsight- ja Mnemopi-säilytys ajon aikana async-työn, aliagenttien tai vertaisviestien kanssa, mikä estää päällekkäisen tai päällekkäisen säilytyksen.</li>
+<li>Korjattiin estyneet agentit ja odotukset raportoimalla tarjoilijoista ja riippuvuusketjuista, toimittamalla viestejä jonossa oleville agenteille ja käsittelemällä oikein tapetut, häädät, jatkettuja tai tyhjiä töitä.</li>
+<li>Korjattu istunnon jatkaminen ja prosessin tulosten käsittely Unified-daemon-päivitysten välillä.</li>
+<li>Kiinteä ajattelutason näyttö ja mallinvaihtajan käyttäytyminen aliagenteille, automaattiselle ajattelulle ja manuaalisesti säädetyille tasoille.</li>
+<li>Korjattu työpuun kloonaus, ovnfs/Git-siirtymät, palveluvalmiuden tarkistukset, shell-ympäristön periytyminen, Windows-liitoksen poisto, prosessien korvaaminen, tarkistussummat ja taustakomentojen peruutus.</li>
+<li>Korjattu selaimen automaation luotettavuus kuvakaappauksissa, clickissä, täytöissä, välilehdissä, kehyksissä, valintaikkunoissa, latauksissa, CDP-päätepisteissä, vanhentuneissa yhteyksissä, samanaikaisissa arvioinneissa, selaimen käynnistyksessä, näkymän emuloinnissa, clipboardissa ja alustakohtaisessa syötössä.</li>
+<li>Korjattu hashline, AST-muokkaus, luodun tiedoston tunnistus, numeroitu sisältö, etätiedostojen muokkaus, syntaksidiagnostiikka, polun käsittely ja rivinpäätteiden toiminta.</li>
+<li>Korjatut eval-ytimet, Python- ja JavaScript-apuohjelmat, pakettien tuonnit, sisäkkäiset työkalukutsut, sisäiset URL-osoitteet ja siirretyt työhakemistot.</li>
+<li>Korjattu LSP, kielipalvelimen käynnistys, diagnostiikka, viittaukset, uudelleennimeäminen, kooditoiminnot, projektin lataus, tiedostotyypit ja virheenkorjaussovittimen valinta.</li>
+<li>Korjattu komento-tulosteen yhteenveto, joten relevantti konteksti, metatiedot, Git-tulostus, testiajoitus, AWS-tulostus, nukkadiagnostiikka ja binääritunnistus säilyvät väärin luokitellun sijaan.</li>
+<li>Korjattu luku-, grep-, glob-, URL-, arkisto-, SQLite-, video-, RSS-, GitHub-, pakettidokumentaatio, SSH ja verkkohaun käsittely valitsimien, suodattimien, sivujen, arkiston, binaarisisällön ja palveluntarjoajan virheiden välillä.</li>
+<li>Korjatut tehtävätoiminnot, kyselyn yhteensopivuus ja aikakatkaisukäyttäytyminen, kuvan luomisen validointi, GitHub PR-työntö, suunnitelmaehdotukset ja istuntojen laskenta sivukanavan mallikutsuille.</li>
+<li>Korjattu MCP OAuth -uudelleentodennusvirheet paljastamaan rekisteröinnin päätepisteet, tilatiedot ja korjaustoimenpiteet sekä korjattu todennusvälittäjän sammutus, jotta päivitetyt tunnukset tallennetaan turvallisesti.</li>
+<li>Korjattu Spotlight-uudelleenyritys ja tilin käsittely, mukaan lukien odotuslistalla olevat tilit, hintarajoitukset, katkokset ja pyyntöjen tunnistaminen.</li>
+<li>Korjattu alustojen välinen kuori- ja työpöytäkäyttäytyminen, mukaan lukien macOS-käynnistys- ja uudelleenpiirustussuorituskyky, Windows-tiedostotoiminnot ja sovellushaku, puhetulostus ja työpöydän avaaminen.</li>
+</ul>
+<h2>@oh-my-pi/collab-web</h2>
+<h3>Korjattu</h3>
+<ul>
+<li>Kiinteät verkkohakukortit ilman syntetisoitua vastausta, jotka näyttävät raakanumeroidut tulosluettelot; ne näyttävät nyt sen sijaan lyhyen otteen jokaisesta lähteestä.</li>
+</ul>
+<h2>@oh-my-pi/pi-natives</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty <code>VcsGitRepo.worktreeToGit()</code> työpuun sisällön muuntamiseksi <code>git add</code>:n tuottamaan blob-esitykseen.</li>
+<li>Lisätty tuki <code>Shell</code>:n käyttämiselle prosessin kuorena, komentojen reitittäminen prosessin vakiovirtojen kautta säilyttäen samalla prosessiistunnon ja päätelaitteen ulkoisia komentoja varten.</li>
+<li>Lisätty <code>ShellRunOptions.speech</code> yhdistämään isäntäpuheenkäsittelijä komentotulkin <code>say</code>-komentoon.</li>
+<li>Lisätty sisäänrakennettu <code>file</code>-kuori, jossa on laaja tiedostotyyppien tunnistus, MIME- ja koodaustulostus, arkisto-/kuva-/asiakirjatuki ja yhteensopivuus yleisesti käytettyjen <code>file</code>-komentovaihtoehtojen kanssa.</li>
+</ul>
+<h3>Muutettu</h3>
+<ul>
+<li>Parannettu kirjoitus- ja näppäinpainallusten reagointikyky iPhone Mirroringissa, mikä vähentää merkkikohtaista viivettä noin puoleen.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Korjattu kuvakaappaukset osittain näytön ulkopuolella olevista Linux-ikkunoista Waylandissa ja X11:ssä, jotta näkyvä alue kaapataan ja koordinaattipohjainen zoomauskohde kohdistetaan oikein.</li>
+<li>Kiinteät Wayland-syöttötoiminnot pöytäkoneilla, joissa ei ole käytettävissä olevaa syöttöreittiä, epäonnistumaan välittömästi selkeällä <code>PermissionDenied</code>-virheellä sen sijaan, että yritettäisiin ensin turhaa kuvakaappausta.</li>
+<li>Korjattu macOS <code>computer</code> -vuorovaikutus, jotta tausta-clicks, näppäinpainallukset, ponnahdusvalikkotoiminnot ja haltuunottokutsut palauttavat aiemmin aktiivisen ikkunan puhelun sisällä.</li>
+<li>Korjattu macOS-ponnahdusvalikko lukee heti kirjoittamisen jälkeen, joten ne kuvastavat syötetyillä kirjaimilla valittua vaihtoehtoa.</li>
+</ul>
+<h2>@oh-my-pi/omp-stats</h2>
+<h3>Murtavia muutoksia</h3>
+<ul>
+<li>Spotlight-palautusmäärät lukee paikallisista vuototiedostoista palautusmääriin; Lukemat artefaktiviittauksista vanhemmissa istunnoissa lasketaan edelleen kuten ennenkin.</li>
+</ul>
+<h3>Lisätty</h3>
+<ul>
+<li>Laajennettiin yleiskatsauksen Token-yhdistelmää sisältämään transkription ulkopuoliset mallikutsut – kuten otsikon luominen, työn kuvatekstit, tuomarikyselyt ja välimuistin lämpeneminen – lähdekohtaisilla pyyntömäärillä, tunnusten kokonaismäärällä ja käyttöosuuksilla.</li>
+<li>Yleiskatsaukseen lisättiin Päätösmallit-kortti, joka näyttää pyynnöt, tunnukset ja käyttöosuuden arvioiden mukaan natiivimalleille.</li>
+<li>Otsikkosukupolven ja tuomarikutsujen pyyntötiedot näyttävät nyt luodun vastauksen tai tallennetut tuomarivastaukset.</li>
+</ul>
+<h3>Muutettu</h3>
+<ul>
+<li>Pääagentin, aliagentin ja neuvonantajan merkkisekoitusosuudet heijastavat nyt vain keskusteluvuoroja, sivukanavan mallikutsuja lukuun ottamatta.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Kojelauta on kovettunut DNS-uudelleensidontaa vastaan hylkäämällä määrittämättömien julkisten isäntänimien kautta tehdyt pyynnöt. IP-osoitteet, localhost, LAN-lyhyet nimet, paikallisverkon toimialueet ja Tailscale-nimet säilyvät tuettuna; määrittää käänteisen välityspalvelimen tai muut mukautetut verkkotunnukset OMP_STATS_ALLOWED_HOSTS:lla, mukaan lukien jokerimerkkialiverkkotunnukset, kuten *.example.com.</li>
+</ul>
+<h2>@oh-my-pi/pi-tui</h2>
+<h3>Murtavia muutoksia</h3>
+<ul>
+<li>Täysi tuotosviitteet ja <code>[raw output: …]</code>-alatunniste käyttävät nyt <code>local://N.log</code>:tä <code>artifact://N</code>:n sijaan.</li>
+</ul>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty <code>btw</code>-säveltäjätila, mukaan lukien <code>btwMode</code>-teemaväri kaikkiin mukana oleviin teemoihin.</li>
+<li>Lisätty ominaisuusportti natiivi telakointi ajonaikaisille lapsille, jolloin komponentit voivat näkyä vain päätelaitteissa, jotka mainostavat vaadittua kykyä.</li>
+<li>Lisätty vaihtoehtoja, joilla säilytetään sanan sisäinen alaviiva, kun poistetaan rivin sisäisiä merkintöjä ja avataan <code>JobsSheet</code> valitussa työssä.</li>
+<li>Mukautetut viestien hyötykuormat voidaan nyt sulkea pois mallikontekstista, mutta ne ovat käytettävissä normalisoiduissa ja palautetuissa tallennetuissa merkinnöissä.</li>
+<li>Lisätty transkriptiolohkot käynnissä olevien taustatöiden ja -palveluiden raportointiin.</li>
+</ul>
+<h3>Muutettu</h3>
+<ul>
+<li>Uudelleen muokatut kyselyikkunat yhdeksi pinotuksi kulkusuunnaksi: aktiivinen kysymys pysyy auki, kun taas vastatut kysymykset taittuvat tiiviiksi yhteenvedoksi, joissa valitut vaihtoehdot ovat näkyvissä. Tämä koskee kaikkia pääte- ja alkuperäisiä käyttöliittymiä ja parantaa näppäimistön navigointia, kokoa ja isäntäsäveltäjän integrointia.</li>
+<li>Parannettu säveltäjän käyttäytyminen kysymysikkunan odottaessa: säveltäjä ilmoittaa, että kirjoittaminen siihen ohittaa kysymyksen, taittaa tarvittaessa kompaktiin tilaan ja tarjoaa selkeän Ohita ja lähetä -toiminnon luonnoksille, jotka ohittavat kysymyksen.</li>
+<li>Lisätty tuki taitetuille ja heikoille säveltäjätilille ja selkeämpi visuaalinen osoitus, kun käyttöliittymä odottaa vastausta.</li>
+<li>Mallihaku tukee nyt <code>provider/model</code>-kyselyitä, priorisoi tarkat toimittajan vastaavuudet ja etsii ensin kyseisen toimittajan mallitunnisteet.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Parannetut taustatyöilmoitukset Ternissä ryhmittelemällä kaikki tulosteet yhden otsikon alle ja näyttämällä täydelliset rivit.</li>
+<li>Korjattu Tern-säveltäjän <code>-&gt;</code>- ja <code>=&gt;</code>-käsittely, joten niiden kirjoittaminen ei enää lisää rivinvaihtoa odottamatta.</li>
+<li>Korjatut verkkohakutulokset ilman syntetisoitua vastausta, jotta jokainen lähde näytetään kerran tiiviin puhdistetun otteen kanssa.</li>
+<li>Korjattu pitkät Tern-työkalun hyväksymiskehotteet, jotta niiden tiedot vierivät käytettävissä olevassa ikkunassa ja valinnat ja Hyväksy/Estä-säätimet pysyvät näkyvissä.</li>
+<li>Kiinteä taulukkokaavion yksikkönäyttö ja muutoskertoimen laskelmat mittauksille skaalatuilla yksiköillä.</li>
+<li>Korjattu valintaruuturyhmät, joten painamalla Enter-näppäintä, kun mitään ei ole valittuna, kohdistettu valintaruutu valitaan.</li>
+<li>Kysy-lomakkeet avaavat nyt jokaisen kysymyksen ennalta valitulla vastauksella, jolloin Enter voi hyväksyä suosituksen korvaamatta sitä.</li>
+</ul>
+<h2>@oh-my-pi/pi-utils</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty apuohjelmat istunnon lisäys-URL-osoitteiden muotoiluun ja jäsentämiseen <code>local://N.log</code>-muodossa.</li>
+<li>Lisätty <code>postmortem.exitCleanlyOnStopSignals()</code>, jotta pitkäaikaiset palvelut poistuvat onnistuneesti SIGINT- tai SIGTERM-puhdistuksen jälkeen.</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Korjattu Windowsin shell-etsintä, joka valitsi väärin WSL <code>bash.exe</code> -käynnistysohjelman, mikä saattaa saada palvelut toimimaan WSL:n alla.</li>
+<li>Korjattu arkiston aukko, jotta poiminnan kokorajoitus otetaan käyttöön, kun luetaan ylikokoinen jäsen, sen sijaan, että estetään pääsy koko arkistoon.</li>
+<li>Korjattu <code>OMP_LOG_LEVEL</code>, joten se ohjaa myös konsolin lähtöä palveluista, kuten <code>omp auth-broker serve</code>, ei vain lokitiedostojen lähtöä.</li>
+<li>Korjattu Markdown-jäsennys, joten korostus- ja linkkitunnisteet eivät pääty ennenaikaisesti koodivälien sisällä olevilla merkkimerkeillä, automaattisilla linkeillä, upotetuilla HTML-tageilla tai linkkien kohteilla.</li>
+</ul>
+<h2>@oh-my-pi/pi-wire</h2>
+<h3>Lisätty</h3>
+<ul>
+<li>Lisätty lokeron tila ja vuorovaikutusominaisuudet, mukaan lukien tarkennus, kurkistus, hiljaisuus, päätila, tuoteviittaukset, kortin tila ja toimet sekä tapahtuman tila.</li>
+<li>Lisätty asettelun siirtymäominaisuudet solmuihin asetteluanimaatioiden koordinointia varten.</li>
+<li>Lisätty tuki telakointisäveltäjän taittamiselle kompaktiin riviin.</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.0.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener">can1357/oh-my-pi<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.0.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-pi/19.0.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v19.0.1</span> </a> <a href="/releases/oh-my-pi/18.22.2/"> <span class="k">Edellinen →</span> <span class="t">v18.22.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/can1357/oh-my-pi/releases/tag/v19.0.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/can1357/oh-my-pi" target="_blank" rel="noopener"> <span>can1357/oh-my-pi</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/oh-my-pi/oh-my-pi_v19.0.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-pi/19.1.1/"> <span class="v">v19.1.1</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-pi/19.1.0/"> <span class="v">v19.1.0</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.1/"> <span class="v">v19.0.1</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/19.0.0/" aria-current="true"> <span class="v">v19.0.0</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.2/"> <span class="v">v18.22.2</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.1/"> <span class="v">v18.22.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/oh-my-pi/18.22.0/"> <span class="v">v18.22.0</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-pi/18.21.0/"> <span class="v">v18.21.0</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/fi/releases/oh-my-pi/" class="mono rail-all"> Näytä kaikki 40 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

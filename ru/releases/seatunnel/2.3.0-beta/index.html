@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>seatunnel 2.3.0-beta Release review — STAGS NextStack</title><meta name="description" content="结论先行：seatunnel 2.3.0-beta 是新能力与稳定性修补，可按常规节奏升级。[事实] 从可见条目看：支持直接定义数据值(行)(2839)；支持用户自定义字符串长度；修复 config/plugin_config 文件中的断言连接器名称错误 (3127)。"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/seatunnel/2.3.0-beta/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="seatunnel 2.3.0-beta Release review — STAGS NextStack"><meta property="og:description" content="结论先行：seatunnel 2.3.0-beta 是新能力与稳定性修补，可按常规节奏升级。[事实] 从可见条目看：支持直接定义数据值(行)(2839)；支持用户自定义字符串长度；修复 config/plugin_config 文件中的断言连接器名称错误 (3127)。"><meta property="og:url" content="https://www.stags.cn/ru/releases/seatunnel/2.3.0-beta/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/seatunnel/2.3.0-beta/#article","headline":"seatunnel 2.3.0-beta Release review","datePublished":"2022-11-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/seatunnel"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/seatunnel/2.3.0-beta/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/seatunnel/seatunnel_2.3.0-beta/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/seatunnel/">seatunnel</a> </nav> <h1 class="detail-title"> <span class="p">seatunnel</span> 2.3.0-beta </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/seatunnel/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener">apache/seatunnel<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1107 слова · 6 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--pre">предварительный выпуск</span> <span><span class="k">Опубликовано</span>9 нояб. 2022 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/seatunnel/2.3.0-beta/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：seatunnel 2.3.0-beta" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">seatunnel 2.3.0-beta · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Config optio</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Fake Sour</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Rows only from</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Direct row def</text>
+<text x="340.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2839, #2944</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--accent)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Assert Si</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No row-count v</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Checks rows no</text>
+<text x="527.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2844, #3031</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--accent)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Console S</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Printed rows w</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Prints subtask</text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3000</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="70" r="5" fill="var(--live)"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">File Sour</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Windows paths </text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Correct Window</text>
+<text x="901.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2980, #2985, #3085</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Connector</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Job flows, c</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Fake Sour</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single split, </text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Multiple split</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2974, #3098</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">File Sour</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Partition valu</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Partitions ext</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3085, #2985</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--accent)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">IoTDB Sou</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Cache not flus</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Cache flushed </text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2917</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Job deplo</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Connector en</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Streaming</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No Kafka or Pu</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Kafka Source a</text>
+<text x="340.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2953, #1980</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">File and </text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No S3File conn</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">S3File Source/</text>
+<text x="527.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3119, #2980, #3117</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JDBC sour</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No Phoenix, SQ</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Phoenix, SQL S</text>
+<text x="714.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2499, #2646, #2550, #3026, #3060</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--live)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Sink and </text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single-host Cl</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Random host se</text>
+<text x="901.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3108, #3067, #2856, #2917</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Connector</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Row model, d</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SeaTunnel</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Rows could onl</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Rows directly </text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2839, #2944</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Numeric t</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No Int128/Int2</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">ClickHouse Int</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3067, #2917</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Sink seri</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Incorrect Ente</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Correct serial</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2856, #2917</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Connector</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Broad Connector V2 expansion adding Kafka, Pulsar, S3File and five JDBC sources with solid fixes; low-risk upgrade for teams needing new sources and better file/type handling.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>туннель сиденья 2.3.0-beta</h1>
+<h1>2.3.0 Бета</h1>
+<h2>[Разъем V2]</h2>
+<h3>[Добавлен новый соединитель V2]</h3>
+<ul>
+<li>[Источник] [Kafka] Добавить соединитель источника Kafka (<a href="https://github.com/apache/incubator-seatunnel/pull/2953">2953</a>)</li>
+<li>[Источник] [Pulsar] Добавить разъем источника Pulsar (<a href="https://github.com/apache/incubator-seatunnel/pull/1980">1980</a>)</li>
+<li>[Источник] [S3File] Добавить соединитель источника файла S3 (<a href="https://github.com/apache/incubator-seatunnel/pull/3119">3119</a>)</li>
+<li>[Источник] [JDBC] [Phoenix] Добавить исходный соединитель Phoenix JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2499">2499</a>)</li>
+<li>[Источник] [JDBC] [SQL Server] Добавить соединитель источника JDBC SQL Server (<a href="https://github.com/apache/incubator-seatunnel/pull/2646">2646</a>)</li>
+<li>[Источник] [JDBC] [Oracle] Добавить коннектор источника Oracle JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2550">2550</a>)</li>
+<li>[Источник] [JDBC] [GBase8a] Добавить соединитель источника GBase8a JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/3026">3026</a>)</li>
+<li>[Источник] [JDBC] [StarRocks] Добавить соединитель источника StarRocks JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/3060">3060</a>)</li>
+<li>[Sink] [Kafka] Добавить исходный соединитель Kafka (<a href="https://github.com/apache/incubator-seatunnel/pull/2953">2953</a>)</li>
+<li>[Sink] [S3File] Добавить разъем приемника файла S3 (<a href="https://github.com/apache/incubator-seatunnel/pull/3119">3119</a>)</li>
+</ul>
+<h3>[Улучшение и исправление ошибок]</h3>
+<ul>
+<li>[Источник] [Фейк]
+<ul>
+<li>[Улучшение] Поддержка прямого определения значений данных (строка) (<a href="https://github.com/apache/incubator-seatunnel/pull/2839">2839</a>)</li>
+<li>[Улучшение] Улучшен коннектор поддельного источника: (<a href="https://github.com/apache/incubator-seatunnel/pull/2944">2944</a>)
+<ul>
+<li>Поддержка определяемого пользователем размера карты</li>
+<li>Поддержка определяемого пользователем размера массива</li>
+<li>Поддержка длины строки, определяемой пользователем.</li>
+<li>Поддержка определяемой пользователем длины в байтах</li>
+</ul>
+</li>
+<li>[Улучшено] Поддержка нескольких разделений для поддельного разъема источника (<a href="https://github.com/apache/incubator-seatunnel/pull/2974">2974</a>)</li>
+<li>[Улучшение] Поддерживает настройку количества разделений на параллелизм и интервала чтения между двумя разделениями (<a href="https://github.com/apache/incubator-seatunnel/pull/3098">3098</a>)</li>
+</ul>
+</li>
+<li>[Источник] [Clickhouse]
+<ul>
+<li>[Улучшено] Хост произвольного использования исходного кода Clickhouse при настройке нескольких хостов (<a href="https://github.com/apache/incubator-seatunnel/pull/3108">3108</a>)</li>
+</ul>
+</li>
+<li>[Источник] [FtpFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[Улучшено] Поддержка извлечения раздела из полей SeaTunnelRow (<a href="https://github.com/apache/incubator-seatunnel/pull/3085">3085</a>)</li>
+<li>[Улучшено] Поддержка поля синтаксического анализа на основе пути к файлу (<a href="https://github.com/apache/incubator-seatunnel/pull/2985">2985</a>)</li>
+</ul>
+</li>
+<li>[Источник] [HDFSFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[Улучшено] Поддержка извлечения раздела из полей SeaTunnelRow (<a href="https://github.com/apache/incubator-seatunnel/pull/3085">3085</a>)</li>
+<li>[Улучшено] Поддержка поля синтаксического анализа на основе пути к файлу (<a href="https://github.com/apache/incubator-seatunnel/pull/2985">2985</a>)</li>
+</ul>
+</li>
+<li>[Источник] [LocalFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[Улучшено] Поддержка извлечения раздела из полей SeaTunnelRow (<a href="https://github.com/apache/incubator-seatunnel/pull/3085">3085</a>)</li>
+<li>[Улучшено] Поддержка поля синтаксического анализа на основе пути к файлу (<a href="https://github.com/apache/incubator-seatunnel/pull/2985">2985</a>)</li>
+</ul>
+</li>
+<li>[Источник] [OSSFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[Улучшено] Поддержка извлечения раздела из полей SeaTunnelRow (<a href="https://github.com/apache/incubator-seatunnel/pull/3085">3085</a>)</li>
+<li>[Улучшено] Поддержка поля синтаксического анализа на основе пути к файлу (<a href="https://github.com/apache/incubator-seatunnel/pull/2985">2985</a>)</li>
+</ul>
+</li>
+<li>[Источник] [IoTDB]
+<ul>
+<li>[Улучшение] Улучшен коннектор источника IoTDB (<a href="https://github.com/apache/incubator-seatunnel/pull/2917">2917</a>)
+<ul>
+<li>Поддержка извлечения временной метки, устройства и измерений из SeaTunnelRow.</li>
+<li>Поддержка TINYINT、SMALLINT</li>
+<li>Поддержка сброса кеша в базу данных перед подготовительным коммитом.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>[Источник] [JDBC]
+<ul>
+<li>[Функция] Поддержка исходного кода Phoenix JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2499">2499</a>)</li>
+<li>[Функция] Поддержка исходного кода SQL Server JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2646">2646</a>)</li>
+<li>[Функция] Поддержка Oracle JDBC Source (<a href="https://github.com/apache/incubator-seatunnel/pull/2550">2550</a>)</li>
+<li>[Функция] Поддержка исходного кода StarRocks JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/3060">3060</a>)</li>
+<li>[Функция] Поддержка исходного кода GBase8a JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/3026">3026</a>)</li>
+</ul>
+</li>
+<li>[Утопить] [Утверждать]
+<ul>
+<li>[Улучшение] 1.Поддержка проверки количества строк (<a href="https://github.com/apache/incubator-seatunnel/pull/2844">2844</a>) (<a href="https://github.com/apache/incubator-seatunnel/pull/3031">3031</a>):
+<ul>
+<li>проверить строки не пустые</li>
+<li>проверить минимальное количество строк</li>
+<li>проверить максимальное количество строк</li>
+</ul>
+</li>
+<li>[Улучшение] 2. Поддержка прямого определения значений данных (строки) (<a href="https://github.com/apache/incubator-seatunnel/pull/2844">2844</a>) (<a href="https://github.com/apache/incubator-seatunnel/pull/3031">3031</a>)</li>
+</ul>
+</li>
+<li>[Улучшение] 3. Поддержка установки параллелизма как 1 (<a href="https://github.com/apache/incubator-seatunnel/pull/2844">2844</a>) (<a href="https://github.com/apache/incubator-seatunnel/pull/3031">3031</a>)</li>
+<li>[Раковина] [Clickhouse]
+<ul>
+<li>[Улучшение] Clickhouse Поддержка типов Int128, Int256 (<a href="https://github.com/apache/incubator-seatunnel/pull/3067">3067</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [Консоль]
+<ul>
+<li>[Улучшено] Индекс подзадачи печати поддержки приемника консоли (<a href="https://github.com/apache/incubator-seatunnel/pull/3000">3000</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [Enterprise-WeChat]
+<ul>
+<li>[BugFix] Исправлена сериализация данных Enterprise-WeChat Sink (<a href="https://github.com/apache/incubator-seatunnel/pull/2856">2856</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [FtpFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[BugFix] Исправлена ошибка получения файловой системы (<a href="https://github.com/apache/incubator-seatunnel/pull/3117">3117</a>)</li>
+<li>[Исправление ошибок] Решена ошибка, из-за которой невозможно проанализировать '\t' как разделитель из файла конфигурации (<a href="https://github.com/apache/incubator-seatunnel/pull/3083">3083</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [HDFSFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[BugFix] Исправлена ошибка получения файловой системы (<a href="https://github.com/apache/incubator-seatunnel/pull/3117">3117</a>)</li>
+<li>[Исправление ошибок] Решена ошибка, из-за которой невозможно проанализировать '\t' как разделитель из файла конфигурации (<a href="https://github.com/apache/incubator-seatunnel/pull/3083">3083</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [Локальный файл]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[BugFix] Исправлена ошибка получения файловой системы (<a href="https://github.com/apache/incubator-seatunnel/pull/3117">3117</a>)</li>
+<li>[Исправление ошибок] Решена ошибка, из-за которой невозможно проанализировать '\t' как разделитель из файла конфигурации (<a href="https://github.com/apache/incubator-seatunnel/pull/3083">3083</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [OSSFile]
+<ul>
+<li>[BugFix] Исправлена ошибка неправильного пути в среде Windows (<a href="https://github.com/apache/incubator-seatunnel/pull/2980">2980</a>)</li>
+<li>[BugFix] Исправлена ошибка получения файловой системы (<a href="https://github.com/apache/incubator-seatunnel/pull/3117">3117</a>)</li>
+<li>[Исправление ошибок] Решена ошибка, из-за которой невозможно проанализировать '\t' как разделитель из файла конфигурации (<a href="https://github.com/apache/incubator-seatunnel/pull/3083">3083</a>)</li>
+</ul>
+</li>
+<li>[Сток] [IoTDB]
+<ul>
+<li>[Улучшение] Улучшение соединителя приемника IoTDB (<a href="https://github.com/apache/incubator-seatunnel/pull/2917">2917</a>)
+<ul>
+<li>Поддержка выравнивания по синтаксису sql.</li>
+<li>Поддержка случая игнорирования разделения sql</li>
+<li>Поддержка восстановления смещения разделения хотя бы один раз.</li>
+<li>Поддержка чтения временной метки из RowRecord.</li>
+</ul>
+</li>
+<li>[Исправление ошибок] Исправление приемника соединителя IoTDB NPE (<a href="https://github.com/apache/incubator-seatunnel/pull/3080">3080</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [JDBC]
+<ul>
+<li>[BugFix] Исправлено исключение разделения JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2904">2904</a>)</li>
+<li>[Функция] Поддержка исходного кода Phoenix JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2499">2499</a>)</li>
+<li>[Функция] Поддержка исходного кода SQL Server JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/2646">2646</a>)</li>
+<li>[Функция] Поддержка Oracle JDBC Source (<a href="https://github.com/apache/incubator-seatunnel/pull/2550">2550</a>)</li>
+<li>[Функция] Поддержка исходного кода StarRocks JDBC (<a href="https://github.com/apache/incubator-seatunnel/pull/3060">3060</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [Куду]
+<ul>
+<li>[Улучшено] Поддержка соединителя раковины Kudu для поднятия строки (<a href="https://github.com/apache/incubator-seatunnel/pull/2881">2881</a>)</li>
+</ul>
+</li>
+<li>[Раковина] [Улей]
+<ul>
+<li>[Улучшение] Hive Sink поддерживает автоматическое восстановление разделов (<a href="https://github.com/apache/incubator-seatunnel/pull/3133">3133</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>[Разъем V1]</h2>
+<h3>[Добавлен новый соединитель V1]</h3>
+<h3>[Улучшение и исправление ошибок]</h3>
+<ul>
+<li>[Раковина] [Искра-Хбаза]
+<ul>
+<li>[Исправление ошибок] Обработка нулевых значений (<a href="https://github.com/apache/incubator-seatunnel/pull/3099">3099</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>[Стартер и ядро и API]</h2>
+<h3>[Добавление и улучшение]</h3>
+<ul>
+<li>[Улучшено] [Sink] Поддержка определения параллелизма для соединителя приемника (<a href="https://github.com/apache/incubator-seatunnel/pull/2941">2941</a>)</li>
+<li>[Улучшить] [все] изменить журнал на @slf4j (<a href="https://github.com/apache/incubator-seatunnel/pull/3001">3001</a>)</li>
+<li>[Улучшение] [формат] [текст] Поддержка чтения и записи типа SeaTunnelRow (<a href="https://github.com/apache/incubator-seatunnel/pull/2969">2969</a>)</li>
+<li>[Улучшить] [api] [flink] унифицированный метод извлечения (<a href="https://github.com/apache/incubator-seatunnel/pull/2862">2862</a>)</li>
+<li>[Функция] [развернуть] Добавить диаграммы Helm (<a href="https://github.com/apache/incubator-seatunnel/pull/2903">2903</a>)</li>
+<li>[Функция] [seatunnel-text-format] (<a href="https://github.com/apache/incubator-seatunnel/pull/2884">2884</a>)</li>
+</ul>
+<h3>[Исправление ошибки]</h3>
+<ul>
+<li>[BugFix] Исправлена ошибка имени коннектора утверждения в файле config/plugin_config (<a href="https://github.com/apache/incubator-seatunnel/pull/3127">3127</a>)</li>
+<li>[Исправление ошибок] [стартер] Исправление мерцания и искры соединителя-v2 в файле docker (<a href="https://github.com/apache/incubator-seatunnel/pull/3007">3007</a>)</li>
+<li>[BugFix] [core] Исправление неработающего параметра параллелизма искрового двигателя (<a href="https://github.com/apache/incubator-seatunnel/pull/2965">2965</a>)</li>
+<li>[BugFix] [build] Исправлена недействительность файла подавления стиля проверки в Win10 (<a href="https://github.com/apache/incubator-seatunnel/pull/2986">2986</a>)</li>
+<li>[BugFix] [формат] [json] Исправлен конфликт пакета jackson с искрой (<a href="https://github.com/apache/incubator-seatunnel/pull/2934">2934</a>)</li>
+<li>[BugFix] [build] Исправлена недействительность файла подавления стиля проверки в Win10 (<a href="https://github.com/apache/incubator-seatunnel/pull/2986">2986</a>)</li>
+<li>[BugFix] [build] Исправлена недействительность файла подавления стиля проверки в Win10 (<a href="https://github.com/apache/incubator-seatunnel/pull/2986">2986</a>)</li>
+<li>[BugFix] [seatunnel-translation-base] Исправлено состояние восстановления исходного кода NPE (<a href="https://github.com/apache/incubator-seatunnel/pull/2878">2878</a>)</li>
+</ul>
+<h2>[Документация]</h2>
+<ul>
+<li>Добавлено руководство по кодированию (<a href="https://github.com/apache/incubator-seatunnel/pull/2995">2995</a>)</li>
+</ul>
+<h2>[Двигатель Морского Туннеля]</h2>
+<h3>[Добавление и улучшение]</h3>
+<h4>[Менеджер кластера]</h4>
+<ul>
+<li>Поддержка запуска SeaTunnel Engine в автономном режиме.</li>
+<li>Поддержка запуска кластера SeaTunnel Engine.</li>
+<li>Не полагайтесь на сторонние сервисы (zookeeper и т. д.) для реализации архитектуры мастер-работник.</li>
+<li>Автономный кластер (нецентрализованный).</li>
+<li>Автоматическое обнаружение членов кластера.</li>
+</ul>
+<h4>[Ядро]</h4>
+<ul>
+<li>Поддержка отправки задания в SeaTunnel Engine в локальном режиме.</li>
+<li>Поддержка отправки задания в SeaTunnel Engine в режиме кластера.</li>
+<li>Поддержка пакетной работы.</li>
+<li>Поддержка потокового задания.</li>
+<li>Поддерживает интеграцию пакетного потока, а функция интеграции пакетного потока всех разъемов SeaTunnel V2 может быть гарантирована в SeaTunnel Engine.</li>
+<li>Поддержка алгоритма распределенных снимков, алгоритма Чанди Рампорта и двухфазной фиксации. Семантика Exactly-Once, основанная на этих реализациях.</li>
+<li>Поддержка планирования заданий с детализацией конвейера. Убедитесь, что задание можно запустить при ограниченных ресурсах.</li>
+<li>Поддержка восстановления заданий конвейерной детализации.</li>
+<li>Совместное использование потоков между задачами для синхронизации большого количества небольших наборов данных в реальном времени.</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/apache/seatunnel/releases/tag/2.3.0-beta" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener">apache/seatunnel<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/apache/seatunnel/releases/tag/2.3.0-beta" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/seatunnel/2.3.0/"> <span class="k">← Следующий</span> <span class="t">2.3.0</span> </a> <a href="/releases/seatunnel/2.2.0-beta/"> <span class="k">Предыдущий →</span> <span class="t">2.2.0-beta</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/seatunnel/releases/tag/2.3.0-beta" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/seatunnel" target="_blank" rel="noopener"> <span>apache/seatunnel</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/seatunnel/seatunnel_2.3.0-beta/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div> <div class="rail-card"> <div class="rail-title">Project deep dive</div> <ul class="rail-list"> <li> <a href="/zh/analysis/seatunnel/"> <span>Project deep dive →（中文）</span> <span class="d" aria-hidden="true">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/seatunnel/3.1.0/"> <span class="v">3.1.0</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/seatunnel/3.0.0/"> <span class="v">v3.0.0</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/seatunnel/2.3.13/"> <span class="v">2.3.13</span> <span class="d">26-03-14</span> </a> </li><li> <a href="/releases/seatunnel/2.3.12/"> <span class="v">2.3.12</span> <span class="d">25-09-12</span> </a> </li><li> <a href="/releases/seatunnel/2.3.11/"> <span class="v">2.3.11</span> <span class="d">25-05-27</span> </a> </li><li> <a href="/releases/seatunnel/2.3.10/"> <span class="v">2.3.10</span> <span class="d">25-03-26</span> </a> </li><li> <a href="/releases/seatunnel/2.3.9/"> <span class="v">2.3.9</span> <span class="d">25-01-19</span> </a> </li><li> <a href="/releases/seatunnel/2.3.8/"> <span class="v">2.3.8</span> <span class="d">24-10-14</span> </a> </li> </ul> <a href="/ru/releases/seatunnel/" class="mono rail-all"> Показать все (51) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

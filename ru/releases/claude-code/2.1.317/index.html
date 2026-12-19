@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>claude-code v2.1.317 Upgrade call — STAGS NextStack</title><meta name="description" content="Added a warning to /schedule when a new cloud scheduled task gets connectors you did not ask for, with how to remove them. affects OTel"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/claude-code/2.1.317/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="claude-code v2.1.317 Upgrade call — STAGS NextStack"><meta property="og:description" content="Added a warning to /schedule when a new cloud scheduled task gets connectors you did not ask for, with how to remove them. affects OTel"><meta property="og:url" content="https://www.stags.cn/ru/releases/claude-code/2.1.317/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/claude-code/2.1.317/#article","headline":"claude-code v2.1.317 Upgrade call","datePublished":"2026-11-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/anthropics/claude-code"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/claude-code/2.1.317/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/claude-code/claude-code_v2.1.317/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/claude-code/">claude-code</a> </nav> <h1 class="detail-title"> <span class="p">claude-code</span> v2.1.317 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/claude-code/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">anthropics/claude-code<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1886 слова · 9 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">пластырь</span> <span><span class="k">Опубликовано</span>3 нояб. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/claude-code/2.1.317/">Скопировать ссылку</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">АНАЛИЗ STAGS</p> <div class="verdict-hd"> <h2 id="verdict-h">Вердикт по обновлению</h2> <span class="verdict-level level-upgrade">Рекомендуемое обновление</span> </div>  <div class="verdict-row"> <span class="verdict-k">Кого это должно волновать</span> <span class="verdict-tags"> <span class="tag">OTel</span> </span> </div>    </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：claude-code v2.1.317" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">claude-code v2.1.317 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI commands</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="229.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/schedule</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Cloud schedule</text>
+<text x="231.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Warns when a n</text>
+<rect x="259.8" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="70" r="5" fill="var(--live)"/>
+<text x="273.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Email-sen</text>
+<text x="273.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Web or shell t</text>
+<text x="309.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="273.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Asks before a </text>
+<rect x="337.7" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="351.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Claude De</text>
+<text x="351.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No indication </text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Notices when o</text>
+<rect x="415.5" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auto mode</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Auto mode chec</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Shows a notice</text>
+<rect x="493.3" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="541.2" cy="70" r="5" fill="var(--live)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">claude --</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Reported 'No c</text>
+<text x="543.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Finds the link</text>
+<rect x="571.2" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="585.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">claude au</text>
+<text x="585.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Exited before </text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="585.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Waits for toke</text>
+<rect x="649.0" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="696.8" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Sign-in e</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Region or netw</text>
+<text x="698.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Error explains</text>
+<rect x="726.8" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"/>
+<text x="740.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Permissio</text>
+<text x="740.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Second of two </text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="740.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Shows file pat</text>
+<rect x="804.7" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Screen re</text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Spoke a runnin</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">No longer repe</text>
+<rect x="882.5" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="930.3" cy="70" r="5" fill="var(--live)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Settings </text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Edits in the f</text>
+<text x="932.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Edits take eff</text>
+<rect x="960.3" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1008.2" cy="70" r="5" fill="var(--live)"/>
+<text x="974.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/schedule</text>
+<text x="974.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Omitted a clou</text>
+<text x="1010.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Includes next </text>
+<rect x="1038.2" y="54" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="1052.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLAUDE_CO</text>
+<text x="1052.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not present</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1052.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Set to 1 on a </text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Session life</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="65.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="229.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nested cl</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Nested claude </text>
+<text x="231.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">No longer inhe</text>
+<rect x="259.8" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"/>
+<text x="273.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">claude -p</text>
+<text x="273.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Exited 0 when </text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="273.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Prints an erro</text>
+<rect x="337.7" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session t</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Conversation l</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed across n</text>
+<rect x="415.5" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VS Code f</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Message loss d</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed</text>
+<rect x="493.3" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="541.2" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Runner re</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Runner restart</text>
+<text x="543.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed</text>
+<rect x="571.2" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="585.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session t</text>
+<text x="585.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Titles lost in</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="585.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Race fixed</text>
+<rect x="649.0" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="696.8" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/loop wak</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Self-paced wak</text>
+<text x="698.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Scheduled reli</text>
+<rect x="726.8" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="740.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auto mode</text>
+<text x="740.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Stopped for ap</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="740.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">No longer stop</text>
+<rect x="804.7" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Pre-start</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Project effort</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Project effort</text>
+<rect x="882.5" y="186" width="65.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="930.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subagent </text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Different-mode</text>
+<text x="932.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Use their own </text>
+<rect x="960.3" y="186" width="65.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1008.2" cy="202" r="5" fill="var(--accent)"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Repeated </text>
+<text x="974.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Returned uncha</text>
+<text x="1010.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Return full co</text>
+<rect x="1038.2" y="186" width="65.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"/>
+<text x="1052.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Long-cont</text>
+<text x="1052.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Less dependabl</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1052.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">More dependabl</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Agent SDK ho</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent SDK</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">A failing call</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">onFailure: "bl</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Project a</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Disconnected a</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Stay connected</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auto mode</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Failed every t</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Handles 403/42</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Remote Co</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Offered 'don't</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">No longer offe</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">claude.ai</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Lost or re-dow</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Persist correc</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cloud con</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Claude said a </text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Correctly reco</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="334" r="5" fill="var(--live)"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gateway c</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not present</text>
+<text x="971.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">GET /v1/organi</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auth refr</text>
+<text x="1013.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Less dependabl</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">More dependabl</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Identity ret</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">IdP membe</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not stored on </text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Daily record o</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OTel tele</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Metrics, event</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Include anthro</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--live)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OTel prox</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Proxy export c</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Bounded to 10 </text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="466" r="5" fill="var(--live)"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">~/.claude</text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Silent loss on</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Errors surface</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Grep/Glob</text>
+<text x="943.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Partial result</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="943.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Partial result</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Substantial maintenance release: upgrade if you use Agent SDK hooks, nested claude -p, self-hosted runners, gateways/OTel, long sessions, or VS Code/cloud/Remote Control; only migration is the nested-session compatibility flag, others can defer.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>клод-код v2.1.317</h1>
+<h2>Что изменилось</h2>
+<ul>
+<li>В <code>/schedule</code> добавлено предупреждение, когда новая запланированная облачная задача получает соединители, которые вы не запрашивали, и способы их удаления.</li>
+<li>Добавлена проверка, которая запрашивается перед тем, как вызов веб-инструмента или оболочки отправляет адрес электронной почты вашей учетной записи в сеть.</li>
+<li>Добавлен <code>onFailure: &quot;block&quot;</code> для обратных вызовов перехвата агента SDK, поэтому обратный вызов, который завершается неудачно, блокирует действие, а не позволяет ему выполниться.</li>
+<li>На вкладке «Код» Claude Desktop добавлено уведомление, когда удаленно управляемые настройки вашей организации не загружены для сеанса, и еще одно, когда они загружаются.</li>
+<li>Добавлено уведомление, когда проверка автоматического режима не дает ответа на вызов инструмента субагента, который раньше ничего не оставлял в главном представлении.</li>
+<li>Добавлены <code>anthropic.plan</code>, <code>anthropic.seat_type</code>, <code>anthropic.provider</code> и <code>anthropic.custom_base_url</code> в метрики, события и интервалы OTel.</li>
+<li>Добавлен отчет о расходах для администратора шлюза приложений Claude API, <code>GET /v1/organizations/analytics/cost</code> для чтения прошлых расходов за определенный диапазон дат в целом, на каждого разработчика, за день или по группе IdP.</li>
+<li>Добавлена ежедневная запись групп IdP каждого разработчика на шлюзах приложений Claude с установленным <code>admin:</code>, сохраняемым для <code>admin.identity_retention_days</code>, по которому группируется отчет о затратах.</li>
+<li>Добавлен <code>CLAUDE_CODE_DISABLE_NESTED_SESSION_ID</code>: установите для него значение <code>1</code> на локальном бегуне, чтобы <code>claude -p</code> запускался внутри сеанса, используя идентификатор и расшифровку этого сеанса, как в более ранних версиях.</li>
+<li>Исправлено отключение проекта и локальных серверов MCP после первого поворота в некоторых сеансах рабочего стола Claude.</li>
+<li>Исправлен сбой автоматического режима на каждом этапе, когда шлюз LLM, установленный в качестве базового URL-адреса, отвечает на 403 или 422 при проверке безопасности на стороне сервера (403 с apiKeyHelper не изменяется).</li>
+<li>Исправлен выход <code>claude auth status</code> до сохранения медленного обновления токена, из-за которого вы могли выйти из системы при следующем запуске.</li>
+<li>Исправлена ошибка, из-за которой параметр проекта <code>effortLevel</code> игнорировался сеансами, которые приложение запускается заранее, а затем открывается в проекте, например, новыми сеансами на вкладке «Код» настольного приложения.</li>
+<li>Исправлено сообщение <code>claude --from-pr</code> «Беседы не найдены» в проектах с большим количеством сеансов, когда связанный сеанс был старше первой страницы.</li>
+<li>Исправлен второй из двух одновременных запросов на разрешение, в котором не отображался путь к файлу или команда на claude.ai и в мобильных приложениях.</li>
+<li>Исправлены хосты Remote Control и SDK, предлагающие «больше не спрашивать» при вызове инструментов мода.</li>
+<li>Исправлена потеря заголовков сеансов в облачных сеансах и сеансах SDK, когда появлялось новое сообщение или остановка во время генерации заголовка.</li>
+<li>Исправлены пробуждения <code>/loop</code> в самостоятельном темпе, которые иногда не планировались, когда Клод оставлял поле вне своего запроса.</li>
+<li>Исправлен автоматический режим в облачных сеансах, который останавливался для утверждения, когда инструмент Artifact загружал, записывал в базу данных или сохранял файл через папку выходных данных.</li>
+<li>Исправлена ошибка, из-за которой навыки, синхронизированные с claude.ai, терялись или загружались снова каждые десять минут, если их нельзя было записать на диск.</li>
+<li>Исправлен <code>/schedule</code>, оставляющий время следующего выполнения облачной запланированной задачи и ссылку на ее результаты после ее создания или обновления.</li>
+<li>Исправлены программы чтения с экрана, отображающие прошедшее время работы субагента и количество токенов при каждом изменении режима чтения с экрана.</li>
+<li>Исправлен регион или сетевой блок (HTTP 403), отображавшийся как ошибка входа; ошибка теперь объясняет блок</li>
+<li>Исправлен Клод, говорящий, что работающему коннектору claude.ai требовалась авторизация или произошел сбой в облачных сеансах, когда синхронизированный плагин включал тот же сервер.</li>
+<li>Исправлен <code>claude -p</code>, выходящий из 0, когда полный диск или квота теряли свою расшифровку или записывали ~/.claude.json; теперь он печатает ошибку и в текстовом виде и выводе json завершает работу 1. Полный экспорт NFS может быть пропущен.</li>
+<li>Исправлены изменения в файлах настроек, сделанные примерно в первую секунду после запуска, которые не вступали в силу до тех пор, пока файл настроек не будет изменен снова.</li>
+<li>Исправлены старые расшифровки, которые не очищались на компьютерах, где некоторые запуски пропускают очистку, например, запуски с использованием <code>--setting-sources</code>.</li>
+<li>Исправлена ошибка, из-за которой почтовые ящики удаленной команды агентов воссоздавались из-за позднего сообщения товарища по команде.</li>
+<li>Исправлена ошибка, из-за которой повторно созданный товарищ по команде агента удалялся из своей команды из-за более раннего одобрения закрытия.</li>
+<li>Исправлены сохраненные запланированные задачи, которые невозможно было перечислить или удалить после отключения запланированных задач.</li>
+<li>Исправлена ошибка, из-за которой Клод удалял последнее обновленное руководство <code>/team-onboarding</code>, когда его просили удалить, не указывая, какое именно.</li>
+<li>Исправлен Клод, говорящий, что руководство <code>/team-onboarding</code> было удалено, когда сервер отказался удалить.</li>
+<li>Исправлен шлюз приложений Claude, скрывающий сообщение Amazon Bedrock «Ввод слишком длинный». ошибка, из-за которой сеансы завершались неудачно на каждом шагу с сообщением «восходящий поток отклонил запрос» вместо сжатия</li>
+<li>Исправлены самостоятельные сеансы бегуна, терявшие последние ходы или весь разговор при перезапуске, пока план ожидал утверждения.</li>
+<li>Исправлена ошибка «Слишком длинный запрос» после автоматического сжатия в сеансах, в которых очень большой файл CLAUDE.md изменился с момента его последней отправки.</li>
+<li>Исправлено высокое использование памяти и медленный запуск в автономных сеансах со многими плагинами, регистрирующими команды.</li>
+<li>Исправлены серверы stdio MCP, получавшие пустой <code>AWS_BEARER_TOKEN_BEDROCK</code>, когда их конфигурация env установила его пустым; переменная теперь не установлена, поэтому сервер может использовать собственные учетные данные AWS машины.</li>
+<li>Исправлена ошибка, из-за которой запросы API завершались с ошибкой «невозможно получить сертификат локального эмитента» за некоторыми прокси-серверами, проверяющими TLS, после обновления корневого сертификата.</li>
+<li>Исправлена ошибка, из-за которой в очень длинных разговорах терялось предыдущее резюме, когда сжатию приходилось сокращать собственный запрос.</li>
+<li>Исправлены собственные метаданные PDF-файла, из-за которых чтение и @-упоминания могли занижать его страницы.</li>
+<li>Исправлены <code>DISABLE_PROMPT_CACHING_OPUS</code> и <code>DISABLE_PROMPT_CACHING_SONNET</code>, не влияющие на <code>[1m]</code>, другие регионы и недатированные варианты написания модели по умолчанию.</li>
+<li>Исправлен <code>/artifacts</code> и общий список инструмента «Артефакт», в котором не отображались общие артефакты, когда у вас 200 или более собственных артефактов.</li>
+<li>Исправлен Клод, рассматривавший частичные результаты Grep и Glob как полные, когда поиск достигал лимита времени.</li>
+<li>Исправлен экспорт OpenTelemetry в конечную точку <code>https://</code> через прокси, который никогда не отправлялся при запуске, пока другой экспорт все еще выполнялся.</li>
+<li>Исправлен поток попыток подключения к прокси-серверу, который блокировал (HTTP 403) экспорт OpenTelemetry в конечную точку <code>http://</code>.</li>
+<li>Исправлен экспорт OpenTelemetry, зависавший на неопределенный срок за прокси-сервером, который никогда не отвечал; теперь они отключаются через 10 секунд или <code>OTEL_EXPORTER_OTLP_TIMEOUT</code> до 30 секунд.</li>
+<li>Исправлены возобновленные сеансы, снова сообщающие Клоду об изменении файла, о котором он уже знал.</li>
+<li>Исправлена ошибка, из-за которой Клод иногда не использовал встроенный инструмент в возобновленном сеансе после сбоя предыдущего вызова, поскольку инструмент был выключен.</li>
+<li>Исправлен <code>/remote-control</code>, отвечавший на «Неизвестную команду» вместо сообщения о том, что пульт дистанционного управления отключен настройкой <code>disableRemoteControl</code>.</li>
+<li>Исправлены товарищи по команде агентов на панелях tmux или iTerm2, запускавшиеся в автоматическом режиме, когда ведущий сеанс находился в ручном режиме.</li>
+<li>Исправлен фоновый сеанс, иногда терявший только что сделанное изменение режима разрешений, когда он был обновлен или удален.</li>
+<li>Исправлена ошибка, из-за которой сочетание клавиш Ctrl+C останавливало все запущенные фоновые агенты при нажатии для очистки введенного текста в командной строке.</li>
+<li>Исправлен параметр /feedback, показывающий «Введите для подтверждения» во время отправки отчета.</li>
+<li>Исправлены дочерние процессы остановленной команды оболочки, иногда дважды отправлявшие SIGTERM, из-за чего некоторые программы могли пропускать очистку.</li>
+<li>Исправлен запуск <code>claude -p</code> внутри облачного или автономного сеанса бегуна, использующего идентификатор этого сеанса: он записывался в стенограмму сеанса, и перезапуск мог возобновить неправильный разговор.</li>
+<li>Исправлен запуск <code>claude -p</code> внутри облачного или автономного сеанса бегуна, генерирующий собственный заголовок и отправляющий его в этот сеанс.</li>
+<li>Улучшена ошибка, отображаемая в Microsoft Foundry, когда учетные данные Azure не могут быть загружены: теперь отображается сообщение о необходимости проверить или обновить их и сообщается как <code>cloud_credential_error</code>.</li>
+<li>Улучшен <code>/design-sync</code>, теперь он сразу сообщает, когда ваша система проектирования перешла на Claude, и останавливается перед сборкой, а не сбоит при загрузке.</li>
+<li>Улучшена ошибка запуска, когда требуемый шлюз приложений Claude недоступен: он указывает на сеть вместо входа в систему и сообщает, когда сертификат TLS шлюза не может быть проверен.</li>
+<li>Улучшена подсказка «Возобновить этот сеанс с помощью», отображаемая при выходе, чтобы повторять флаги, которые вы запустили с помощью (например, <code>--chrome --debug</code>), перед <code>--resume</code>.</li>
+<li>Улучшено восстановление самостоятельных бегунов после ошибок сервера: после 5xx, отличного от 501 или 529, следующий опрос бегуна теперь открывает новое соединение вместо повторного использования того, которое не удалось.</li>
+<li>Улучшено восстановление самостоятельных сеансов бегуна после ошибок сервера: после 5xx, отличного от 501 или 529, сеанс теперь открывает новые соединения вместо повторного использования того, в котором произошел сбой.</li>
+<li>Улучшено восстановление самостоятельных сеансов бегуна, когда соединения перестают отвечать: после того, как контрольный сигнал не отвечает, сеанс теперь открывает новые соединения вместо того, чтобы пробовать каждое простаивающее по очереди.</li>
+<li>Изменен SendMessage, чтобы сообщение работающему фоновому агенту прибывало раньше: его работающая команда перемещается в фоновый режим без остановки.</li>
+<li>Изменены субагенты и товарищи по команде в модели, отличной от основного разговора, чтобы использовать сохраненный уровень усилий этой модели или ее уровень по умолчанию вместо уровня усилий сеанса.</li>
+<li>Изменен выход, позволяющий пропускать сообщение «Выполняется фоновая работа» для мониторов плагинов.</li>
+<li>Изменен встроенный навык <code>plugin-authoring</code>, который предлагается один раз после того, как созданный вами мод заработает, чтобы помочь поделиться модом.</li>
+<li>Из инструмента чтения удалена заглушка «файл не изменился с момента последнего чтения»: повторное чтение неизмененного файла возвращает его содержимое.</li>
+<li>Windows: исправлен отказ в каждом вызове инструмента на некоторых томах, где поиск собственного пути не удался; проверка рабочего каталога теперь вместо этого сравнивает идентичность папки</li>
+<li>Windows: исправлен блокнот сеанса и другие временные пути, которые росли вместе с длиной пути вашего проекта в сеансах, не запущенных Claude Desktop, из-за чего клонированные в них репозитории достигали ограничения пути в 260 символов.</li>
+<li>Шлюз: исправлена строка состояния и <code>/usage</code>, показывающие, что собственный лимит расходов разработчика используется на 100 % после того, как общий бюджет его группы исчерпан.</li>
+<li>Самостоятельный бегун: исправлен Клод, который не видел прерванный вызов инструмента, когда сеанс переходит к новому бегуну и ход старше <code>CLAUDE_CODE_RESUME_INTERRUPTED_TURN_MAX_AGE_MS</code>.</li>
+<li>Самостоятельный бегун: исправлен отключенный сервер MCP, который снова включался после переноса сеанса на новый компьютер, когда служба сеанса отказывалась сохранить переключатель.</li>
+<li>Дистанционное управление: улучшены имена вилок, когда приложение их не устанавливает: длинное имя сохраняет окончание «(вилка)», а в сеансах, начатых с <code>claude remote-control</code>, вилка «Имя (вилка)» становится «Имя (вилка 2)».</li>
+<li>[VSCode] Исправлена ошибка, из-за которой разветвленные диалоги удаляли сообщения: сохранялся только один из вызовов инструментов, которые Клод выполнял параллельно, а последние сообщения, сохраняемые при сжатии, терялись, из-за чего ответ Клода мог остаться без вопроса, на который он ответил.</li>
+<li>[VSCode] Исправлено сообщение, пропадающее, когда Клод не завершил запуск вовремя: расширение теперь запускает Клода еще раз, прежде чем показать ошибку.</li>
+<li>[VSCode] Исправлено открытие экрана входа в систему, когда запрос заблокирован для его региона или сети.</li>
+<li>[VSCode] Исправлена ошибка, из-за которой на панели учетной записи имя плана отображалось со вторым словом в нижнем регистре.</li>
+<li>[VSCode] Исправлены ссылки на файлы на вкладке Клода, открывающиеся поверх чата, а не в другой группе редакторов.</li>
+<li>[VSCode] Исправлены чипы вложений, меню, баннеры и диалоги на панели Клода, которые оставались маленькими, когда <code>chat.fontSize</code> поднят.</li>
+<li>[VSCode] Исправлен <code>ultrathink</code>, который не увеличивал усилие при повороте и не отображал радугу, когда телеметрия отключена.</li>
+<li>[Облачные сеансы] Добавлена карточка ссылки на облачные сеансы, так что вы можете открыть или удалить ссылку, которую сервер MCP просит вас посетить, вместо того, чтобы запрос оставался невидимым.</li>
+<li>[Облачные сеансы] Изменен диалог среды организации в настройках администратора на короткий макет личных диалогов: каждый раздел открывается из строки, а несохраненный ввод запрашивается перед закрытием.</li>
+<li>[Облачные сеансы] Исправлено добавление сетевого секрета для хоста, у которого уже есть один, молча заменяющий его; форма «Добавить секрет» теперь отказывается и указывает на существующий секрет.</li>
+<li>[Облачные сеансы] Исправлены новые запланированные задачи, игнорирующие среду вашей организации по умолчанию: форма теперь запускается в той форме, которую выбрал администратор, вместо стандартной, размещенной в Anthropic.</li>
+<li>[Дистанционное управление] Исправлено следующее сообщение в режиме ожидания, остававшееся без ответа после перезапуска <code>claude remote-control</code>, если вы отправили его в течение минуты после предыдущего сообщения.</li>
+<li>[Claude Tag] Изменены недавно вставленные ссылки на артефакты в Slack, чтобы отображалась более простая карточка с кнопкой «Открыть», которая открывает артефакт в Claude, вместо боковой панели Slack.</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.317" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">anthropics/claude-code<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.317" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/claude-code/2.1.318/"> <span class="k">← Следующий</span> <span class="t">v2.1.318</span> </a> <a href="/releases/claude-code/2.1.316/"> <span class="k">Предыдущий →</span> <span class="t">v2.1.316</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.317" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener"> <span>anthropics/claude-code</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/claude-code/claude-code_v2.1.317/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div> <div class="rail-card"> <div class="rail-title">Project deep dive</div> <ul class="rail-list"> <li> <a href="/zh/analysis/claude-code/"> <span>Project deep dive →（中文）</span> <span class="d" aria-hidden="true">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/claude-code/2.1.331/"> <span class="v">v2.1.331</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/claude-code/2.1.330/"> <span class="v">v2.1.330</span> <span class="d">26-11-20</span> </a> </li><li> <a href="/releases/claude-code/2.1.329/"> <span class="v">v2.1.329</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/claude-code/2.1.328/"> <span class="v">v2.1.328</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/claude-code/2.1.327/"> <span class="v">v2.1.327</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/claude-code/2.1.326/"> <span class="v">v2.1.326</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/claude-code/2.1.325/"> <span class="v">v2.1.325</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/claude-code/2.1.323/"> <span class="v">v2.1.323</span> <span class="d">26-11-12</span> </a> </li> </ul> <a href="/ru/releases/claude-code/" class="mono rail-all"> Показать все (92) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

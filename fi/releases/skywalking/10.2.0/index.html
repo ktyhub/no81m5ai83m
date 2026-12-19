@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>skywalking v10.2.0 Release review — STAGS NextStack</title><meta name="description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/skywalking/10.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="skywalking v10.2.0 Release review — STAGS NextStack"><meta property="og:description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta property="og:url" content="https://www.stags.cn/fi/releases/skywalking/10.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/skywalking/10.2.0/#article","headline":"skywalking v10.2.0 Release review","datePublished":"2025-03-24","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/skywalking"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/skywalking/10.2.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/skywalking/skywalking_10.2.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/skywalking/">skywalking</a> </nav> <h1 class="detail-title"> <span class="p">skywalking</span> v10.2.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/skywalking/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>860 se · 4 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2025年3月24日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/skywalking/10.2.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 784" width="100%" role="img" aria-label="Change Architecture：skywalking v10.2.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">skywalking v10.2.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-visible</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--amber)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">debugging</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">debugging-quer</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">status-query</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">nodejs ve</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">previous nodej</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">nodejs v22.14.</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI inter</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">documenta</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Get Effec</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no such API</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Get Effective </text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MQE bool </text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no &amp;&amp;/</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MQE supports &</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trace pro</text>
+<text x="663.0" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">deploymen</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">previous Banya</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">BanyanDB 0.8.0</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">component</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">existing compo</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Caffeine ID 16</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gRPC prot</text>
+<text x="663.0" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">authentic</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<path d="M95 558L95 570" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--amber)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">H2 storag</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">H2 storage ava</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">H2 storage rem</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--amber)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">BanyanDB.Index</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">BanyanDB.Index</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SQLite ca</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">metadata </text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="568" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="568" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="568" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="608" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)"></text>
+<text x="36" y="632" font-family="var(--sans)" font-size="11" fill="var(--ink-4)"></text>
+<rect x="20" y="710" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="710" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="734" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="756" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)"></text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>skywalking v10.2.0</h1>
+<h4>Lataa</h4>
+<p>https://skywalking.apache.org/downloads/</p>
+<h4>Huomaa</h4>
+<p><strong>Älä lataa lähdekoodeja tältä sivulta.
+Noudata <a href="https://github.com/apache/skywalking/tree/master/docs/en/guides/How-to-build.md#build-from-github">build document</a> ohjeita, jos haluat rakentaa lähdekoodit itse.</strong></p>
+<h3>Ei H2:ta, lisää BanyanDB:tä</h3>
+<ul>
+<li><strong>Lisää BanyanDB 0.8.0 -tuki.</strong></li>
+<li><strong>H2-tallennusvaihtoehto poistetaan pysyvästi.</strong></li>
+</ul>
+<h4>Projekti</h4>
+<ul>
+<li>Lisää <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/doc-values.html"><code>doc_values</code></a> kenttiin, jotka on lajiteltava tai yhdistettävä Elasticsearch:ssä, ja poista kaikki muut käytöstä.
+<ul>
+<li>Tämä muutos ei vaikuta olemassa olevaan käyttöönottoon ja sen ominaisuuksiin virallisen version käyttäjille.</li>
+<li><strong>Varoitus</strong> Jos Elasticsearch-indekseihimme on mukautettuja kyselylaajennuksia, tämä muutos saattaa rikkoa ne, koska odottamattomia kenttiä käyttäneet lajittelukyselyt ja koontikyselyt estetään.</li>
+</ul>
+</li>
+<li>[Breaking Change] Nimeä <code>debugging-query</code>-moduuli uudelleen <code>status-query</code>-moduuliksi. Suhteelliset altistuneet API:t ovat <strong>MUUTTAMATTA</strong>.</li>
+<li>[Breaking Change] Kaikkia <code>skywalking-oap-server</code>-purkkeja ei enää julkaista Maven Centralin kautta. Julkaisemme vain lähdetar- ja binäärisen tervan verkkosivuston lataussivulla ja docker-kuvat docker-keskittimeen.
+<ul>
+<li><strong>Varoitus</strong> Jos käytät <code>skywalking-oap-server</code>:tä riippuvuutena projektissasi, sinun on ladattava lähdetar verkkosivustolta ja julkaistava ne yksityiseen maven-arkistoon.</li>
+</ul>
+</li>
+<li>[Breaking Change] Poista H2 säilytysvaihtoehdosta pysyvästi. BanyanDB 0.8 (vaatii OAP 10.2) on helppo, vakaa ja tuotantovalmis. H2:ta ei enää tarvitse oletustallennustilaksi.</li>
+<li>[Breaking Change] Lisää BanyanDB-palvelinversio 0.8.0:ksi. Tämä versio ei ole yhteensopiva aiempien versioiden kanssa. Päivitä BanyanDB-palvelin muotoon 0.8.0 ennen kuin päivität OAP:n 10.2.0:ksi.</li>
+<li>Lisää solmut v22.14.0:hen uusimman käyttöliittymän (booster-ui) kääntämistä varten.</li>
+<li>Siirrä tj-actions/changed-tiedostot dorny/paths-suodattimeen.</li>
+</ul>
+<h4>OAP-palvelin</h4>
+<ul>
+<li>Ohita OTLP-metriikkatietopisteiden käsittely lipulla <code>FLAG_NO_RECORDED_VALUE</code>, mikä aiheuttaa poikkeuksellisen tuloksen.</li>
+<li>Lisää itsehavainnointimittarit GraphQL-kyselyyn, <code>graphql_query_latency</code>.</li>
+<li>Vähennä prosessiindeksin määrää ja lisää aikaväliä, kun kyselyn prosessiindeksiä.</li>
+<li>Yhdistä Apache commons-io 2.17.0:hen.</li>
+<li>Puola eBPF so11y -mittareita ja lisää virhemäärä kyselymittareihin.</li>
+<li>Tuki kyselyn päätepisteluettelo kestoparametrilla (valinnainen).</li>
+<li>Muuta lisäsarakkeen <code>last_ping</code> endpoint_traffic päivitettäväksi.</li>
+<li>Lisää komponenttitunnus(5023) GoZero-kehykseen.</li>
+<li>Tukee Kongin seurantaa.</li>
+<li>Tuki lisäattr[0-5] palvelu-/päätepistetason mittareille.</li>
+<li>Tuki async-profiler-ominaisuuden suorituskyvyn analysointiin.</li>
+<li>Lisää mittausarvojen omistaja mittareiden topN-kyselyn tulokseen.</li>
+<li>Lisää <code>EndpointDependencyBuilder</code>:n nimeämishallinta.</li>
+<li>Indeksityyppi <code>BanyanDB.IndexRule.IndexType#TREE</code> on poistettu. Kaikki indeksit käyttävät nyt <code>IndexType#INVERTED</code>:ää.</li>
+<li>Lisää kyselyn enimmäiskokoasetukset BanyanDB:hen.</li>
+<li>Korjaa &quot;BanyanDBTraceQueryDAO.queryBasicTraces&quot; ei tue kyselyä &quot;trace_id&quot;:llä.</li>
+<li>Puolan mesh-tietojen välittäjä: älä luo ilmentymän/päätepisteen mittareita, jos ne ovat tyhjiä.</li>
+<li>Mukauta uusi metatietojen standardointi Istio 1.24:ssä.</li>
+<li>Lisää netty muotoon 4.1.115, grpc muotoon 1.68.1, poraussl muotoon 2.0.69.</li>
+<li>BanyanDB: Tuki päivittää ryhmäasetukset, kun OAP käynnistyy.</li>
+<li>BanyanDB: Ota käyttöön indeksitila ja muokkaa banyandb-ryhmäasetukset.</li>
+<li>BanyanDB: Esittele uusi progressiivinen TTL-ominaisuus.</li>
+<li>BanyanDB: Tuki skeeman päivittämiseen OAP:n käynnistyessä.</li>
+<li>BanyanDB: Nopeuta OAP-käynnistystä BanyanDB:n alustuksen aikana.</li>
+<li>BanyanDB: Tue <code>@EnableSort</code>:tä sarakkeessa salliaksesi lajittelun <code>IndexRule</code>:lle ja aseta oletusarvoksi false.</li>
+<li>Tuki <code>Get Effective TTL Configurations</code> API.</li>
+<li>Korjaa <code>ServerStatusService.statusWatchers</code> samanaikainen muutos.</li>
+<li>Lisää suojaus dynaamisen konfiguroinnin muutoksen leviämisketjulle.</li>
+<li>Lisää Ruby-komponenttien tunnukset (HttpClient=2, Redis=7, Memcached=20, Elasticsearch=47, Ruby=12000, Sinatra=12001).</li>
+<li>Lisää kofeiinin komponenttitunnus (160).</li>
+<li>Hälytys: Tuki tallenna ja kysy mittarin tilannekuvaa, kun hälytys laukeaa.</li>
+<li>Hälytys: Poista käyttämätön <code>Alarm Trend</code>-kysely.</li>
+<li>Korjaa puuttuva etäpäätepisteen IP-osoite zipkin-kyselymoduulin span kyselyssä.</li>
+<li>Korjaa start.jar-tiedostoon pakattu <code>hierarchy-definition.yml</code>-asetustiedosto väärin.</li>
+<li>Lisää <code>bydb.dependencies.properties</code>-määritystiedosto määrittääksesi palvelimen riippuvuusversiot.</li>
+<li>Korjaa <code>AvgHistogramPercentileFunction</code>:llä ei ole oikeaa kentän määritystä <code>ranks</code>:lle.</li>
+<li>BanyanDB: Tukee uutta Property-tietomoduulia.</li>
+<li>MQE: Tuki <code>top_n_of</code>-toimintoa useiden mittaustietojen yhdistämiseen.</li>
+<li>Tukee OAL-moottorin <code>labelAvg</code>-toimintoa.</li>
+<li>Lisätty <code>maxLabelCount</code>-parametri OAL:n <code>labelCount</code>-toimintoon, jotta voidaan rajoittaa laskettavien tarrojen määrää.</li>
+<li>Mukauta uusi selain API(<code>/browser/perfData/webVitals</code>, <code>/browser/perfData/webInteractions</code>, <code>/browser/perfData/resources</code>) protokolla.</li>
+<li>Lisää virrankatkaisumekanismi.</li>
+<li>BanyanDB: Lisää tuki yhteensopivuustarkistuksiin BanyanDB-palvelimen API-version perusteella.</li>
+<li>MQE: Tuki <code>&amp;&amp;(and)</code>, <code>||(or)</code> bool-operaattoreita.</li>
+<li>OAP:n itsehavainnointi: Lisää JVM-keko ja suorita muistiin käytettyjä mittareita.</li>
+<li>OAP itsehavainnointi: Lisää vesileiman piirikatkos-/palautusmittarit.</li>
+<li>AI Pipeline: Tukee kyselyn perusmittareiden nimiä ja ennusta mittareiden arvoa.</li>
+<li>Lisää <code>Get Node List in the Cluster</code> API.</li>
+<li>Lisää tyyppikuvaaja muuntaessasi Envoy-lokit JSON-muotoon pysyvyyden vuoksi muuntovirheiden välttämiseksi.</li>
+<li>Bseline: Tue kyselyn perusviivaa MQE:llä ja käytä sitä hälytyssäännössä.</li>
+<li>Korjaa CVE-2025-24970 yhdistämällä netty kohtaan 4.11.118.</li>
+<li>Lisää <code>Get Alarm Runtime Status</code> API.</li>
+<li>Lisää <code>lock</code>, kun kyselee Hälytysmittarit-ikkunan arvoja.</li>
+<li>Lisää vikaturvallinen mekanismi estääksesi liikennemittareiden epäjohdonmukaisuuden muistin ja tietokantapalvelimen välillä.</li>
+<li>Lisää selkeämpiä lokeja, kun oap-cluster-internal data (metrics/traffic) -muoto on epäjohdonmukainen.</li>
+<li>Optimoi mittareiden välimuistin lataus, kun jäljitysviive on suurempi kuin välimuistin aikakatkaisu.</li>
+<li>Salli <code>lang.groovy.GString</code>:n soittaminen DSL:ssä.</li>
+<li>BanyanDB: korjaa hälytyskyselyn tulos ilman lajittelua.</li>
+<li>Lisää komponentin tunnus Virtual thread executorille.</li>
+<li>Lisää mallin asennuslokitietoja OAP-tallennusalustaa varten.</li>
+<li>BanyanDB: Erottele tallennuskokoonpano itsenäiseksi tiedostoksi: <code>bydb.yaml</code>.</li>
+<li>Viritä Armeria 1.32.0:hen ja joitain transitiivisia riippuvuuksia.</li>
+<li>Ohita vanhentuneet muuttujat/tietuetiedot.</li>
+<li>Korjaa puuttuvien Last Ping -tietojen ongelma.</li>
+<li>Lisää HTTP-otsikoiden määritys hälytys webhookiin.</li>
+<li>Yhdistä BanyanDB java client muotoon 0.8.0.</li>
+</ul>
+<h4>Käyttöliittymä</h4>
+<ul>
+<li>Lisää tuki hallintapaneeliluetteloon haulle, jossa kirjainkokoa ei erotella.</li>
+<li>Lisää sisältökoristeita pöytä- ja korttiwidgetteihin.</li>
+<li>Tukee päätepisteluettelon widget-kyselyä kestoparametrilla.</li>
+<li>Arvokartoitusten tukialueet.</li>
+<li>Lisää palvelun globaali topN-widget <code>General-Root</code>, <code>Mesh-Root</code>, <code>K8S-Root</code> kojelautaan.</li>
+<li>Korjaa alustuksen kojelaudat.</li>
+<li>Päivitä Kubernetes-mittaukset, jotta voit vähentää useiden MQE-mittareiden laskemista.</li>
+<li>Tuki tarkastella tietojen arvoon liittyviä kojetauluja TopList-widgeteissä.</li>
+<li>Lisää päätepisteen globaali topN-widget <code>General-Root</code>-, <code>Mesh-Root</code>-malleihin.</li>
+<li>Toteuta omistajavaihtoehto TopList-widgeteille liittyvissä jäljitysvaihtoehdoissa.</li>
+<li>Piilota sisäänkäynnit aiheeseen liittymättömiin kojetauluihin topn-luettelossa.</li>
+<li>Jaa topologian mittauskysely, jotta kyselyn enimmäismonimutkaisuus ei ylity.</li>
+<li>Korjaa näkymän mittareihin liittyvä jäljitys ja mittauskysely.</li>
+<li>Lisää tuen romahdusväli.</li>
+<li>Refactor-kopiointityökalu Web API:n kanssa.</li>
+<li>Vapauttaa olemassa olevan objektin URL-osoitteen.</li>
+<li>Optimoi Trace Profiling -widget.</li>
+<li>Ota käyttöön Async Profiling -widget.</li>
+<li>Korjaa virheelliset tietokyselyongelmat päätepisteen topologiasivulla.</li>
+<li>Päivitä selaimen hallintapaneeli uusia mittareita varten.</li>
+<li>Visualisoi <code>Snapshot</code> <code>Alerting</code>-sivulla.</li>
+<li>OAP:n itsehavainnointikojelauta: Lisää JVM-keko ja suorita muistin käyttämiä mittareita.</li>
+<li>OAP:n itsehavainnointikojelauta: Lisää vesileiman piirikatkos-/palautusmittarit.</li>
+<li>Toteuta selitteen valitsin metriikkakaavioissa.</li>
+<li>Korjaa toistuvat nimet reitittimessä.</li>
+<li>Lisää riippuvuuksia.</li>
+<li>Korjaa työkaluvihjeitä, jotka eivät voi näyttää mittaustietoja kokonaan.</li>
+<li>Korjaa aikaväli linkin luomisen yhteydessä.</li>
+<li>Lisää skywalking go agentin itsehavainnointivalikko.</li>
+<li>Lisää topN-valitsin päätepisteluetteloon.</li>
+</ul>
+<h4>Dokumentaatio</h4>
+<ul>
+<li>Päivitä julkaisuasiakirja ottaaksesi käyttöön äskettäin lisätyn versiopohjaisen prosessin.</li>
+<li>Paranna BanyanDB-dokumentaatiota.</li>
+<li>Paranna komponenttikirjastojen dokumentaatiota.</li>
+<li>Paranna konfigurointi-sanastodokumentaatiota.</li>
+<li>Lisää <code>Get Effective TTL Configurations</code> API -dokumentaatio.</li>
+<li>Lisää Status APIs asiakirjoja.</li>
+<li>Yksinkertaistettu julkaisuprosessia poistamalla keskitetyt julkaisuprosessit.</li>
+<li>Lisää Circuit Breaking -mekanismi doc.</li>
+<li>Lisää <code>Get Node List in the Cluster</code> API doc.</li>
+<li>Poista <code>meter.md</code> doc, koska <code>mal.md</code> on peittänyt kaiken sisällön.</li>
+<li>Yhdistä <code>browser-http-api-protocol.md</code>-asiakirja tiedostoon <code>browser-protocol.md</code>.
+Kaikki ongelmat ja vetopyynnöt ovat <a href="https://github.com/apache/skywalking/milestone/224?closed=1">täällä</a></li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/apache/skywalking/releases/tag/v10.2.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/apache/skywalking/releases/tag/v10.2.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/skywalking/10.3.0/"> <span class="k">← Seuraavaksi</span> <span class="t">v10.3.0</span> </a> <a href="/releases/skywalking/10.1.0/"> <span class="k">Edellinen →</span> <span class="t">v10.1.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/skywalking/releases/tag/v10.2.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener"> <span>apache/skywalking</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/skywalking/skywalking_10.2.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/skywalking/11.1.0/"> <span class="v">v11.1.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/skywalking/11.0.0/"> <span class="v">v11.0.0</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/skywalking/10.4.0/"> <span class="v">v10.4.0</span> <span class="d">26-04-01</span> </a> </li><li> <a href="/releases/skywalking/10.3.0/"> <span class="v">v10.3.0</span> <span class="d">25-11-10</span> </a> </li><li> <a href="/releases/skywalking/10.2.0/" aria-current="true"> <span class="v">v10.2.0</span> <span class="d">25-03-24</span> </a> </li><li> <a href="/releases/skywalking/10.1.0/"> <span class="v">v10.1.0</span> <span class="d">24-09-29</span> </a> </li><li> <a href="/releases/skywalking/10.0.1/"> <span class="v">v10.0.1</span> <span class="d">24-05-30</span> </a> </li><li> <a href="/releases/skywalking/10.0.0/"> <span class="v">v10.0.0</span> <span class="d">24-05-13</span> </a> </li> </ul> <a href="/fi/releases/skywalking/" class="mono rail-all"> Näytä kaikki 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

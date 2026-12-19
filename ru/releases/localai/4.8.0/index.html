@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.8.0 Upgrade planning — STAGS NextStack</title><meta name="description" content="Twenty-two days, 386 pull requests, and three new modalities."><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/localai/4.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.8.0 Upgrade planning — STAGS NextStack"><meta property="og:description" content="Twenty-two days, 386 pull requests, and three new modalities."><meta property="og:url" content="https://www.stags.cn/ru/releases/localai/4.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/localai/4.8.0/#article","headline":"LocalAI v4.8.0 Upgrade planning","datePublished":"2026-08-05","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/localai/4.8.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.8.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/localai/">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.8.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/localai/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>7442 слова · 34 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>5 авг. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/localai/4.8.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">АНАЛИЗ STAGS</p> <div class="verdict-hd"> <h2 id="verdict-h">Вердикт по обновлению</h2> <span class="verdict-level level-schedule">Запланируйте, когда удобно</span> </div>  <div class="verdict-row"> <span class="verdict-k">Кого это должно волновать</span> <span class="verdict-tags"> <span class="tag">vllm.cpp</span><span class="tag">3D</span><span class="tag">audio.cpp</span> </span> </div>    </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：LocalAI v4.8.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">LocalAI v4.8.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New API surf</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="255.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">POST /v1/</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="257.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">3D generation </text>
+<rect x="285.8" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="359.6" cy="70" r="5" fill="var(--live)"/>
+<text x="299.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">UI 3D pag</text>
+<text x="299.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="361.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="299.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">UI page with n</text>
+<rect x="389.6" y="54" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="403.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">React web</text>
+<text x="403.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">~2.8 MB bundle</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="403.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">~808 KB via gz</text>
+<rect x="493.3" y="54" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="567.1" cy="70" r="5" fill="var(--accent)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/api/trac</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">full payload r</text>
+<text x="569.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">accept limit/o</text>
+<rect x="597.1" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="670.9" cy="70" r="5" fill="var(--live)"/>
+<text x="611.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">--vram-bu</text>
+<text x="611.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="672.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="611.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">per-process VR</text>
+<rect x="700.9" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"/>
+<text x="714.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">--disable</text>
+<text x="714.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">gzip compressi</text>
+<rect x="804.7" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="878.4" cy="70" r="5" fill="var(--live)"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">local-ai </text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no variant sel</text>
+<text x="880.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">CLI variant se</text>
+<rect x="908.4" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="982.2" cy="70" r="5" fill="var(--live)"/>
+<text x="922.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">POST /api</text>
+<text x="922.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">inline reward </text>
+<text x="984.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="922.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">refused unless</text>
+<rect x="1012.2" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="1026.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gallery v</text>
+<text x="1026.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">single build p</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1026.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">entries declar</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Deployment f</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gallery i</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">installs decla</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">picks largest </text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hugging F</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">plain download</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">immutable snap</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">distribut</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">reaped busy ba</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stops reaping </text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">distribut</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">workers querie</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="930.3" cy="202" r="5" fill="var(--live)"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">admin VRA</text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="932.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PUT/DELETE /ap</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP tools</text>
+<text x="974.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">install_model </text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">install_model </text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vllm-cpp </text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">alpha C++20 se</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trellis2c</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">image-to-3D ba</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">audio.cpp</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">six separate a</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">one process se</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generate3</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">3D generation </text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">structure</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none (in vllm.</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">JSON schema/re</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">hono depe</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">4.12.25 (CVE-2</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, cac</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GGUF audi</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">per-model back</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">audiocpp.model</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">hashed as</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no immutable c</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">immutable cach</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">backend t</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">~21 MB poll</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">~7 KB summariz</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HF snapsh</text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">mutable downlo</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">immutable snap</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich alpha release: vllm.cpp and 3D/audio modalities expand the engine surface while security gating, hardware-aware installs, and distributed reliability fixes make it safer for production — but vllm-cpp is benchmark-only, not dependency-grade.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>LocalAI v4.8.0</h1>
+<h1>🎉 Релиз LocalAI 4.8.0! 🚀</h1>
+<h1 align="center">
+  <br>
+  <img height="300" src="https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png">
+  <br>
+  <br>
+</h1>
+LocalAI 4.8.0 вышел!
+Двадцать два дня, 386 запросов на включение и три новых метода. В этом выпуске представлен **vllm.cpp**, движок C++20, поддерживаемый командой LocalAI, который начинался как порт vLLM, а теперь имеет собственный набор функций, поставляемый как бэкэнд `vllm-cpp` в **альфа-версиях разработки**. Вокруг него: **генерация 3D** в качестве нового метода, многосемейный движок **audio.cpp**, записи галереи, устанавливающие сборку, которую действительно может запустить ваше оборудование, а также глубокая передача надежности в распределенном режиме, вызванная производственными инцидентами.
+**Основные моменты:**
+- 🚀 **vllm.cpp (альфа)** — движок C++20, поддерживаемый командой LocalAI, который начинался как порт vLLM и сохраняет vLLM в качестве эталонной реализации: обслуживающая архитектура V1 (страничный кэш KV, непрерывная пакетная обработка, кэширование префиксов, планировщик, сэмплер) без Python, PyTorch или ggml при выводе. Измерено при скорости vLLM 1,045x на Qwen3.6-27B NVFP4 при параллельном доступе 1, с идентичным выходным сигналом для каждого токена. Загружает защитные датчики и GGUF, обеспечивает структурированный вывод в движке и работает на CPU, CUDA, Metal и Vulkan. Сборка Apple Silicon включает поставщика MLX GEMM, измеренное от 1,5 до 2,2 раза на M4. Доставка по мере создания альфа-версии: попробуйте, не полагайтесь на это.
+- 🧊 **Генерация 3D** — новая сквозная модальность: `Generate3D` RPC, возможность `FLAG_3D`, `POST /v1/3d/generations`, серверная часть `trellis2cpp` для преобразования изображения в 3D и страница пользовательского интерфейса со встроенным средством просмотра GLB и перерисовкой сетки для печати.
+- 🔊 **audio.cpp** — один внутренний процесс, обслуживающий шесть конечных точек звука во многих семействах моделей, выбранных из собственных метаданных GGUF: речь, транскрипция, VAD, диаризация, разделение источников и генерация звука.
+- 🎛️ **Одна модель, множество сборок** — в записи галереи может быть указано `variants:`, а LocalAI устанавливает самую большую сборку, которую ваш хост действительно может запустить. Больше не нужно искать в галерее правильное квантование.
+- ⚡ **Гораздо более легкий веб-интерфейс** - gzip на проводе, неизменяемое кэширование для хешированных ресурсов и конечные точки трассировки с разбивкой на страницы: пакет React стал в 3,48 раза меньше, а размер опроса трассировки уменьшился с 21 МБ до 7 КБ.
+- 📊 **Страница активности** — объединенная панель операций сворачивается в одну строку, а новая страница активности администратора сохраняет записи о том, что было установлено, не удалось или было отменено, вместо того, чтобы удалять ее после завершения.
+- 📦 **Материализация артефакта «Обнимающее лицо»** — неизменяемое разрешение снимков, аутентифицированные загрузки с реальным прогрессом и промежуточные артефакты, к которым могут привязываться удаленные сотрудники.
+- 🎚️ **Бюджеты VRAM** — ограничение объема карты, которую LocalAI может использовать на узел, в процентах (`80%`) или абсолютной сумме (`12GB`).
+- 🗣️ **Два новых движка TTS** - `magpie-tts-cpp` (NVIDIA Magpie Multilingual, 5 голосов, 9+ языков) и `moss-tts-cpp` (стерео 48 кГц с клонированием эталонного звука).
+- 🌳 **Суб-2-битные модели** — новый бэкэнд `bonsai` обслуживает 1-битное и троичное квантование Bonsai Qwen3 и Qwen3.6-27B.
+- 🖧 **Усиление распределенного режима** - рипер больше не удаляет строки для живых и занятых бэкендов, фантомные реплики очищаются, а счетчики `in_flight` перестают течь.
+Плюс векторное хранилище Valkey, активация сокета systemd, постоянная история трассировки, два исправления безопасности, пересмотр документации, направленный непосредственно на адаптацию, и новый localai.io.
+<p выравнивание="центр">
+<img src="https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-home.png" alt="Главная страница LocalAI" width="900">
+</p>
+---
+## 📊 Этот релиз в цифрах
+| | |
+|---|---|
+| Запросы на включение объединены | **386** |
+| фиксирует | 392 |
+| Файлы изменены | 1 204 (**+152 918** / -42 012) |
+| Окно разработки | 22 дня (с 14 июля 2026 г. по 5 августа 2026 г.) |
+| Авторы | 25, из них **11 впервые** |
+| Новые бэкэнды | **7** (`vllm-cpp`, `audio-cpp`, `trellis2cpp`, `valkey-store`, `bonsai`, `magpie-tts-cpp`, `moss-tts-cpp`) |
+| Записи в галерее | с 1221 до **1515** (+294) |
+Куда попала работа:
+| Площадь | Изменить |
+|---|---|
+| `core/` | +54 974 / -8 291 по 546 файлам |
+| `gallery/` | +39 193 / -29 119 (варианты лестниц переписывают большую часть индекса) |
+| `backend/` | +25 668 / -1 305 по 256 файлам |
+| `pkg/` | +9 678 / -385 |
+| `.github/` | +7 526 / -61 |
+| `docs/` | +4285 / -2461 (почти ровно по замыслу: проход дедупликации удалил столько же, сколько и добавил) |
+| `website/` | +4 479 (новый сайт проекта) |
+| `scripts/` | +3 373 / -175 |
+---
+## 📌 TL;DR
+| Площадь | Резюме |
+|------|---------|
+| 🚀 **vllm.cpp** (альфа) | Механизм Apache-2.0 C++20, поддерживаемый командой LocalAI и разработанный в собственном репозитории, который начинался как порт vLLM и поставлялся как **альфа-версии разработки** бэкэнда `vllm-cpp` поверх стабильной C ABI v5. Он использует vLLM в качестве эталонной реализации и эталона, а также реализует архитектуру vLLM V1 (постраничный кэш KV, непрерывная пакетная обработка, кэширование префиксов, планировщик, сэмплер) без использования Python, PyTorch или ggml при выводе. Safetensors + GGUF, структурированный вывод в движке (схема JSON/регулярное выражение/выбор/GBNF). Чат и вызов инструментов идут по пути автопарсера llama.cpp: полные шаблоны minja, `tool_choice: auto` в качестве ленивого ограничения структурных тегов, 30 диалектов инструментов и 7 анализаторов рассуждений, потоковая передача `ChatDelta`/`ToolCallDelta`. ЦП amd64/arm64, CUDA 12/13 (Blackwell), L4T, Vulkan и Darwin Metal, последний из которых поставляется с поставщиком MLX GEMM (от 1,5x до 2,2x на M4). |
+| 🧊 **3D-генерация** | Новая сквозная модальность: `Generate3D` RPC, возможность `FLAG_3D`, `POST /v1/3d/generations`, серверная часть `trellis2cpp` для преобразования изображения в 3D через TRELLIS.2 и страница пользовательского интерфейса со встроенным средством просмотра GLB, историей IndexedDB и возможностью предварительного просмотра печати. |
+| 🔊 **audio.cpp** | Новый встроенный бэкэнд C++ поверх [audio.cpp](https://github.com/0xShug0/audio.cpp), многосемейного аудиодвижка ggml: один процесс обслуживает `/v1/audio/speech` (supertonic, болтун, irodori-voicedesign), `/v1/audio/transcriptions` (citrinet, немотрон, принудительное выравнивание), `/v1/audio/vad`, `/v1/audio/diarize` (сортировщик), `/audio/transform` (разделение на 4 основы htdemucs, преобразование голоса, преобразование речи в речь) и `/v1/sound-generation`. Семейство происходит от собственного ключа `audiocpp.model_spec.family` GGUF, поэтому нет вариантов серверной части для каждой модели. 13 записей в галерее. Процессор, CUDA 12/13, Вулкан, Металл. |
+| 📊 **Страница активности** | Панель составных операций становится постоянной полосой из одной строки (`✕` теперь скрывается, а не отменяется) с новой страницей администратора `/app/activity`: сведения о ходе выполнения с разбивкой по узлам, полоса «требует внимания» с отменой и повторной попыткой, а также ограниченная запись из 50 записей о том, что завершилось. |
+| 🗄️ **Магазин векторных изображений Valkey** | Новый бэкэнд `valkey-store`, добавляющий Valkey Search в качестве опции векторного хранилища. |
+| 🌐 **Новый localai.io** | Сайт разделяется на сайт проекта в корне и документацию под `/docs/`, с 214 сгенерированными заглушками перенаправления, поэтому каждый опубликованный URL-адрес продолжает работать. Добавляет страницу двигателей, управляемую YAML, блог, экосистемную группу и `ADOPTERS.md`. |
+| 🎛️ **Варианты галереи** | В записи может быть указано `variants:`, ссылающееся на другие записи. Выбор во время установки отбрасывается: сборка не может работать (`IsBackendCompatible`) или не помещается (VRAM или ОЗУ с поддержкой cgroup на хостах ЦП), а затем выбирается самая большая из подходящих. Переопределите `variant` на `POST /models/apply`, `local-ai models install --variant`, инструменте MCP `install_model` или разделенной кнопке пользовательского интерфейса. `GET /api/models?has_variants=true` сужает список. Старые версии client игнорируют ключ и устанавливают запись, как и раньше. |
+| 📦 **ВЧ-артефакты** | Неизменяемое разрешение снимков, аутентифицированные загрузки с прогрессом, установка галереи и материализация предварительной загрузки, привязка среды выполнения к промежуточным артефактам и отчеты о ходе работы пользовательского интерфейса. Серверные части Python повторно используют путь загрузки Go. |
+| ⚡ **Производительность HTTP** | промежуточное программное обеспечение gzip (`--disable-http-compression`, `--http-compression-min-length`) с явно пропущенными путями потоковой передачи. `/assets/*` обслуживал `immutable`, `index.html`, `no-cache`. `/api/traces` и `/api/backend-traces` принимают `limit`/`offset`/`full` и суммируют по умолчанию, используя `GET /api/traces/{id}` для полной записи. Пакет React от 2 815 513 B до 807 918 B; опрос внутренней трассировки с 21 131 097 B до 7 201 B. |
+| 🎚️ **Бюджет видеопамяти** | `LOCALAI_VRAM_BUDGET=80%` или `=12GB` (также `--vram-budget`), на `local-ai` и `local-ai worker`. В автономном режиме это жесткое ограничение для каждого процесса, унаследованное контекстной подгонкой, предупреждениями GGUF и сторожевым таймером; распределенное размещение — это потолок размещения, который соблюдает планировщик. Переопределение администратором с помощью `PUT`/`DELETE /api/nodes/:id/vram-budget` и инструмента `set_node_vram_budget` MCP. Не установлено означает, что вся обнаруженная VRAM. |
+| 🗣️ **сорка-tts-cpp** | Новый бэкэнд Go/purego на основе [magpie-tts.cpp](https://github.com/mudler/magpie-tts.cpp), ggml-порта NVIDIA Magpie TTS Multilingual 357M со встроенным NanoCodec. 5 голосов, 9+ языков, 22.05 кГц моно, один автономный GGUF. |
+| 🗣️ **мосс-ттс-cpp** | Новый бэкэнд Go/purego поверх [moss-tts.cpp](https://github.com/mudler/moss-tts.cpp) для MOSS-TTS-Local v1.5. Стерео 48 кГц, дополнительное клонирование эталонного звука, без Python при выводе. |
+| 🌳 **бонсай** | Новый бэкэнд на [форке PrismML llama.cpp] (https://github.com/PrismML-Eng/llama.cpp), который является единственным декодером для форматов квантов Q1_0 и Q2_0. Восемь записей в галереях Bonsai 8B/27B и Ternary-Bonsai 8B/27B, от ~1.15 ГБ. |
+| 🖧 **Распределенная надежность** | Занятый бэкэнд больше не пожинается: работнику запрашивается непосредственно новый субъект `models.running`, а резервный зонд порта отличает `DeadlineExceeded` (занят) от `Unavailable` (ушел), требуя трех последовательных промахов. Заглушки внешней модели удаляются, когда не остается работоспособной реплики, утечки `in_flight` закрываются, а сроки загрузки модели масштабируются в зависимости от размера контрольной точки. |
+| 🛡️ **Безопасность** | Код вознаграждения Inline GRPO в `POST /api/fine-tuning/jobs` отклоняется, если оператор не установит `LOCALAI_TRL_ALLOW_INLINE_REWARD=true`; предыдущий встроенный список разрешений допускал выполнение произвольного кода на конечной точке, которая по умолчанию не прошла проверку подлинности. Также подхватывает hono 4.12.25 для CVE-2026-54290. |
+| 🧠 **Модели** | MiniMax-M3, Gemma 4 llama.cpp варианты MTP, Qwen3.5-4B DFlash, MOSS-TTS-Local v1.5, семейства APEX в качестве вариантов лестниц и семейства Bonsai. Повторяющиеся записи удалены и проверены на предмет повторения. |
+| 📖 **Документы** | Обновление адаптации: одна модель перенесена через установку к первому вызову API, новое пошаговое руководство «Создайте свой первый агент», справочник по ошибкам времени выполнения с буквальными строками ошибок, каталог действий агента и новый раздел «Операции». |
+---
+## 🚀 Новые функции и значительные улучшения
+### 🚀 Представляем vllm.cpp (альфа)
+<p выравнивание="центр">
+  <img src="https://raw.githubusercontent.com/mudler/vllm.cpp/master/benchmarks/media/concurrency_race.gif" alt="vllm.cpp и vLLM генерируются параллельно на Qwen3.6-27B" width="900">
+<br><em>vllm.cpp против vLLM на Qwen3.6-27B, идентичный вывод при каждом параллельном выполнении.</em>
+</p>
+**[vllm.cpp](https://github.com/mudler/vllm.cpp) — это Apache-2.0, поддерживаемый командой LocalAI, и начавшийся как порт vLLM на C++20.** Мы хотим, чтобы он был ориентирован на сообщество, а не на движок только для LocalAI, поэтому он находится в собственном репозитории со своей собственной документацией, записью тестов и системой отслеживания ошибок, и его можно использовать без LocalAI в любом месте. Он реализует архитектуру обслуживания vLLM V1 (постраничный кэш KV, непрерывная пакетная обработка, кэширование префиксов, планировщик, сэмплер) в портативной тензорной среде выполнения без **без Python, без PyTorch и без ggml во время вывода**, а также использует сам vLLM в качестве эталонной реализации: правильность проверяется путем сравнения с ним выходных данных, и с ним сохраняется таблица результатов тестирования.
+С тех пор у него появился набор функций, которого нет у vLLM, для чего и был предназначен этот порт. Он загружает GGUF, а также защитные датчики Hugging Face, работает на CPU, Apple Metal и Vulkan вместе с NVIDIA CUDA, обеспечивает спекулятивное декодирование и разгрузку KV, а также обеспечивает структурированный вывод внутри движка (схема JSON, регулярное выражение, выбор, GBNF). Его страница тестов теперь сравнивается с llama.cpp, MLX-LM и DwarfStar, а также с vLLM, поскольку именно с этими движками он фактически конкурирует на этом оборудовании.
+**Ожидается, что проект будет переименован**, новое название еще не принято. Он отходит настолько далеко от vLLM, что называть его портом значит недооценивать его, а называть его vllm.cpp в конечном итоге вводить в заблуждение.
+### Цифры из собственного табло проекта
+<p выравнивание="центр">
+  <img src="https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-vllm-cpp-scoreboard.png" alt="Пропускная способность vllm.cpp относительно каждого эталонного механизма" width="900">
+</p>
+Они взяты из файла BENCHMARKS.md [vllm.cpp](https://github.com/mudler/vllm.cpp/blob/master/docs/BENCHMARKS.md), который сообщает о ничьих как о ничьях, а о потерях как о потерях. Пропускная способность vllm.cpp превышает эталонную, поэтому выше 1.0 находится впереди.
+| Ссылка | Рабочая нагрузка | Результат |
+|---|---|---|
+| vLLM | Qwen3.6-27B NVFP4, GB10 | 1,045x при параллелизме 1, от 1,007x до 1,017x при c2 до c32, выходной токен для токена идентичен |
+| vLLM | Qwen3.6-35B-A3B NVFP4, GB10 | 1,010х при с16 и 1,013х при с32; отставание от с1 до с8 (0,817x на с1) |
+| vLLM | DeepSeek-V2-Lite MLA, GB10 | Пропускная способность увеличена от 0,86x до 0,95x, TTFT впереди на c4 и c8 |
+| лама.cpp | Qwen3.5-2B GGUF, процессор aarch64 | предварительное заполнение 1.18x, декодирование связи, четность памяти, байтовый вывод |
+| MLX-LM | Qwen3-0.6B, Apple M4 | 97.6% от теплого общего количества, предварительное заполнение впереди |
+| Карликовая Звезда (ds4) | DeepSeek-V4-Flash IQ2_XXS, один DGX Spark | 18.69 и 16.33 декодирование ток/с, **1.144x**, тот же вывод |
+| vLLM | Лагуна-XS-2.1 NVFP4, GB10 | 44.46 против 43.10 ток/с, **1,03x**, тот же выход |
+Восходящая страница внимательно относится к своей собственной полосе шума: в сетке 27B она скорее вызывает ничьи от c2 до c32, чем выигрывает, потому что разброс между сериями составляет 0.5%, а эти поля находятся между 0.7% и 1.7%. Результат c1 — это тот, за которым он стоит.
+Строка DeepSeek-V4-Flash показывает, насколько далеко проект продвинулся от порта vLLM. Он запускает DeepSeek-V4-Flash со скоростью примерно 2 бита (смешанный IQ2_XXS, около 80 ГБ) на **одиночном DGX Spark**, декодируя со скоростью 18.69 ток/с против 16.33 от DwarfStar. При общем количестве параметров более 300B даже 4-битная контрольная точка занимает 156 ГБ или более, поэтому 2-битный GGUF — это то, что вписывается в единый пул Spark объемом 119 ГиБ, а чтение GGUF — это то, что делает это возможным.
+Эта фигура двигалась дважды за неделю, и второй ход был сделан одним рычагом. Плотная проекционная башня Q8_0 считывалась из mmap GGUF через унифицированную память, которую GB10 читает примерно на 20 % медленнее на GEMV, чем память устройства. Постановка резидентного устройства башни размером ~6 ГиБ один раз при загрузке, с теми же байтами и теми же ядрами, потребовала декодирования с 16.23 на 18.69, генерируя те же токены и больше не используя пиковую память. Это же изменение позволило Laguna-XS-2.1 опередить его с 87% vLLM до 1,03x.
+Спекулятивное декодирование имеет аналогичную форму: MTP на Qwen3.6-27B NVFP4 генерирует те же токены, что и MTP vLLM, и работает примерно на 4% быстрее при параллельном доступе 1.
+Здесь он поставляется как бэкэнд **`vllm-cpp`**, который открывает стабильный C ABI движка (v5) через purego. Параллельные запросы непрерывно группируются внутри общего планировщика механизма, а не сериализуются, поэтому серверная часть работает на `base.Base`, а не на `SingleThread`.
+**Вызов инструментов по своей конструкции соответствует четности llama.cpp**, поскольку чат повторно использует один и тот же путь автоанализатора. С помощью `use_tokenizer_template` движок визуализирует собственный шаблон чата модели (GGUF `tokenizer.chat_template` или `tokenizer_config.json`, полная минья) и сам обрабатывает все остальное:
+- `tool_choice: auto` переходит к ограничению ленивого декодирования структурных тегов; `required` и именованные варианты выбора заставляют использовать собственный синтаксис семейства там, где это можно выразить.
+- Потоковые анализаторы каждого диалекта охватывают **30 диалектов инструментов и 7 анализаторов рассуждений**, при этом рассуждения `<think>` разделяются перед анализом инструментов.
+- `ChatDelta`, `ToolCallDelta` и поток рассуждений точно так же, как это делает бэкэнд llama-cpp.
+`tool_parser:` и `reasoning_parser:` — это дополнительные модели, которые автоматически определяются, если не установлены.
+Начало работы — это обычная установка серверной части:
+```yaml
+name: qwen3-vllm
+backend: vllm-cpp
+context_size: 8192
+parameters:
+  model: Qwen3-4B      # a safetensors directory or a .gguf file
+options:
+- max_num_seqs:16      # also: block_size:<n>, num_blocks:<n>
+```
+Матрица сборки охватывает процессоры amd64/arm64, CUDA 12/13 (включая Blackwell `120a;121a`), L4T Arm64 для GB10, Vulkan и Darwin Metal, с мета-галереей и 12 записями изображений. Импортеры llama-cpp GGUF и vllm Safetensors получили возможность обмена предпочтениями, поэтому серверную часть можно выбрать во время импорта.
+**Apple Silicon получает поставщика MLX GEMM.** Дополнительный бэкэнд MLX vllm.cpp от поставщиков сборки Darwin, который по умолчанию отключен в исходном состоянии, поскольку он должен заработать свои ~ 124 МБ. Измерено на M4 (Qwen3-1.7B-bf16, p=512 g=128, руки переключаются на один двоичный файл, чтобы не было путаницы в сборке):
+| Пакетный | MLX ток/с | родной ток/с | ускорение | MLX ТТФТ | родной TTFT |
+|--:|--:|--:|--:|--:|--:|
+| 1 | 5.79 | 3.08 | **1,88x** | 3.32 с | 7.68 с |
+| 4 | 15.75 | 10.24 | **1,54x** | 9.63 с | 18.77 с |
+| 16 | 38.65 | 17.69 | **2,19x** | 18.33 с | 54.48 с |
+Считайте их ориентировочными, а не обязательными: два повторения с разбросом, достигающим 9.4%, поэтому множители составляют около +/- 10%. Разрыв намного больше, чем шум, а время появления первого токена сокращается примерно вдвое по всему диапазону.
+**Это альфа-версии разработки, а не выпущенная серверная часть.** vllm.cpp находится на ранней стадии разработки. Он поставляется в 4.8, чтобы люди, желающие его попробовать, могли его попробовать, а не потому, что он готов ко всему, от чего вы зависите, а `llama-cpp` остается по умолчанию для реального использования. Ожидайте острых углов.
+Путь ЦП полностью проверен на соответствие `Qwen3.5-2B-UD-Q8_K_XL.gguf` с полным набором Ginkgo: блокировка и потоковая проверка четности байтов, жадный детерминизм, стоп-слова, генерация с ограничением GBNF, параллельные потоки, реальный рендеринг шаблонов, разделение рассуждений, вызов инструмента `required`, возвращающий допустимые для схемы аргументы, и запуск `auto`, в котором механизм задействует сам инструмент и анализирует потоки. дельты. Образы графического процессора создаются и отправляются, но их поведение во время выполнения не прошло через этот процесс. Сравнение пропускной способности с восходящим vLLM не требуется. Сообщите пожалуйста, что сломалось.
+> 🔗 ПР: #11100, #11137
+### 🧊 Генерация 3D, от начала до конца
+<p выравнивание="центр">
+  <img src="https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/3d-generation.gif" alt="Созданная 3D-лама, поворачивающаяся в средстве просмотра GLB" width="760">
+  <br><em>trellis2-4b, 2 502 928 вершин, поворот в браузере.</em>
+</p>
+LocalAI получает новую модальность. Преобразование изображения в 3D подключено ко всему стеку, а не привязано к существующей конечной точке: RPC `Generate3D` в `backend.proto`, возможность `FLAG_3D`, чтобы загрузчик знал, какие серверные части могут его обслуживать, и `POST /v1/3d/generations`.
+Первым движком, лежащим в его основе, является **`trellis2cpp`**, встроенный механизм преобразования изображений в 3D на основе TRELLIS.2. Пользовательский интерфейс React получает страницу создания 3D-изображений со встроенным средством просмотра GLB, историей на базе IndexedDB, чтобы ваши поколения выдерживали перезагрузку, и возможностью предварительного просмотра перепечатки для вывода, который вы собираетесь на самом деле распечатать.
+> 🔗 ПР: #10979
+### 🔊 audio.cpp: один сервер, шесть конечных точек звука
+**`audio-cpp`** является оболочкой [audio.cpp](https://github.com/0xShug0/audio.cpp), многосемейного аудиодвижка ggml. Вместо одного бэкэнда на каждое семейство моделей один бэкэнд процесс обслуживает несколько несвязанных семейств через один словарь времени выполнения и выбирает семейство из собственного ключа метаданных `audiocpp.model_spec.family` GGUF, поэтому для загрузки модели не требуется никаких специфичных для бэкенда опций.
+| Конечная точка | Семьи |
+|---|---|
+| `/v1/audio/speech` (пакетная передача + потоковая передача) | supertonic, болтун (клонирование голоса), irodori-voicedesign (озвучивание через `instructions`) |
+| `/v1/audio/transcriptions` (пакетный, потоковый, прямой эфир) | цитринет, немотрон, принудительный выравниватель |
+| `/v1/audio/vad` | силеро-вад, мраморнет-вад |
+| `/v1/audio/diarize` | сортировщик |
+| `/audio/transform` | htdemucs (разделение на 4 основы), болтовня (преобразование голоса),seedvc-singing, vevo2 (речь в речь) |
+| `/v1/sound-generation` | стабильный аудио-sfx |
+Вместе с ним поставляются тринадцать записей галереи, по одной репрезентативной модели для каждого типа задач, которые движок действительно может выполнять. Если он не может честно поддержать RPC, он возвращает `UNIMPLEMENTED` с указанием причины, а не пустой успех, а неудачная загрузка является ошибкой gRPC, а не `success: false`, поэтому жадный внутренний зонд загрузчика никогда молча не выбирает его для модели, которую он не может обслуживать.
+Два изменения выходят за рамки серверной части. `backend.proto` усиливает `AudioTransformStem` и `AudioTransformResult.stems`, поэтому разделение источников может возвращать весь набор стемов вместо одного сведения. А `/audio/transform` больше не жестко запрограммирует монофолд с частотой 16 кГц: этот сгиб делал разделение на 4 стержня недоступным по конструкции, поэтому он стал возможностью для каждого бэкэнда, при этом существующие бэкэнды сохраняли его явно, а для незарегистрированного бэкэнда по умолчанию оставляли загрузку в покое.
+Платформы: ЦП (amd64 и Arm64), CUDA 12, CUDA 13 и Vulkan в Linux, а также Metal на darwin-arm64. Нет ROCm, который вышестоящий сервер не поддерживает.
+> 🔗 ПР: #11141
+### 📊 Полоса в одну строку и страница активности
+<p выравнивание="центр">
+  <img src="https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-activity.png" alt="Страница активности с четырьмя запущенными установками" width="900">
+  <br><em>Четыре установки серверной части с записью о том, что уже завершено.</em>
+</p>
+Панель операций отображала одну строку для каждой текущей операции над каждой страницей. Поставьте в очередь четыре установки модели и серверную часть, и это заняло большую часть области просмотра на каждом маршруте, пока не завершился последний. Две вещи были объединены: глобальный сигнал «что-то происходит», для которого нужна одна строка, и деталь происходящего, для которой нужна страница.
+Полоса теперь постоянно сворачивается в одну строку, показывая одну операцию (сначала неудачную, в противном случае наименее продвинутую выполняемую) с таблеткой `+N more`. Его `✕` **скрывает полосу и никогда не отменяет**. Это преднамеренное изменение: тот же символ ранее отменял загрузку 17 ГБ в одной строке и закрывал сообщение в следующей. Отмена перемещена на страницу за кнопкой с надписью.
+Новая страница действий только для администратора на `/app/activity` содержит подробную информацию, которую должна удалить полоса (фаза, байты, оставшееся полученное время и разбивка по узлам для установок кластера), полосу «требует внимания» для неподтвержденных сбоев с отменой и повторной попыткой, а также запись о том, что завершилось. Эта запись представляет собой ограниченное кольцо из 50 записей, которое закрывает реальный пробел: `/api/operations` прервал операцию в момент ее успеха, поэтому у отошедшего пользователя не было возможности узнать, завершилась ли установка, завершилась неудачно или вообще не началась.
+Попутно было исправлено несколько скрытых ошибок пользовательского интерфейса: повторная попытка неудачного удаления приводила к повторной загрузке модели, операции в очереди отображались как «Установка» с помощью счетчика, длинное сообщение об ошибке выталкивало каждую страницу примерно на 270 пикселей за область просмотра, а ETA закрывалось для каждой операции при каждой проверке.
+> 🔗 ПР: #11163
+### 🎛️ Одна запись в галерее, несколько сборок
+<p выравнивание="центр">
+  <img src="https://raw.githubusercontent.com/mudler/LocalAI/master/website/static/media/v4-8-0-ui-model-variants.png" alt="Панель сведений о модели со списком всех вариантов" width="900">
+  <br><em>Одна запись, четыре сборки. LocalAI выбирает самый большой вариант, который подходит, и помечает его как автоматически выбранный.</em>
+</p>
+Запись галереи теперь может объявлять `variants:` — список ссылок на другие записи галереи, которые представляют собой альтернативные сборки того же веса:
+```yaml
+- name: nanbeige4.1-3b-q4      # still a normal, complete, installable entry
+  url: github:mudler/LocalAI/gallery/nanbeige4.1.yaml@master
+  overrides: {parameters: {model: nanbeige4.1-3b-q4_k_m.gguf}}
+  files: [...]
+  variants:
+    - model: nanbeige4.1-3b-q8
+```
+Выбор во время установки в следующем порядке:
+1. Отбросьте варианты, бэкэнд которых не может работать здесь. MLX исчезает в Linux, CUDA на Mac. Получено из имени серверной части, поэтому авторы никогда не пишут состояния оборудования.
+2. Отбросьте то, что не подходит: VRAM на хостах с графическим процессором, системную оперативную память с поддержкой cgroup на хостах с процессором, чтобы контейнер видел свой собственный предел.
+3. Возьмите самый большой из оставшихся, исходя из того, что чем больше занимаемая площадь, тем лучше будет конструкция при том же весе.
+Собственная сборка записи конкурирует в этом рейтинге и никогда не отфильтровывается, поэтому выбор всегда заканчивается чем-то, что можно установить.
+Размеры берутся из существующего оценщика `pkg/vram` (удаленный заголовок GGUF, HTTP `HEAD`, объявленный `size:`, затем список репозитория HF). Ничего не загружается, чтобы принять решение, и сбой проверки никогда не приводит к сбою установки.
+Автоматический выбор используется по умолчанию, и каждая поверхность может его переопределить: `variant` в `POST /models/apply` и `POST /api/models/install/:id`, `local-ai models install <name> --variant <variant>`, параметр `variant` в инструменте `install_model` MCP и меню разделенных кнопок в таблице моделей. Явный выбор учитывается, даже если он не подходит, с предупреждением, поскольку это намеренное переопределение оператора.
+Существующие установки не затрагиваются: каждый выпущенный LocalAI читает `gallery/index.yaml` в реальном времени и игнорирует непонятные ему ключи, поэтому более старая версия client удаляет `variants:` и устанавливает запись точно так же, как раньше. Спецификация повторно анализирует реальный индекс с помощью устаревшей структуры, чтобы сохранить это значение.
+Известные пробелы, о которых стоит упомянуть: в распределенном режиме `InstallModel` разрешается в отношении внешнего интерфейса, а не рабочего процесса, который будет обслуживать модель, поэтому кластер с небольшим внешним интерфейсом и большими рабочими процессами выбирается консервативно. Зондирование внутри одной записи по-прежнему является последовательным и не ограничено.
+> 🔗 ПР: #10943, #10983, #10992, #11027, #11139
+### 📦 Артефакты модели «Обнимающее лицо»
+Артефакты модели из Hugging Face теперь материализуются в виде управляемого потока снимков: неизменяемое разрешение снимков, аутентифицированные загрузки с отчетами о ходе выполнения, материализация при установке и предварительной загрузке галереи, привязка времени выполнения к подготовленным артефактам и прогресс, отображаемый в пользовательском интерфейсе. Серверные части Python повторно используют путь загрузки Go, а не выполняют загрузку самостоятельно.
+Наряду с этим последовало значительное количество последующих действий: возобновление прерванной материализации для каждого файла, а не начало заново, каждый записывающий объект размещается в своем собственном частичном дереве, сопутствующие артефакты сохраняются, поэтому удаленные работники получают опцию `base_model`, однофайловые снимки HF загружаются из файла, а не из каталога, предполагаемая материализация, контролируемая серверной частью, CIFS `EACCES` рассматривается как конфликт блокировок, а не сбой, а прогресс установки нескольких файлов остается пропорциональным во время проверки.
+> 🔗 PR: #10825, #10908, #10909, #10910, #10949, #10986, #10995, #11071, #11075, #11117
+### ⚡ Гораздо более простой веб-интерфейс и трассировка API.
+Три проблемы HTTP-уровня, все измеренные при реальном развертывании, устранены вместе, поскольку все они формируют то, что происходит в сети.
+Сервер вообще не отправил `Content-Encoding`, независимо от `Accept-Encoding`. Теперь существует промежуточное программное обеспечение gzip, включенное по умолчанию и управляемое с помощью `--disable-http-compression`/`LOCALAI_DISABLE_HTTP_COMPRESSION` и `--http-compression-min-length`/`LOCALAI_HTTP_COMPRESSION_MIN_LENGTH` (по умолчанию 1024). Потоковые ответы пропускаются явно, поскольку их буферизация за модулем записи gzip предотвращает инкрементальную очистку и считывается как зависший поток: заголовки SSE `Accept`, обновления WebSocket, а также префиксы путей завершения, реального времени, речи, транскрипции, задания агента и хвоста журнала. Уже сжатые форматы также пропускаются, поскольку gzip делает их немного больше.
+Vite хэширует имена файлов пакетов, поэтому URL-адрес `/assets/` никогда не сможет изменить содержимое, однако они поставляются без `Cache-Control`, `ETag` или `Last-Modified`. Теперь они содержат `public, max-age=31536000, immutable`, `index.html` явно является `no-cache`, поэтому развертывания подхватываются, а для нехешированной локали JSON применяется 5-минутная политика.
+`/api/traces` возвращал ненумерованный большой двоичный объект размером 21 МБ, который пользовательский интерфейс опрашивал каждые 5 секунд. Обе конечные точки списка теперь принимают `limit` (по умолчанию 50, максимум 1000, `0` для всех), `offset` и `full`, и суммируют по умолчанию: тела и заголовки удаляются, счетчики байтов сохраняются, поэтому пользовательский интерфейс все равно может сообщить о том, что пропало. Каждая трассировка содержит номер времени жизни процесса `id`, а `GET /api/traces/{id}` служит для полной записи при расширении или экспорте. Метаданные подкачки находятся в `X-Total-Count`, `X-Trace-Offset` и `X-Trace-Limit`, поэтому тело списка остается простым массивом JSON для существующих потребителей.
+| | До | После | Изменить |
+|---|---|---|---|
+| React JS + CSS по сети | 2 815 513 Б | 807 918 Б | **В 3,48 раза меньше** |
+| Все встроенные ресурсы (включая шрифты) | 3 953 917 Б | 1 559 787 Б | в 2,53 раза меньше |
+| Повторите передачу навигационного актива | полная повторная загрузка | 0 байт | устранен |
+| Полезная нагрузка опроса `/api/backend-traces` | 21 131 097 Б | 7201 Б | **~2900 раз меньше** |
+> 🔗 ПР: #11056
+### 🎚️ Бюджеты распределения VRAM для каждого узла
+Операторы теперь могут ограничить объем VRAM, который LocalAI использует для распределения модели на узле, в процентах (`80%`) или в абсолютном значении (`12GB`). Везде, где LocalAI считывает VRAM, чтобы принять решение о распределении, теперь он использует `min(detected, budget)`, жесткий потолок, который никогда не поднимает используемую VRAM выше физической. Проценты выше 100% отклоняются; абсолютные значения выше физических зажимаются.
+```
+LOCALAI_VRAM_BUDGET=80%
+LOCALAI_VRAM_BUDGET=12GB
+```
+Он применим как к `local-ai`, так и к `local-ai worker` (также `--vram-budget`), и его можно редактировать в реальном времени на отдельной странице настроек и для каждого узла в пользовательском интерфейсе распределенного узла.
+Эти два пути намеренно асимметричны:
+- **Автономный**, жесткое ограничение для каждого процесса. `xsysinfo` сохраняет его как глобальное значение по умолчанию для процесса, поэтому аппаратные значения по умолчанию, автоподбор контекста, предупреждения GGUF и сторожевой таймер наследуют его.
+- **Распределённое**, потолок размещения. Рабочий сообщает необработанную VRAM плюс строку бюджета; реестр разрешает это и ограничивает сохраненный `available_vram` при регистрации и тактовом сигнале, поэтому планировщику SQL не требуется изменять запрос. Рабочий по-прежнему видит свою полную карту для соответствия контексту.
+Переопределения администратора через `PUT`/`DELETE /api/nodes/:id/vram-budget` сохраняются при перезапуске работника и предоставляются как инструмент `set_node_vram_budget` MCP.
+Если значение по умолчанию отключено, это означает, что вся обнаруженная видеопамять не изменится, поэтому существующие развертывания остаются без изменений.
+> 🔗 ПР: #10833
+### 🗣️ Два новых механизма преобразования текста в речь
+**magpie-tts-cpp** обертывает [magpie-tts.cpp](https://github.com/mudler/magpie-tts.cpp), порт C++17/ggml NVIDIA Magpie TTS Multilingual 357M со встроенным вокодером NanoCodec: 5 голосов (Ария, Джейсон, Джон, Лео, София), 9+ языков, 22.05 кГц моно, из одного автономного GGUF без Python или PyTorch для вывода. GGUF опубликованы по адресу [mudler/magpie-tts.cpp-gguf](https://huggingface.co/mudler/magpie-tts.cpp-gguf). Живая проверка gRPC возвращает действительный не-тихий WAV, который проходит туда и обратно точно через ASR, а восходящий движок имеет контроль четности по отношению к NeMo для каждого компонента (максимальное воспроизведение, принудительное учителем, abs diff 3.6e-5).
+**moss-tts-cpp** обертывает [moss-tts.cpp](https://github.com/mudler/moss-tts.cpp), порт ggml семейства OpenMOSS MOSS-TTS, обслуживающий MOSS-TTS-Local v1.5 (локальный преобразователь GPT-J, декодируемый через MOSS-Audio-Tokenizer-v2). Он воспроизводит стереосигнал с частотой 48 кГц с дополнительным клонированием голоса в качестве эталонного звука. GGUF находятся по адресу [mudler/MOSS-TTS-Local-Transformer-v1.5-GGUF](https://huggingface.co/mudler/MOSS-TTS-Local-Transformer-v1.5-GGUF). Изображения охватывают процессор, CUDA 12/13, Intel SYCL f16/f32, Vulkan, ROCm, NVIDIA L4T и Darwin Metal.
+> 🔗 ПР: #11115, #10860, #10877
+### 🌳 Суб-2-битные модели с серверной частью бонсай
+[Модели бонсай] (https://huggingface.co/prism-ml) представляют собой 1-битное (Q1_0) и троичное / 1.58-bit (Q2_0) квантование плотного внимания Qwen3 8B и гибридного внимания Qwen3.6-27B. Их квантовые форматы декодируются только с помощью [вилки PrismML llama.cpp] (https://github.com/PrismML-Eng/llama.cpp), поскольку стандартный llama.cpp не имеет ядер Q1_0/Q2_0, поэтому им нужен специальный бэкенд-форк той же формы, что и `ik-llama-cpp` и `turboquant`.
+Серверная часть повторно использует `backend/cpp/llama-cpp/grpc-server.cpp` против `libllama` форка через тонкую оболочку Makefile, которая заменяет местами только `LLAMA_REPO` и `LLAMA_VERSION`, поэтому эти модели обслуживаются через тот же OpenAI-совместимый API, что и стандартный `llama-cpp`. Повторно используемый сервер компилируется с разветвлением без каких-либо искажений.
+Вместе с ним поставляются восемь записей галереи:
+| Семья | Варианты | Заметки |
+|---|---|---|
+| `bonsai-8b-1bit` | Q1_0 | Qwen3-8B, ~1.15 ГБ |
+| `ternary-bonsai-8b` | Q2_0, `-q2-g64`, `-pq2` | Qwen3-8B, ~2.18 ГБ |
+| `bonsai-27b-1bit` | Q1_0 | Qwen3.6-27B гибридное внимание, зрение, ~3.9 ГБ |
+| `ternary-bonsai-27b` | Q2_0, `-pq2`, `-q2-g64` | Qwen3.6-27B гибридное внимание, зрение, ~7.2 RU |
+Если Q1_0 и Q2_0 попадут в основную ветку llama.cpp, этот бэкэнд может отказаться от использования обычного обновления `LLAMA_VERSION` на стандартном `llama-cpp`.
+> 🔗 ПР: #10834, #10866
+### 🖧 Надежность распределенного режима
+Исследование модели, которая отображалась как загруженная на домашней странице, но не появлялась ни на одном узле кластера, выявило четыре отдельные ошибки, все исправленные здесь.
+Жнец удалял строки для бэкендов, которые были живы и работали. `probeLoadedModels` получил строку `node_models` после неудачной проверки работоспособности в течение 1 секунды, а занятая серверная часть не может ответить ни на одну из них: однопоточная серверная часть Python блокируется на несколько минут внутри запроса.
+- Новый субъект `models.running` напрямую запрашивает работника, поскольку он удерживает дескриптор процесса и не блокируется бэкэндом. Примиритель сравнивает свои ключи процесса с реестром перед любой проверкой порта.
+— Работник, который не отвечает, пропускается, а не считается пустым, поэтому сообщение NATS не может удалить строки узла.
+- Зонд порта теперь отделяет `DeadlineExceeded` (занят) от `Unavailable` (отсутствует), и засчитывается только последний после трех последовательных промахов.
+Каждая маршрутизируемая модель также оставляла внутрипроцессную заглушку в `ModelLoader` внешнего интерфейса, а пути удаления удаляли только строку базы данных, поэтому заглушка переживала реплику, и модель считалась загруженной навсегда. Перехватчик удаления реплики превратился в список, и новый инвалидатор локальной заглушки удаляет заглушку, как только в масштабе кластера не остается ни одной работоспособной реплики.
+Помимо этого: счетчики `in_flight` могут дать утечку и заблокировать вытеснение VRAM реплики; Крайние сроки загрузки модели теперь масштабируются в зависимости от размера контрольной точки и прогресса, а не от настенных часов; поэтапная проверка считается прогрессом, а не застоем; Обнаружение серверной части больше не скрывает серверные части, установленные работниками или использующие только графический процессор, за файловой системой и возможностями контроллера; планировщик не будет размещать модель на узле, который не может ее хранить; а открытые ответы видны и могут быть отменены в репликах.
+На рабочей стороне — серверный процесс, каталог которого заменяется при переустановке, никогда не используется повторно, распределитель портов gRPC ограничен и прекращает утечку портов неработающих серверных частей, удаленные серверные части извлекаются, а у рабочего процесса есть реальная конечная точка работоспособности с `HEALTHCHECK`, поддерживающим режим.
+> 🔗 ПР: #11142, #11121, #11030, #11029, #11026, #11019, #11000, #10999, #10990, #10970, #10968, #10967, #10966, #10956, #10948, №10947, №10838, №11054, №10551
+### 🧰 Мелкие функции, о которых стоит знать
+- **Векторное хранилище поиска Valkey** (#11196): новый бэкэнд `valkey-store` добавляет Valkey в качестве опции векторного хранилища наряду с существующими.
+- **Активация сокета systemd** (#11169): `local-ai` использует прослушиватель TCP, унаследованный от протокола активации сокета systemd в Linux, поэтому он может запускаться по требованию. Обычная привязка `--address`/`LOCALAI_ADDRESS` не изменяется, если прослушиватель активации отсутствует, неоднозначные множественные прослушиватели отклоняются, а проверка безопасности общедоступной привязки выполняется по фактическому унаследованному адресу. Документировано вместе с требованием передачи дескриптора Podman.
+- **Постоянная история трассировки** (#11203): API и история внутренней трассировки теперь сохраняются по настроенному пути к данным и выдерживают перезапуск, как ограниченные для каждой записи файлы JSON в `traces/api` и `traces/backend`. Никакой зависимости от базы данных, существующие границы `tracing_max_items` сохраняются, восстановленные идентификаторы расширены во избежание коллизий, поврежденные записи пропускаются, а не блокируют запуск.
+- **Редактирование сохраненных сообщений чата** (#11189): встроенное редактирование/сохранение/отмена сохраненных запросов пользователя и ответов помощника, сохраняется в локальной истории чата без запроса на вывод, с сохранением структурированных блоков контента и метаданных вложений.
+- **Автономный бэкэнд Intel SYCL** (#10991): бэкэнд Intel llama.cpp теперь работает на любом хосте, а не требует соответствующей среды выполнения API.
+- **Настраиваемое разделение VAE** (#11216) для `stablediffusion-ggml` и **голосовое управление на устройствах с низким энергопотреблением** (#10804) через путь классификатора/VAD.
+- **Антропные точки останова в кэше подсказок** (#11158): дополнительные точки останова в кэше в режиме трансляции облачного прокси.
+- **`/v1/detokenize`** (#9620) и **детерминированное автоматическое обнаружение серверной части с фильтрацией по типу** (#10286), поэтому выбор серверной части останавливается в зависимости от порядка проверки.
+- **Маршрутизация MLX TTS** (#11267): модели MLX TTS теперь импортируются в `mlx-audio`, а не в общий текстовый бэкэнд.
+### 🛡️ Теперь доступен встроенный код вознаграждения за тонкую настройку.
+`POST /api/fine-tuning/jobs` принимает `reward_functions[].code`, встроенное тело Python, которое было выполнено на основе созданного вручную встроенного списка разрешений. Этот список разрешений не был границей безопасности: стандартный самоанализ CPython достигает реального модуля `os` и приводит к выполнению произвольного кода на хосте. Выполнение происходило синхронно во время дымового теста при запуске задания, а конечная точка тонкой настройки по умолчанию не аутентифицируется.
+Вместо того, чтобы пытаться ужесточить список разрешений, встроенный код вознаграждения теперь отклоняется, если только оператор явно не согласится на его использование с помощью `LOCALAI_TRL_ALLOW_INLINE_REWARD=true` на серверной стороне. Встроенные функции вознаграждения не затрагиваются и продолжают работать без каких-либо настроек. В документации больше не описывается список разрешений как «песочница» и прямо указывается, что встроенный код является произвольным выполнением.
+В том же цикле появились еще два исправления ужесточения:
+- **Жесткие ссылки Tar, выходящие за пределы корня извлечения, отклоняются** (#11266). `ExtractArchive` предварительно сканировал элементы и отклонял символические ссылки, но записи жестких ссылок tar имеют обычный файловый режим и прошли эту проверку, а `Header.Linkname` никогда не проверялся, поэтому архив может создать ссылку на путь за пределами каталога назначения. Имя ссылки теперь проверяется так же, как и имена участников; жесткие ссылки, разрешаемые внутри корня, по-прежнему извлекаются, поэтому обычные архивы не затрагиваются.
+- **Cyclic `$ref` в грамматике схемы JSON отклоняется** (#11041), а не приводит к аварийному завершению стека.
+Этот выпуск также получил награду 4.12.25 для CVE-2026-54290.
+> 🔗 ПР: №11068, №11266, №11041, №11023
+### 🔍 Треки получают идентичность запроса
+Панель API Traces записывала, кто отправил каждый запрос, но никогда не показывала его и никогда не фиксировала сетевые идентификаторы вызывающего абонента. В таблице теперь есть сортируемый столбец «Пользователь», а расширенная строка содержит пользователя, IP-адрес Client и пользовательский агент из `RealIP()` echo (с учетом `X-Forwarded-For`/`X-Real-IP` за прокси-сервером trusted). Поля отображаются только при их наличии, поэтому старые буферизованные трассировки и неаутентифицированные локальные запросы полностью деградируют. В столбце времени теперь также отображается дата.
+> 🔗 ПР: №10907, №10905
+---
+## 🐛 Исправления ошибок (краткое описание)
+- `fix(distributed)`: reaper собирает живые серверные части, заглушки призрачных моделей, утечку `in_flight`, неуправляемую постановку коляски - # 11142
+— `fix(distributed)`: масштабируйте крайний срок загрузки удаленной модели с помощью размера контрольной точки — #11030.
+- `fix(distributed)`: сделать шкалу удержания холодной нагрузки с прогрессом, а не с настенными часами - #11019
+- `fix(distributed)`: проверка промежуточной подготовки считается прогрессом, а не остановкой - #11026.
+- `fix(distributed)`: отклонять запросы неправильной модели на серверной стороне и на остальных модальностях - #10970, #10990.
+- `fix(distributed)`: обнаружение серверной части скрыло серверные части, установленные рабочими и предназначенные только для графического процессора - # 10967, # 10947.
+- `fix(distributed)`: настраиваемый тайм-аут удаленной загрузки модели и получение загрузки по истечении времени - # 10948
+- `fix(distributed)`: сделать обновление серверной части для каждого узла фактически обновлением - # 10838
+— `fix(nodes)`: никогда не планируйте модель на узел, который не может ее сохранить — #11054.
+- `fix(openresponses)`: сделать ответы видимыми и отменяемыми для разных реплик - # 11000.
+- `fix(worker)`: никогда не используйте повторно серверный процесс, каталог которого был заменен при переустановке - #11029.
+- `fix(worker)`: привязан распределитель портов gRPC и прекращена утечка неработающих серверных портов - #10968.
+- `fix(worker)`: извлечь удаленные серверные части и остановить модели, которые живут на рабочем сервере - #10956.
+- `fix(worker)`: дайте работнику реальную конечную точку работоспособности и HEALTHCHECK с учетом режима - # 10999
+- `fix(downloader)`: хэш части файла перед отправкой запроса на возобновление - #11099.
+- `fix(downloader)`: связано ожидание заголовков ответа, чтобы заклинивший источник не мог зависать при установке - # 11053
+- `fix(downloader)`: отличать ошибки чтения от ошибок записи и повторять переходные ошибки - #10985
+- `fix(modelartifacts)`: возобновление прерванной материализации пофайлово, а не с нуля - #11071
+- `fix(modelartifacts)`: поместите каждый артефакт писателя в отдельное частичное дерево - #10995.
+- `fix(modelartifacts)`: рассматривать CIFS EACCES как конфликт блокировок, а не сбой - #10986
+- `fix(model-artifacts)`: сохранение сопутствующих артефактов, чтобы удаленные сотрудники могли получить опцию `base_model` - #11075.
+- `fix(model-artifacts)`: загружать однофайловые снимки HF из файла, а не из каталога - #10909
+- `fix(model-artifacts)`: материализация артефактов, выведенных из ворот, с помощью серверной части - # 10910
+- `fix(model-artifacts)`: материализация длинного видео на контроллере и поддержка сопутствующих репозиториев - #10949.
+— `fix(gallery)`: прогресс артефакта «Обнимающее лицо» — #11117.
+- `fix(gallery)`: сохраняйте пропорциональный ход установки многофайловых HF во время проверки - #10908
+- `fix(galleryop)`: сделать допущенные операции доступными для запроса и пережить неудачную операцию - # 11044
+- `fix(gpu-libs)`: связывайте cuDNN только там, где он используется, и завершайте его, когда он используется - #10946.
+— `fix(gpu)`: обнаружение графических процессоров через sysfs при отсутствии базы данных pci.ids — #10966.
+- `fix(watchdog)`: принудительное уничтожение зависших серверных частей вместо блокировки загрузчика - #10578
+- `fix(watchdog)`: защита `StopWatchdog` с `watchdogMutex` для предотвращения двойного закрытия - #10859
+- `fix(config)`: добавлять параметры обслуживания llama.cpp только в путь llama.cpp - #10822.
+- `fix(runtime-settings)`: применять постоянные потоки/context_size/f16 при запуске - #10853
+- `fix(model)`: сделать завершение работы серверной части в пределах модели - #10865.
+- `fix(model)`: объявлять о загрузке в INFO только тогда, когда загрузка действительно происходит - # 11017
+- `fix(completions)`: отклонять пустой `PromptStrings` в потоковой передаче, чтобы избежать паники, когда индекс выходит за пределы диапазона - # 11028
+- `fix(tts)`: переслать поле OpenAI `speed` на серверную часть - #11120.
+- `fix(realtime)`: принять устаревший псевдоним `modalities` для `output_modalities` — #11104.
+- `fix(vision)`: проверьте медиа-маркер на предмет закрепленных вариантов серверной части llama.cpp - #10955.
+- `fix(audio-transform)`: сериализовать записи WebSocket, чтобы избежать паники одновременной записи - # 10857
+- `fix(qwen-asr)`: сопоставить коды языков ISO с именами, ожидаемыми Qwen3-ASR - #10959.
+— `fix(ollama)`: ограничение `num_ctx`, чтобы он не мог переносить отрицательный результат при приведении к int32 — #11032.
+- `fix(ollama)`: установите `ContextSize` через встроенный `LLMConfig`, чтобы пакет собрался - #11049.
+- `fix(webui)`: используйте относительную базу активов, чтобы шрифты и ленивые фрагменты учитывали `X-Forwarded-Prefix` - #10904.
+- `fix(agent-ui)`: сброс потокового текста на границах генерации в чате агента - #10664
+- `fix(mcp)`: привязанный сеанс MCP подключается, поэтому недоступный сервер не может повесить виджет - # 10884
+— `fix(http)`: заставить `/readyz` отражать готовность к запуску — #10989.
+- `fix(upgrade-check)`: не фильтровать кандидатов на обновление по возможностям контроллера - #11024.
+- `fix(cloud-proxy)`: публиковать записи внутренней галереи - # 10858.
+- `fix(backend)`: не приводит к сбою всего процесса на недопустимом `cutstrings`/`extract_regex` - #10855.
+- `fix(backends)`: получить генератор протоколов из среды выполнения protobuf - #11057.
+- `fix(backend/python)`: не ждать поведения службы синхронизации в `AsyncModelIdentityInterceptor` - #10980.
+- `fix(sglang)`: реализовать Status RPC, чтобы разблокировать опрос внутреннего монитора - # 10867.
+- `fix(vllm)`: генерировать заглушки, совместимые с protobuf 6 - #10944
+— `fix(vibevoice)`: установите диффузоры из PyPI вместо git main — #10972.
+- `fix(kokoro)`: закрепите совместимую среду выполнения Intel XPU — #10823.
+- `fix(ace-step)`: удалить несуществующие средства доступа к прототипу `Get*` в `SoundGeneration` - #11072.
+- `fix(trl)`: отключить встроенный код вознаграждения GRPO по умолчанию (RCE) - #11068.
+- `fix(turboquant)`: замена устаревшего изменения зависимости - #11064.
+- `fix(turboquant,bonsai)`: не применять поставляемые исправления llama.cpp к разветвляющимся деревьям - #10866.
+- `fix(llama-cpp)`: сохранить варианты ЦП в сборках графических процессоров - #11255, и то же самое для турбоквантовых - #11276.
+— `fix(llama-cpp)`: сохранение слоев графического процессора во время передачи параметров — #11193.
+- `fix(utils)`: отклонять жесткие ссылки tar, выходящие за пределы корня извлечения - # 11266.
+- `fix(grammars)`: отклонить cyclic `$ref` в грамматике схемы JSON, чтобы предотвратить сбой при переполнении стека - #11041
+- `fix(grammars)`: восстановить обратную косую черту escaping в грамматическом приспособлении llama31 - #11242.
+- `fix(model)`: детерминированное автоматическое обнаружение серверной части с фильтрацией по типу - # 10286
+— `fix(oci)`: устанавливать серверные части в файловые системы без символических ссылок — #11166.
+- `fix(oci)`: идентифицировать запросы на проверку подписи - #11244.
+- `fix(realtime)`: эхо `response.metadata` на `response.created` и `response.done` - #11198.
+- `fix(worker)`: сообщать об оперативной памяти вместе с памятью графического процессора - # 11167.
+— `fix(vllm)`: применять флаги двигателя `Options[]` перед его инициализацией — #11147.
+- `fix(mlx-vlm)`: установить зависимости факела от Metal - # 11164.
+- `fix(kokoro)`: добавлен резервный резервный процессор ЦП - # 11161.
+- `fix(chatterbox)`: закрепите горелку/трансформаторы cublas12 и инструменты настройки для загрузки серверной части - #11074
+- `fix(gallery)`: исправлены артефакты Nanbeige 4.2 - #11269.
+- Видео: записи GGML WAN 2.1 никогда не устанавливали `known_usecases`, поэтому они разрешали изображение, а не видео, а `/video` отклонял их - #11214.
+### 🖧 P2P-зона
+- `fix(p2p)`: сериализовать доступ к `p2pCtx`/`p2pCancel` - #10861.
+---
+## 👒 Зависимости
+В этом цикле появилось 121 обновление зависимостей, в основном ночные сбои в работе двигателя:
+| Двигатель | Удары |
+|---|---|
+| КриспСтробе/КриспАСР | 17 |
+| икавраков/ik_llama.cpp | 12 |
+| leejet/stable-diffusion.cpp | 10 |
+| СерверперсоКом/qwentts.cpp | 8 |
+| ggml-org/llama.cpp | 7 |
+| СерверперсоКом/omnivoice.cpp | 6 |
+| PrismML-англ/llama.cpp | 5 |
+| мудлер/parakeet.cpp | 4 |
+| ggml-org/whisper.cpp | 4 |
+| антирез/ds4 | 3 |
+| 0xShug0/audio.cpp | 2 |
+| magpie-tts.cpp, location-anything.cpp, глубина-anything.cpp, trellis2cpp, rf-detr.cpp, ced.cpp, llama-cpp-turboquant | по 1 |
+Плюс 20 обновлений зависимостей для действий Python, JavaScript и GitHub, а также исправление `go-processmanager` для параллельного исправления `Run`.
+Примечание. Один удар `ggml-org/llama.cpp` (`d2a8182`) был отменен в течение цикла и исключен из этих примечаний.
+---
+## 📖 Документация
+Документация подверглась капитальному пересмотру, ориентированному на адаптацию (# 10895), благодаря сопоставленному аудиту каждой страницы, а не дат страниц, при этом каждое фактическое утверждение проверялось по коду, бэкэндам, галерее и CLI:
+- **Точность**: тег образа ЦП исправлен на `localai/localai:latest` (`latest-cpu` нет), реестр унифицирован, неработающий бэкэнд `llama-stable` удален из примеров, документация по флагу `mitm-proxy` исправлена, несуществующая конечная точка `/sound` удалена, пример обнаружения голосовой активности стал работоспособным, а ссылка на CLI обновлена с помощью `agent`, `mcp-server`, `agent-worker` и `p2p-worker`.
+- **Дедупликация**: повторяющиеся и устаревшие страницы сворачиваются в канонические дома, при этом все входящие ссылки переназначаются, а старые URL-адреса сохраняются с помощью псевдонимов.
+- **Внедрение**: одна конкретная модель (`qwen3-4b`) теперь включает в себя установку, чат веб-интерфейса и API Curl, а также новое пошаговое руководство **Создайте свой первый агент**, в котором четко указано, что LocalAGI встроен.
+- **Ошибки**: новый справочник **Ошибки выполнения и устранение неполадок**, основанный на буквальных строках ошибок, которые видят пользователи, а также новый **Каталог действий агента**, взятый из поставляемого реестра действий.
+- **Структура**: установка объединена в раздел «Начало работы» для одной линейной структуры «установка-первый запуск», новый раздел **Операции** для страниц, ориентированных на оператора, и упорядоченная навигация.
+- **Процесс**: флажок «Документация» в шаблоне PR и правило «документы с кодом» в инструкциях агента, поэтому изменения кода, ориентированного на пользователя, обновляют документы одним и тем же изменением.
+Также: руководство по синхронизации и настройке `grpc.attempts` (#10868), исправление инструкций по установке серверной части Opus для реального времени (#11018), руководство по обратному прокси-серверу и тайм-ауту длительного вывода (#11195, #11065), уточнение постоянного хранилища контейнеров (#11190) и ROCm 7.x / RDNA 3.5 (Strix Halo, gfx1151) добавлен в руководство по ускорению графического процессора (#9229).
+### 🌐 Новый localai.io
+Сайт разделен на две части: сайт проекта в корне, а документация перемещена под `/docs/`. Сайт документации Hugo всегда *назывался* localai.io, поэтому негде было объяснить, что такое LocalAI, или показать, что создает команда.
+Каждый ранее опубликованный URL-адрес продолжает работать. GitHub Pages не перезаписывает серверную часть, поэтому генератор обрабатывает выходные данные встроенной документации и оставляет мета-обновление, каноническую ссылку и `noindex` для каждого старого корневого пути: **214 заглушек перенаправления**, охватывающих как чистые файлы `.html`, так и индексы каталогов, и никогда не перезаписывает путь, принадлежащий корневому сайту.
+На новом сайте добавлена ​​страница `/engines/`, полностью управляемая файлом данных YAML (поэтому добавление движка — это одно редактирование, а не рукописный HTML в двух местах), `/blog/`, настоящий POSIX `install.sh` и манифест Kubernetes, подключенный к фактическим конечным точкам `/readyz` и `/healthz`. В экосистемной группе перечислены компании, инженеры которых внесли свой вклад, проекты, которые интегрируют LocalAI, и где о LocalAI был написан, каждая из которых подкреплена разными и установленными стандартами доказательств, с `ADOPTERS.md` в качестве механизма самообслуживания для всех, кто хочет быть внесенным в список.
+> 🔗 ПР: #11243, #11248
+### 🧹 Стоимость и корректность CI
+Постоянный проход по конвейеру сборки, большая часть которого невидима для пользователей, но отвечает за то, как быстро происходят изменения: полная внутренняя матрица теперь перестраивается только при нарушении изменений `backend.proto` (# 11192), рабочие процессы изображения и Go PR пропускают контент, который они не видят (# 11218, # 11223, # 11224), собственный движок строит на слое, который кэш реестра может фактически восстановить (# 11221), и три рабочих процесса, которые групповые прогоны при каждом запросе PR были дедуплицированы (#11058). Серверные части Go теперь перестраиваются на основе связанных изменений `pkg/` и изменений матричных записей (#10988, #10975).
+---
+## 🙌 Новые участники
+Одиннадцать человек получили свой первый вклад в LocalAI в этом цикле:
+- @ankit-aglawe в #10930
+- @anupamme в #11023
+- @futurehua в #10879
+- @ghshhf в #10323
+- @jimmykally в #10991
+- @nandanadileep в #10578
+- @owezzy в #11195
+- @ResearchForumOnline под номером 11138.
+- @wuisabel-gif в #11068
+- @Zelys-DFKH в #11266
+- @zjuzhongwen в #10960
+Спасибо всем и всем, кто сообщал о проблемах, тестировал сборки и сообщал о сбоях в этом цикле.
+---
+**Полный Changelog**: https://github.com/mudler/LocalAI/compare/v4.7.1...v4.8.0
+---
+> **Источник** [madler/LocalAI](https://github.com/mudler/LocalAI) · `v4.8.0` · 05.08.2026 · [вышестоящая версия](https://github.com/mudler/LocalAI/releases/tag/v4.8.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.8.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/mudler/LocalAI/releases/tag/v4.8.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.8.1/"> <span class="k">← Следующий</span> <span class="t">v4.8.1</span> </a> <a href="/releases/localai/4.7.1/"> <span class="k">Предыдущий →</span> <span class="t">v4.7.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.8.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/LocalAI/LocalAI_v4.8.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1/"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0/"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0/"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0/"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0/"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2/"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1/"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0/" aria-current="true"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/ru/releases/localai/" class="mono rail-all"> Показать все (19) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

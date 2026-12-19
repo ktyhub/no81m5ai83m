@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>transformers v5.15.0 Release review — STAGS NextStack</title><meta name="description" content="Muse Glimmer, released today, is Meta’s new multimodal model, especially designed for agentic use cases."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/transformers/5.15.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="transformers v5.15.0 Release review — STAGS NextStack"><meta property="og:description" content="Muse Glimmer, released today, is Meta’s new multimodal model, especially designed for agentic use cases."><meta property="og:url" content="https://www.stags.cn/fi/releases/transformers/5.15.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/transformers/5.15.0/#article","headline":"transformers v5.15.0 Release review","datePublished":"2026-08-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/transformers"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/transformers/5.15.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/transformers/transformers_v5.15.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/transformers/">transformers</a> </nav> <h1 class="detail-title"> <span class="p">transformers</span> v5.15.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/transformers/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>3689 se · 17 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年8月10日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/transformers/5.15.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：transformers v5.15.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">transformers v5.15.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New model do</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="285.4" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model doc</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No documentati</text>
+<text x="287.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Documentation </text>
+<text x="287.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47179</text>
+<rect x="315.4" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="418.9" cy="70" r="5" fill="var(--accent)"/>
+<text x="329.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cache cro</text>
+<text x="329.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Accepts absolu</text>
+<text x="420.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="329.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Only accepts n</text>
+<text x="420.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47720</text>
+<rect x="448.9" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="552.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="462.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Linear at</text>
+<text x="462.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Kernels mandat</text>
+<text x="554.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="462.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Kernels opt-in</text>
+<text x="554.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47630</text>
+<rect x="582.3" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="685.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="596.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">T5 attent</text>
+<text x="596.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Eager-only att</text>
+<text x="687.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="596.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">SDPA and other</text>
+<text x="687.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47014</text>
+<rect x="715.7" y="54" width="121.4" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="819.1" cy="70" r="5" fill="var(--amber)"/>
+<text x="729.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Multimoda</text>
+<text x="729.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Private helper</text>
+<text x="821.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="729.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Removed; downs</text>
+<text x="821.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46556</text>
+<rect x="849.1" y="54" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="863.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Attention</text>
+<text x="863.1" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="982.6" y="54" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="996.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model car</text>
+<text x="996.6" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Pipeline and</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Image-tex</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Buggy stop-seq</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Stop-sequence </text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Vision pr</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Redundant tens</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Faster image p</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47573</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--accent)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Multimoda</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Monolithic pro</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Updated/modula</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46556</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generatio</text>
+<text x="756.4" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI Docker</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core attenti</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="210.4" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">New model</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Models unsuppo</text>
+<text x="212.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Model support </text>
+<text x="212.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47181</text>
+<rect x="240.4" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="254.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Multi-Hea</text>
+<text x="254.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Buggy cache co</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="254.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MLA cache comp</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47761</text>
+<rect x="298.8" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="327.1" cy="334" r="5" fill="var(--accent)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Linear at</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Kernels mandat</text>
+<text x="329.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Refactored to </text>
+<text x="329.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47630</text>
+<rect x="357.1" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="371.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Flash Att</text>
+<text x="371.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Max seqlen com</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="371.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Max seqlen pre</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47170</text>
+<rect x="415.5" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="443.9" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CTRL flex</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">BlockMask cras</text>
+<text x="445.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Crash fixed</text>
+<text x="445.9" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46854</text>
+<rect x="473.9" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="487.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SDPA pref</text>
+<text x="487.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Buggy prefill</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="487.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47359</text>
+<rect x="532.2" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="560.6" cy="334" r="5" fill="var(--accent)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gemma 4 h</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Implicit confi</text>
+<text x="562.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Explicit via n</text>
+<text x="562.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47384</text>
+<rect x="590.6" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="604.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MPS backe</text>
+<text x="604.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not allowed fo</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="604.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">metal-flash-sd</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#46740</text>
+<rect x="649.0" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="677.4" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">XPU paged</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No paged atten</text>
+<text x="679.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Paged attentio</text>
+<text x="679.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47163</text>
+<rect x="707.4" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="721.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Attention</text>
+<text x="721.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Manual selecti</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="721.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Automatically </text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47330</text>
+<rect x="765.8" y="318" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="794.1" cy="334" r="5" fill="var(--accent)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Value pad</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Handled outsid</text>
+<text x="796.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Moved into att</text>
+<text x="796.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47451</text>
+<rect x="824.1" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="838.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kosmos2/K</text>
+<text x="838.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Dtype misalign</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="838.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Dtype alignmen</text>
+<rect x="882.5" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="910.9" cy="334" r="5" fill="var(--live)"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Phi4Multi</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Broken fallbac</text>
+<text x="912.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fallback fixed</text>
+<rect x="940.9" y="318" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="334" r="5" fill="var(--live)"/>
+<text x="954.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hunyuan-V</text>
+<text x="954.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Resize parity </text>
+<text x="971.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="954.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PIL resize par</text>
+<rect x="999.2" y="318" width="46.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tokenizer</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1057.6" y="318" width="46.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1071.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trainer</text>
+<text x="1071.6" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Cache data s</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cache cro</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Absolute size </text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Negative relat</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47720</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--accent)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ALL_ATTEN</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">T5/MT5/LongT5 </text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">SDPA and other</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47014</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI Docker</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Older torch</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Updated to tor</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model con</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Test suit</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A feature-rich upgrade adding four new model families with major attention-engine refactors, offset by several breaking changes (kernels opt-in, cache cropping API, T5 attention default, removed private processor helpers) that require user code updates.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>muuntajat v5.15.0</h1>
+<h1>Vapauta v5.15.0</h1>
+<h2>Uusi malli lisäyksiä</h2>
+<h3>Meta Muse Glimmer</h3>
+<p>Tänään julkaistu Muse Glimmer on Metan uusi multimodaalinen malli, joka on suunniteltu erityisesti agenttikäyttöön. Musesta tislattuna 30B-parametreihin ja julkaistu Apache 2.0 -lisenssillä, se voidaan ottaa käyttöön paikallisissa asetuksissa yksityisyyttä huomioiville sovelluksille, kuten koodaukseen, dokumenttianalyysiin, henkilökohtaisiin avustajiin, Claw- tai Hermes-tyyppisiin asetuksiin.
+Muse Glimmer on tiheä 30B parametrimalli, joka koostuu:</p>
+<ul>
+<li>2B ViT-tyylinen enkooderi näkemiseen (Perception Encoder)</li>
+<li>28B parametritekstin dekooderi
+Käsittelemme sitä seuraavassa blogikirjoituksessa: http://hf.co/blog/muse-glimmer
+<img width="960" height="1787" alt="kuva" src="https://github.com/user-attachments/assets/3d8e548e-f84f-4269-8bd0-a12722d7ab01" /></li>
+</ul>
+<hr />
+<h3>GraniteMoeSWA &amp; GraniteSWA</h3>
+<img width="1013" height="389" alt="kuva" src="https://github.com/user-attachments/assets/2c2b87f0-466a-413a-a4be-25ceae49c9a5" />
+**Linkit:** [Dokumentaatio](https://huggingface.co/docs/transformers/main/en/model_doc/granitemoe_swa)
+* Lisää Granite-swa- ja Granitemoe-swa-mallituki (#47179), kirjoittaja @daviswer kohteessa [#47179](https://github.com/huggingface/transformers/pull/47179)
+**Linkit:** [Dokumentaatio](https://huggingface.co/docs/transformers/main/en/model_doc/granite_swa)
+* Lisää Granite-swa- ja Granitemoe-swa-mallituki (#47179), kirjoittaja @daviswer kohteessa [#47179](https://github.com/huggingface/transformers/pull/47179)
+---
+### A.X-K1 & A.X-K2
+<img width="580" height="319" alt="kuva" src="https://github.com/user-attachments/assets/a20665bb-43ee-4af0-bb6f-80da495ea4f3" />
+**Linkit:** [Dokumentaatio](https://huggingface.co/docs/transformers/main/en/model_doc/axk2)
+* Lisää AXK2 SKT:sta (#47528), kirjoittaja @vasqu kohteessa [#47528](https://github.com/huggingface/transformers/pull/47528)
+**Linkit:** [Dokumentaatio](https://huggingface.co/docs/transformers/main/en/model_doc/axk1)
+* add_axk1 (#46867), kirjoittaja @kmswin1 kohteessa [#46867](https://github.com/huggingface/transformers/pull/46867)
+---
+### Cosmos3 Edge
+<img width="1280" height="720" alt="kuva" src="https://github.com/user-attachments/assets/16e41b90-11a5-4f22-8c56-11162b9c0a5f" />
+**Linkit:** [Dokumentaatio](https://huggingface.co/docs/transformers/main/en/model_doc/cosmos3_edge)
+* Lisää @atharvajoshi10:n Cosmos3 Edge -mallituki (#47181) julkaisuun [#47181](https://github.com/huggingface/transformers/pull/47181)
+## Murtavia muutoksia
+Ytimet ovat nyt valinnaisia eivätkä pakollisia lineaarisissa huomiomalleissa (Mamba, GDN, Conv-only jne.), joten automaattiseen ytimen valintaan luottaneiden käyttäjien on nimenomaisesti sallittava ytimien aiemman toiminnan ylläpitäminen.
+* 🚨 [`Kernels`] Refaktoroi kaikki lineaariset attn-mallit ja alkuperäisten ytimien varaversio (#47630), kirjoittaja @vasqu
+Välimuistin rajaus API hyväksyy nyt vain negatiiviset arvot (suhteelliset poikkeamat) absoluuttisten kokojen sijaan, joten rajausmenetelmiä suoraan kutsuvien käyttäjien on päivitettävä koodinsa välittääkseen negatiiviset arvot vastaavasti.
+* 🚨 [välimuisti] Rajaus voidaan tehdä vain negatiivisilla arvoilla (#47720), kirjoittaja @Cyrilvallez
+T5 ja sen malliperhe (MT5, LongT5 jne.) tukevat nyt SDPA:ta ja muita huomion taustaohjelmia `ALL_ATTENTION_FUNCTIONS`:n kautta, mikä tarkoittaa, että huomion oletustoteutus voi muuttua ja käyttäjien, jotka luottavat aiempaan innokkaaseen polkuun, tulisi erikseen asettaa `attn_implementation="eager"` tarvittaessa.
+* 🚨 Ota SDPA (ja muut huomion taustaohjelmat) käyttöön T5:lle ja levitä T5-perheeseen (#47014), kirjoittaja @jiqing-feng
+Useita pieniä yksityisiä aputoimintoja (esim. `_is_url`, `_build_image_tokens`) on poistettu multimodaalisista prosessoritiedostoista, joten käyttäjien tai alavirran kirjastojen, jotka ovat tuoneet nämä yksityiset toiminnot suoraan, on poistettava tai korvattava kyseiset viittaukset.
+* :rotating_light: Prosessorit päivittävät loput (#46556), kirjoittaja @zucchini-nlp
+## Huomio
+Tämä julkaisu sisältää useita huomionkorjauksia ja parannuksia, mukaan lukien Multi-Head Latent Attention (MLA) -välimuistin pakkauksen korjaaminen, Flash Attentionin maksimisekvenssin pituuden laskennan optimointi näkömalleissa sekä CTRL-flex-attention- ja SDPA-esitäytön virheiden korjaaminen sijaintipoikkeamalla. Lisämuutokset heijastavat lineaariset huomiomallit paremman huollettavuuden parantamiseksi, tekevät Gemma 4:n heterogeenisestä huomiomäärityksestä selkeän ja parantavat MPS-tukea metalli-flash-sdpa-integraation avulla.
+* [Korjaa] Fix multi-head latent attention (MLA) (#47761), kirjoittaja @remi-or in [#47761]
+* Muokkaa kaikki lineaariset huomiomallit uusimpien parhaiden konvoluutiostandardien mukaisiksi (#47452), kirjoittanut @Cyrilvallez julkaisussa [#47452]
+* Salli @ArthurZuckerin MPS:n OpenAIPrivacyFilter (#46740) metal-flash-sdpa kohteessa [#46740]
+* Käytä uutta `per_layer_config`:tä Gemma 4:lle, jotta heterogeeniset huomiomääritykset ovat eksplisiittisiä (#47384) @hmellor julkaisussa [#47384]
+* lisää sivuttujen huomiotestien tuki XPU:lle (#47163), tekijä @kaixuanliu julkaisussa [#47163]
+* Siirrä `value`-täyte sitä tarvitseviin huomiorajapintoihin (#47451), kirjoittaja @hmellor kohteessa [#47451]
+* Yksinkertaista toimintojen välitystä lineaarista huomioimista varten (#47450), kirjoittaja @Cyrilvalz in [#47450]
+* Optimoi flash-huomion max seqlen -laskenta näön huomioinnissa (#47170), @ShareLer kohteessa [#47170]
+* Korjaa @jiqing-fengin CTRL flex-attention Generation (#46854) `BlockMask`-virhe julkaisussa [#46854]
+* [CB] Vaihda huomiototeutus automaattisesti flash-muotoon (#47330) @remi- tai [#47330] -sovelluksella
+* Korjaa @Cyrilvallezin sdpa-esitäyttö position_biasilla (#47359) kohteessa [#47359]
+## Visio
+Tämän julkaisun visioparannuksiin kuuluvat suorituskyvyn optimoinnit, kuten nopeampi kuvan esikäsittely visiokielimalleille (GLM4V, MiniMaxM3-VL ja muut) eliminoimalla redundantteja tensorikopioita, ja tehokkaammat Flash Attention -muuttuvapituiset polut laskemalla sekvenssien enimmäispituudet kerran eteenpäin. Useita virhekorjauksia käytettiin myös, mukaan lukien dtype-kohdistuksen korjaaminen Kosmos2/Kosmos2_5-upotusyhdistelmissä, paikan upotuksen alustuksen palautuksen korjaaminen Phi4Multimodalissa, PIL-koon muutospariteetin ratkaiseminen Hunyuan-VL:ssä ja pysäytyssekvenssin käsittelyn korjaus kuva-teksti-teksti-putkilinjassa.
+* @zucchini-nlp:n qwen-formaatin visioprosessorit (#47573) modulisoi julkaisussa [#47573]
+* Päivitä päivittäin CI Docker -kuva @ydshiehin taskulampulle 2.13.0 / CUDA 13.0 (#47738) kohteessa [#47738]
+* Tasaa kuvaominaisuus dtype kosmos2:ssa ja kosmos2_5:n upotusliitos (#47691) @<NOT FOUND>:ssa kohteessa [#47691]
+* Nopeuta kuvan esikäsittelyä visiokielimalleille (#47453) @labAxiaoming, [#47453]
+* Korjaa näön sijainnin upottamisen aloitusleveyden varaosuus Phi4Multimodalissa (#47509), tekijä @<NOT FOUND> kohteessa [#47509]
+* Korjaa Hunyuan-VL PIL-kuvan koon pariteetti viiteesikäsittelyllä (#47233) @IMvision12:lla kohteessa [#47233]
+* Korjaa @Sunt-ingin kuva-teksti tekstiksi stop_sequence-käsittely (#47032) kohteessa [#47032]
+* Refaktoroi kuvan lataus testeissä käyttääksesi @LevelVoidin load_test_image apuohjelmaa (#47218) kohteessa [#47218]
+## Sukupolvi
+Useita sukupolven parannuksia ja virheenkorjauksia tehtiin, mukaan lukien Qwen2.5/3-Omnin äänen erittelyn mahdollistaminen, liukuvien ikkunavälimuistikerrosten mahdollistaminen spekulatiivisen dekoodauksen kanssa ja staattisen välimuistin pysyvyyden aiheuttaman muistin korjaaminen `generate()`-puheluissa. Myös useita mallikohtaisia ​​virheitä on ratkaistu, mukaan lukien KyutaiSpeechToText-, MusicgenForCausalLM-, CTRL-flex-attention- ja avustettu dekoodaus EncoderDecoder-välimuisti- ja OlmoHybrid-malleissa.
+* Tasaa OlmoHybrid käyttääksesi alkuperäistä välimuistia @Cyrilvallezin generoinnissa (#47604) kohteessa [#47604]
+* [generate] Lopeta staattisen välimuistin asettaminen attribuutiksi muistin säästämiseksi (#47731), kirjoittaja @Cyrilvallez kohteessa [#47731]
+* Lisää tuki @IMvision12:n Qwen2.5/3-Omni-äänen eräajolle (#47186) julkaisussa [#47186]
+* [välimuisti] Salli liukuvien ikkunoiden tasojen palauttaminen spekulatiivista dekoodausta varten (#47447) @Cyrilvallezin toimesta kohteessa [#47447]
+* Korjaa muotovirhe KyutaiSpeechToText `generate()` viimeisessä ikkunassa (#46952), kirjoittaja @jiqing-feng kohteessa [#46952]
+* Korjaa kirjoitusvirhe kohdassa `MusicgenForCausalLM.generate()` (#46974), kirjoittaja @jiqing-feng kohteessa [#46974]
+* Korjaa avustettu dekoodaus malleille, joissa on EncoderDecoder-välimuisti ja OlmoHybrid (#47361), kirjoittaja @Cyrilvallez julkaisussa [#47361]
+## Välimuisti
+Useita välimuistiin liittyviä virheitä korjattiin, mukaan lukien NemotronH:n puuttuvan `"mlp"`-kerrostyyppisen kartoituksen korjaaminen, toistuvien kerrosten pehmusteen maskien ohittaminen hybridimalleiden esitäytön ja välimuistin jatkamisen aikana sekä avustetun dekoodauksen korjaaminen malleille, joissa on `EncoderDecoderCache` ja OlmoHybrid. Muita parannuksia ovat OlmoHybridin kohdistaminen alkuperäisen välimuistin käyttöön, liukuvien ikkunakerrosten mahdollistaminen spekulatiivisen dekoodauksen palautuksen tukemiseksi ja staattisen välimuistin tallentamisen mallimääritteeksi estäminen odottamattomien muistin ylikuormituksen vähentämiseksi.
+* [docs] MPS-kaavion välimuisti (#47304), kirjoittaja @stevhliu kohteessa [#47304]
+* Korjaa NemotronH: rekisteröi `"mlp"` @qgallouedecin välimuistin kerrostyyppisiin kartoituksiin (#47535) kohteessa [#47535]
+* Korjaa toistuvan kerroksen pehmusteen maski, joka ohitetaan jatkuvassa eteenpäin (palastettu esitäyttö, välimuistin jatko) (#47087), @abcgco kohteessa [#47087]
+## Ytimet
+⚠️ `kernels` python -paketti on erittäin todennäköisesti pakollinen riippuvuus `transformers[torch]`:lle lähitulevaisuudessa. Tämä auttaa meitä tarjoamaan maksimaalisen suorituskyvyn kaikille käyttäjille; ytimet ladataan vain HF-tiimin manuaalisesti hyväksymiltä trusted-julkaisijoilta. Kerro meille kaikista kohtaamistasi ongelmista etukäteen, jotta voimme vahvistaa integraatiotamme.
+Parannettu ytimien integroinnin kestävyys muuntamalla toimintojen käsittely uudelleen kerrosvarastoihin, korjaamalla CI EROFS -varakorjaukset ytimen latauksille `HfApi`:n kautta, ratkaisemalla sijaintiargumenttien törmäys `causal_conv1d_fn`:ssä ja lyömällä FP8-ytimien versiota NaN:ien estämiseksi.
+* [conftest] Korjaa ytimen latausten EROFS-varamuutos (oikea sieppauspiste) (#47794), kirjoittaja @ydshieh kohteessa [#47794]
+* [conftest] Korjaa EROFS-varamuutos ytimen latauksille HfApi:n (#47791) kautta, kirjoittaja @ydshieh kohteessa [#47791]
+* [`Kernels`] Refaktorifunktion käsittely (#46883), @vasqu kohteessa [#46883]
+* Ytimen ja kuormainten vahvistaminen (#47334), tekijä @IlyasMoutawwakil julkaisussa [#47334]
+* Korjaa `causal_conv1d_fn`:n sijainti `activation` törmäyksessä keskittimen ytimen `seq_idx` (#47527) kanssa, tekijä @qgallouedec kohteessa [#47527]
+* [`FP8`] Bump kernels -versio (#47344), kirjoittaja @vasqu kohteessa [#47344]
+* [docs] FlashAttention-ytimen varaversio (#47345), kirjoittaja @stevhliu kohteessa [#47345]
+## Kvantisointi
+Kvantisointitukea laajennettiin pakattujen tensorimallien FP8-ytimillä, korjauksilla FP8-moduulin normalisointiin ja muotopohjaiseen pakkauksen havaitsemiseen sekä usean laitteen MXFP4-dekvantisoinnin kilpailuehtokorjauksella. GPTQ- ja MXFP4-testit laajennettiin kattamaan myös Intel XPU -laitteet.
+* Laajenna @sywangyi julkaisussa [#47166] testejä/quantization/gptq/test_gptq.py::GPTQTestCUDA and tests/q… (#47166)
+* @SunMarcin pakatut tensorit fp8 (#47216) julkaisussa [#47216]
+* Korjaa A.X-K2 fp8 modules_to_not_convert normalisointi portitetun normin MLP:lle (#47578), tekijä @kmswin1 kohteessa [#47578]
+* [Quantization]: @rigen1048 on refaktori is_quantization_compressed muotopohjaista havaitsemista varten (#47152) kohteessa [#47152]
+* Korjaa monen laitteen mxfp4-dekvantisointikilpailu kohteessa `_convert_moe_packed_tensors` (#47423), tekijä @kaixuanliu kohteessa [#47423]
+## Ääni
+Erääänen luonti on nyt tuettu Qwen2.5/3-Omnille, ja useita virhekorjauksia on sovellettu kaikissa äänimalleissa, mukaan lukien dtype-epäsopivuus Gemma4-ääniominaisuuksien yhdistämisessä, bfloat16-paikannusvirhe AudioFlamingo3:ssa ja puuttuvat taustajärjestelmän vaatimussuojat Voxtralista. VibeVoice ASR -prosessori päivitettiin myös tekemään äänitulosta valinnainen ja tukemaan useita ääniä kehotetta kohti.
+* feat[vLLM x v5]: Tee äänestä valinnaiseksi ja tue useita ääniä VibeVoice ASR -prosessorissa (#47483), kirjoittaja @harshaljanjani kohteessa [#47483]
+* Korjaa Gemma4-ääniominaisuuden dtype epäsuhta masked_scatterissa (#47482), kirjoittaja @danielhanchen kohteessa [#47482]
+* [fix] korjausvaatimukset ääniominaisuuden ja prosessin (#47113) tekijältä @eustlb kohteessa [#47113]
+* [AudioFlamingo3] Korjaa @snkii:n bfloat16 dtype -yhteensopimattomuus äänienkooderin sijainnin upottamisessa (#47258) kohteessa [#47258]
+## Rinnakkaisu
+Laajensi FSDP-tukea 94 `ForCausalLM`-malliluokkaan automaattisesti luoduilla FSDP-suunnitelmilla, lisäsi päästä päähän FSDP-testejä, mukaan lukien hajautetun tarkistuspisteen tallennuksen/latauksen ja luonnin, ja esitteli oman FSDP CI -työn. Lisäksi korjattiin `create_bidirectional_sliding_window_mask`:n laitevirheen mallin rinnakkaisuuden yhteydessä ja ratkaistiin tensorin rinnakkaisjohtopäätösongelma malleissa, joissa on sidotut upotukset.
+* ohita fsdp-testit, kun taustaohjelma on mps (#47601), tekijä @3outeille kohteessa [#47601]
+* Korjaa mallin rinnakkaislaitteen yhteensopimattomuus kohdassa `create_bidirectional_sliding_window_mask` (#47560), tekijä @abcgco kohteessa [#47560]
+* Lisää FSDP-suunnitelmat kaikkiin malleihin (#47165), kirjoittaja @3outeille kohteessa [#47165]
+* Korjaa @3outeillen TP-päätelmä sidottulle upotukselle (#47503) kohteessa [#47503]
+* Lisää FSDP CI ja päästä päähän FSDP -testit + tallenna fsdp (#47357) @3outeillelta [#47357]
+## Tokenointi
+Tämä julkaisu lisää natiivituen Mistralin "tekken"-tunnisteformaatille AutoTokenizerin kautta, korjaa CodeLlama-tokenizer-virheen, jossa johtava välilyönti pudotettiin virheellisesti dekoodauksen aikana, ja korjaa mahdollisen ReDoS-haavoittuvuuden, jonka aiheutti koodinvälittämättömien tiedostonimien käyttäminen regex-kuvioissa ZZPH7Z:ssä.
+* [Mistral] Lisää natiivi tekken-tokenizer-tuki AutoTokenizeriin (#47507), kirjoittaja @juliendenize kohteessa [#47507]
+* Korjaa @SuryanshSS1011:n koodin [#47488] CodeLlama-tokenizer, joka pudottaa tyhjät välilyönnit dekoodauksessa (#47488)
+* Korjaa mahdolliset ReDoS-tiedostot escaping-tokenizer-tiedostonimellä, jota @hameedibrh käyttää regex-mallina (#47498) kohteessa [#47498]
+## Tarjoile
+Parannettu `serve`-keskustelujen jäsentäminen yhdistää suoratoisto- ja ei-suoratoistopolut yhden vastausjäsentimen alle, joka käsittelee työkalukutsut, perustelut ja sisällön, mikä yksinkertaistaa uuden mallituen lisäämistä. Lisäksi vahvistettiin päivittäistä CI-raportointia korjaamalla GitHub API -diagnostiikkatulos, joka kaapataan Slack-hyötykuormiin ja lisäämällä nopeusrajoituksen joustavuutta, jotta estetään raporttien epäonnistuminen suuria työmatriiseja sivuttaessa.
+* CI: Log GitHub API diagnostiikka stderrille (#47635), kirjoittaja @tarekziade kohteessa [#47635]
+* Päivitä @SunMarcin palvelevan keskustelun jäsennys (#46267) kohteessa [#46267]
+* ci: vahvista päivittäinen CI-raportointi GitHub API -nopeusrajoja (#47382) vastaan, kirjoittaja @tarekziade kohteessa [#47382]
+## Virheenkorjauksia ja parannuksia
+* Korjaa @ydshiehin julkaisussa [#47852] hiljaa palauttava vanhentunut tiedosto cached_files vain luku -tiedostojärjestelmässä (EROFS) (#47852)
+* Korjaa @ydshiehin `PhimoeIntegrationTest` (#46539) kohteessa [#46539]
+* tee esimerkkejä kohdassa doc device agnostic (#47812), kirjoittaja @kaixuanliu kohteessa [#47812]
+* peruuta deterministinen XPU:lle gemma4-testeissä (#47790), kirjoittaja @kaixuanliu kohteessa [#47790]
+* Sarjaa milinterin jälkeinen arvostelu postlinkin jälkeen välttääksesi PR-kuvauskilpailun (#47832), kirjoittaja @ydshieh kohteessa [#47832]
+* Käytä sisällön tiivistettä mlinter-arvostelun kopioiden poistamiseen (#47830), kirjoittaja @ydshieh kohteessa [#47830]
+* Lisää uusia argumentteja @zucchini-nlp:n auto-docstringiin (#47737) kohteessa [#47737]
+* Lisää @guarinin check_model_inits.py (#47656) tiedostoon [#47656]
+* lisää xpu asennusoppaaseen (#47785), kirjoittaja @sywangyi julkaisussa [#47785]
+* Korjaa mlinter-tarkistustyö: suorita kassalle ennen artefaktin latausta (#47820), kirjoittaja @ydshieh kohteessa [#47820]
+* Lähetä mlinter-havainnot upotetuina PR-arvostelukommentteina (#47819), kirjoittaja @ydshieh kohteessa [#47819]
+* Korjaa ci-tyyli (#47818), kirjoittaja @vasqu kohteessa [#47818]
+* Hotfix axk2 indexer norm (#47810), tekijä @kmswin1 kohteessa [#47810]
+* avaa XPU-tuki, jotta voit hyötyä @kaixuanliu:n kiihtyvyydestä (#47799) julkaisussa [#47799]
+* [docs] Päivitä @samyuktahegde BatchEncoding.to()-tyypin huomautus ja asiakirjamerkkijono (#47789) kohteessa [#47789]
+* Korjaa nukka (#47807), kirjoittaja @Cyrilvallaz kohteessa [#47807]
+* Korjaa @zucchini-nlp:n korjaus eräissä malleissa (#47798) kohteessa [#47798]
+* Lisää post-mlinter-review -työ post-dashboard-link-työnkulkuun (#47800), kirjoittaja @ydshieh kohteessa [#47800]
+* Siirrä torchao-integrointi poistetuista torchao.dtypes-tiedostoista (#47797), tekijä @vkuzo kohteessa [#47797]
+* [conftest] Kääri myös snapshot_download EROFS-varalle (#47796), kirjoittaja @ydshieh kohteessa [#47796]
+* Korjaa MI355 CI: bump hf-workflows pin kohtaan NUM_SLICES=4 (#47792), kirjoittaja @Abdennacer-Badaoui kohteessa [#47792]
+* [Korjaa] Väärän tyyppinen vihje kohdassa get_number_of_image_patches (#47788) @remi-tai kohdassa [#47788]
+* Korjaa @guarinin Dac-purkaustestit (#47775) kohteessa [#47775]
+* [Korjaa] Vaihdettu korkeus ja leveys KimiK25:ssä (#47786) @remi-tai:ssa [#47786]
+* Poista roikkuvat tiedostot ja kansiot (#47764), kirjoittaja @Cyrilvalz in [#47764]
+* Korjaa @Cyrilvallezin tekoälyn kirjoittamat konversiokartoitukset (#47755) kohteessa [#47755]
+* päivitä @itazapin mistral yleinen versio PR 47507:lle (#47677) paikassa [#47677]
+* Korjaa oikeinkirjoitus/kielioppi mallitiedostoissa (erä 3/3) (#47684), tekijä @Rocketknight1 kohteessa [#47684]
+* Korjaa oikeinkirjoitus/kielioppi ydinkirjastossa, esimerkeissä ja apuohjelmissa (#47685), kirjoittaja @Rocketknight1 kohteessa [#47685]
+* Korjaa oikeinkirjoitus/kielioppi mallitiedostoissa (erä 2/3) (#47683), tekijä @Rocketknight1 kohteessa [#47683]
+* päivitä @IlyasMoutawwakilin sonicmoe-versiot (#47769) julkaisussa [#47769]
+* puhdista reverse_op fixme in compressed_tensors (#47701), kirjoittaja @DhanushPillay kohteessa [#47701]
+* PR CI taskulampulla 2.13 (#47767), tekijä @ydshieh kohteessa [#47767]
+* Tuo utils-kokoelman korjauksia (#47726), tekijä @IlyasMoutawwakil kohteessa [#47726]
+* Korjaa @kaixuanliu:n DBRX MoE piilokoko ja asiantuntevat GLU-transposoinnit (#47671) kohteessa [#47671]
+* Korjaa @IlyasMoutawwakilin monen tunnuksen purkamisen yhdistäminen (#47762) kohteessa [#47762]
+* Korjaus: Poista ylimääräinen @can_return_tuple, joka on ristiriidassa @capture_out… (#47733) kanssa, kirjoittaja @guarin kohteessa [#47733]
+* Korjaa suorittimen kokoonpanon sisäkkäisen avaimen varatoiminto (#47628), tekijä @YunzhuLu kohteessa [#47628]
+* [CI - Debug] Ohita /muuntajista riippuvat vaiheet suorittimen runnerille (#47759), kirjoittaja @ydshieh kohteessa [#47759]
+* [CI] Lisää CPU runner -tuki ssh-runner -työnkulkuun (#47757), kirjoittaja @ydshieh kohteessa [#47757]
+* Yksinkertaista painon käänteinen muunnos (#47725) @Cyrilvallezin toimesta julkaisussa [#47725]
+* Poista @Cyrilvallezin inv_freq (#47753) tarpeeton nukkaus kohteessa [#47753]
+* Käytä selkeää nn.Bufferia kaikkialla @Cyrilvallezin modulaariselle (#47722) julkaisussa [#47722]
+* Poista vanhentuneet ja ylimääräiset _no_split_modules-merkinnät (#47645), tekijä @guarin kohteessa [#47645]
+* @IlyasMoutawwakilin tekemät Executorchin viejäkorjaukset (#47243) kohteessa [#47243]
+* Acc-korjaus xpu:ssa (#47500), tekijä @sywangyi kohteessa [#47500]
+* päivitä Dockerfile for xpu torch2.13 (#47502) @sywangyi kohteessa [#47502]
+* feat[vLLM]: Tukee tekstin korvaavia siirtymiä jäljellä olevissa vanhan muodon prosessoreissa (#47614), kirjoittaja @harshaljanjani kohteessa [#47614]
+* Korjaa ImportError in transformers.exporters on torch < 2.8 (#47711), kirjoittaja @Neal006 kohteessa [#47711]
+* Korjaa epäonnistuneet testit axk1:lle ja axk2:lle (#47727), tekijä @kaixuanliu kohteessa [#47727]
+* Korjaa epäonnistuneet testit granite_swa ja granitemoe_swa (#47723) @kaixuanliu julkaisussa [#47723]
+* ohita virheelliset testitapaukset käsityskokeissa (#47493), kirjoittaja @kaixuanliu julkaisussa [#47493]
+* [docs] Korjaa BatchEncoding-dokumentaation epäjohdonmukaisuudet (#47647), kirjoittaja @samyuktahegde kohteessa [#47647]
+* Korjaa oikeinkirjoitus/kielioppi mallitiedostoissa (erä 1/3) (#47682), tekijä @Rocketknight1 kohteessa [#47682]
+* Korjaa oikeinkirjoitus/kielioppi englanninkielisissä asiakirjoissa (q → z) (#47681), kirjoittaja @Rocketknight1 kohteessa [#47681]
+* Korjaa oikeinkirjoitus/kielioppi englanninkielisissä asiakirjoissa (h → p) (#47680), kirjoittaja @Rocketknight1 kohteessa [#47680]
+* Korjaa oikeinkirjoitus/kielioppi englanninkielisissä asiakirjoissa (a → g) (#47679), kirjoittaja @Rocketknight1 kohteessa [#47679]
+* korjaa npu-tarkistus (#47587), tekijä @DhanushPillay kohteessa [#47587]
+* korjaus: oikea tekstinsyötön vahvistuslogiikka 8 multimodaalisessa prosessorissa (ja → tai) (#47663), kirjoittaja @AbdullahRasheed45 kohteessa [#47663]
+* Korjaa ominaisuus dtype epäsopivuus masked_scatterissa seitsemässä multimodaalisessa mallissa (#47673) @<NOT FOUND>:lla kohteessa [#47673]
+* [docs] tallentaa ja ladata chat-malleja (#47650), kirjoittaja @stevhliu kohteessa [#47650]
+* @debasisdwivedyn amd quark config -luokan muutosten lisääminen (#47322) julkaisuun [#47322]
+* Korjaa @SunMarcin pakatut tensorit impl (#47652) kohteessa [#47652]
+* Nosta erikoistunnistehakuja wav2vec2-dekoodauspoluille ja pudota kuollut suodatin wav2vec2_phonemeen (#47557), kirjoittaja @ishan-1010 kohteessa [#47557]
+* vaimentaa elastinen varoitus tuomalla hajautetut lib-funktiot (#47665) @3outeille:ssä kohteessa [#47665]
+* Korjaa puuttuva github_utils.py-lataus PR CI -hallintapaneelin työnkulussa (#47668), kirjoittaja @ydshieh kohteessa [#47668]
+* Vietävä kimi (#47096), kirjoittaja @IlyasMoutawwakil julkaisussa [#47096]
+* parempi suojaus taskulamppua varten, käännetty USE_DISTRIBUTED=0 (#47619), tekijä @3outeille julkaisussa [#47619]
+* Poista @Cyrilvallezin gemma4-varoitukset (#47664) julkaisussa [#47664]
+* [Chat Parsing] Kirjoita upotetut työkalukutsuargumentit kutsuvan työkalun JSON-skeemasta (#47529), kirjoittaja @yonigozlan kohteessa [#47529]
+* Paranna Trainer DataLoaderin ohjaimia suoratoistoa ja moniprosessointia varten (#47164), tekijä @muyihao kohteessa [#47164]
+* Päivitä ylläpitäjien luettelo (#47644) @Rocketknight1:ssä kohteessa [#47644]
+* Salli position_ids_start=2 DataCollatorWithFlattening for RoBERTa jne. (#47525) kirjoittaja @tomaarsen julkaisussa [#47525]
+* Poista @Cyrilvallezin Rotary-varoitus (#47642) julkaisusta [#47642]
+* Pudota multimodaaliset syötteet natiivisti julkaisussa [#47622] @Cyrilvallezin pretäyttöön (#47622) prefill_inputs_for_generation.
+* Yksinkertaista kaikki Rotary-moduulit (#47598), kirjoittanut @Cyrilvalz in [#47598]
+* [docs] response_template kun toimitetaan (#47626), kirjoittaja @stevhliu kohteessa [#47626]
+* [docs] MTP-tuki (#47301), kirjoittaja @stevhliu kohteessa [#47301]
+* Korjaa @DavidJohnQuinlanin GPT-2 c_proj -syvyyden skaalauksen alustus (#47459) kohteessa [#47459]
+* Korjaa @IlyasMoutawwakilin fp8_linear-käännettävyys (#47623) kohteessa [#47623]
+* byebye taskulamppu 2.4 (#47609), kirjoittaja @ydshieh kohteessa [#47609]
+* Vektorisoi NoRepeatNGramLogitsProcessor ja poista sen isäntäsynkronointi (#47571), kirjoittaja @hameedibrh kohteessa [#47571]
+* Korjaa CUDA Graphin rikkova isäntä-laitekopio skalaaritensorin allokoinnista (#47547), kirjoittaja @hmellor kohteessa [#47547]
+* Korjaa joitain suorittimia (#47608), tekijä @zucchini-nlp kohteessa [#47608]
+* CI: Lisää serge review relay työnkulku ja tarkistussäännöt (#47610), kirjoittaja @tarekziade kohteessa [#47610]
+* [docs] Viejät (#47374), kirjoittaja @stevhliu kohteessa [#47374]
+* CI: käytä yhtä funktiota GH-puheluille (#47474), kirjoittaja @tarekziade kohteessa [#47474]
+* Poista ylimääräinen vartiointi jaetulle (#47570) @3outeillelle [#47570]
+* Korjaa @Cyrilvallezin modulaarinen mamba-paketteja (#47494) kohteessa [#47494]
+* Poista @zucchini-nlp:n käytöstä poistettu konversio Kimissä (#47581) kohteessa [#47581]
+* CI: käytä transformers-ci päivittäistä työnkulkua OTEL:n kanssa (#47360), kirjoittaja @tarekziade kohteessa [#47360]
+* Korjaa hidas tensoripolku tiedostossa _check_special_mm_tokens (#47580), tekijä @guan404ming kohteessa [#47580]
+* CI: Suoritetaan integraatiovirhe cron klo 22 (#47537), kirjoittaja @tarekziade kohteessa [#47537]
+* @zucchini-nlp:n parempia ja laajempia testejä köydelle (#46912) julkaisussa [#46912]
+* Korjaa mamba2-perheen dekoodaus ja yksinkertaista kaikki uudelleenmuotoilutoiminnot (#47569), kirjoittaja @Cyrilvallez kohteessa [#47569]
+* [DiffusionGemma] Lähetä dekooderin täytemaski booliin (#47295), kirjoittaja @kashif kohteessa [#47295]
+* Yleinen huolto (#47517), @zucchini-nlp, [#47517]
+* korjasi vertailukomentosarjan DistributedConfigilla (#47568), jonka tekijä on @tarekziade kohteessa [#47568]
+* Korjaa epäonnistuneet testit mimo_v2_flashille (#47284), tekijä @kaixuanliu kohteessa [#47284]
+* Tee tokenization_mistral_common tuotavaksi ilman mistral_commonin asennusta (#47397), tekijä @juliendenize kohteessa [#47397]
+* Käytä --flake-runs=1 tiedostossa check_bad_commit.py PR-kommentille CI (#47522), kirjoittaja @ydshieh kohteessa [#47522]
+* Poista käytöstä @Rocketknight1:n vanha response_schema (#47320) kohteessa [#47320]
+* korjaus: lisää suolakurkkutuki _LazyConfigMappingiin spawn-monikäsittelyä varten (#46026), jonka tekijä on @kfojcik-intel kohteessa [#46026]
+* Poista vanhat käytöstäpoistot (#47518), jonka tekijä on @zucchini-nlp kohteessa [#47518]
+* Suorita @ydshiehin PR-kommentissa CI (#47521) vain @slow-testejä kohteessa [#47521]
+* Korjaa @hmellorin virheellisen tyyppinen vihje (#47519) kohteessa [#47519]
+* Poista käytöstä CB-määritykset gen-kokoonpanossa (#47291) @remi-tai julkaisussa [#47291]
+* [Offloading] [Bugfix] Korjaa täysin ladatun mallin tallennus (#47336), jonka tekijä on @kylesayrs kohteessa [#47336]
+* CI: korjaa torchaudion kiinnitys +oikea katkos rnnt:ssä (#47422), kirjoittaja @tarekziade kohteessa [#47422]
+* Korjaa Qwen2.5-Omni Token2Wav DiT pyörivä upotusasettelu (lomitettu cos/sin) (#47403), kirjoittaja @HenryVarro666 kohteessa [#47403]
+* CI: lisää toistotila soittajan vahvistamiseksi (#47492), kirjoittaja @tarekziade paikassa [#47492]
+* [fix][whisper]: korjaa max_new_tokens-käsittelyn (#46795), tekijä @eustlb kohteessa [#46795]
+* Eristä MLA KV -laajennus helpottaaksesi ohittamista (#47460), kirjoittaja @hmellor kohteessa [#47460]
+* Korjaa @OmkumarSolanki julkaisussa [#46903] häviökohdistus ja Trainer-tunnuksen laskenta enkooderidekooderimalleille (#46903)
+* Korjaa @Mi-Jiazhin HunyuanVL:n torchvision-taustaosa (#47499) kohteessa [#47499]
+* [DiffusionGemma] Tuki gradientin tarkistuspisteitä (#46572), kirjoittaja @kashif kohteessa [#46572]
+* Korjaa epäonnistuneet testit zayalle (#47268), kirjoittaja @kaixuanliu kohteessa [#47268]
+* tipsv2_dpt: korjaa epäonnistuneet testit XPU:lle (#47292), tekijä @kaixuanliu kohteessa [#47292]
+* Korjaa joitain epäonnistuneita testitapauksia, jotka liittyvät XPU-odotuksiin (#47173), tekijä @kaixuanliu kohteessa [#47173]
+* Korjaus: Guard DTensor -tuonti tiedostossa sharding_utils.py for PyTorch < 2.5 (#47481), tekijä @<NOT FOUND> kohteessa [#47481]
+* CPU voi aiheuttaa hitaan polun ei-vierekkäisillä magnitudeilla (#47351), kirjoittaja @vbayanag kohteessa [#47351]
+* Reititä chat-hallintakutsut palvelun juurille (#47138) (#47303), lähettäjä @dhruv7477 kohteessa [#47303]
+* Korjaus: Liger materialisoi tarpeettomasti logitteja VRAM:iin eval:n aikana, mikä aiheuttaa @excepshenalin OOM:n (#45273) kohteessa [#45273]
+* Korjaa gradientin inflaatio, kun yhdistät tarran tasoituksen liukuvärien keräämiseen (#47261), tekijä @Incheonkirin kohteessa [#47261]
+* Korjaa @KKothurin MoE-asiantuntijan purku ei-32-jaettavissa bittileveyksille (#47315) julkaisussa [#47315]
+* [Qwen3ASR] Lisää hotword jäsennys ja korjaa kielen jäsennys ja koulutus. (#47111) kirjoittaja @ebezzam paikassa [#47111]
+* Poista vanhentuneet harjoitusargit ja `is_fast`-ominaisuus (#46917), tekijä @cyyever kohteessa [#46917]
+* Johdonmukainen tulostusmuoto `get_image_features`:stä (#46405), @zucchini-nlp julkaisussa [#46405]
+* korjaa epäonnistuneet testitapaukset qwen3_omni_moe-mallille (#47449), tekijä @kaixuanliu kohteessa [#47449]
+* Korjaa kaksoissiirtymän harjoittelun menetys GitForCausalLM:ssä (#47395) @<NOT FOUND>:ssa kohteessa [#47395]
+* Korjaa @sharmax-vikasin CohereASR-harjoitteluhäviön kaksoisvuoro (sama kuin Moonshine-korjaus #46784) (#46895) kohteessa [#46895]
+* Varoitus, kun @qgallouedec ohittaa `group_by_length`:n hiljaisesti iteroitavissa olevissa tietojoukoissa (#47379) kohteessa [#47379]
+* Päivitä @molbapin virheraporttiluettelo (#46607) kohteessa [#46607]
+* korjaus: poista tavoittamaton palautus erityisessä tunnuksen rakentajassa (#47420), kirjoittaja @hai1222 kohteessa [#47420]
+* Lisää Harry hitaan CI:hen (#47454), kirjoittaja @vasqu julkaisussa [#47454]
+* BLT: vektorisoi korjaustiedoston pituuskäsittely (#47385), tekijä @sj0618 kohteessa [#47385]
+* Korjaa @lewtun: `TrackioCallback` ei kirjaa arviointitietoja harjoituksen päätyttyä (#46935) kohteessa [#46935]
+* [Kimi] lisää @zucchini-nlp:n integrointitestit (#47383) julkaisuun [#47383]
+* Lisää hajautettuja ajonaikaisia apuohjelmia ja DistributedMixin (#47352), tekijä @3outeille kohteessa [#47352]
+* Korjaa @atharvajoshi10:n Cosmos 3 Edge Patch -pakkaustilaus (#47399) kohteessa [#47399]
+* Korjaa lanka `mscale_all_dim` DeepSeek v2:lle ja Mistral 4:lle (#47435), tekijä @hmellor kohteessa [#47435]
+* Nosta erikoistunnistehakuja tunnistekohtaisista silmukoista kuudessa hitaassa tokenisaattorissa (#47425), kirjoittaja @ishan-1010 kohteessa [#47425]
+* korjaa kirjoitusvirheet ja muuttujien nimet tiedostossa quicktour.md (#47418), kirjoittaja @yashasvi-srivastava21 kohteessa [#47418]
+* Normalisoi multimodaaliset syöttönäppäimet AnyToAnyPipeline-sovelluksessa (#47074) @Sunt-ingin toimesta kohteessa [#47074]
+* Korjaa Aria-tarkistuspisteen avaimen muunnoskartoitus (#47151), kirjoittaja @sywangyi kohteessa [#47151]
+* laajenna testit/models/qwen3_next/test_modeling_qwen3_next.py::Qwen3Next… (#47184), kirjoittaja @sywangyi kohteessa [#47184]
+* CI: lisää serge verify (GPU) soittajan työnkulku (#47381), kirjoittaja @tarekziade kohteessa [#47381]
+* Korjaa orthogonal_ init matalan tarkkuuden dtypeille (bf16/fp16) (#47252), tekijä @janbernloehr kohteessa [#47252]
+* [docs] Korjaa koodinpurkuesimerkit ja odotettu tulos fast_tokenizers (#47369) -tiedostossa, kirjoittaja @samyuktahegde kohteessa [#47369]
+* [serge] Korjaa 20 integraatiotestiä mallille `whisper`, jotka epäonnistuivat `output_mismatch`:n kanssa (luettelon tulos eroaa (10), muu (6) (#47150), tekijä @sergereview[bot] kohteessa [#47150]
+* [Mistral] Siirrä MistralConverter integraatioihin/mistral/pakettiin (#46603), kirjoittaja @juliendenize kohteessa [#46603]
+* Korjaa @labAxiaomingin GLM-videokehystäyte temporaalisia korjauksia varten (#47141) kohteessa [#47141]
+* [docs] Inkling (#47350), kirjoittaja @stevhliu kohteessa [#47350]
+* Korjaa päivittäiset CI-raportointiongelmat (#47364), kirjoittaja @tarekziade kohteessa [#47364]
+* [`peft`] Tukea key_mappingia PEFT-malleilla (#46766), kirjoittaja @tomaarsen kohteessa [#46766]
+* Korjaa @kaixuanliu:n tipsv2 (#47356) mallitestit kohteessa [#47356]
+* Korjaa @kashif TimesFM 2.5 window_size AttributeError (#47363) kohteessa [#47363]
+* Korjaus: salli num_labels-ominaisuuden palauttaa Ei mitään, kun id2label ei ole asetettu (#47069), @SebTardif kohteessa [#47069]
+* [Testit] Korjaa hidas videotensorin luominen SmolVLM:n numpy-taulukoiden luettelosta (#44731), tekijä @Defalt-Meh kohteessa [#44731]
+* Päivitä pääversion kehittäjäversio (#47366) @vasqu:ssa kohteessa [#47366]
+* Korjaa deepgemm useilla laitteilla (#47323), kirjoittaja @IlyasMoutawwakil kohteessa [#47323]
+* ci: Käsittele tyhjää GitHub-tunnusta CI-ajon haussa (#47362), kirjoittaja @tarekziade kohteessa [#47362]
+* Korjaa inkling feature extractor (#47349), tekijä @ArthurZucker kohteessa [#47349]
+## Merkittävät yhteisön panokset
+Seuraavat avustajat ovat tehneet merkittäviä muutoksia kirjastoon viimeisimmän julkaisun aikana:
+* @ydshieh
+    * Korjaa cached_files hiljaa palauttava vanhentunut tiedosto vain luku -tiedostojärjestelmässä (EROFS) (#47852)
+    * Korjaa `PhimoeIntegrationTest` (#46539)
+    * Sarjaa milinterin jälkeinen arvostelu postlinkin jälkeen välttääksesi PR-kuvauskilpailun (#47832)
+    * Käytä sisällön tiivistettä mlinter-arvostelun päällekkäisyyden poistamiseen (#47830)
+    * Korjaa mlinter-tarkistustyö: tarkista ennen artefaktin latausta (#47820)
+    * Julkaise mlinter-löydöt upotettuina PR-arvostelukommentteina (#47819)
+    * Lisää mlinter-tarkistuksen jälkeinen työ hallintapaneelin linkin jälkeiseen työnkulkuun (#47800)
+    * [conftest] Kääri myös snapshot_download EROFS-varalle (#47796)
+    * [conftest] Korjaa EROFS-varaustoiminto ytimen latauksille (oikea sieppauskohta) (#47794)
+    * [conftest] Korjaa EROFS-varamuutos ytimen latauksille HfApi:n kautta (#47791)
+    * PR CI polttimella 2.13 (#47767)
+    * [CI - Debug] Ohita /muuntajakohtaiset vaiheet suorittimen runnerille (#47759)
+    * [CI] Lisää CPU runner -tuki ssh-runner -työnkulkuun (#47757)
+    * Päivitä päivittäin CI Docker -kuva taskulamppuun 2.13.0 / CUDA 13.0 (#47738)
+    * Korjaa puuttuva github_utils.py-lataus PR CI -hallintapaneelin työnkulussa (#47668)
+    * näkemiin taskulamppu 2.4 (#47609)
+    * Käytä --flake-runs=1:tä kohdassa check_bad_commit.py PR-kommentin CI:lle (#47522)
+    * Suorita vain @hidas testejä PR-kommentissa CI (#47521)
+* @kaixuanliu
+    * tee esimerkkejä kohtaan doc device agnostic (#47812)
+    * peruuta deterministinen XPU:lle gemma4-testeissä (#47790)
+    * avoin fla-tuki XPU:lle hyötyäksesi kiihtyvyydestä (#47799)
+    * Korjaa DBRX MoE piilotettu koko ja asiantuntevat GLU-transposoinnit (#47671)
+    * Korjaa epäonnistuneet testit axk1:lle ja axk2:lle (#47727)
+    * Korjaa epäonnistuneet testit kohteille granite_swa ja granitemoe_swa (#47723)
+    * ohita virheelliset testitapaukset käsityskokeissa (#47493)
+    * Korjaa epäonnistuneet testit mimo_v2_flashille (#47284)
+    * Korjaa epäonnistuneet testit zayalle (#47268)
+    * tipsv2_dpt: korjaa epäonnistuneet testit XPU:lle (#47292)
+    * Korjaa joitain epäonnistuneita testitapauksia, jotka liittyvät XPU-odotuksiin (#47173)
+    * lisää sivuttujen huomiotestien tuki XPU:lle (#47163)
+    * Korjaa usean laitteen mxfp4-dekvantisointikilpailu `_convert_moe_packed_tensors`:ssä (#47423)
+    * Korjaa epäonnistuneet testitapaukset mallille qwen3_omni_moe (#47449)
+    * Korjaa tipsv2:n mallitestit (#47356)
+* @vasqu
+    * Korjaa ci -tyyli (#47818)
+    * 🚨 [`Kernels`] Refaktoroi kaikki lineaariset attn-mallit ja alkuperäiset ytimet (#47630)
+    * [`Kernels`] Refaktorifunktion käsittely (#46883)
+    * Lisää AXK2 SKT:sta (#47528)
+    * Lisää Harry hitaaseen CI:ään (#47454)
+    * Päivitä kehittäjäversio pääversioon (#47366)
+    * [`FP8`] Bump kernels -versio (#47344)
+* @kmswin1
+    * Hotfix axk2 indexer norm (#47810)
+    * Korjaa A.X-K2 fp8 modules_to_not_convert normalisointi portitetun normin MLP:lle (#47578)
+    * add_axk1 (#46867)
+* @remi-or
+    * [Korjaa] Fix multi-head latent attention (MLA) (#47761)
+    * [Korjaa] Väärän tyypin vihje kohdassa get_number_of_image_patches (#47788)
+    * [Korjaa] Korkeus ja leveys vaihdettu KimiK25:ssä (#47786)
+    * Poista käytöstä CB-määritys sukupolvikokoonpanossa (#47291)
+    * [CB] Vaihda huomion toteutus automaattisesti flashiin (#47330)
+* @juliendenize
+    * [Mistral] Lisää natiivi tekken-tokenizer-tuki AutoTokenizeriin (#47507)
+    * Tee tokenization_mistral_common tuotavaksi ilman, että mistral_common on asennettu (#47397)
+* [Mistral] Siirrä MistralConverter integraatioihin/mistral/pakettiin (#46603)
+* @IMvision12
+    * Lisää tuki eräälle Qwen2.5/3-Omni-äänen sukupolvelle (#47186)
+    * Korjaa Hunyuan-VL PIL-kuvan koon pariteetti viiteesikäsittelyllä (#47233)
+* @jiqing-feng
+    * 🚨 Ota SDPA (ja muut huomion taustaohjelmat) käyttöön T5:lle ja siirry T5-perheeseen (#47014)
+    * Korjaa muotovirhe KyutaiSpeechToText `generate()` viimeisessä ikkunassa (#46952)
+    * Korjaa kirjoitusvirhe kohdassa `MusicgenForCausalLM.generate()` (#46974)
+    * Korjaa `BlockMask`:n kaatuminen CTRL flex-attention -sukupolvessa (#46854)
+* @tarekziade
+    * CI: kirjaa GitHub API -diagnostiikka stderriin (#47635)
+    * CI: Lisää serge review relay työnkulku ja tarkistussäännöt (#47610)
+    * CI: käytä yhtä toimintoa GH-puheluissa (#47474)
+    * CI: käytä transformers-ci päivittäistä työnkulkua OTEL:n kanssa (#47360)
+    * CI: Suoritetaan integraatiovirhe cron klo 22 (#47537)
+    * korjasi vertailukomentosarjan DistributedConfigilla (#47568)
+    * CI: korjaa taskulampun kiinnitys + oikea katkos rnnt:ssä (#47422)
+    * CI: lisää toistotila soittajan vahvistamiseksi (#47492)
+    * CI: lisää serge verify (GPU) soittajan työnkulku (#47381)
+    * ci: vahvista päivittäisen CI-raportoinnin GitHub API nopeusrajoitukset (#47382)
+    * Korjaa päivittäiset CI-raportointiongelmat (#47364)
+    * ci: Käsittele tyhjää GitHub-tunnusta CI-ajon haussa (#47362)
+* @daviswer
+    * Lisää Granite-swa- ja Granitemoe-swa-mallituki (#47179)
+* @ShareLer
+    * Optimoi flash-huomion maksimiseqlen-laskenta näön huomioinnissa (#47170)
+* @atharvajoshi10
+    * Korjaa Cosmos 3 Edge Patch -pakkaustilaus (#47399)
+    * Lisää Cosmos3 Edge -mallituki (#47181)
+---
+> **Lähde** [huggingface/transformers](https://github.com/huggingface/transformers) · `v5.15.0` · 2026-08-10 · [julkaisu alkupäässä](https://github.com/huggingface/transformers/releases/tag/v5.15.0)
+*Pilattu sanatarkasti indeksointia varten. Kaikki oikeudet kuuluvat alkupään projektille.*</section>  <p class="upstream-link"> <a href="https://github.com/huggingface/transformers/releases/tag/v5.15.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/huggingface/transformers/releases/tag/v5.15.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/transformers/5.15.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v5.15.1</span> </a> <a href="/releases/transformers/5.14.1/"> <span class="k">Edellinen →</span> <span class="t">v5.14.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/transformers/releases/tag/v5.15.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener"> <span>huggingface/transformers</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/transformers/transformers_v5.15.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/transformers/5.23.0/"> <span class="v">v5.23.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/transformers/5.22.2/"> <span class="v">v5.22.2</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/transformers/5.22.1/"> <span class="v">v5.22.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/transformers/5.22.0/"> <span class="v">v5.22.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21.1/"> <span class="v">v5.21.1</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21/"> <span class="v">v5.21</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/transformers/5.20.2/"> <span class="v">v5.20.2</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/transformers/5.20.1/"> <span class="v">v5.20.1</span> <span class="d">26-10-16</span> </a> </li> </ul> <a href="/fi/releases/transformers/" class="mono rail-all"> Näytä kaikki 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

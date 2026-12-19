@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>clickhouse-java v0.10.0-rc1 Release review — STAGS NextStack</title><meta name="description" content="[jdbc-v2] The driver no longer hardcodes the server settings async_insert=0 and wait_end_of_query=0 on every JDBC"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/clickhouse-java/0.10.0-rc1/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="clickhouse-java v0.10.0-rc1 Release review — STAGS NextStack"><meta property="og:description" content="[jdbc-v2] The driver no longer hardcodes the server settings async_insert=0 and wait_end_of_query=0 on every JDBC"><meta property="og:url" content="https://www.stags.cn/ru/releases/clickhouse-java/0.10.0-rc1/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/clickhouse-java/0.10.0-rc1/#article","headline":"clickhouse-java v0.10.0-rc1 Release review","datePublished":"2026-07-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ClickHouse/clickhouse-java"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/clickhouse-java/0.10.0-rc1/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/clickhouse-java/clickhouse-java_0.10.0-rc1/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/clickhouse-java/">clickhouse-java</a> </nav> <h1 class="detail-title"> <span class="p">clickhouse-java</span> v0.10.0-rc1 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/clickhouse-java/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/ClickHouse/clickhouse-java" target="_blank" rel="noopener">ClickHouse/clickhouse-java<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>992 слова · 5 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>3 июл. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/clickhouse-java/0.10.0-rc1/">Скопировать ссылку</button> </div> </header> <div class="article-body">      <section data-strength="strong" class="prose analysis-body"><h1>clickhouse-java v0.10.0-rc1</h1>
+<p><a href="https://github.com/ClickHouse/clickhouse-java/blob/main/docs/releases/0_10_0.md">Руководство по обновлению миграции</a></p>
+<h3>Критические изменения</h3>
+<ul>
+<li><strong>[jdbc-v2]</strong> Драйвер больше не жестко прописывает настройки сервера <code>async_insert=0</code> и <code>wait_end_of_query=0</code> на каждом JDBC.
+соединение. Это разблокирует два сценария, которые ранее не работали: переопределение этих настроек для каждого соединения или для каждого соединения.
+оператор и использование драйвера для профилей только для чтения, которые запрещают переопределения <code>SETTINGS</code>. Есть два последствия:
+<ul>
+<li>Драйвер теперь соответствует настройкам по умолчанию на стороне сервера (примечание: начиная с ClickHouse 26.3, <code>async_insert</code>).
+по умолчанию — <code>1</code>). Удаление явного <code>wait_end_of_query=0</code> не требуется в отношении настроек сервера по умолчанию, но позволяет пользователям согласиться на
+<code>wait_end_of_query=1</code>.</li>
+<li>Количество строк, возвращаемое <code>java.sql.Statement.executeUpdate(java.lang.String)</code> (и соответствующее <code>PreparedStatement</code>
+метод) больше не гарантирует точности для операторов INSERT, когда сервер выполняет их асинхронно, и
+Ошибки синтаксического анализа/данных в теле INSERT могут не отображаться синхронно, как <code>SQLException</code>. Раньше это были
+точным, поскольку вставки были синхронизированы (см. также https://github.com/ClickHouse/ClickHouse/issues/57768).
+Чтобы восстановить предыдущее поведение, установите <code>async_insert=0</code> (или <code>wait_for_async_insert=1</code>) для каждого соединения в качестве настройки сервера.
+Подробнее об асинхронной вставке: https://clickhouse.com/docs/optimize/asynchronous-inserts.
+(https://github.com/ClickHouse/clickhouse-java/issues/2652, https://github.com/ClickHouse/clickhouse-java/issues/2825)</li>
+</ul>
+</li>
+<li><strong>[client-v2]</strong> <code>Client.Builder#build()</code> теперь выбрасывает <code>ClientMisconfigurationException</code> вместо
+<code>IllegalArgumentException</code> для аутентификации и неправильной конфигурации SSL (отсутствуют учетные данные, конфликтуют
+методы аутентификации, отсутствие сертификата client при включенной аутентификации SSL и хранилище trust, используемое вместе
+с сертификатом client). Абоненты, которые в этих случаях полагались на перехват <code>IllegalArgumentException</code> от <code>build()</code>.
+должен перехватывать <code>ClientMisconfigurationException</code> (который расширяет <code>RuntimeException</code> через <code>ClientException</code>). (https://github.com/ClickHouse/clickhouse-java/pull/2812)</li>
+<li><strong>[client-v2]</strong> Объединение <code>setUsername(...)</code> + <code>setPassword(...)</code> с пользовательским HTTP-заголовком <code>Authorization</code> (
+<code>httpHeader(HttpHeaders.AUTHORIZATION, ...)</code>) теперь терпит неудачу на <code>Client.Builder#build()</code> с
+<code>ClientMisconfigurationException</code>, если только базовая аутентификация HTTP не отключена явно через
+<code>useHTTPBasicAuth(false)</code>. Ранее эта комбинация была принята, и пользовательский заголовок <code>Authorization</code> переопределялся.
+пользователь/пароль во время запроса. (ЗЗПХ140ЗЗ)</li>
+<li><strong>[client-v2]</strong> Свойство конфигурации <code>access_token</code> (устанавливается через <code>Client.Builder#setAccessToken(String)</code> или напрямую).
+через <code>setOption</code>) теперь фактически применяется к исходящим запросам как значение HTTP-заголовка <code>Authorization</code> дословно.
+Раньше значение хранилось в <code>access_token</code>, но никогда не отправлялось по сети, поэтому предоставление его отдельно не имело никакого эффекта.
+по аутентификации. Вызывающие абоненты должны сами включить префикс схемы (например, <code>setAccessToken(&quot;Bearer &lt;token&gt;&quot;)</code>) или использовать
+<code>useBearerTokenAuth(String)</code>, который автоматически добавляет <code>Bearer </code>. (https://github.com/ClickHouse/clickhouse-java/pull/2812)</li>
+<li><strong>[client-v2]</strong> <code>Client.Builder#useBearerTokenAuth(String)</code> теперь хранит токен на предъявителя под <code>access_token</code>.
+конфигурационный ключ (с префиксом <code>Bearer </code>) вместо записи его непосредственно в <code>http_header_authorization</code>.
+Формат HTTP-провода не изменился, но токен больше не доступен через <code>Client#getReadOnlyConfig()</code> под
+Ключ <code>http_header_authorization</code>. (https://github.com/ClickHouse/clickhouse-java/pull/2812)</li>
+<li><strong>[client-v2]</strong> Исправлено несогласованное использование параметра <code>executionTimeout</code> в компоненте <code>Client</code>. Тайм-аут был
+ранее было установлено в миллисекундах, но в некоторых местах по ошибке извлекалось и использовалось в секундах. Теперь он правильно использует
+миллисекунды последовательно. (https://github.com/ClickHouse/clickhouse-java/issues/2358)</li>
+</ul>
+<h3>Новые возможности</h3>
+<ul>
+<li><strong>[jdbc-v2, client-v2]</strong> Реализована настройка режимов SSL. Теперь можно установить <code>ssl_mode</code> на <code>DISABLED</code>,
+<code>TRUST</code>, <code>VERIFY_CA</code> и <code>STRICT</code>. Примечание для пользователей версии 1: <code>NONE</code> поддерживается только драйвером JDBC и сопоставлен с <code>TRUST</code>.
+Пожалуйста, перейдите к новому названию.</li>
+<li>Примеры для client-v2 https://github.com/ClickHouse/clickhouse-java/blob/main/examples/client-v2/src/main/java/com/clickhouse/examples/client_v2/SSLExamples.java
+<ul>
+<li>Примеры для jdbc-v2 https://github.com/ClickHouse/clickhouse-java/blob/main/examples/jdbc/src/main/java/com/clickhouse/examples/jdbc/SSLExamples.java
+(https://github.com/ClickHouse/clickhouse-java/pull/2874, https://github.com/ClickHouse/clickhouse-java/issues/2389,
+https://github.com/ClickHouse/clickhouse-java/issues/2309, https://github.com/ClickHouse/clickhouse-java/issues/2819)</li>
+</ul>
+</li>
+<li><strong>[jdbc-v2, client-v2] (бета)</strong> Реализованы автономные считыватели для <code>JSONEachRow</code>, обеспечивающие поддержку
+читая этот формат. Кроме того, он позволяет сопоставлять столбцы <code>Json</code> с пользовательскими типами с помощью драйвера JDBC. Посмотреть примеры
+в https://github.com/ClickHouse/clickhouse-java/tree/main/examples/jdbc-v2-json-processors и https://github.com/ClickHouse/clickhouse-java/tree/main/examples/client-v2-json-processors.
+(ЗЗПХ152ЗЗ)</li>
+<li><strong>[client-v2]</strong> Добавлен <code>Session</code> API для инкапсуляции и управления настройками сеанса ClickHouse (<code>session_id</code>,
+<code>session_check</code>, <code>session_timeout</code>, <code>session_timezone</code>) как объект многократного использования. Экземпляр <code>Session</code> можно применить к
+любые настройки запроса с помощью <code>applyTo()</code>, а состояние сеанса можно очистить с помощью <code>clearSession()</code>. Кроме того, добавлено
+От <code>resetOption(String)</code> до <code>InsertSettings</code>, <code>QuerySettings</code> и <code>CommonSettings</code>, чтобы разрешить удаление определенных настроек.
+Настройки, явно заданные как <code>null</code>, не будут отправляться на сервер, что полезно для переопределения глобальных настроек.
+(https://github.com/ClickHouse/clickhouse-java/pull/2810)</li>
+<li><strong>[client-v2]</strong> Добавлено обновление учетных данных среды выполнения API на <code>Client</code>: <code>updateUserAndPassword(String, String)</code>,
+<code>updateAccessToken(String)</code> и <code>updateBearerToken(String)</code>. Последующие запросы к тому же экземпляру <code>Client</code> используют
+новые учетные данные без восстановления client. Метод аутентификации фиксируется во время строительства; звоню
+Средство обновления среды выполнения, которое не соответствует настроенному методу, выдает <code>ClientMisconfigurationException</code>. См.
+<code>docs/authentication.md</code> для получения подробной информации и рекомендаций по переходу. (ЗЗПХ154ЗЗ)</li>
+<li><strong>[jdbc-v2]</strong> Добавлено свойство конфигурации <code>cluster_name</code> для указания целевого кластера для таких операторов, как <code>KILL QUERY</code>.
+которые требуют выполнения предложения <code>ON CLUSTER</code> во всех
+узлы. (ЗЗПХ155ЗЗ)</li>
+<li><strong>[client-v2, jdbc-v2]</strong> Добавлена поддержка типа ClickHouse <code>Geometry</code> для ClickHouse <code>25.11+</code>, где <code>Geometry</code>.
+псевдоним <code>String</code> изменен на <code>Variant(Point, Ring, LineString, MultiLineString, Polygon, MultiPolygon)</code> (client
+все еще совместим со старыми версиями). Включает обработку чтения/записи client и сопоставление типов JDBC для извлечения и
+вставка значений геометрии. Текущие записи определяют вариант целевой геометрии на основе глубины вложенности массива, поэтому <code>Ring</code> против
+<code>LineString</code> и <code>Polygon</code> и <code>MultiLineString</code> пока не различимы по общей записи <code>Geometry</code>.
+путь. (ЗЗПХ156ЗЗ)</li>
+<li><strong>[jdbc-v2]</strong> <code>ResultSet#getObject(int|String, Map&lt;String, Class&lt;?&gt;&gt;)</code> теперь принимает имена типов ClickHouse в качестве ключей карты.
+в дополнение к именам JDBC <code>SQLType</code> он всегда принимался. Для поиска используются только развернутые имена типов —
+Обертки <code>Nullable(...)</code> и <code>LowCardinality(...)</code> удалены и не влияют на разрешение, поэтому используется ключ типа <code>&quot;Int32&quot;</code>.
+соответствует столбцам <code>Int32</code> и <code>Nullable(Int32)</code>; ключи типа <code>&quot;Nullable(Int32)&quot;</code> не распознаются. Порядок поиска:
+имя перечисления <code>ClickHouseDataType</code> (например, <code>&quot;Int32&quot;</code>, <code>&quot;String&quot;</code>, <code>&quot;DateTime&quot;</code>), затем имя JDBC <code>SQLType</code> (например,
+ЗЗПХ99ЗЗ, ЗЗПХ100ЗЗ, ЗЗПХ101ЗЗ); отсутствующая запись оставляет значение непринужденным. Функция поддерживается для
+Только примитивные типы ClickHouse — <code>Array</code>, <code>Tuple</code>, <code>Map</code>, <code>Nested</code> и типы геометрии не поддерживаются и продолжаются.
+должны быть возвращены в исходной форме независимо от карты, предоставленной пользователем. Существующие карты с ключами только JDBC <code>SQLType</code>
+имена продолжают работать без изменений. (https://github.com/ClickHouse/clickhouse-java/pull/2865)
+<ul>
+<li><strong>[jdbc-v2]</strong> Добавлена поддержка пользовательского сопоставления типов JDBC. В основном используется в случаях, когда необходимо использовать большие целые числа.
+представлено как строка. Используйте <code>DriverProperties.JDBC_TYPE_MAPPINGS</code> (<code>jdbc_type_mappings</code>) и установите необходимое сопоставление типов.
+как список <code>key=value[,]</code> (например, <code>Int32=Long,UInt64=String</code>). Уведомление об устаревании: свойство V1 <code>typeMappings</code> удалено.
+поддерживается, но будет удалено. Пожалуйста, переезжайте в новый объект размещения.
+(ЗЗПХ158ЗЗ)</li>
+</ul>
+</li>
+</ul>
+<h3>Улучшения</h3>
+<ul>
+<li><strong>[jdbc-v2, client-v2]</strong> Добавлена ​​поддержка имен хостов с подчеркиванием (<code>_</code>). Теперь можно указать конечную точку
+например <code>ch_db_01</code>. В основном это используется в среде k8s. (https://github.com/ClickHouse/clickhouse-java/issues/2792,
+ЗЗПХ160ЗЗ)</li>
+</ul>
+<h3>Обновленные зависимости</h3>
+<ul>
+<li><strong>[тесты]</strong> Переместить org.postgresql:postgresql с 42.6.1 на 42.7.11.</li>
+</ul>
+<h3>Документация и примеры</h3>
+<ul>
+<li><strong>[client-v2]</strong> Добавлен пример работы с библиотекой <code>Apache Arrow</code> с использованием client. (https://github.com/ClickHouse/clickhouse-java/pull/2820)</li>
+<li><strong>[repo]</strong> Добавлено руководство по участию. Пожалуйста, просмотрите и отправьте нам свой отзыв. (ЗЗПХ162ЗЗ)</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/ClickHouse/clickhouse-java/releases/tag/v0.10.0-rc1" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/ClickHouse/clickhouse-java" target="_blank" rel="noopener">ClickHouse/clickhouse-java<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/ClickHouse/clickhouse-java/releases/tag/v0.10.0-rc1" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/clickhouse-java/0.10.0-rc2/"> <span class="k">← Следующий</span> <span class="t">v0.10.0-rc2</span> </a> <a href="/releases/clickhouse-java/0.9.8/"> <span class="k">Предыдущий →</span> <span class="t">v0.9.8</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/ClickHouse/clickhouse-java/releases/tag/v0.10.0-rc1" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/ClickHouse/clickhouse-java" target="_blank" rel="noopener"> <span>ClickHouse/clickhouse-java</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/clickhouse-java/clickhouse-java_0.10.0-rc1/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/clickhouse-java/0.11.1/"> <span class="v">v0.11.1</span> <span class="d">26-11-09</span> </a> </li><li> <a href="/releases/clickhouse-java/0.11.0/"> <span class="v">v0.11.0</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/clickhouse-java/0.11.0-rc1/"> <span class="v">v0.11.0-rc1</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/clickhouse-java/0.9.9/"> <span class="v">v0.9.9</span> <span class="d">26-08-25</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0/"> <span class="v">v0.10.0</span> <span class="d">26-08-17</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0-rc2/"> <span class="v">v0.10.0-rc2</span> <span class="d">26-07-22</span> </a> </li><li> <a href="/releases/clickhouse-java/0.10.0-rc1/" aria-current="true"> <span class="v">v0.10.0-rc1</span> <span class="d">26-07-03</span> </a> </li><li> <a href="/releases/clickhouse-java/0.9.8/"> <span class="v">v0.9.8</span> <span class="d">26-03-18</span> </a> </li> </ul> <a href="/ru/releases/clickhouse-java/" class="mono rail-all"> Показать все (21) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

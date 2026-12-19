@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.63 Release review — STAGS NextStack</title><meta name="description" content="The macOS keychain helper's lookup paths and tests are correct on Windows CI."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/oh-my-openagent/5.1.63/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.63 Release review — STAGS NextStack"><meta property="og:description" content="The macOS keychain helper's lookup paths and tests are correct on Windows CI."><meta property="og:url" content="https://www.stags.cn/fi/releases/oh-my-openagent/5.1.63/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/oh-my-openagent/5.1.63/#article","headline":"oh-my-openagent v5.1.63 Release review","datePublished":"2026-11-07","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/oh-my-openagent/5.1.63/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/oh-my-openagent/">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.63 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/oh-my-openagent/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>5535 se · 26 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">laastari</span> <span><span class="k">Julkaistu</span>2026年11月7日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/oh-my-openagent/5.1.63/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：oh-my-openagent v5.1.63" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">oh-my-openagent v5.1.63 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Shipped skil</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Shipped s</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">rg -iE example</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">rg -i examples</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12615, #12525</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">refactor-</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">draft rewrote </text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">keeps `team_se</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12615</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Settings </text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">omo CLI</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cross-dev</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">each op re-att</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">session attach</text>
+<text x="340.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12672, #12660, #12655</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Remote th</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">a thread creat</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">named by the i</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12651</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Device se</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">starting omo r</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">on macOS/Linux</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12665</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">First dev</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">about 10 secon</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">the bunshin SD</text>
+<text x="901.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12680</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Status an</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">macOS key</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">lookup paths a</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">OmO.app runtim</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12690</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Delegated</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">opaque "no ava</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">one message li</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12636</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trust-sta</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">a hanging chan</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">a hang reports</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12629</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">omo-senpi</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, cac</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Pinned ty</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">vendored bunsh</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">imports its ow</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12676, #12680</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session m</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">catalog not he</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">catalog held o</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12672</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">knip conf</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">knip flagged t</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">knip ignores t</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12648</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Device en</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Maintenance release: cross-device thread ops get cheaper and less ambiguous, startup and device listing stop stalling, model failures become actionable, and shipped skills text is corrected — no new features.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>oh-avo-agentti v5.1.63</h1>
+<p><strong>MacOS-avainnipun apuohjelman hakupolut ja testit ovat oikein Windows CI:ssä.</strong> MacOS-asennuspaikat (OmO.app-apuohjelma ja apukopiot) on rakennettu POSIX-erottimella jokaisessa isännässä, ja #11262-avainnipun apuohjelman testit käyttävät alustan oikeita polkuja, joten kehittäjän Windows-testiosuudet läpäisevät uudelleen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12690">#12690</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>)
+Korjattu: ensimmäinen laiteluettelo ei enää odota noin 10 sekuntia jokaisesta uloskirjautuneesta tai muuten tuemattomasta laitteesta. bunshin SDK vastaa tällaisen laitteen työkaluluetteloon heti tyhjäksi sen sijaan, että yrittäisi kuvailla sitä. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12680">#12680</a>)
+Sisäinen: toimittajan bunshin SDK tuo oman kiinnitetyn kirjoituslaatikkonsa omo-senpin <code>#bunshin-ts-dep/</code>-tuontien kautta paljaan paketin nimen sijaan, joten senpin laajennusrekisteri ei voi enää antaa sille erilaista kirjoituslaatikkoa; ei käyttäjän näkyvää muutosta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12676">#12676</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12680">#12680</a>)
+Toisen laitteen säiettäoperaatiot käyttävät vähemmän välitysmatkoja: istunnon liite säilytetään toimintojen välillä ja istunnon malliluettelo säilytetään siinä, joten mallin vaihto tarkalleen luettelossa olevaan <code>provider/id</code>:hen on yksi <code>set_model</code>. Joukko, joka on mahdollisesti suoritettu, raportoidaan edelleen nimellä <code>idempotency_uncertain</code>; kieltäytynyt lukee luettelon uudelleen ja vastaa niin kuin uusi luettelo. Tilan ja transkription lukemat (<code>get_state</code>, <code>get_messages</code>) menevät edelleen laitteeseen joka kerta, koska moottorin muistitila muuttuu ilman tietuetta liitteenä. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12672">#12672</a>)
+Omon käynnistäminen ei enää asenna uudelleen ja käynnistää uudelleen käynnissä olevaa laitepalvelua, joka vastaa vain hitaasti: macOS- ja Linux-käyttöjärjestelmissä kättelyn aikakatkaisua yritetään kerran uudelleen ja se raportoidaan sitten heikentyneeksi sen sijaan, että sitä käsitettäisiin lopetettuna palveluna. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12665">#12665</a>)
+Viesti, joka on lähetetty toisen laitteen säiettä, jonka moottori vastaa <code>started</code> ilman käännöstunnusta (senpi 2026.11.2), vahvistetaan nyt <code>get_state</code>:n ilmoittamalla juoksukäännöksellä <code>idempotency_uncertain</code>:n sijaan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12660">#12660</a>)
+Korjattu: ketjun sulkeminen toisessa laitteessa vastaukset suljettu epävarman sijaan (reply_lost); sulkeminen käytettiin siellä, mutta sen vastaus hylättiin, kun toinen laite lopetti istunnon liitteen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12655">#12655</a>)
+Korjattu: toisella laitteella luotu säie (thread_create laitteella tai haarukka) on nimetty sen tunnuksen mukaan, jolla laite sen listaa, joten lukeminen, viestien lähettäminen, keskeyttäminen, mallin vaihtaminen ja sulkeminen toimivat sen sijaan, että vastaisivat session_not_found. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12651">#12651</a>)
+Sisäinen: knip jättää huomioimatta suljetun laitteen sisäänkirjautumisen esilatauslaitteiston (--preload-testitiedosto, mikään ei tuo sitä); ei käytöksen muutosta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12648">#12648</a>)
+<strong>Valtuutettu lapsi, jonka omalla malliketjulla ei ole yhdistettyä palveluntarjoajaa, epäonnistuu nyt yhdellä viestillä, jossa nimetään kaikki ketjun mallit ja tarkka korjaus, eikä läpinäkymätön &quot;ei saatavilla mallia&quot;.</strong> Ketju on listattu kunkin mallin tarvitsemien palveluntarjoajien kanssa, kieltäytyminen kertoo, mitkä palveluntarjoajat eivät ole yhteydessä, ja se nimeää avaimen, jonka sovelluksen asetuseditori kirjoittaa (<code>categories.&lt;name&gt;.model</code> for a luokka, ZPH10ZZ for a1, the classZZ, ZZ for a1) ensimmäinen rivi sen sijaan, että yrittäisit uudelleen kuollutta sidontaa. Sama kieltäytyminen kattaa nyt kaistan, joka on kiinnitetty malliin, jota tämän koneen rekisteri ei palvele, nimeämällä PIN-koodin ja Asetukset-avaimen. Mitään ei korvata eikä lasta synny (#12634). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12636">#12636</a>)
+Sisäinen (vain testit): omo-natiivissa trust-vaiheen TLS-luottimessa jumiutuva kanava raportoi nyt <code>&quot;timeout&quot;</code>:n <code>false</code>:n sijaan, joten jumiutuminen ei voi enää läpäistä väitettä, joka odottaa TLS-hylkäämistä. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12629">#12629</a>)
+<strong>Taitotarkastuksen kolmas läpäisy korjaa kolme hakukomentoa ja yhden eläkkeellä olevan luokan nimen toimitetuissa taidoissa (#12525).</strong></p>
+<ul>
+<li>Kolme <code>rg</code>-esimerkkiä käytettiin <code>rg -iE</code>. Ripgrepissä <code>-E</code> on <code>--encoding</code>, ei kuviotyyppinen lippu, joten yhdistetty muoto kuluttaa seuraavan argumentin ja esimerkit eivät tehneet sitä, mitä he väittivät; he käyttävät nyt <code>rg -i</code>:ää.</li>
+<li>Yksi <code>refactor</code>-opastuslinja käski agenttia luopumaan <code>deep</code>:stä; tämä luokka jaettiin <code>deep-low</code> / <code>deep-high</code>, joten sen nimi on nyt <code>deep-high</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12615">#12615</a>)
+<code>refactor-squad</code>-jäsen kehottaa säilyttämään <code>team_send_message</code> + <code>team_task_update</code>. Tiimitilan pinta ei paljasta <code>task_send</code>:ää jäsenille, joten aiempi luonnos tästä muutoksesta, joka kirjoitti nämä kehotteet uudelleen muotoon <code>task_send({ to: &quot;lead&quot; })</code>, oli virheellinen ja se on palautettu tänne. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12615">#12615</a>)
+<strong>Taitotarkastuksen toisessa läpimenossa korjattiin 24 muuta paikkaa, joissa lähetetty teksti oli ristiriidassa koodin kanssa.</strong> 591-rivinen yhteisötarkastus jätti 213 riviä &quot;osittaiseksi&quot;; Lukemalla ne uudelleen nykyisiä lähteitä vastaan ​​sekä 83 viiteriviä, jotka aiemmin hylättiin, löysi nämä oikeat (#12525). ast-grepin esimerkit asettavat nyt hakupolun <code>--lang</code>:n edelle (apuohjelma hylkää sen jälkeen, MacOS:n mukana toimitetussa Python 3.9:ssä) ja kuvailevat <code>$$$</code>:n laiskaksi vastaajaksi ast-grep 0.51. refactorin ast-grep-kutsusivustot sanovat nyt, että auttaja elää ast-grep-taiossa, ja mass-ulw:n graafiesimerkki käyttää <code>new Bun.Glob(...)</code>:tä <code>glob()</code>:n sijaan, jota eval-ytimessä ei ole. Myös yhden pinnan sisällä olevat ristiriidat ovat poissa: refactorin laukaisukynnys, selaimen WAF-reititys, ulw-loopin eri-tavoitteet ja itsesuoritussäännöt, ulw-planin tarkistuskierrosten määrä ja <code>git</code>-luokka, ulw-execute:n seuraavan aallon <code>amend</code>-toimitukset, ZZZga-pinta ja ZZPHul2wZ0'- lista, ulw-researchin summakontekstikentät, visual-qan 1920-kaappaukset, virheenkorjauksen jälkipuhdistuksen todisterivi, aksentti kahden ensisijaisen rivin kohdalla ja git-master's commit gate vs. työnkulkuja, jotka edellyttävät sitoumuksia. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12614">#12614</a>)
+<strong>Toimitetut taidot eivät enää anna agenteille ristiriitaisia ohjeita tai kuvaa komentoja, jotka eivät toimi.</strong> Asennettujen taitojen yhteisötarkastus listasi 591 paikkaa, joissa kaksi osaamista tai taito ja koodi ovat eri mieltä; kaksi malliperhettä vahvisti 118 perimmäistä syytä tässä repossa ja 117 on korjattu (#12525). Ultrawork-vahvistusportti poikii nyt <code>omo-native-gate-reviewer</code>:n <code>plan-reviewer</code>:n sijaan, joka tarkistaa vain suunnitelmatiedostoja. <code>ulw-execute --make-pr</code> käyttää PR-URL-osoitetta ja yhdistää vain pyydettäessä, kun taas <code>--ship</code> yhdistää. ultrawork, review-work, ulw-execute ja ulw-loop sopivat nyt siitä, kuka suorittaa lopullisen laadunvarmistuksen. Taidot käyttävät nyt todellista <code>task_send({ to })</code>-muotoa, <code>codexGoalJson</code>, istunnon laajuisia <code>.omo/ulw-loop/&lt;session-id&gt;/</code>-polkuja, <code>lsp_*</code>-työkalujen nimiä ja LSP-kokoonpanopolkuja, jotka kukin valjaat lukevat, ast-grep-komentoja ja sääntömuotoja, jotka ast-grep hyväksyy, sekä dag SDKopes'-tulosta. 250 rivin jakosääntö, ei-refactor-säännöt virheenkorjauksille ja vanhalle koodille, Miri-laivaportti, <code>SIZE_OK</code>- ja catch opt-out -merkit, ulw-research gate -järjestys ja visuaalisen qa-välit ja liiketarkistukset eivät enää ole ristiriidassa keskenään. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12528">#12528</a>)
+Tietokoneen käyttö on valmis jaetun istunnon työkalupuolelle: siellä tarkastustiedosto menee puhelun omistajan tarkastushakemistoon laitteella, tarkastustietueet sisältävät kutsuvan istunnon tunnuksen ja kaappauksen koon määritys noudattaa puhelun mukana lähetettyä käytäntöä sen mallin sijaan, jota laitteessa ei ole; paikalliset istunnot toimivat täsmälleen kuten ennenkin. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12452">#12452</a>)
+<strong>MacOS:n omo-senpi-istunnot eivät enää herää jokaisesta HOMEssa kirjoitetusta tiedostosta.</strong> Config Watch lisäsi &quot;<code>.omo</code> saattaa näkyä täällä&quot; -kohteen cwd:lle ja jokaiselle vanhemmalle HOMEen asti, ja macOS:n hakemistovahti vastaanottaa kaikki muutokset sen alla, joten jokainen istunto käsitteli jokaisen HOME-kirjoituksen. Nämä luontikohteet pysähtyvät nyt projektin juureen (ensimmäinen vanhempi, jolla on <code>.git</code>), eivätkä ne koskaan sisällä käyttäjän asetushakemiston yläpäätä (HOME, jonka user-config-kohde jo peittää), mitään hakemistoa, joka sisältää sen, tai tiedostojärjestelmän juurihakemistoa. <code>.omo</code> jo olemassa olevia hakemistoja tarkkaillaan edelleen HOMEen asti; Projektin juuren yläpuolella oleva upouusi <code>.omo</code> noudetaan seuraavan istunnon alkaessa. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12397">#12397</a>)
+<strong><code>omo remote attach</code> välittää jokaisen moottorin komennon etäistuntoon ja näyttää moottorin oman vastauksen.</strong> Liitäntänäkymä ei enää säilytä omaa luetteloaan sallituista komennoista: kättelyä lukuun ottamatta jokainen liitetyn TUI:n lähettämä tietue menee ennallaan etälaitteeseen, jonka moottori päättää sen. Moottorin vastaus tulee takaisin samaan pyyntöön tiedoineen (suuri vastaus kootaan uudelleen ja tarkistetaan ensin), kieltäytymiset näytetään täsmälleen sellaisina kuin etäpuoli ne ilmoittaa, ja valintaikkunat ja tapahtumat, jotka moottori lähettää kyseisille komentoille, saavuttavat TUI:n. Laitepalvelu client puhuu nykyisen paikallisen API:n: yksi moottoritietue komentoa kohden, delegoitu komentokanava <code>session.endpoints</code>, luettelo riveistä ystävällisellä ja vanhemmalla sekä uudemmilla kieltäytymis- ja irrottamissyillä. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12261">#12261</a>)
+<strong>Pöytäkoneen muistin synkronointi käyttää nyt työpöydän tiliä CLI:n sijaan.</strong> Työpöydän käynnistämä moottori vaatii yksityisen <code>memory-sync</code>-kanavansa käynnistyksen yhteydessä, vastaa käynnistyskättelyllä ja ratkaisee synkronointitilin työpöydän kautta. Käynnistys ilman kyseistä kanavaa käyttää edelleen tiliä, jota <code>omo login</code> säilyttää, ja ilmoitettu kanava, joka epäonnistuu, ilmoittaa muistin synkronoinnin olevan poissa käytöstä sen sijaan, että palaisi CLI:n valtuustietoihin. Windows hylkää kanavan, kunnes sen putkiparipolku laskeutuu. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12008">#12008</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)
+<strong>Pöytätietokoneen muistin synkronointi liitetään nyt Windowsiin.</strong> Moottorin vastaanotin ei enää hylkää win32:ta: se käyttää senpi-virtaa ilmoitetulle <code>memory-sync</code>-kanavalle, jonka senpi rakentaa kahdesta yksisuuntaisesta putkesta, joiden perintölippu on jo tyhjennetty, joten omo-puoli ei avaa kuvaajaa eikä synnytä mitään. Ilmoitettu kanava, jota senpi ei hyväksynyt, ilmoittaa edelleen, että muistin synkronointi ei ole käytettävissä, eikä se koskaan palaa CLI-tunnistetietoihin. Tämä korvaa Windows-kiellon, jonka #12008 totesi. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12025">#12025</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)
+<strong>MacOS-sisäänkirjautuminen saa allekirjoitetun avainnipun omistajan client-puolen.</strong> Uudet moduulit tarkistavat avainnippuapulaisen Developer ID -allekirjoituksen (allekirjoittamatonta tai ad-hoc-kopiota ei koskaan suoriteta), etsivät vahvistettu kopio, keskustelevat sen kanssa istuntolukon alla ja säilyttävät yhden hyväksynnän prosessia kohti; kirjautuminen käyttää niitä alla olevan avainnipukaupan kautta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11586">#11586</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)
+<strong>Istunnon lukot voidaan luovuttaa lapsiprosessille yhdelle puhelulle.</strong> <code>withLock</code> antaa nyt takaisinsoittosopimuksen: <code>handOver(pid)</code> tekee lapsista lukon jännitteenpitimen ja <code>restore()</code> ottaa sen takaisin keskeyttäen kriittisen osan, jos lukko vaihtuu sillä välin. MacOS-avainnipun apuohjelma käyttää sitä, jotta kukaan muu kirjoittaja ei pääse sisään avainnipun vaihdon aikana. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11578">#11578</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)
+<strong>macOS-sisäänkirjautuminen lakkaa pyytämästä avainnipun käyttöoikeutta kerta toisensa jälkeen.</strong> Kun OmO:n allekirjoitettu avainnipun apuohjelma on asennettu, kirjautumiskohde siirtyy apuohjelmaan, kun tunnusta käytetään ensimmäisen kerran, minkä jälkeen lukeminen ei vaadi dialogia; toisen sovelluksen luoma kohde kysyy korkeintaan kerran konetta kohti pelkällä valintaikkunalla, ei koskaan salasanalla. Windows ja Linux ovat ennallaan. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11589">#11589</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>)
+<strong><code>omo doctor</code> tarkistaa macOS-avainnipun apuohjelman.</strong> Se ilmoittaa puuttuvasta tai vaurioituneesta avustajasta varoituksena (sisäänkirjautuminen jatkuu edellisen polun kautta), ja OmO-työpöytäsovelluksen luoma kohde siirretään nyt apuohjelmaan itse sovelluksen toimesta ennen kuin CLI pyytää pääsyä avainnippuun. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/11613">#11613</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11262">#11262</a>)</li>
+</ul>
+<h3>Muutettu</h3>
+<ul>
+<li><code>thread_send</code> ja <code>thread_handoff</code> istuntoon toisella laitteella eivät enää lue istunnon tilaa ennen kehotetta: kehote sammuu ensin seurannana ja toisen laitteen moottori päättää, aloittaako se käännöksen vai odottaako se käynnissä olevan takana. Nykyaikaisissa moottoreissa lähetys kestää kaksi peräkkäistä välityskierrosta kolmen sijasta: kehote, sitten yksi tila, joka luetaan aloitetun käännöksen id:lle (tyhjäkäynti) tai jonopaikalle (varattu istunto). Käännöstä aloittava lähetys putoaa yhdeksi edestakaiseksi, kun toisen laitteen moottori kuljettaa senpi#6135:n (joka korjaa senpi#5999:n). Lähetys, joka saapuu, kun toinen istunto on vaatinut vuoroa, mutta ei vielä alkanut, vastaa nyt <code>queued</code> epäonnistumisen sijaan <code>unsupported</code>. Ohjaaja lukee silti istunnon tilan ensin. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12679">#12679</a>)</li>
+<li><code>visualize</code>-, <code>data-scientist</code>- ja <code>frontend</code>-taidot opettavat nyt, kuinka rakennetaan kaaviosivu, joka näkyy vastauksen vieressä. Luvut lasketaan niiden lähteellä (SQL tietokannassa, jossa tiedot elävät, DuckDB tai Polars tiedostojen yli). Sisäänrakennettu kaavio piirretään HTML-kielellä matplotlib PNG:n sijaan <code>:root { color-scheme: light dark; }</code>:n kanssa, joten <code>light-dark()</code>-varavariaatiot seuraavat teemaa. Palkit ovat HTML-elementtejä kiinteäkorkuisessa säilössä, ensimmäinen ja viimeinen akselitunnisteet on kohdistettu kaavion reunoihin siten, että clips ei ole 390 pikseliä, päivät leikataan lukijan aikavyöhykkeellä siten, että osapäivä on merkitty omaan palkkiinsa, ja yksi luku verrataan toiseen lähteeseen. Esikatseluvaihe mittaa nyt kunkin kaavion suurimman palkin ja selitteen värit tummina ja vaaleina vastauksen leveydellä ja 390 pikselillä. <code>frontend</code> vapauttaa upotetun sivun <code>DESIGN.md</code>-portistaan, Lighthousen auditointi- ja tutkimuskaistasta, minkä <code>visualize</code> jo olettaa. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12612">#12612</a>)</li>
+<li>Sisäinen: muistikomponentin käynnistysluokitus on yksi jaettu toiminto, joten käännetty-suoritettava työpöytäsynkronointitesti suorittaa saman tarkistuksen kuin omo.js suorittaa. Ei käytöksen muutosta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12053">#12053</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</li>
+<li>Sisäinen: testi varmistaa nyt, että muistikomponentin jaettu käynnistysluokitusmoduuli ei tuo mitään, joten omo.js:n rekisteröintipuoli ei voi poimia sivuvaunu- tai private-fds-koodia sen kautta. Ei käytöksen muutosta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12064">#12064</a>)</li>
+</ul>
+<h3>Korjattu</h3>
+<ul>
+<li>Säikeen luonti tai haara, jonka päätepisteen haku toisessa laitteessa aikakatkaistaan ​​tai menettää yhteyden, raportoidaan nyt hylätyksi, koska mitään ei lähetetty, sen sijaan että se olisi epävarmaa. Aikakatkaisu komennon lähettämisen jälkeen pysyy epävarmana. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12650">#12650</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</li>
+<li><code>omo login --device</code> ja <code>omo login --no-browser</code> kirjautuvat nyt sisään, kun OmO-tilit ovat edelleen suljettuina, joten tietokone, jossa ei ole selainta tai työpöytäsovellusta (esimerkiksi SSH:n kautta tavoitettu palvelin), voi kirjautua sisään hyväksymällä koodin toisella laitteella. Tavalliset <code>omo login</code>, <code>omo logout</code> ja <code>omo whoami</code> osoittavat silti sinut työpöytäsovellukseen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12640">#12640</a>)</li>
+<li>Julkaistu omo-koontiversio ei voi enää toimittaa täysin nolla laitepalvelun julkaisuavaimen paikkamerkkiä: <code>service-auth</code>-julkaisuvaihe hylkää nyt avainjoukon, joka ei ole tiukka ed25519-sarja, ja koontiversio, jossa ei ole käyttökelpoista avainta, ilmoittaa koontivirheestä sen sijaan, että se käskiisi nykyistä käyttäjää päivittämään. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12602">#12602</a>)</li>
+<li>Vastaanotettu muistisynkronointiavain, joka nimeää polun, joka on olemassa FIFO:na (tai muuna epäsäännöllisenä tiedostona), ei enää katkaise sykliä: lehti hylätään kuitilla ennen sen lukemista, joten loput erästä ovat edelleen voimassa. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12568">#12568</a>, viite <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12158">#12158</a>)</li>
+<li>Muistin ytimen suorittamisen aikakatkaisun diagnostiikkatapaus ei enää epäonnistu isäntäkuormituksessa: tietueen prosessitaulukko vahvistetaan sopimuksella (taulukko, joka nimeää aikakatkaistun gitin, tai <code>process snapshot failed: &lt;reason&gt;</code>-lomake, kun tilannekuvan aikakatkaisu) sen sijaan, että vaadittaisiin taulukkoa (#12145). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12545">#12545</a>)</li>
+<li>Käyttöönottokonteksti ei enää upota asennetun sisäänrakennetun taitojen juuren absoluuttista tiedostojärjestelmäpolkua, joten istuntokonteksti on identtisille versioille identtinen asennuspaikasta riippumatta. Kiertue nimeää nyt sisäänrakennetun <code>onboarding</code>-taidon, jonka taitoluettelo ratkaisee nimellä (#12150). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>Kun käyttäjä tai projektitaito nimeltä <code>onboarding</code> varjostaa sisäänrakennettua taitoluettelossa, kiertomatka palaa sisäänrakennetun taidon absoluuttiselle polulle sen sijaan, että se seuraisi hiljaa varjostustaitoa; EQ kultaiset nauhoitetaan uudelleen uutta osoitintekstiä varten (#12544 arvostelu). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>Lisätyt taidot (tietokoneen käyttö, x-haku) antavat jälleen periksi minkä tahansa ladatun samannimisen taidon, vaikka luettelossa ei olekaan polkua siihen, joten ei päällekkäisiä pintoja taitojen ja ristiriitojen törmäyksenä; <code>onboarding</code>:llä <code>disabled_skills</code>:ssä kiertue palaa sisäänrakennettuun polkuun piilotetun taidon nimeämisen sijaan (arvostelu #12544). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12544">#12544</a>)</li>
+<li>Kun levyllä on vain oma muistitunnuksesi, <code>ls</code>, <code>find</code>, <code>grep</code> ja <code>glob</code> <code>~/.omo</code>:ssä, <code>~/.omo/memory</code>:ssä tai muissa muistialueen yläpuolella olevissa kansioissa ei enää hylätä, koska ne kuuluvat &quot;toiseen muistiidentiteettiin&quot;, mukaan lukien kun Finder tai Explorer jätti <code>.DS_Store</code> tai Z<code>.DS_Store</code> tai <code>.DS_Store</code>. Vartija hylkää nyt haun muistialueen yläpuolelta vain silloin, kun siellä on olemassa toisen identiteetin hakemisto (kestävä, repo-vapaa tai suoritettu tehtävä) ja kieltäytyminen kertoo, että sellainen löydettiin nimeämättä sitä. (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12301">#12301</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12476">#12476</a>)</li>
+</ul>
+<h3>Lisätty</h3>
+<ul>
+<li>Säietyökalut käyttävät tämän laitteen laitepalvelua muiden laitteidesi tavoittamiseen, jokaisessa istunnossa ilman asetuksia. laite ilman palvelua säilyttää nykypäivän paikallisen käyttäytymisen. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12336">#12336</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</li>
+<li>Säietyökalut käyttävät ketjun tilinlaajuista aliasta ja <code>device</code>:n luomaan säiettä, joka muodostaa perustan muiden sisäänkirjautuneiden laitteiden tavoittamiselle: jokainen puhelu vastaa täsmälleen samalla tavalla kuin tällä laitteella, ja ilmainen tili saa selkeän virheilmoituksen. Toisen laitteen tavoittaminen tapahtuu seuraavalla laitehuoltojohdolla. Uusi <code>thread_close</code> lopettaa istunnon tässä laitteessa tai toisessa jokaisessa clientissä, jossa se on; säie, jossa ei ole live-istuntoa, vastaa <code>closed: false</code>, ja päätteen oma istunto pysyy sen päätelaitteen kanssa. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12335">#12335</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12320">#12320</a>)</li>
+<li>Päätön työpöydän väärennetty taustaohjelma (<code>senpi-desktop-backend-fake</code>) voi komentoida ikkunan identiteetin ja identiteetin muutoksia, avainten pohjustuslukuja ja tarkennustallennuksen tuloksia, osumalukuja, ajoitettua käyttäjän syötehistoriaa etummaisella pid:llä, saavutettavuuden määräajan ja tiheän puun nuppia, aikakauden tapahtumia, näytön muutosta ja pysäytysmerkkiä. Jokainen uusi koukku tallentaa uppoamisoperaation, jokainen kenttä toimii oletusarvoisesti tämän päivän käyttäytymisessä, ja aikajana, joka ei koskaan voinut laukaista (<code>nth: 0</code>, painallus yli tunnin päässä) hylätään kuormituksen aikana. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12313">#12313</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12232">#12232</a>)</li>
+<li>Pöytäkoneprotokolla saa valinnaisen toimintaraportin sanaston protokollassa 1 ilman versiota tai ABI-muutosta. <code>engine.hello</code> listaa <code>features: [&quot;action-report&quot;]</code>, ja <code>reportMode: &quot;object&quot;</code>:llä avattu istunto saa <code>ActionReport</code>:n jokaisesta mutatoitumispyynnöstä. Raportissa kerrotaan, saavutettiinko syöte tavoitteen ja onko uudelleenyritys turvallista: yksi seitsemästä <code>{delivery, retry}</code>-parista. Näiden pyyntöjen virheissä on sama <code>disposition</code>. Istunnot, jotka eivät ole mukana, näkevät samat vastaukset kuin ennenkin, lukuun ottamatta uutta <code>features</code>-luetteloa. Protokolla saa myös virhekoodit <code>AmbiguousTarget</code>, <code>CaptureConsentRequired</code> ja <code>ProtectedProcess</code>, <code>epoch.changed</code>-ilmoituksen ja valinnaiset ikkunan tunniste- ja saavutettavuustodistekentät, jotka myöhemmät muutokset täyttävät. Kehystunnukset ovat nyt yksilöllisiä moottorin prosessia kohti, joten istuntoa edeltävä kehystunnus ei koskaan vastaa uutta kaappausta. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12260">#12260</a>, osa <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12234">#12234</a>)</li>
+<li>omo Native eval -solut voivat saavuttaa tämän käyttäjän koneet bunshinin TypeScript SDK kautta: liitännäinen niputtaa <code>@sisyphuslabs/bunshin-ts</code> ja <code>@sisyphuslabs/bunshin-ts-relay</code> (toimittajan koontitulostus kiinnitetty tiedostokohtaisesti, ei npm-riippuvuudet) <code>runtime/bunshin-ts/sdk.js</code>- ja PH1ZZ-hakemistoon, ZZZ-aktivointiin ja ZZZ-aktivointiin. asentaja vaatii sitä. <code>pickTransport</code> (<code>BUNSHIN_TS_TRANSPORT</code> = <code>auto</code>, <code>relay</code> tai <code>hub</code>) käyttää paikallista laitepalvelua ilmoittaessaan yhteyden muodostamisen. tämä rakenne ei niputa keskusliikennettä. Releen kautta yksi hidas, offline-tilassa oleva tai hylätty laite <code>machine.describe</code>:ssä ei enää epäonnistu <code>connect()</code>, <code>listMachines()</code> tai <code>fanout()</code> jokaisessa koneessa: se on listattu <code>unsupported</code> ja <code>attention</code> nimeäen miksi ja kuinka kauan, fanout ohittaa sen, koska luettelossa oleva palvelu ei toimi, ja koneessa ei ole tukipalvelua. toimii omalla laitteellaan). <code>bunshin</code>-taitoosoitin ja poistetun työkalun vihje opettavat tuonnin. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12258">#12258</a>, korjaukset <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12251">#12251</a>)</li>
+<li>629f2adf30 Yhdistä vetopyyntö #12690 osoitteesta code-yeongyu/fix/11262-windows-keychain-tests</li>
+<li>e6557756ea Yhdistämispyyntö #12544 kohteesta surlymochan/fix/12150-onboarding-context-install-path</li>
+<li>3dae0cd516 Yhdistämispyyntö #12736 osoitteesta cynkai/fix/12733-registrant-wait-diagnostics</li>
+<li>80cb4abe4a testi(device-service-core): nimeä rekisteröijän tapahtumat, jotka on nähty, kun tallentimen odotusaika loppuu (viite #12733)</li>
+<li>208502fc2f Yhdistämispyyntö #12727 osoitteesta cynkai/fix/12693-redact-pem-time-bound</li>
+<li>fb81108bb0 Yhdistä vetopyyntö #12653 koodista code-yeongyu/feat/omodev-renewal-draft</li>
+<li>b2fe6edcb2-testi(muistiydin): vahvista epämuodostuneen PEM-skannausasteikot lineaarisesti seinäkellon sijasta (#12693)</li>
+<li>a21b4b0d21 Yhdistä vetopyyntö #12726 osoitteesta cynkai/fix/12609-audit-skip-changes-md</li>
+<li>45c66fa940-testi (muistiydin): anna virheellisesti muotoillulle PEM-muokkaukselle tilaa kuormitetuille juoksijoille (#12693)</li>
+<li>a4fd0b2fe9 fix(audit): pidä Changes.md kirjautuu ulos agentin komentomerkkijonon tarkistuksesta (#12609)</li>
+<li>51085f9078 Yhdistä vetopyyntö #12679 koodista-yeongyu/perf/remote-send-one-rtt</li>
+<li>fdc60ea37f Yhdistä origin/dev (c5932ec466) tiedostoon perf/remote-send-one-rtt</li>
+<li>f6dd82d728 Yhdistä origin/dev (2b589cdbe4) muotoon perf/remote-send-one-rtt</li>
+<li>c5932ec466 Yhdistämispyyntö #12680 osoitteesta code-yeongyu/chore/revendor-bunshin-ts-696</li>
+<li>b1941d4318 Yhdistä etäseurantahaara 'origin/dev' feat/omodev-renewal-draftiksi</li>
+<li>8b1baeb62b Yhdistä etäseurantahaara 'origin/dev' osaksi fix/11262-windows-keychain-tests</li>
+<li>cacd346697 Yhdistä vetopyyntö #12697 osoitteesta code-yeongyu/fix/12694-memory-selection-test-win32-paths</li>
+<li>9948ae3eae Yhdistä etäseurantahaara 'origin/dev' tiedostoon gh-feed-regen-12544a</li>
+<li>2b589cdbe4 Yhdistämispyyntö #12545 kohteesta surlymochan/fix/12145-exec-timeout-diagnostics-flake</li>
+<li>7667172844 Yhdistä etäseurantahaara 'origin/dev' tiedostoon gh-feed-regen-12545b</li>
+<li>cd26f01568 Yhdistä etäseurantahaara 'origin/dev' feat/omodev-renewal-draftiksi</li>
+<li>1dc315f1cc Yhdistämispyyntö #12672 osoitteesta code-yeongyu/feat/remote-thread-one-rtt</li>
+<li>6e87f2f8f1 Yhdistä etäseurantahaara 'origin/dev' muotoon perf/remote-send-one-rtt</li>
+<li>fa658d94f8 Yhdistä etäseurantahaara 'origin/dev' muotoon chore/revendor-bunshin-ts-696</li>
+<li>d990289796 Yhdistä kehittäjä feat/remote-thread-one-rtt:ksi (luodut paketit luotu uudelleen)</li>
+<li>3fb0bbcee4-testi(muisti): suorita kolme POSIX-perinnöllistä socket-tapausta vain POSIXissa (#12694, win32-versiot #12698)</li>
+<li>e1667551af testi(muisti): luo valinta ja moottorin varusteet alkuperäisen polun mukaan win32:ssa (#12694)</li>
+<li>ee0d0de563 docs(changes): fragmentti numerolle #12690</li>
+<li>bec7d963cb fix(service-auth): tee #11262-avainnipun apukoodi ja testit oikein Windows CI:ssä</li>
+<li>4edeb9e4ed muutokset: #12672:n fragmentti on 12672.md ja nimeää vain sen, mitä se tekee (ei session_avain: relayd ei koskaan luovuta sitä paikalliselle clientille)</li>
+<li>2ccb13a641 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12145-exec-timeout-diagnostics-flake</li>
+<li>9afd6e6c30 Yhdistä vetopyyntö #12681 osoitteesta code-yeongyu/fix/changelog-fragment-names</li>
+<li>e692141a6e Yhdistä etäseurantahaara 'origin/dev' osaksi fix/changelog-fragment-names</li>
+<li>e248136add yhdistämispyyntö #12064 osoitteesta code-yeongyu/fix/11997-launch-classification-guard</li>
+<li>5b1d565d29 korjaus(muutokset): nimeä fragmentit PR-numeron mukaan, jotta julkaisuleima jäsentyy</li>
+<li>65c08c11ed asiakirjat(muutokset): nimeä #12679:n fragmentti PR-numerolla ja ilmoita tämän päivän edestakaiset matkat</li>
+<li>fa9ecde5e7 Yhdistä etäseurantahaara 'origin/dev' feat/omodev-renewal-draftiksi</li>
+<li>86d8e920eb-dokumentit (muutokset): lisää 12680-fragmentti (puuttuva #12676 sisäinen huomautus)</li>
+<li>e25b69bccc Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>dc80987718 Yhdistä vetopyyntö #12676 osoitteesta code-yeongyu/fix/bunshin-vendor-typebox-isolation</li>
+<li>0a0354a7fa perf(thread): etä thread_send on yksi rele edestakainen matka (ei get_state ennen kehotetta)</li>
+<li>afb3ea18ea-korjaus(säie): kerta-arvostelu numerosta 12672 (epävarma joukko, käyttämätön sivun välimuisti, myöhemmin suoritettu vastaavuus)</li>
+<li>c18787d992 fix(thread): pidä get_state ja get_messages etänä</li>
+<li>73ada10b4e Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>a8ad98e3e8 Yhdistämispyyntö #12568 kohteesta surlymochan/fix/12158-memory-sync-non-regular-leaf</li>
+<li>109eb24376 fix(web): pidä puhelimen valikko näytöllä ja otsikko 320 pikselin sisällä</li>
+<li>d4bfd6df2c korjaus(säie): hallussa oleva malliluettelo määrittää vain tarkan toimittajan/tunnuksen</li>
+<li>13556144db korjaus(kierre): yksi rele edestakainen matka per etäsäike</li>
+<li>a68c13f431 Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>91c2965d5a Yhdistämispyyntö #12671 osoitteesta code-yeongyu/fix/bunshin-sdk-raw-tls-guard</li>
+<li>0e0899d061 Yhdistä vahvistus 'c57458fdbc8826f0207c1f93cf178a128edd77d2' tiedostoon gh-feed-regen-12568a</li>
+<li>c57458fdbc Yhdistämispyyntö #12397 viiqswim/fix/config-watch-creation-scopesta</li>
+<li>367ceda90c fix(web): laske nukkaa perusviivaa, pidä nav-tähdet elossa, tähtäimen värimalli juureen</li>
+<li>7289f9e158 testi(turvallisuus): tarkistettu TLS-suojausmerkintä sulautetun bunshinin SDK:n transport.connect() (paikallinen unix-liitäntä / silmukka, ei TLS:ää)</li>
+<li>3cc73f561a Yhdistä kehittäjä fix/config-watch-creation-scopeen</li>
+<li>206ce7976b Yhdistämispyyntö #12668 osoitteesta code-yeongyu/fix/packed-plugin-sdk-artifact</li>
+<li>aa97998212 testi(skripti): aseta bunshin-ts SDK -ajoaika pakattuun asetteluun (#12258 teki siitä vaaditun artefaktin)</li>
+<li>d08370e31c Yhdistä vetopyyntö #12660 osoitteesta code-yeongyu/fix/remote-prompt-started-no-turnid</li>
+<li>748414130e Yhdistä alkuperä/kehittäjä tiedostoon fix/remote-prompt-started-no-turnid (luodut niput uusittu)</li>
+<li>b2af1d1022 Yhdistä vetopyyntö #12667 osoitteesta code-yeongyu/fix/knip-ended-command-wait</li>
+<li>13553759b0-korjaus(laite-palvelu-ydin): ENDED_COMMAND_WAIT_MS on moduulin sisäinen (knipin käyttämätön vienti)</li>
+<li>6a12c0787f Yhdistämispyyntö #12665 koodista-yeongyu/fix/device-service-handshake-timeout-not-stopped</li>
+<li>81ca7ebb75-korjaus(device-service-core): kättelyn aikakatkaisu käynnissä olevasta palvelusta ei ole pysäytetty palvelu (ei uudelleenasennusta)</li>
+<li>2f49a4c3a6 Yhdistämispyyntö #12313 osoitteesta code-yeongyu/cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>3dc6cecda9 Yhdistämispyyntö #12258 koodista-yeongyu/feat/bunshin-ts-sdk-embed</li>
+<li>9182621ab8 Yhdistä alkuperä/kehittäjä feat/bunshin-ts-sdk-embediksi (luodut niput regeneroitu)</li>
+<li>3826e84eb7 Yhdistä vetopyyntö #12650 osoitteesta code-yeongyu/fix/endpoint-lookup-not-sent</li>
+<li>1e957d2a3f Yhdistä origin/dev muotoon fix/endpoint-lookup-not-sent (luodut paketit luotu uudelleen)</li>
+<li>f387817782 Yhdistä vetopyyntö #12655 osoitteesta code-yeongyu/fix/remote-close-reply</li>
+<li>61d96a422d Yhdistä alkuperä/kehittäjä fix/remote-close-reply:ksi (luodut niput luotu uudelleen)</li>
+<li>4e3f35d4a0 fix(web): pidä kielilinkit nykyisellä sivulla, käännä koti, lisää puhelinvalikko</li>
+<li>1bf0ee61b6 testi(backend-fake): alusta DesktopWindow.identity numeron #12260 jälkeen</li>
+<li>e42dff33d7 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>38da142ade feat(web): siirrä doriterm-teema koko sivustolle ja säilytä työnkulkukaavio</li>
+<li>1e245ee17c Yhdistämispyyntö #12260 osoitteesta code-yeongyu/cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>65bcdecebd Yhdistä etäseurantahaara 'origin/dev' muotoon fix/remote-close-reply</li>
+<li>bcc020882f Yhdistä etäseurantahaara 'origin/dev' muotoon adopt-12650</li>
+<li>a4a926d428 Yhdistä vetopyyntö #12654 osoitteesta code-yeongyu/fix/regen-service-auth-locate</li>
+<li>37b6ed6f1a asiakirjat(muutokset): lisää 12655-fragmentti (#12320)</li>
+<li>26aadb4ee7 fix(device-service-core): ratkaise komento, joka lopettaa oman liitteensä</li>
+<li>b0ea8464f0 fix(omo-native): luo service-auth.generated.js uudelleen kohteelle session.locate (#12651)</li>
+<li>7bfd166de9 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12258-settle-per-machine</li>
+<li>a5dd4f0373 Yhdistä kehittäjä fix/config-watch-creation-scopeen</li>
+<li>12d383da06 feat(web): omo.dev kodin uusimisluonnos doriterm.com-laskeutumisjärjestelmässä</li>
+<li>ff88fe833b Yhdistä etäseurantahaara 'origin/dev' tiedostoon cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>a3f7877ead Yhdistämispyyntö #12652 osoitteesta code-yeongyu/fix/knip-endpoint-wait</li>
+<li>f5eb777f5d-korjaus(device-service-core): ENDPOINT_COMMAND_WAIT_MS on moduulin sisäinen (knipin käyttämätön vienti)</li>
+<li>b7cb23d2e3 docs(device-service-core): endpointCommand hylkää lähetystä edeltävät haun epäonnistumiset muodossa not_sent</li>
+<li>6dcd86d8e8 Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>757f32f538 Yhdistä vetopyyntö #12651 osoitteesta code-yeongyu/fix/12320-remote-followup-session-id</li>
+<li>8c6bc8d77f Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>f728bd36f1 docs(changes): lisää 12651-fragmentti (#12320)</li>
+<li>9ad4828d5a fix(thread): käsittelee istuntoa, joka on luotu toisella laitteella sen listausavaimella</li>
+<li>e5476a55e8 asiakirjat (muutokset): huomioi päätepisteen haun hylkääminen</li>
+<li>1897b71bb3 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>a222fb8ca6 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12258-settle-per-machine</li>
+<li>53dc8ae402 Yhdistämispyyntö #12336 koodista-yeongyu/feat/12320-thread-device-service</li>
+<li>c075cae1f4 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>27e3f2a85d Yhdistämispyyntö #12649 osoitteesta code-yeongyu/fix/knip-threadcloseparams</li>
+<li>556ec6c112 korjaus(säie): ThreadCloseParams on moduulin sisäinen (knip unused export)</li>
+<li>b5b14ac69f Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>3f9cdc0c99 Yhdistä etäseurantahaara 'origin/dev' w12336-päätepisteeseen</li>
+<li>9904d2e550 Yhdistä vetopyyntö #12235 koodista-yeongyu/cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>2ca5305be1 Yhdistä etäseurantahaara 'origin/dev' w12336-päätepisteeseen</li>
+<li>9ca4dcf271 Yhdistämispyyntö #12335 koodista-yeongyu/feat/12320-thread-cross-device</li>
+<li>b95d179a06 Yhdistä vetopyyntö #12648 osoitteesta code-yeongyu/fix/knip-closed-device-login-fixture</li>
+<li>54bf500481 Yhdistä etäseurantahaara 'origin/dev' w12336-päätepisteeseen</li>
+<li>354e56206f Yhdistä etäseurantahaara 'origin/feat/12320-thread-cross-device' osaksi w12336-endpoint</li>
+<li>c225276464 muutokset: fragmentti numerolle #12648</li>
+<li>4875c2d11c fix(knip): ohita suljetun laitteen sisäänkirjautumisen esilatauslaite (#12639 seuranta)</li>
+<li>8a5f3af0e9 Yhdistämispyyntö #12263 koodista-yeongyu/cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>97558e2751 Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>463059d0eb Yhdistä etäseurantahaara 'origin/dev' osaksi HEAD</li>
+<li>bf84cca672 Yhdistä etäseurantahaara 'origin/feat/12320-thread-cross-device' osaksi w12336-endpoint</li>
+<li>cf67f9bcb4 Yhdistä vetopyyntö #12636 koodista-yeongyu/fix/child-herit-session-model</li>
+<li>05e23289fd Yhdistämispyyntö #12640 koodista-yeongyu/fix/closed-device-login</li>
+<li>0ba4b8d27b Yhdistä alkuperä/kehitys fix/child-herit-session-malliin</li>
+<li>93afb429f2 Yhdistä kehittäjä fix/config-watch-creation-scopeen</li>
+<li>a1ca46503e Yhdistä etäseurantahaara 'origin/dev' w12336-päätepisteeseen</li>
+<li>b8cf44e9dd Yhdistä etäseurantahaara 'origin/dev' tiedostoon cu-v2/task-1-p1a-protocol-v1-wire-vocabulary-result-e</li>
+<li>294defcb5d Yhdistämispyyntö #12644 osoitteesta code-yeongyu/fix/11262-lint-ratchet-nonnull</li>
+<li>b43cfe4ab9 Yhdistä etäseurantahaara 'origin/dev' osaksi fix/closed-device-login</li>
+<li>f7eaaac828 test(service-auth): korvaa ei-null-väite tiedostossa jóváhagyja-cache.test.ts eksplisiittisellä suojalla (#11262)</li>
+<li>43389216a8 Yhdistä vetopyyntö #11613 osoitteesta code-yeongyu/feat/11262-keychain-handoff</li>
+<li>15d44d1ceb Yhdistä sitoumus '81ed5934013aeb173fa87b190e357e0ad8bdc4c7' kc11262-handoffiksi</li>
+<li>ef6d152416 asiakirjat (muutokset): julkaisematon huomautus numerolle #12640</li>
+<li>81ed593401 Yhdistä vetopyyntö #12261 osoitteesta code-yeongyu/feat/ds2b-remote-attach-forward-all</li>
+<li>e86ede6aa7 fix(service-auth): suorita laitekoodin sisäänkirjautuminen, kun tilit on suljettu (#12639)</li>
+<li>93bdf9bcd2 feat(thread): lisää thread_close istuntoa varten tällä tai toisella laitteella (#12320)</li>
+<li>8f84a8e972 testi(service-auth): suljetut tilit suorittavat laitekoodin kirjautumisen (#12639), PUNAINEN ensin</li>
+<li>67c64262eb fix(thread): vahvista kaukokäynnistys vain moottorin käynnistysasennosta ja sen käännöstunnuksesta (#12320)</li>
+<li>e07954f828 Yhdistä vetopyyntö #12629 osoitteesta code-yeongyu/fix/10762-probe-timeout-distinct</li>
+<li>e269534fa4 Yhdistä etäseurantahaara 'origin/dev' osaksi o-12261</li>
+<li>e26037613e testi(kierre): jaa kaukosäätimet ja lähetä kotelot</li>
+<li>5189346a5d Yhdistä etäseurantahaara 'origin/dev' osaksi o-12335</li>
+<li>8ba84815b8 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>a2ef565fe7 Yhdistä vetopyyntö #12612 osoitteesta code-yeongyu/skills/learn-from-side-viz</li>
+<li>e748e735fd urakka(muutokset): lisää fragmentti numerolle 12629</li>
+<li>d785f1c578-testi(omo-native): ilmoita ripustettu TLS-anturikanava aikakatkaisuksi, ei koskaan hylkäämiseksi (#10762)</li>
+<li>2e1b80eef6 Yhdistä etäseurantahaara 'alkuperä/kehittäjä' taidoksi/learn-from-side-vis.</li>
+<li>f13e1ee918 feat(desktop-core): protokolla v1 lankasanasto ja tuloskirjekuori (P1a)</li>
+<li>5df8d1caca Yhdistämispyyntö #12615 koodista-yeongyu/fix/skill-conflicts-12525-pass3</li>
+<li>881b9f74d7 Yhdistä vahvistus '45665ef24291d3dc94ed554db3ca236215f28a9e' kc11262-handoffiin</li>
+<li>45665ef242 Yhdistä vetopyyntö #12602 koodista-yeongyu/fix/12601-release-key</li>
+<li>206e993bfb docs(changes): listaa pakettilokin osat uusimmat ensin</li>
+<li>164ed9b2b8 Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>6f49c29090 urakka(muutokset): nimeä rg -iE -korjauksen todellinen syy</li>
+<li>e82556816b urakka(muutokset): kuvaile kolmas kierros tarkasti</li>
+<li>b98a091783 korjaus(taidot): pidä ryhmätilan kutsut refactor-ryhmän kehotuksissa</li>
+<li>d9ea72d372 chore(changes): lisää fragmentti kolmatta taitotestiä varten</li>
+<li>621a009029 yhdistä kehittäjä kohtaan fix/skill-conflicts-12525-pass3</li>
+<li>acfeaccddc Yhdistämispyyntö #12614 koodista-yeongyu/fix/skill-conflicts-12525-pass2</li>
+<li>8a36a00a2e Yhdistämispyyntö #12610 osoitteesta code-yeongyu/fix/12580-release-key-followups</li>
+<li>d7744c9552 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12580-release-key-followups</li>
+<li>d3750f737e yhdistä kehittäjä tiedostoon fix/skill-conflicts-12525-pass2</li>
+<li>2b12d2f8bd Yhdistämispyyntö #12528 osoitteesta code-yeongyu/fix/skill-context-conflicts-12525</li>
+<li>7bb76f4c17 Yhdistä vahvistus 'f920436f216ca870a91b50a5b5635e7321babadb' kc11262-handoff:ksi</li>
+<li>193cc4fe10 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>ac526275f1 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>f920436f21 Yhdistä vetopyyntö #12595 osoitteesta code-yeongyu/fix/12557-o01-probe-suite-order</li>
+<li>509da9eacd Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>58a5bf8ebb Yhdistämispyyntö #12447 koodista-yeongyu/feat/o9-telemetry-hand-context</li>
+<li>e3c2852a79 Yhdistä vetopyyntö #12446 koodista code-yeongyu/feat/o5-lsp-scope</li>
+<li>02ce8bc781 Yhdistä kehittäjä fix/config-watch-creation-scopeen</li>
+<li>d86f571170 Yhdistä origin/dev f2a520fff532b30223c9ca785bf845c11898f58a fix/12601-release-avaimeen</li>
+<li>04d750db46 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12580-release-key-followups</li>
+<li>a5c339988d Yhdistä etäseurantahaara 'origin/dev' feat/o9-telemetry-hand-kontekstiin</li>
+<li>9b430f20d2 Yhdistä etäseurantahaara 'origin/dev' osaksi feat/o5-lsp-scope</li>
+<li>f2a520fff5 Yhdistämispyyntö #12452 koodista-yeongyu/feat/o13-computer-use-hand-audit-scope</li>
+<li>eaf945faae Yhdistä etäseurantahaara 'origin/dev' osaksi fix/12557-o01-probe-suite-order</li>
+<li>299fe14edb Yhdistä etäseurantahaara 'origin/dev' muotoon fix/skill-context-conflicts-12525</li>
+<li>a577841e0a Yhdistä origin/dev osaksi fix/12601-release-key</li>
+<li>f17d58281c Yhdistä vetopyyntö #12476 osoitteesta code-yeongyu/fix/12301-guard-ancestor-root</li>
+<li>2e6972a576 urakka(paketti): luo uudelleen O13-tietokoneen käyttö kehittäjien yhdistämisessä</li>
+<li>eff4a357ca fix(skills): sano jaetussa define-goal-kopiossa luontitavoitteet, ei createGoals</li>
+<li>79afa33508 fix(skills): anna refactor-jäsenille työkalut, joita heillä todella on, ja korjaa rg-esimerkit</li>
+<li>12609e64b0 korjaus(taidot): suorita ast-grep-apuesimerkit siinä järjestyksessä kuin python 3.9 hyväksyy</li>
+<li>ae7d3aeccb Yhdistä origin/dev osaksi fix/12601-release-key</li>
+<li>78ed39bc03 korjaus(taidot): taita #12614 arvosteluhavainnot</li>
+<li>8a0b227e8f testi(eq): nauhoita EQ.omo linux goldens uudelleen tietokoneen käyttötaitojen hashille</li>
+<li>7ff3b56bd6 docs(skills): mainitse visualisoi vain, mihin se lähetetään; uudelleenkääritty sijoitussääntö</li>
+<li>cddbca57db Yhdistä etäseurantahaara 'origin/dev' muotoon feat/o13-computer-use-hand-audit-scope</li>
+<li>8e0e0df1a5 fix(skills): nimeä luontitavoitteet kanavanvaihdon valjaat neutraalisti molemmissa tavoitteen määrittelykopioissa</li>
+<li>a388be862e Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12301-guard-ancestor-root</li>
+<li>992187090f Yhdistämispyyntö #12607 osoitteesta code-yeongyu/release/v5.1.62-source-state</li>
+<li>cfdc22fa4e docs(changes): huomioi toisen vaiheen taitojen tarkastuksen korjaukset</li>
+<li>e313b72ba1-korjaus(taidot): korjaa toisen vaiheen tarkastusrivit ensimmäisestä jälkeen jääneestä taitosta</li>
+<li>4c6d576b2a asiakirjat (muutokset): lisää fragmentti kohteelle #12612</li>
+<li>0472192d54 asiakirjat (taidot): taita upotetut kaavion tarkistusoppitunnit visualisoimiseksi, datatieteilijäksi ja käyttöliittymäksi</li>
+<li>58020188dc-testi(device-service-core): säilytä vapautusavaimen nasta ja pudota nipun syötteen muokkaus (#12580)</li>
+<li>5f35884ea0 testi(device-service-core): kiinnitä irrotusavainsarja ja varmista, että koko roskakorin kansi pysyy poissa (#12580)</li>
+<li>0922b967cd Yhdistä etäseurantahaara 'origin/dev' feat/o9-telemetry-hand-kontekstiin</li>
+<li>ab0afeb958 Yhdistä etäseurantahaara 'origin/dev' osaksi feat/o5-lsp-scope</li>
+<li>355fe03ecb Yhdistä etäseurantahaara 'origin/dev' muotoon fix/skill-context-conflicts-12525</li>
+<li>c327e5c36c fix(skills): taita Codex-version #12528 arvostelulöydöt</li>
+<li>4a1f3f1887 asiakirjat (changelog): lisää #12602-fragmentti</li>
+<li>44ea4355a1 korjaus(device-service): epäonnistua paikkamerkkiavaimen julkaisu ja lopeta päivityksen neuvominen, joka ei voi auttaa</li>
+<li>d41e35b35c Yhdistä kehittäjä fix/config-watch-creation-scopeen</li>
+<li>cf9d32c853 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12301-guard-ancestor-root</li>
+<li>a82ad13428 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/skill-context-conflicts-12525</li>
+<li>a5e849504f-korjaus (työpöytä-tausta-fake): säilytä käyttäjän painotietue lehdistöjärjestyksessä, kun vastaanotto myöhästyy</li>
+<li>56fc8f0561 Yhdistä etäseurantahaara 'origin/dev' feat/bunshin-ts-sdk-embediksi</li>
+<li>c093047833 docs(threat-model): taita tarkastelun nits (poistumispolun vaihe 0, Aloita uudelleenyrityksen laajuus, sanasto + MISTÄ KATSO -rivi)</li>
+<li>4235addb0c Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>e06537ba57 docs(changes): taita pino-osien palaset yhdeksi laskua varten</li>
+<li>506878dee0 Yhdistä etäseurantahaara 'origin/dev' muotoon fix/12301-guard-ancestor-root</li>
+<li>87cbf9e983 docs(changes): taitettu #11586-merkintä ei enää sano, että moduulit ovat kytkemättömät (#11262)</li>
+<li>6aaf30da91 korjaus(service-auth): ilmoita lukukelvoton hylkäys ennen kuin rivi 8b poistaa vanhan avainnipun (#11262)</li>
+<li>d1ec714cd2 Yhdistä etäseurantahaara 'origin/dev' pinoon/12064</li>
+<li>2ccff341a9-testi(service-auth): läpäise ennen KeysDiscarded väärennetyn avainnipun istuntoon kehittäjien yhdistämisen jälkeen (#11262)</li>
+<li>be8ac940d4 Yhdistä sitoumus '4ab979a883132b998676853e63edf4cd61c9a5e5' kc11262-handoffiksi</li>
+<li>27b2acf8ab fix(memory): suorita esi-isän uudelleentarkistus vartijan olemassa olevasta tool_result-koukusta (#12301)</li>
+<li>dfcc50d59b Yhdistä etäseurantahaara 'origin/dev' osaksi kc11262-handoff</li>
+<li>39ae5feed2 chore(bundle): toista O13-tietokoneen käyttö synkronoinnin jälkeen</li>
+<li>c1ca9bc36b Yhdistä etäseurantahaara 'origin/dev' muotoon feat/o13-computer-use-hand-audit-scope</li>
+<li>5085e5362e-korjaus(muistiydin): kapea suoritusaikakatkaisun tilannekuvan tekosyy ETIMEDOUT:lle, parametroi tilannekuva-sopimustapaukset</li>
+<li>49a50e2bff Yhdistä vahvistus '03b7812e9dd5a032bc7fc243a1bb22e7dd0c32f9' kc11262-handoffiksi</li>
+<li>4126f4acda Yhdistä 'efb4259f15e62010d6a4a21494e012a2acce86f7' kc11262-handoffiin</li>
+<li>5de2e6c92b testi (muistiydin): tyhjennä laskeutumiskilpailun ajastin, kun valmistaudut Landing voittaa (#12568 arvostelu)</li>
+<li>36e43a8ec8 testi(tarkastus): Sallitut avaimenperän apulääkärin testin omo lääkärin etiketti</li>
+<li>f93cb1326f docs(changes): taita avaimenperäpinon palaset osaksi #11613</li>
+<li>0c38adda91 korjaus (muistisynkronointi): hylkää epäsäännölliset lehtitiedostot laskeutuessaan</li>
+<li>13ee7107a5 fix(memory): tyhjennä työkalun tiedot korvatun esi-isän tuloksesta ja vapauta odottavat tarkistukset puhelun päättyessä (#12301)</li>
+<li>6265718dd0 korjaus(muisti-ydin): vahvista aikakatkaisun diagnostiikkasopimus, ei isännän tilannekuvaa</li>
+<li>92e0d4bc01 asiakirjat(muutokset): lisää #12528-fragmentti</li>
+<li>f78e95cee8 fix(skills): ratkaise kontekstiristiriidat yhteisön taitojen tarkastuksesta</li>
+<li>2a795c8165 fix(memory): ohita tavalliset tiedostot ja luettele muistialueet kanonisessa muodossa esivanhempien skannauksessa (#12301)</li>
+<li>a2edfa5725 chore(bundle): palauttaa O13-tietokoneen käytön synkronoinnin jälkeen</li>
+<li>ed9edc26cf fix(memory): estä esivanhempien luettelo vain, kun vieras identiteetti on olemassa (#12301)</li>
+<li>bccdba87e3 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>20316dd30d Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-3-p5a-threat-model-and-compatibility-matri</li>
+<li>6316786e6c Yhdistä etäseurantahaara 'origin/dev' muotoon feat/o13-computer-use-hand-audit-scope</li>
+<li>281b221b84 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/12320-thread-cross-device</li>
+<li>d76c508479 urakka(muutokset): fragmentti numerolle #12452</li>
+<li>d9bc46b213 Yhdistä haara 'dev' muotoon feat/ds2b-remote-attach-forward-all (#12261)</li>
+<li>703cea9a2d feat(desktop-tool): tarkastustiedosto ja kaappauskäytäntö käden suoritusalueelta (O13)</li>
+<li>eed7d59314 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/bunshin-ts-sdk-embed</li>
+<li>dd17f894c7 testi (työpöytätyökalu): tarkastustiedosto ja kaappauskäytäntö käden suoritusalueelta (O13, PUNAINEN)</li>
+<li>c4af9ee315 Yhdistä etäseurantahaara 'origin/dev' osaksi feat/bunshin-ts-sdk-embed</li>
+<li>fc76a9a9bf Yhdistä haara 'kc11262-store' kc11262-handoffiin</li>
+<li>c271974adc Yhdistä haara 'kc11262-lease' kc11262-storeen</li>
+<li>c0c17021dc Yhdistä haara 'kc11262-client' kc11262-storeen</li>
+<li>ee815546e1 Yhdistä etäseurantahaara 'origin/dev' osaksi kc11262-lease</li>
+<li>246e489732 Yhdistä etäseurantahaara 'origin/dev' osaksi kc11262-client</li>
+<li>adebd530b5 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/12320-thread-cross-device</li>
+<li>7c7bba873e fix(service-auth): heitto allekirjoituksen tarkistus on kirjoitettu tulos jokaisessa puhelupaikassa (#11262)</li>
+<li>445c2ba02e Lisää changelog-fragmentti kohteelle #12397</li>
+<li>dd7af71c15-korjaus(service-auth): vanhempi auttaja, joka jäi eläkkeelle, saa vanhat-paikat-täyden ohjeet uudelleenkirjautumiseen (#11262)</li>
+<li>51de6c419c fix(service-auth): heittävä allekirjoituksen tarkistus on kirjoitettu ei saatavilla, ei välimuistissa oleva hylkäys (#11262)</li>
+<li>37441f1649 Yhdistä haara 'kc11262-store' kc11262-handoffiin</li>
+<li>2b7929b407 korjaus(service-auth): rekisteröi avustaja suoritusajan viereen ja hyväksy vanhemmat auttajavastaukset (#11262)</li>
+<li>aa049b242f Yhdistä haara 'kc11262-store' kc11262-handoffiin</li>
+<li>13325a33ec Yhdistä haara 'kc11262-client' kc11262-storeen</li>
+<li>5c935334a4-korjaus(service-auth): pidä pin-virheet kirjoitettuina ja hyväksyntäkello ajonaikaneutraalina (#11262)</li>
+<li>f1d56c2ce3 Yhdistä haara 'kc11262-store' kc11262-handoffiin</li>
+<li>b17e9d6b41 Yhdistä haara &quot;kc11262-lease&quot; kc11262-storeen</li>
+<li>6a0683eb7d Yhdistä haara 'kc11262-client' kc11262-storeen</li>
+<li>a18d52ed50 Yhdistä etäseurantahaara 'origin/dev' osaksi kc11262-lease</li>
+<li>3270acb4a0 Yhdistä etäseurantahaara 'origin/dev' osaksi kc11262-client</li>
+<li>3ccb1d89bf Yhdistä etäseurantahaara 'origin/dev' feat/bunshin-ts-sdk-embediksi</li>
+<li>387cd7997a Yhdistä etäseurantahaara 'origin/dev' muotoon feat/ds2b-remote-attach-forward-all</li>
+<li>1fc95bb0f3 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/ds2b-remote-attach-forward-all</li>
+<li>931cbeecb4 Yhdistä commit '7d511d1b7dc70e01d7834418de04751fbf5cd81d' cu-v2/task-3-p5a-threat-model-and-compatibility-matriksi</li>
+<li>57d1f65058 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>688fbea545 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>ea36ddd0d2 Yhdistä haara 'stack/12053' pinoon/12064</li>
+<li>4e5c2ef75c Yhdistä haara 'stack/12025' pinoon/12053</li>
+<li>9b5bb80a02 Yhdistä haara 'pino/12008' pinoon/12025</li>
+<li>0573928d65 Yhdistä etäseurantahaara 'origin/dev' pinoon/12008</li>
+<li>2aae7138dc Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>96e707f482 Yhdistä commit '5487861bd8fa24390a1ac6a07896ee6fc9de0043' cu-v2/task-3-p5a-threat-model-and-compatibility-matriksi</li>
+<li>f81eac8ed3 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>db12c5a006 korjaus(device-service-core): pudota PATH_MAX_CHARS knipin käyttämättömiltä vientiriveiltä</li>
+<li>6997ffecae Yhdistä etäseurantahaara 'origin/dev' muotoon feat/12320-thread-cross-device</li>
+<li>ceae7f0d4e style (desktop-backend-fake): rustfmt uudet komentosarjatiedostot</li>
+<li>988c77410f Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>7bc6e0668e docs(desktop): kiinnitä hiekkalaatikkomatriisi uudelleen kehittäjälle 7adadfb805</li>
+<li>aa957fdf65 Yhdistä commit '7adadfb805cf0fa309db8c44cd41686d9a0fd317' cu-v2/task-3-p5a-threat-model-and-compatibility-matriksi</li>
+<li>41b0b7277b Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>a0240f9238 Yhdistä https://github.com/code-yeongyu/oh-my-openagent:n haara &quot;feat/12320-thread-cross-device&quot; osaksi feat/12320-thread-device-service</li>
+<li>3d27bacc8c Yhdistä https://github.com/code-yeongyu/oh-my-openagent:n haara &quot;feat/12320-thread-cross-device&quot; osaksi feat/12320-thread-device-service</li>
+<li>0ef17708e7-korjaus(desktop-backend-fake): taita #12313 arvostelu - etummainen sink op, rajoitettu aikajana, n. 0 hylätty, tarkenna lukuikkunan tarkistus</li>
+<li>db2f210eb0 docs(desktop): merkitse client-uudelleenyritys pakolliseksi P3b-muutokseksi, ei nykyiseksi toiminnaksi</li>
+<li>2078851a05 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>3b6d7d4725 Yhdistä etäseurantahaara 'origin/feat/12320-thread-cross-device' feat/12320-thread-device-service-palveluun</li>
+<li>3baebe287c Yhdistä https://github.com/code-yeongyu/oh-my-openagent:n haara 'o8-12335-prestage' feat/12320-thread-device-serviceen</li>
+<li>de0f8575ac Yhdistä etäseurantahaara 'origin/feat/12320-thread-cross-device' osaksi feat/12320-thread-device-service</li>
+<li>42d97dce47 urakka(paketti): nosta omo.js-budjettia laitteiden välisille säikeille (+5.4 KB)</li>
+<li>5522382f42 Yhdistä https://github.com/code-yeongyu/oh-my-openagent:n haara 'o8-12320c-prestage' feat/12320-thread-device-service-palveluun</li>
+<li>78f0a719eb Yhdistä https://github.com/code-yeongyu/oh-my-openagent:n haara 'o8-12320c-prestage' feat/12320-thread-device-serviceen</li>
+<li>4517c59e2a asiakirjat(muutokset): fragmentti numerolle #12336</li>
+<li>c240da3921 Yhdistä etäseurantahaara 'origin/feat/12320-thread-cross-device' osaksi feat/12320-thread-device-service</li>
+<li>47a7787cc4 asiakirjat(muutokset): fragmentti numerolle #12335</li>
+<li>3741ac636a Yhdistä vahvistus '46d0ceb8d2abccb1b93d77926ff0d157cf2d9238' cu-v2/task-3-p5a-threat-model-and-compatibility-matriksi</li>
+<li>4492a8e029 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-2-p3a-threat-model-for-serve-multi-connect</li>
+<li>5202f7495d Yhdistä haara 'feat/12320-thread-cross-device' osaksi feat/12320-thread-device-service</li>
+<li>142a4a26d6 docs (työpöytä): taita tarkastelun nits ajon hiekkalaatikko-uhkamalliin</li>
+<li>58ca08581e build(omo-native): luo uudelleen service-auth.generated.js delegoidun kanavan korjausta varten</li>
+<li>b836abc740 fix(device-service-core): delegoitu kanava käyttää liitteen omaa tapahtumakuuntelijaa</li>
+<li>918029c8a1 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>11a3a8a2a0 feat(device-service-core,omo-native): delegoidut vastaukset etäliittämiseen; paikallinen API client synkronoitu (DS2b D5)</li>
+<li>145f44e41a Yhdistä origin/dev (8c08758767) tiedostoon feat/ds2b-remote-attach-forward-all</li>
+<li>e9f7e11aaf docs(changes): lisää julkaisematon fragmentti kohteelle #12313</li>
+<li>ed2ab37a08 Yhdistä etäseurantahaara 'origin/dev' muotoon cu-v2/task-5-fake-backend-scripting-surface-for-v2-sc</li>
+<li>67f3cb9a5c docs(desktop): yksi ei-estävä ilmentymän lukituksen semantiikka käyttämättömän poistumisen kautta</li>
+<li>f53a08ec93 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' osaksi feat/11262-keychain-handoff</li>
+<li>7bc204551f Yhdistä etäseurantahaara 'origin/feat/11262-session-lock-lease' osaksi feat/11262-keychain-store</li>
+<li>52ae9e4045 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-client' osaksi feat/11262-keychain-store</li>
+<li>08e3827109 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>72489d7aa9 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-keychain-client</li>
+<li>6b91d87e61 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' osaksi feat/11262-keychain-handoff</li>
+<li>37d3739107 korjaus(service-auth): hermeettinen testikauppa ei ole koskaan oikeutettu auttajaan; lukitut lukemat pysyvät näkyvissä (nro 11589 arvostelu)</li>
+<li>4a91c7d55a Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' muotoon feat/11262-keychain-handoff</li>
+<li>928bbb9fd1-korjaus(service-auth): kantoraketti-injektoitu Bun.secrets ei koskaan lasketa oikeaksi macOS-kauppaksi (#11262)</li>
+<li>551500a1b0 asiakirjat (työpöytä): taita #12235 tarkistuskuitti (vanhentunut pistoke, UDS-pysäytys uudelleenkäynnistystesti, client palvelimen tunnuksen tarkistus)</li>
+<li>625cc6d7a1 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' osaksi feat/11262-keychain-handoff</li>
+<li>8f6f76bbb9 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-base' osaksi feat/11262-keychain-store</li>
+<li>affc79bfc3 Yhdistä etäseurantahaara 'origin/feat/11262-session-lock-lease' osaksi feat/11262-keychain-base</li>
+<li>a43f98f316 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>78ea421361 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-keychain-client</li>
+<li>00e2218641 testi(julkaisu): suorita ketjutettu palautus ja tarkista vaiheet omissa kuorissaan, kuten CI tekee (#11262 RULING-77)</li>
+<li>d44c1aaa69 fix(service-auth): hand-off poimii ajonaikaisten välilevyjen kautta; #11613 testaa yhdistettyjä lukko- ja istuntosopimuksia (#11262)</li>
+<li>6586b20c7d docs(desktop): peittää jo käynnissä olevat demonit uhkamallin käynnistysjärjestyksessä</li>
+<li>9f6c700ab6 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' osaksi feat/11262-keychain-handoff</li>
+<li>a38323ddc9-korjaus(service-auth): pidä avainnipun apumoduulin kytkimet yksityisinä knipille (#11262)</li>
+<li>c6e9c29371 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-client' osaksi feat/11262-keychain-store</li>
+<li>49e6a359c2 korjaus(service-auth): säilytä apupolku kehittäjän valtuustietosopimuksissa (#11262)</li>
+<li>3429f57777 korjaus(service-auth): luo apuohjelma ja koodisuunnittelu jaettujen ajonaikaisten välilevyjen kautta (#11262)</li>
+<li>dafef61c60 fix(service-auth): lataa avainnipun vuorovaikutuskytkin bun-ffi-levyn läpi (#11262)</li>
+<li>c387722106 Yhdistä etäseurantahaara 'origin/feat/11262-session-lock-lease' osaksi feat/11262-keychain-store</li>
+<li>ca75f44806 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-client' osaksi feat/11262-keychain-store</li>
+<li>4db6b4a694 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>6973a21899 korjaus(service-auth): pidä moduuliyksityiset auttajat viemättä, kunnes kuluttaja saapuu (#11262)</li>
+<li>e337947729 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-keychain-client</li>
+<li>ee84143223 feat(omo-native): kaukosäädin lähettää kaikki muut kuin putkistotietueet isäntään (DS2b G1, M6)</li>
+<li>38521eacbb docs(changes): nimeä bunshin-ts SDK -fragmentti numeron #12258 mukaan</li>
+<li>902957b842 asiakirjat (työpöytä): kiinnitä hiekkalaatikkomatriisi uudelleen kehittäjälle 7ad7757ad9</li>
+<li>6648324cb5 docs(desktop): taita neuvoa-antava tarkistuskierros 2 juoksevan hiekkalaatikon uhkamalliin</li>
+<li>bc1958e614 docs(desktop): taita neuvoa-antava tarkistuskierros 1 juoksevan hiekkalaatikon uhkamalliin</li>
+<li>3abab5ea6b-dokumentit (työpöytä): computer.run QuickJS-hiekkalaatikkouhkamalli ja yhteensopivuusmatriisi</li>
+<li>8bbf92ac47 feat(desktop-backend-fake): skriptipinta identiteetille, tarkennukselle, osumille, käyttäjän syötteelle, aikakausille</li>
+<li>10caee86f9 docs (työpöytä): taita uhkamallin tarkistuskierros 2 (fd-pohjainen demonin tarkistus, käynnistysjärjestys, ilmoitukset, liitä suoja)</li>
+<li>78575b8be3 docs (työpöytä): taita uhkamallin tarkistuskierros 1 (kyykky, Windows pipe, lainaukset)</li>
+<li>ce06efcc89 docs(desktop): liitä ja --palvele usean yhteyden uhkamalli</li>
+<li>11b2ee2e64 fix(team-core): kirjoita prosessin aloitusrivi, kun lukko luovutetaan</li>
+<li>e2d66a23be testi (tiimiydin): odota async lock -tietueiden rakentajaa, jonka tukiasema nyt palauttaa</li>
+<li>d36ddc1507 Yhdistä etäseurantahaara 'origin/dev' muotoon bw-redbatch/11578-merge</li>
+<li>5a8c2f2d59 Yhdistä etäseurantahaara 'origin/fix/11997-fixture-classifier' osaksi wt12064</li>
+<li>83988f9368 Yhdistä etäseurantahaara 'origin/feat/11997-win32-memsync-channel' osaksi wt12053</li>
+<li>66e9118a57 chore(knip): rekisteröi käännetty kanavasovitus sivupoluksi (#11997)</li>
+<li>7bfd74a3a6 asiakirjat (muutokset): lisää #12064-fragmentti (#11997)</li>
+<li>5c57e554fa Yhdistä etäseurantahaara 'origin/fix/11997-fixture-classifier' osaksi wt12064</li>
+<li>a4952f047c Yhdistä etäseurantahaara 'origin/feat/11997-win32-memsync-channel' osaksi fix/11997-fixture-classifier</li>
+<li>a7a3604038 chore(bundle): nosta omo.js-budjettia win32 memsync -kanavapinolle</li>
+<li>0da98477f7 Yhdistä #12053 head 0ead4eeef6 laukaisuluokitussuojaan (#11997)</li>
+<li>3500f5dcab Yhdistä #12025 top 6b81eb64a (dev ebaf17c7fa) #12053-seurantaan (#11997)</li>
+<li>ca3db0a512 Yhdistä dev (ebaf17c7fa) #12008 &lt;- #12025 pinon alkuun (#11997)</li>
+<li>067e9dfa55 testi(muisti): varmista, että laukaisuluokitusmoduuli ei tuo mitään (#11997)</li>
+<li>855a0237ed asiakirjat(muutokset): fragmentti numerolle #12053</li>
+<li>d01a4c98ad refactor(memory): jaa laukaisuluokitus omo.js:n ja käännetyn laitteiston välillä (#11997)</li>
+<li>76940ff623 Yhdistä dev (6385b29a5a) #12008 &lt;- #12025 pinon alkuun (#11997)</li>
+<li>b9552978ab-testi(muisti): käännetty moottoriteline käyttää #12008:n sivuvaunuvalikoimaa API (#11997)</li>
+<li>b04fb326ff Yhdistä #12008 (67758ea4f8: dev merge + omo.js slim) #11997 win32-vastaanottimeen</li>
+<li>65786dd30d fix(memory): siirrä Worker-portin vastausta ja käynnistä luku omo.js:sta</li>
+<li>c95a11289f Yhdistä etäseurantahaara 'origin/dev' feat/memsync-host-source-selectoriin</li>
+<li>75a225e6ab refactor(memory): pudota tavoittamaton platform_not_supported syy; kanavatestit lopettavat process.platformin ohituksen (#11997 arvostelu LOWs)</li>
+<li>3a8145347a testi(muisti): kootut moottorin kiinnitysvaatimukset #12008:n laiska työpöytävaatimuksen (#11997) kautta</li>
+<li>cd95702521 Yhdistä #12008 (8006d93e7f) #11997 win32-vastaanottimeen</li>
+<li>83ef8c061d fix(memory): pidä muistin synkronoinnin valitsin poissa omo.js:sta</li>
+<li>2e5271cd4a korjaus(muisti): changelog-fragmentti, tyhjennetty kalusteen ulostulo, vara-fds huomioimatta käännetyssä testissä (#11997 arvostelu)</li>
+<li>4da286068c asiakirjat (muutokset): muistiin työpöydän muistin synkronointi työpöytätilin valinnassa</li>
+<li>e4a535162c chore(knip): nimeä moottorin kiinnittimen oletusvienti polun mukaan ladattuina</li>
+<li>c534a444a9 testi(muisti): käynnistä todellinen moottori uudessa ympäristössä</li>
+<li>b2788fe6c4 testi(muisti): todista, että todellinen moottori väittää työpöydän muistin synkronointikanavan käynnistyksen yhteydessä</li>
+<li>ee5495928f fix(muisti): tarkkaile työntekijöitä, joilla on ruiskeet tilit</li>
+<li>42c9958b48 feat(memory): esivaiheen isäntätilin lähteen valinta</li>
+<li>4f8d888476 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>9be8431861 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>e794cfa959 Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>70e99d0bde Yhdistä etäseurantahaara 'origin/dev' muotoon feat/11262-session-lock-lease</li>
+<li>d8660ba54b-testi(service-auth): kiinnitä lennon aikana oleva kiinnike ja vapautustilaus suoraan (#11262)</li>
+<li>e87aa7a2b8 ci(release): omo-runtime-capabilities.json on ehdoitta vaadittu julkaisuresurssi (#11262 RULING-77)</li>
+<li>6ab56a81f2 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-ci' muotoon feat/11262-keychain-handoff</li>
+<li>f02ea5a1c1 korjaus(huoltotodennus): #11589 deltataittumaa; sulautuu numeron 11580 jälkeen (RULING-75) (#11262)</li>
+<li>965b3366e2 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-ci' muotoon feat/11262-keychain-handoff</li>
+<li>8e0d0ccb56-korjaus(service-auth): RULING-74-työpöytäasettelu ja ajonaikaisesti ilmoitettu kanavanvaihtoominaisuus (#11262)</li>
+<li>37788fee92-testi(service-auth): jo toimitettu suoritusaika ei saa vaihtoa ja CLI näyttää täsmälleen yhden valintaikkunan (#11262)</li>
+<li>ad35b8839a Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' muotoon feat/11262-keychain-handoff</li>
+<li>e63d9b6079 fix(service-auth): luo niput uudelleen tästä työpuusta; kilpailu-free-lukitus; testit jokaiselle taiteelle (#11262)</li>
+<li>5b918d441a fix(service-auth): luovuta vain ajoympäristölle, joka lähettää auttajan; merkitty lapsi ei koskaan kehota (#11262)</li>
+<li>cdedc60d56 fix(service-auth): tarkista koko työpöytäpaketti ennen kanavanvaihtoa; luovuttava lapsi ei koskaan kehota (#11262)</li>
+<li>d1a807df4b Yhdistä etäseurantahaara 'origin/feat/11262-keychain-store' muotoon feat/11262-keychain-handoff</li>
+<li>d509403b08 korjaus(service-auth): yksi avainnipun tila prosessia kohden; pyörivät eläkeläiset; käännetty apuohjelma jokaiselle komennolle (#11262)</li>
+<li>1bd153ce29-asiakirjat(muutokset): fragmentti numerolle #11613</li>
+<li>1a5550919a feat(service-auth): sisällöntuottajien kanavanvaihto ennen kehotteita; omo lääkäri avaimenperä apulinja (#11262)</li>
+<li>7ce3af4ebd-testi(service-auth): ei-UI-hyväksytty vastaus lukittuina ei koskaan muistu hylkäykseen (#11262)</li>
+<li>1b2ab0c08d korjaus(service-auth): kirjoitetut pin-virheet, ei välimuistivirhettä; taittuu deltasta #11586 (#11262)</li>
+<li>f2f180d102 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-client' osaksi feat/11262-keychain-store</li>
+<li>55349b77e0 testi(service-auth): merkitse alkuperäisen rakennuskoukun budjetti backstopiksi, syy vahvistamaton (#11607)</li>
+<li>f641e99340 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-helper' muotoon feat/11262-keychain-client</li>
+<li>1996fa3a5e refactor(service-auth): siirrä apujohdot pois keystore.ts-tiedostosta; tarkat vuokra-ajan nimet (#11262)</li>
+<li>cfb083c015 Yhdistä etäseurantahaara 'origin/feat/11262-keychain-client' osaksi feat/11262-keychain-store</li>
+<li>d2cf502406 korjaus(service-auth): käytä uudelleen yhtä kiinnitettyä apukopiota ja ilmoita pin-virheistä kirjoitettuna tuloksena (#11262)</li>
+<li>662d2748a3-testi(service-auth): anna avaimenperän kiinnityskoukkuille alkuperäisen koontibudjetti (#11262)</li>
+<li>20dd678233 korjaus(service-auth): suorita vain kiinnitetty apukopio, joka tarkistetaan ennen jokaista syntymistä (#11262)</li>
+<li>e612f587b0 feat(service-auth): lue ja kirjoita macOS-kirjautuminen allekirjoitetun avainnipun avulla (#11262)</li>
+<li>fd4a15500a Yhdistä etäseurantahaara 'origin/feat/11262-session-lock-lease' osaksi feat/11262-keychain-store</li>
+<li>75993ef4dd asiakirjat(muutokset): fragmentti numerolle #11586</li>
+<li>2ffb19e27f-testi(service-auth): kiinnitä varmennettu putoaminen virheellisen apukopion jälkeen (#11262)</li>
+<li>450101bf3d feat(service-auth): avainnipun apulainen client-moduulit (#11262)</li>
+<li>1154fb2e93 fix(team-core): palauta luovutettu lukko tietueen palautussuojan alle (#11262)</li>
+<li>c0f9bf7927 docs(changes): fragmentti numerolle #11578</li>
+<li>b4f4260234 feat(team-core): istuntolukkovuokrasopimus, joka luovuttaa lukon lapsiprosessille (#11262)
+<strong>Kiitos yhdelle yhteisön avustajalle:</strong></li>
+<li>@cynkai:
+<ul>
+<li>fix(audit): pidä changes.md lokit pois agentin-komentomerkkijonon tarkistuksesta (#12609)</li>
+<li>testi(muistiydin): anna virheellisesti muotoillulle PEM-muokkaukselle tilaa kuormitetuille juoksijoille (#12693)</li>
+<li>testi(muistiydin): vahvista epämuodostuneen PEM-skannausasteikot lineaarisesti seinäkellon sijasta (#12693)</li>
+<li>testi(device-service-core): nimeä rekisteröijän tapahtumat, jotka on nähty, kun tallentimen odotusaika loppuu (viite #12733)</li>
+<li>testi(device-service-core): ajasta jokaisen rekisteröijän tapahtuman loppusanoman odotukseen (#12733)</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre></section>  <p class="upstream-link"> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.63" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.63" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.64/"> <span class="k">← Seuraavaksi</span> <span class="t">v5.1.64</span> </a> <a href="/releases/oh-my-openagent/5.1.62/"> <span class="k">Edellinen →</span> <span class="t">v5.1.62</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.63" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83/"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82/"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81/"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79/"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78/"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77/"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75/"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74/"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/fi/releases/oh-my-openagent/" class="mono rail-all"> Näytä kaikki 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

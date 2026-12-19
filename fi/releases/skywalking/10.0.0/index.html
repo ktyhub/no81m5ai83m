@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>skywalking v10.0.0 Release review — STAGS NextStack</title><meta name="description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/skywalking/10.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="skywalking v10.0.0 Release review — STAGS NextStack"><meta property="og:description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta property="og:url" content="https://www.stags.cn/fi/releases/skywalking/10.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/skywalking/10.0.0/#article","headline":"skywalking v10.0.0 Release review","datePublished":"2024-05-13","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/skywalking"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/skywalking/10.0.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/skywalking/skywalking_10.0.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/skywalking/">skywalking</a> </nav> <h1 class="detail-title"> <span class="p">skywalking</span> v10.0.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/skywalking/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1076 se · 5 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--major">pe</span> <span><span class="k">Julkaistu</span>2024年5月13日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/skywalking/10.0.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：skywalking v10.0.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">skywalking v10.0.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-visible</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="307.7" cy="70" r="5" fill="var(--amber)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">swctl CLI</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">swctl CLI bund</text>
+<text x="309.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">CLI removed fr</text>
+<rect x="337.7" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"/>
+<text x="351.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Service H</text>
+<text x="351.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no service hie</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">service hierar</text>
+<rect x="493.3" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Startup p</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">listened ports</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">display ports </text>
+<rect x="649.0" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gRPC/DCS </text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">gRPC thread ex</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">unreasonable g</text>
+<rect x="804.7" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Download </text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Build doc</text>
+<text x="974.3" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Java 21 r</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Java 17-era ru</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Java 21 runtim</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">quickstart wit</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">run with Banya</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Service H</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no service/ins</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">build and quer</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RocketMQ </text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no RocketMQ/Cl</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Apache RocketM</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trace ana</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alarm rul</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core query e</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Labeled M</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">labels stored/</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">all label name</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--accent)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Metric qu</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited MQE/MA</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">MQE is_present</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Message q</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no Golang supp</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Golang support</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Service m</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ServiceEntries</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">exclude Servic</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Authentic</text>
+<text x="818.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Plugin SD</text>
+<text x="974.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage sche</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Elasticse</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">keyword-typed </text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">text type for </text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TopN stat</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">topN group key</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">topN group key</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JDBC stor</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">broken table-e</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">table exists c</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Dependenc</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">PostgreSQL dri</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">PostgreSQL dri</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Metrics i</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich release with strong service-hierarchy, storage-schema and query-language gains, but two breaking changes (ElasticSearch field types, multi-label metrics) plus CVE-driven dependency bumps require migration testing.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>skywalking v10.0.0</h1>
+<h4>Lataa</h4>
+<p>https://skywalking.apache.org/downloads/</p>
+<h4>Huomaa</h4>
+<p><strong>Älä lataa lähdekoodeja tältä sivulta.
+Noudata <a href="https://github.com/apache/skywalking/tree/master/docs/en/guides/How-to-build.md#build-from-github">build document</a> ohjeita, jos haluat rakentaa lähdekoodit itse.</strong></p>
+<h4>Palveluhierarkia</h4>
+<p>| Palveluhierarkia | Hierarkiakaavio |
+|-----------|---------------------------------|
+|<img width="510" alt="kuva" src="https://github.com/apache/skywalking/assets/5441976/54f52e45-fa1f-4a72-b77c-0946a79e6827">|<img width="235" alt="kuva" src="https://github.com/apache/skywalking/assets/5441976/1568adcd-b7f1-463c-9160-b7898e8fc7e6">|</p>
+<h4>Suorita BanyanDB 0.6:n kanssa klusteritilassa</h4>
+<p><img src="https://github.com/apache/skywalking/assets/5441976/4cec5330-2d94-4e3a-9995-8475680a9fcc" alt="image" /></p>
+<h4>Projekti</h4>
+<ul>
+<li>Tuki Java 21 -ajonaikaa.</li>
+<li>Tuki oap-java21-kuvaa Java 21 -ajoaikaa varten.</li>
+<li>Päivitä <code>OTEL collector</code>-versio <code>0.92.0</code>:ksi kaikissa e2e-testeissä.</li>
+<li>Vaihda CI macOS runner m1:ksi.</li>
+<li>Päivitä PostgreSQL-ohjain muotoon <code>42.4.4</code> korjataksesi CVE-2024-1597.</li>
+<li>Poista CLI(<code>swctl</code>) kuvasta.</li>
+<li>Poista CLI_VERSION muuttuja Makefile buildista.</li>
+<li>Lisää BanyanDB docker-composen pika-aloitusohjelmaan.</li>
+<li>Korjaa CVE:t korjaamalla Armeria, Jackson, netty, jetcd ja grpc.</li>
+<li>Yhdistä BanyanDB Java Client muotoon 0.6.0.</li>
+</ul>
+<h4>OAP-palvelin</h4>
+<ul>
+<li>Lisää <code>layer</code>-parametri globaalin topologian graphQL-kyselyyn.</li>
+<li>Lisää <code>is_present</code>-funktio MQE:hen tarkistaaksesi, onko luettelon mittareilla arvo vai ei.</li>
+<li>Poista gRPC-ketjun suorittajan kohtuuttomat oletusasetukset.</li>
+<li>Poista <code>gRPCThreadPoolQueueSize (SW_RECEIVER_GRPC_POOL_QUEUE_SIZE)</code>-kokoonpano.</li>
+<li>Salli ServiceEntriesin poissulkeminen joissakin nimiavaruuksissa, kun etsit ServiceEntries-tiedostoja lopullisena ratkaisutapana
+palvelun metatiedot.</li>
+<li>Aseta lähde- ja kohdetunnusten pituus palvelun, ilmentymän, päätepisteen ja prosessin suhteen 250:een (oli
+200).</li>
+<li>Tuki rakentaa palvelu/instanssihierarkia ja kysely.</li>
+<li>Muuta Elasticsearch-tallennustilan merkkijonokenttä <strong>avainsana</strong>-tyypistä <strong>teksti</strong>-tyypiksi, jos sen pituus on suurempi kuin <code>32766</code>.</li>
+<li>[Break Change] Muuta <code>ui_template</code>:n ja <code>ui_menu</code>:n määrityskenttä Elasticsearch-tallennustilassa <strong>avainsana</strong>-tyypistä <strong>tekstiksi</strong>.</li>
+<li>Tukipalveluhierarkian automaattinen sovitus, lisää automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>MESH -&gt; MESH_DP</li>
+<li>MESH -&gt; K8S_SERVICE</li>
+<li>MESH_DP -&gt; K8S_SERVICE</li>
+<li>YLEISTÄ -&gt; K8S_PALVELU</li>
+</ul>
+</li>
+<li>Lisää <code>namespace</code>-liite <code>K8S_SERVICE_NAME_RULE/ISTIO_SERVICE_NAME_RULE</code>:lle ja <code>metadata-service-mapping.yaml</code>:lle oletuksena.</li>
+<li>Salli ALS-vastaanottimen erillisen portin käyttö.</li>
+<li>Korjaa lokikysely traceId:llä <code>JDBCLogQueryDAO</code>:ssä.</li>
+<li>Tukikäsittelijän eBPF pääsylokiprotokolla.</li>
+<li>Korjaa SumPerMinFunctionTest-virhetoiminto.</li>
+<li>Poista tarpeettomat merkinnät ja toiminnot mittaritoiminnoista.</li>
+<li>Lisää <code>max</code>- ja <code>min</code>-toiminnot MAL-alasnäytteenottoa varten.</li>
+<li>Korjaa TopN-tilastojen hallitsemattomien muistikustannusten kriittinen virhe. Vaihda topN-ryhmän avain arvosta <code>StorageId</code> muotoon <code>entityId + timeBucket</code>.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>MYSQL -&gt; K8S_SERVICE</li>
+<li>POSTGRESQL -&gt; K8S_SERVICE</li>
+<li>SO11Y_OAP -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_DATABASE -&gt; MYSQL</li>
+<li>VIRTUAL_DATABASE -&gt; POSTGRESQL</li>
+</ul>
+</li>
+<li>Lisää Golang AMQP:n tuetuksi kieleksi.</li>
+<li>Tuki käytettävissä olevia palvelutasoja topologiassa.</li>
+<li>Lisää <code>count</code>-koontitoiminto MAL:lle</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>NGINX -&gt; K8S_SERVICE</li>
+<li>APISIX -&gt; K8S_SERVICE</li>
+<li>YLEISTÄ -&gt; APISIX</li>
+</ul>
+</li>
+<li>Lisää Golang RocketMQ:n tuetuksi kieleksi.</li>
+<li>Tuki Apache RocketMQ -palvelimen valvontaan.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>ROCKETMQ -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_MQ -&gt; ROCKETMQ</li>
+</ul>
+</li>
+<li>Korjaa ServiceInstance <code>in</code> -kysely.</li>
+<li>Malli <code>/api/v1/status/buildinfo</code> PromQL:lle API.</li>
+<li>Korjaustaulukko on olemassa, tarkista JDBC-tallennuslaajennus.</li>
+<li>Korjaa päiväpohjainen taulukon rullaava aikavälistrategia JDBC-tallennustilassa.</li>
+<li>Lisää <code>maxInboundMessageSize (SW_DCS_MAX_INBOUND_MESSAGE_SIZE)</code>-kokoonpano muuttaaksesi DCS:n saapuvan viestin enimmäiskokoa.</li>
+<li>Korjaa palvelukerros, kun rakennat tapahtumia EventHookCallbackissa.</li>
+<li>Lisää Golang tuetuksi kieleksi Pulsarille.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>RABBITMQ -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_MQ -&gt; RABBITMQ</li>
+</ul>
+</li>
+<li>Poista Column#function mekanismi ytimestä.</li>
+<li>Tee kyselystä <code>readMetricValue</code> palauttamaan aina keston keskiarvon.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>KAFKA -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_MQ -&gt; KAFKA</li>
+</ul>
+</li>
+<li>Tuki ClickHouse-palvelimen valvontaan.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>CLICKHOUSE -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_DATABASE -&gt; CLICKHOUSE</li>
+</ul>
+</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>PULSAR -&gt; K8S_SERVICE</li>
+<li>VIRTUAL_MQ -&gt; PULSAR</li>
+</ul>
+</li>
+<li>Lisää Golang tuetuksi kieleksi Kafkalle.</li>
+<li>Tuki porttipalveluiden kuuntelemiseen OAP:sta ja käyttöliittymästä palvelimen käynnistyksen aikana.</li>
+<li>Refaktori datageneraattori tukemaan mittareiden luomista.</li>
+<li>Korjaa vanha nimi <code>AvgHistogramPercentileFunction</code>.</li>
+<li>[Break Change] Tunnistetiedot tukevat useita tunnisteita.
+<ul>
+<li>Tallennus: tallenna kaikki tarran nimet ja arvot pelkkien arvojen sijaan.</li>
+<li>MQE:
+<ul>
+<li>Tukee kyselyä useilla tunnisteilla (nimi ja arvo) sen sijaan, että käytät <code>_</code>:ta anonyyminä tarran nimenä.</li>
+<li><code>aggregate_labels</code>-toiminto tukee aggregointia tiettyjen tarrojen mukaan.</li>
+<li><code>relabels</code>-toiminto vaatii kohdetunnisteen ja nimeä uudelleen etiketin nimen ja arvon.</li>
+</ul>
+</li>
+<li>PromQL:
+<ul>
+<li>Tukee kyselyä useilla tunnisteilla (nimi ja arvo) sen sijaan, että käytät <code>lables</code>:ta anonyyminä tarran nimenä.</li>
+<li>Poista yleiset tarrat <code>labels/relabels/label</code>-toiminto.</li>
+<li>API <code>/api/v1/labels</code> ja <code>/api/v1/label/&lt;label_name&gt;/values</code> tukevat vastaavien mittareiden tunnisteita.</li>
+</ul>
+</li>
+<li>OAL:
+<ul>
+<li>Poista käytöstä <code>percentile</code>-toiminto ja ota sen sijaan käyttöön <code>percentile2</code>-toiminto.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Korjaa Kafka CVE:n korjaamiseksi.</li>
+<li>Korjaa <code>NullPointerException</code> Istio ServiceEntry -rekisterissä.</li>
+<li>Poista tarpeeton <code>componentIds</code> sarjatunnuksena <code>ServiceRelationClientSideMetrics</code>- ja <code>ServiceRelationServerSideMetrics</code>-kokonaisuuksista.</li>
+<li>Korjaa älä heittää virhettä, kun osa lausekkeesta ei vastannut mitään lausekesolmua <code>MQE</code>:ssä ja `PromQL:ssä.</li>
+<li>Poista <code>kafka-fetcher/default/createTopicIfNotExist</code>, koska luonti tapahtuu automaattisesti <a href="https://github.com/apache/skywalking/issues/7326">#7326</a> (v8.7.0) jälkeen.</li>
+<li>Korjaa nginx-palvelun mittareiden epätarkkuudet.</li>
+<li>Korjaa/muuta Windows-mittarien nimi (Vaihda -&gt; Virtuaalimuisti)
+<ul>
+<li><code>memory_swap_free</code> -&gt; <code>memory_virtual_memory_free</code></li>
+<li><code>memory_swap_total</code> -&gt; <code>memory_virtual_memory_total</code></li>
+<li><code>memory_swap_percentage</code> -&gt; <code>memory_virtual_memory_percentage</code></li>
+</ul>
+</li>
+<li>Korjaa/muuta käyttöliittymän aloitusasetus Windows Swap -&gt; Virtual Memory</li>
+<li>Korjaa <code>Memory Swap Usage</code>/<code>Virtual Memory Usage</code>-näyttö UI-initillä. (Linux/Windows)</li>
+<li>Korjaa epätarkat APISIX-mittarit.</li>
+<li>Korjaa epätarkat MongoDB-mittarit.</li>
+<li>Tuki Apache ActiveMQ -palvelimen seurantaan.</li>
+<li>Lisää palveluhierarkian automaattisen vastaavuuden tasosuhteet (ylempi -&gt; alempi) seuraavasti:
+<ul>
+<li>ACTIVEMQ -&gt; K8S_SERVICE</li>
+</ul>
+</li>
+<li>Laske Nginx-palvelun HTTP-viive MQE:llä.</li>
+<li>MQE-kysely: tee metadatasta, joka ei palaa <code>null</code>.</li>
+<li>MQE-merkityt mittarit Binaaritoiminto: palauta tyhjä arvo, jos tarrat eivät täsmää, sen sijaan että raportoit virheestä.</li>
+<li>Korjaa virheelliset RabbitMQ-palvelimen seurantamittareiden hierarkiat.</li>
+<li>Korjaa epätarkat MySQL/MariaDB-, Redis-, PostgreSQL-mittarit.</li>
+<li>Tuki DoubleValue, IntValue, BoolValue OTEL-mittausmääritteissä.</li>
+<li>[Break Change] gGRPC-mittareiden viejä yhdisti mittarin arvotyypin ja tukee merkittyjä mittareita.</li>
+<li>Lisää komponentin määritelmä (ID=152) <code>c3p0</code>:lle (JDBC3-yhteys ja lausuntojen yhdistäminen).</li>
+<li>Korjaa MQE <code>top_n</code> globaali kysely.</li>
+<li>Korjaa epätarkat Pulsar- ja Bookkeeper-mittarit.</li>
+<li>MQE tukee <code>sort_values</code>- ja <code>sort_label_values</code>-toimintoja.</li>
+</ul>
+<h4>Käyttöliittymä</h4>
+<ul>
+<li>Korjaa yhteensopimattomuus yksikön ja &quot;Network Bandwidth Usage&quot; -widgetin laskennan välillä Linux-Service Dashboardissa.</li>
+<li>Lisää teemanvaihtoanimaatio.</li>
+<li>Ota käyttöön palvelu- ja ilmentymähierarkiatopologia.</li>
+<li>Tuki Tabs widgetissä näkyvissä MQE lausekkeita.</li>
+<li>Tukihaku Marketplacesta.</li>
+<li>Korjaa oletusreitti.</li>
+<li>Korjaa loki-widgetin asettelu.</li>
+<li>Korjaa Trace-liitokset Log-widgetin kanssa.</li>
+<li>Lisää isDefault kojelaudan kokoonpanoon.</li>
+<li>Lisää ilmaisuja kojelaudan kokoonpanoihin kojelautaluettelosivulla.</li>
+<li>Päivitä Kubernetes:hen liittyvät käyttöliittymämallit mukauttaaksesi tietoja eBPF-käyttölokista.</li>
+<li>Korjaa kojelaudan <code>K8S-Service-Root</code>-metriikkalauseke.</li>
+<li>Lisää kojelaudat palvelu-/instanssihierarkiaa varten.</li>
+<li>Korjaa MQE kojelaudoissa käytettäessä <code>Card widget</code>.</li>
+<li>Optimoi työkaluvihjeiden tyyli.</li>
+<li>Korjaa koonmuutosikkuna saa jäljityskaavion näkymään väärin.</li>
+<li>Lisää sivu, jota ei löydy (404).</li>
+<li>Paranna VNode-logiikkaa ja tue useita jäljitystunnuksia span viitteessä.</li>
+<li>Lisää arkistoidut tasot ja liitä tasot kojelaudat palvelutopologian solmuille.</li>
+<li>Korjaa <code>Nginx-Instance</code>-mittarit ilmentymistasolle.</li>
+<li>Päivitä Kubernetes-palvelusivun välilehdet.</li>
+<li>Lisää ilmavirtavalikko i18n.</li>
+<li>Lisää tuki raahaamiseen jäljityspaneelissa.</li>
+<li>Lisää työnkulun kuvake.</li>
+<li>Mittarit tukevat useita tunnisteita.</li>
+<li>Tukee <code>SINGLE_VALUE</code>:tä pöytäwidgeteille.</li>
+<li>Poista yleinen metritila ja siihen liittyvä looginen koodi.</li>
+<li>Poista topologian epätodellisten solmujen mittarit.</li>
+<li>Paranna Trace-widgetiä erää kuluttavia jaksoja varten.</li>
+<li>Puhdista UI-mallien käyttämättömät elementit.</li>
+</ul>
+<h4>Dokumentaatio</h4>
+<ul>
+<li>Päivitä julkaisudokumentti poistaaksesi ilmoituksen, koska testit suoritetaan e2e:n kautta manuaalisen sijaan.</li>
+<li>Päivitä julkaisuilmoitussähköpostia hieman.</li>
+<li>Puolalainen dokumenttirakenne. Siirrä mukautusasiakirjat erilleen esittelydokumenteista.</li>
+<li>Lisää webhook/gRPC-koukkuasetusesimerkki mallille <code>backend-alarm.md</code>.</li>
+<li>Aloita <code>SWIP - SkyWalking Improvement Proposal</code>-prosessi.</li>
+<li>Lisää <code>SWIP-1 Create and detect Service Hierarchy Relationship</code>.</li>
+<li>Lisää <code>SWIP-2 Collecting and Gathering Kubernetes Monitoring Data</code>.</li>
+<li>Päivitä <code>Overview</code>-asiakirjat lisätäksesi <code>Service Hierarchy Relationship</code>-osion.</li>
+<li>Korjaa virheelliset sanat sanoille <code>backend-bookkeeper-monitoring.md</code> ja <code>backend-pulsar-monitoring.md</code></li>
+<li>Dokumentoi uusi tapa kuormitustaso OAP: lle.</li>
+<li>Lisää <code>SWIP-3 Support RocketMQ monitoring</code>.</li>
+<li>Lisää <code>OpenTelemetry SkyWalking Exporter</code> vanhentunut varoitusasiakirja.</li>
+<li>Päivitä i18n rocketmq-valvontaa varten.</li>
+<li>Korjaa: poista click-tapahtuma irrotuksen jälkeen.</li>
+<li>Korjaus: lopeta lataus ilman kyselyn tuloksia.</li>
+<li>Päivitä nanoid-versio versioon 3.3.7.</li>
+<li>Päivitä postcss-versio versioon 8.4.33.</li>
+<li>Korjaa kafka-aiheen nimi viejäasiakirjassa.</li>
+<li>Korjaa query-protocol.md, tee siitä yhdenmukainen GraphQL-kyselyprotokollan kanssa.</li>
+<li>Lisää <code>SWIP-5 Support ClickHouse Monitoring</code>.</li>
+<li>Poista <code>OpenTelemetry Exporter</code>-tuki mittaridokumentista, koska tämä on merkitty ylläpitämättömäksi OTEL:ssa ylävirtaan.</li>
+<li>Lisää dokumentti yksirivisesta pikakäynnistysskriptistä eri tallennustyypeille.</li>
+<li>Lisää UKK <code>Why is Clickhouse or Loki or xxx not supported as a storage option?</code>:lle.</li>
+<li>Lisää <code>SWIP-8 Support ActiveMQ Monitoring</code>.</li>
+<li>Siirrä BanyanDB-tallennustila suositeltuun tallennustilaan.
+Kaikki ongelmat ja vetopyynnöt ovat <a href="https://github.com/apache/skywalking/milestone/202?closed=1">täällä</a></li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/apache/skywalking/releases/tag/v10.0.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/apache/skywalking/releases/tag/v10.0.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/skywalking/10.0.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v10.0.1</span> </a> <a href="/releases/skywalking/9.7.0/"> <span class="k">Edellinen →</span> <span class="t">v9.7.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/skywalking/releases/tag/v10.0.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener"> <span>apache/skywalking</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/skywalking/skywalking_10.0.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/skywalking/11.1.0/"> <span class="v">v11.1.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/skywalking/11.0.0/"> <span class="v">v11.0.0</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/skywalking/10.4.0/"> <span class="v">v10.4.0</span> <span class="d">26-04-01</span> </a> </li><li> <a href="/releases/skywalking/10.3.0/"> <span class="v">v10.3.0</span> <span class="d">25-11-10</span> </a> </li><li> <a href="/releases/skywalking/10.2.0/"> <span class="v">v10.2.0</span> <span class="d">25-03-24</span> </a> </li><li> <a href="/releases/skywalking/10.1.0/"> <span class="v">v10.1.0</span> <span class="d">24-09-29</span> </a> </li><li> <a href="/releases/skywalking/10.0.1/"> <span class="v">v10.0.1</span> <span class="d">24-05-30</span> </a> </li><li> <a href="/releases/skywalking/10.0.0/" aria-current="true"> <span class="v">v10.0.0</span> <span class="d">24-05-13</span> </a> </li> </ul> <a href="/fi/releases/skywalking/" class="mono rail-all"> Näytä kaikki 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

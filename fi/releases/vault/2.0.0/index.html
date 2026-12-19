@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vault v2.0.0 Release review — STAGS NextStack</title><meta name="description" content="sdk/helpers/docker: Migrate docker helpers from github.com/docker/docker to github.com/moby/moby."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/vault/2.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vault v2.0.0 Release review — STAGS NextStack"><meta property="og:description" content="sdk/helpers/docker: Migrate docker helpers from github.com/docker/docker to github.com/moby/moby."><meta property="og:url" content="https://www.stags.cn/fi/releases/vault/2.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/vault/2.0.0/#article","headline":"vault v2.0.0 Release review","datePublished":"2026-04-14","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/hashicorp/vault"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/vault/2.0.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/vault/vault_v2.0.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/vault/">vault</a> </nav> <h1 class="detail-title"> <span class="p">vault</span> v2.0.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/vault/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener">hashicorp/vault<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2987 se · 14 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--major">pe</span> <span><span class="k">Julkaistu</span>2026年4月14日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/vault/2.0.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：vault v2.0.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">vault v2.0.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI/UI/confi</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ui scarf </text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">scarf analytic</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">scarf analytic</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">http list</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no configurabl</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">configurable m</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HCL confi</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">generate-root/</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new HCL key en</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">audit sup</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">audit response</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new top-level </text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sys/manag</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">array of integ</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">array of strin</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LDAP stat</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">static roles m</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">static roles m</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="969.2" cy="70" r="5" fill="var(--accent)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">canonical</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">non-canonical/</text>
+<text x="971.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">paths with dou</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">core pass</text>
+<text x="1013.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Vault tokens p</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Authorization </text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">auth/cert</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">renewed certif</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">certificate be</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DR second</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">secondary DR r</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">secondary DR r</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--accent)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sys/gener</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unauthenticate</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">authenticated </text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="899.2" cy="202" r="5" fill="var(--accent)"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sys/rekey</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unauthenticate</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">authenticated </text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">secrets/l</text>
+<text x="943.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">plugin-managed</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="943.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Vault Enterpri</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">sdk/helpe</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">github.com/doc</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">github.com/mob</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">auth/aws </text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">incorrect AWS </text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">caching fixed </text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">auth plug</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">older plugin v</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">alicloud v0.23</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">database </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">older plugin v</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">couchbase v0.1</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="930.3" cy="334" r="5" fill="var(--accent)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Go toolch</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">older Go versi</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Go 1.26.2</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">github.co</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">v0.12.0</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Dependencies</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">github.co</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">github.com/jac</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">cloudflar</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">v1.6.3 (resolv</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">filippo.i</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">v1.1.1 (resolv</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">go-jose /</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior versions</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">go-jose update</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="930.3" cy="466" r="5" fill="var(--accent)"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">golang/x/</text>
+<text x="818.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior version</text>
+<text x="932.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">v0.45.0 (resol</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">aws-sdk-g</text>
+<text x="974.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior versions</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">aws-sdk-go-v2 </text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Security-hardening release: major dependency upgrades, default-authenticated critical endpoints, header/path hardening, and enterprise LDAP static-role migration to Rotation Manager.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>holvi v2.0.0</h1>
+<p>MUUTOKSET:</p>
+<ul>
+<li>sdk/helpers/docker: Siirrä docker-avustajat osoitteesta github.com/docker/docker osoitteeseen github.com/moby/moby. Tämä oli tarpeen, koska github.com/docker/docker:tä ei enää ylläpidetä. Ratkaisee GHSA-x744-4wpc-v9h2 ja GHSA-pxq6-2prw-chj9.
+TURVALLISUUS:</li>
+<li>Päivitä <code>cloudflare/circl</code> muotoon v1.6.3 ratkaistaksesi CVE-2026-1229</li>
+<li>Päivitä <code>filippo.io/edwards25519</code> v1.1.1:ksi ratkaistaksesi GO-2026-4503</li>
+<li>api/auth/gcp: Päivitä go.opentelemetry.io/otel/sdk korjataksesi CVE-2026-39883.</li>
+<li>api/auth: Päivitä github.com/go-jose/go-jose ja korjaa tietoturvahaavoittuvuus CVE-2026-34986 ja GHSA-78h2-9frx-2jm8.</li>
+<li>auth/aws: korjaa ongelma, jossa käyttäjä saattaa pystyä ohittamaan Holvin todennuksen AWS clientin virheellisen välimuistin vuoksi</li>
+<li>auth/cert: varmista, että uusittava varmenne vastaa istuntoon liitettyä varmennetta.</li>
+<li>ydin: Poista oikein kaikki Vault-tunnukset Authorization-otsikosta, kun tämä otsikko välitetään laajennustaustajärjestelmiin. Otsikko välitetään vain, jos &quot;Valtuutus&quot; on nimenomaisesti sisällytetty läpivientipyyntöjen otsikoiden luetteloon.</li>
+<li>Ydin: Ratkaise GO-2026-4518 ja GHSA-jqcq-xjh3-6g23 päivittämällä tiedostoon github.com/jackc/pgx/v5</li>
+<li>Ydin: Päivitä github.com/aws/aws-sdk-go-v2/ korjataksesi tietoturvahaavoittuvuuden GHSA-xmrv-pmrh-hhx2.</li>
+<li>Ydin: Päivitä github.com/go-jose/go-jose ja korjaa tietoturvahaavoittuvuus CVE-2026-34986 ja GHSA-78h2-9frx-2jm8.</li>
+<li>Ydin: Päivitä github.com/hashicorp/go-getter ja korjaa tietoturvahaavoittuvuus GHSA-92mm-2pjq-r785.</li>
+<li>Ydin: Päivitä go.opentelemetry.io/otel/sdk korjataksesi CVE-2026-39883.</li>
+<li>ydin: hylkää URL-koodatut polut, jotka eivät määritä ensisijaista polkua</li>
+<li>http: Lisätty konfiguroitavissa oleva <code>max_token_header_size</code>-kuuntelija (oletusarvo 8 kt) todennustunnisteiden (<code>X-Vault-Token</code> ja <code>Authorization: Bearer</code>) koon rajoittamiseksi, mikä estää mahdollisen palvelunestohyökkäyksen ylisuuren otsikon sisällön kautta. Myös stdlib-tason <code>MaxHeaderBytes</code> backstop on nyt asetettu HTTP-palvelimelle. Aseta <code>max_token_header_size = -1</code> poistaaksesi rajan käytöstä.</li>
+<li>sdk: Ratkaise GO-2026-4518 ja GHSA-jqcq-xjh3-6g23 päivittämällä tiedostoon github.com/jackc/pgx/v5</li>
+<li>sdk: Päivitä github.com/go-jose/go-jose ja korjaa tietoturvahaavoittuvuus CVE-2026-34986 ja GHSA-78h2-9frx-2jm8.</li>
+<li>ui: poista huivianalyysi käytöstä käyttöliittymän koontiversioissa</li>
+<li>holvi/sdk: Päivitä <code>cloudflare/circl</code> v1.6.3:ksi ratkaistaksesi CVE-2026-1229</li>
+<li>holvi/sdk: Päivitä <code>go.opentelemetry.io/otel/sdk</code> versioon v1.40.0 ratkaistaksesi GO-2026-4394</li>
+<li>Korjaa tietoturvaheikkous CVE-2025-63811 päivittämällä github.com/dvsekhvalnov/jose2go.</li>
+<li>Siirry: päivitä golang/x/crypto muotoon v0.45.0 ratkaistaksesi GHSA-f6x5-jh6r-wrfv, GHSA-j5w8-q4qc-rx2x, GO-2025-4134 ja GO-2025-4135.
+MUUTOKSET:</li>
+<li>Secrets/ldap (yritys): Staattiset roolit siirretään laajennusten hallinnoimasta jonosta Vault Enterprise Rotation Manager -järjestelmään. Staattisen roolin siirron edistymistä voidaan tarkistaa ja hallita uuden staattisen siirron päätepisteen avulla. Katso <a href="https://developer.hashicorp.com/vault/docs/secrets/ldap#static-role-migration-to-rotation-manager">LDAP-dokumentaatio</a> saadaksesi lisätietoja tästä prosessista.</li>
+<li>Audit: Uusi ylätason avain nimeltä <code>supplemental_audit_data</code> voi nyt näkyä &quot;response&quot;-tyyppisissä valvontamerkinnöissä pyyntö- ja vastaustietorakenteissa. Nämä uudet kentät voivat sisältää tietoja, jotka kuvaavat tarkemmin pyyntö-/vastaustietoja, ja niitä käytetään pääasiassa muihin kuin JSON-pohjaisiin pyyntöihin ja vastauksiin auditoinnin helpottamiseksi. <code>audit-non-hmac-request-keys</code> ja <code>audit-non-hmac-response-keys</code> koskevat <code>supplemental_audit_data</code>:n avaimia kenttäarvojen HMAC:n poistamiseksi haluttaessa.</li>
+<li>auth/alicloud: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-alicloud/releases/tag/v0.23.1">v0.23.1</a></li>
+<li>auth/azure: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-azure/releases/tag/v0.24.0">v0.24.0</a></li>
+<li>auth/cf: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-cf/releases/tag/v0.23.0">v0.23.0</a></li>
+<li>auth/gcp: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-gcp/releases/tag/v0.23.1">v0.23.1</a></li>
+<li>auth/jwt: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-jwt/releases/tag/v0.26.1">v0.26.1</a></li>
+<li>auth/kerberos: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-kerberos/releases/tag/v0.17.1">v0.17.1</a></li>
+<li>auth/kubernetes: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-kubernetes/releases/tag/v0.24.1">v0.24.1</a></li>
+<li>auth/oci: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-auth-oci/releases/tag/v0.21.1">v0.21.1</a></li>
+<li>auth/saml: Päivitä laajennus muotoon v0.8.1</li>
+<li>ydin/managed-keys (yritys): Vastaus API-päätepisteeseen GET sys/managed-keys/:type/:name palauttaa nyt joukon merkkijonoarvoja avainkäytöille kokonaislukuarvojen joukon sijaan. Käytetyt merkkijonot ovat &quot;encrypt&quot; (1), &quot;decrypt&quot; (2), &quot;sign&quot; (3), &quot;verify&quot; (4), &quot;wrap&quot; (5), &quot;unwrap&quot; (6), &quot;generate_random&quot; (7) ja &quot;mac&quot; (8).</li>
+<li>ydin: Bump Go -versio 1.26.2</li>
+<li>ydin: Holvi hylkää nyt polut, jotka eivät ole kanonisia, kuten polut, jotka sisältävät kaksoisviivaa (<code>path//to/resource</code>)</li>
+<li>Ydin: bump github.com/hashicorp/cap osoitteeseen v0.12.0</li>
+<li>ydin: toissijaiset DR-pyynnöt voidaan nyt todentaa käyttämällä ensisijaisessa palvelimessa luotua juuritunnusta.</li>
+<li>ydin: sys/generate-root ja sys/replication/dr/secondary/generate-operation-token päätepisteet on nyt todennettu oletusarvoisesti, ja vanha todentamaton toiminta on käytössä asettamalla uusi HCL-asetusavain enable_unauthenticated_access sisältämään arvon &quot;generate-root&quot; tai &quot;generate-operation-tok&quot;.</li>
+<li>ydin: sys/rekey-päätepisteet todennetaan nyt oletuksena, ja vanha todentamaton toiminta on otettu käyttöön asettamalla uusi HCL-asetusavain enable_unauthenticated_access sisältämään arvon &quot;rekey&quot;.</li>
+<li>tietokanta/couchbase: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-couchbase/releases/tag/v0.16.1">v0.16.1</a></li>
+<li>tietokanta/elasticsearch: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-elasticsearch/releases/tag/v0.20.1">v0.20.1</a></li>
+<li>tietokanta/mongodbatlas: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-mongodbatlas/releases/tag/v0.17.1">v0.17.1</a></li>
+<li>tietokanta/redis-elasticache: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-redis-elasticache/releases/tag/v0.9.1">v0.9.1</a></li>
+<li>tietokanta/redis: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-redis/releases/tag/v0.8.1">v0.8.1</a></li>
+<li>tietokanta/lumihiutale: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-database-snowflake/releases/tag/v0.16.0">v0.16.0</a></li>
+<li>Lisenssien käytön raportointi (yritys): <code>vault operator utilization</code>:n luomien manuaalisten raportointipakettien muoto on muuttunut. Erityisesti ne sisältävät joukon <code>snapshot_records</code> <code>snapshots</code>:n sijaan. Jokaisen tietueen <code>decoded_snapshot</code>-kenttä sisältää ihmisen luettavissa olevat tiedot, jotka olivat aiemmin <code>snapshots</code>-taulukossa.</li>
+<li>mfa/duo: Päivitä duo_api_golang client versioon 0.2.0, jotta voit sisällyttää Duon uudet sertifikaattiviranomaiset</li>
+<li>pakkaus: Säilön kuvat viedään nyt käyttämällä pakattua OCI-kuvaasettelua.</li>
+<li>pakkaus: UBI-konttikuvat on nyt rakennettu UBI 10 -minimaalikuvan varaan.</li>
+<li>salaisuudet/mainos: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-ad/releases/tag/v0.22.1">v0.22.1</a></li>
+<li>Secrets/alicloud: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-alicloud/releases/tag/v0.22.1">v0.22.1</a></li>
+<li>Secrets/Azure: Päivitä Azure Enterprise Secrets -laajennus sisällyttämään staattiset roolit.</li>
+<li>Secrets/Azure: Päivitä laajennus muotoon v0.25.1+ent. Parantaa uudelleenyritysten käsittelyä Azure-sovelluksen ja palvelun pääasiallisen luonnin aikana ohimenevien vikojen vähentämiseksi.</li>
+<li>Secrets/azure: Päivitä laajennus muotoon v0.26.1+ent</li>
+<li>Secrets/gcp: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-gcp/releases/tag/v0.24.0">v0.24.0</a></li>
+<li>Secrets/gcpkms: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-gcpkms/releases/tag/v0.23.0">v0.23.0</a></li>
+<li>Secrets/keymgmt: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-keymgmt/releases/tag/v0.19.0+ent">v0.19.0+ent</a></li>
+<li>Secrets/kmip: Päivitä laajennus muotoon v0.20.0</li>
+<li>Secrets/kubernetes: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-kubernetes/releases/tag/v0.13.1">v0.13.1</a></li>
+<li>Secrets/kv: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-kv/releases/tag/v0.26.2">v0.26.2</a></li>
+<li>Secrets/mongodbatlas: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-mongodbatlas/releases/tag/v0.17.1">v0.17.1</a></li>
+<li>Secrets/openldap: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-openldap/releases/tag/v0.18.0">v0.18.0</a></li>
+<li>Secrets/pki: sign-verbatim -päätepisteet eivät enää jätä huomioimatta perusrajoitusten laajennusta CSR:issä, käyttävät niitä luoduissa varmenteissa, jos isCA=false tai palauttavat virheilmoituksen, jos isCA=true</li>
+<li>Secrets/terraform: Päivitä laajennus muotoon <a href="https://github.com/hashicorp/vault-plugin-secrets-terraform/releases/tag/v0.14.1">v0.14.1</a></li>
+<li>Secure-plugin-api: Päivitä versioon v0.2.0</li>
+<li>Tallennustila: Päivitä aerospike client -kirjasto versioon 8.</li>
+<li>ui/secrets: Secrets engines url-polut nimettiin uudelleen osoitteesta '/secrets' muotoon '/secrets-engines'</li>
+<li>ui: Poista luettelonäkymästä mahdollisuus joukkopoistaa salaisuuksia.
+OMINAISUUDET:</li>
+<li><strong>PKI External CA (Enterprise)</strong>: Uusi laajennus, joka tarjoaa mahdollisuuden hankkia PKI-varmenteita julkisilta CA-palveluntarjoajilta ACME-protokollan kautta.</li>
+<li><strong>IBM PAO License Integration</strong>: Lisätty IBM PAO -lisenssituki, joka mahdollistaa Vault Enterprisen käytön IBM PAO -lisenssiavaimella. IBM-lisenssin käyttöä varten Vault-kokoonpanossa vaaditaan uusi määritysstanza <code>license_entitlement</code>. Katso lisätietoja [lisenssidokumentaatiosta] (https://developer.hashicorp.com/vault/docs/license#ibm-pao-license-keys).</li>
+<li><strong>KMIP Bring Your Own CA</strong>: Lisää uusi API hallitaksesi useita client-varmentajia ja mahdollistaaksesi ulkoisten CA:iden tuomisen.</li>
+<li><strong>LDAP Secrets Engine Enterprise -laajennus</strong>: Lisää uusi LDAP Secrets Engine Enterprise -laajennus. Tämä yritysversio lisää tuen itsehallituille staattisille rooleille ja Rotation Manager -tuen automaattiselle staattiselle roolin kierrolle. Uudet liitännäiskokoonpanot voidaan määrittää &quot;itse hallituksi&quot;, jolloin sidospass-kentän vaatimus ohitetaan ja staattiset roolit voivat käyttää omaa salasanaansa valtuustietojen kiertämiseen. Automaattinen staattinen roolin valtuustietojen kierto tukee tarkkoja ajoitettuja kiertoja ja uudelleenyrityskäytäntöjä Vault Enterprisen kautta.</li>
+<li><strong>Kirjaudu sisään MFA TOTP -self-Rekisteröityminen (Enterprise)</strong>: Yksinkertaista MFA TOTP -kirjautumistietojen luomista käyttäjille, jolloin he voivat itse rekisteröidä MFA TOTP:n käyttämällä sisäänkirjautumisen yhteydessä luotua QR-koodia (TOTP-salaisuus). Uusi toiminto on konfiguroitavissa TOTP-sisäänkirjautumisen MFA-menetelmän määritysnäytössä ja API-parametrin <code>enable_self_enrollment</code> kautta.</li>
+<li><strong>Lisäosat (Enterprise)</strong>: Salli kiinnitetyn version ohittaminen luotaessa ja päivitettäessä tietokantakoneita</li>
+<li><strong>Lisäosat (Enterprise)</strong>: Salli kiinnitetyn version ohittaminen, kun todennus- ja salaisuuksien taustaohjelmat otetaan käyttöön ja viritetään</li>
+<li><strong>SCIM 2.0 Identity Provisioning Beta (Beta/Enterprise)</strong>: Lisää betatuen Holviin toimimaan SCIM 2.0 -palvelimena, mikä mahdollistaa Holvin kokonaisuuksien, aliasten ja ryhmien ulkoisen hallinnan.</li>
+<li><strong>PublicPKICA:n mallien integrointi</strong>: Vault Agent -mallit renderöidään nyt automaattisesti uudelleen, kun PKI:n ulkoinen CA-varmenne myönnetään tai uusitaan.</li>
+<li><strong>UI ACL-käytäntöjen esittely</strong>: Käyttöönotto, joka tarjoaa käyttäjille ominaisuuskontekstin.</li>
+<li><strong>Käyttöliittymän todennusmenetelmien esittely</strong>: Käyttöönotto, joka tarjoaa käyttäjille ominaisuuskontekstin.</li>
+<li><strong>Ohjattu käyttöliittymän nimitilan luontitoiminto (Enterprise)</strong>: Ohjattu käyttöönottotoiminto, joka neuvoo käyttäjiä heidän käyttötarkoituksensa perusteella ja opastaa heitä nimitilan luomisessa.</li>
+<li><strong>UI Policy Generator (Enterprise)</strong>: Lisää käytäntöjen luontiohjelman KV V2- ja PKI-salaisuusmoottoreihin, jotka on esitäytetty asianmukaisilla API-pyynnöillä kullekin sivulle.</li>
+<li><strong>UI Secret engines intro</strong>: Aloitusintro, joka tarjoaa käyttäjille ominaisuuskontekstin.</li>
+<li><strong>UI TLS-varmenteen kirjautuminen</strong>: Lisää käyttöliittymän kirjautumistuki TLS-varmenteen (sertifikaatin) todennukseen.</li>
+<li><strong>Käyttöliittymä: Hashi-Built External Plugin -tuki</strong>: Tunnista ja tue Hashin rakentamia laajennuksia, kun ne suoritetaan ulkoisina binäärinä</li>
+<li><strong>Käyttöliittymä: Hashi-Built External Plugin Support</strong>: Tukee ulkoisten laajennusversioiden päivityksiä graafisen käyttöliittymän kautta.</li>
+<li><strong>Käyttöliittymä: Asenna versioidut ulkoiset laajennukset</strong>: Lisää mahdollisuuden liittää aiemmin rekisteröityjä ulkoisia laajennuksia ja määrittää version salauskoneiden käyttöönoton yhteydessä.</li>
+<li><strong>Vault Agent: ACME-protokollan tuki</strong>: Lisää tuki julkisten CA ACME -työnkulkujen tukemiseksi.</li>
+<li>Secrets-sync: toteutettu työkuorman identiteetin liittämisen tuki salaisuuksien synkronointivirroille.
+PARANNUKSET:</li>
+<li><strong>Secrets Engines -käyttöliittymän parannus</strong>: Päivitetyt määritysnäkymät ja lisätty säätötuki kokoonpanoille kaikissa yhteensopivissa salaisuuksissa.</li>
+<li><strong>Sivupalkin käyttöliittymän parannus</strong>: Lisää ylänavigointipalkki, päivitä sivupalkin navigointirakenne ja päivitä sivujen otsikot.</li>
+<li>api: Lisää SHA256-summakenttä json-luettelovastaukseen ulkoisille laajennuksille.</li>
+<li>api: Lisätty sudo-luvallinen <code>sys/reporting/scan</code>-päätepiste, joka tulostaa joukon tiedostoja, jotka sisältävät tietoja Vaultin tilasta <code>reporting_scan_directory</code>-määrityskohteen määrittämään sijaintiin.</li>
+<li>auth/ldap: Vaadi ei-tyhjiä salasanoja kirjautumiskomennossa estääksesi todentamattoman pääsyn Holviin.</li>
+<li>config/listener: kirjaa lokiin varoitukset virheellisistä x-forwarded-for-kokoonpanoista.</li>
+<li>kulutuslaskutus: Lisää uuden <code>sys/billing/overview</code>-päätepisteen, joka palauttaa kuluvan ja edellisen kuukauden kulutuksen laskutustiedot. Käytettävissä API client-menetelmällä <code>client.Sys().BillingOverview()</code>.</li>
+<li>ydin (yritys): Lisää common_criteria_mode feature_flags -asetus, joka rajoittaa kuuntelijan TLS-salauspaketteja.</li>
+<li>ydin (yritys): Lisätty uusi telemetriametriikka <code>vault.core.license.termination_time_epoch</code>.</li>
+<li>ydin (yritys): salli rotaatiohallinnan lähettää liitännäisten taustaohjelmien vaatimat kiertotiedot rekisteröinnin ja kiertotoimintojen aikana. Tämä mahdollistaa sen, että liitännäisten taustaohjelmilla on tarvittava konteksti kiertotilan tehokkaaseen hallintaan.</li>
+<li>ydin (yritys): salli rotaatiohallinnan käyttää määritettäviä uudelleenyrityskäytäntöjä kiertomerkintöjen uudelleenyrityskäyttäytymisen rajoittamiseksi ja sisältää orpomekanismin käsittelemään merkintöjä, jotka ylittävät uudelleenyritysten enimmäismäärän.</li>
+<li>ydin (yritys): Paranna rotaatiohallinnan virheiden käsittelyä ottamalla käyttöön peruutus, kun epäonnistuneet kierrokset asetetaan uudelleen jonoon</li>
+<li>ydin/identiteetti: Lisää kaksi uutta kenttää aliakseen API, ulkoinen_tunnus ja myöntäjä. Näillä kentillä ei ole luonnostaan ​​mitään merkityksellistä, ja ne ovat osa tulevaa ominaisuutta.</li>
+<li>Ydin/managed-keys (yritys): Salli GCP:n hallittujen avainten hyödyntää työkuorman identiteetin liittämisen valtuustietoja</li>
+<li>Ydin/mittarit: Tilannekuvan lukemista ja luetteloimista seurataan nyt <code>vault.route.read-snapshot.{mount_point}</code>- ja <code>vault.route.list-snapshot.{mount_point}</code>-mittareiden kautta.</li>
+<li>core/seal: Paranna sys/seal-backend-status-tilaa saadaksesi lisätietoja sinetin taustaohjelmista.</li>
+<li>ydin: tarkista vuorottelunhallinnan jono 5 sekunnin välein 10 sekunnin sijaan parantaaksesi reagointikykyä</li>
+<li>dockerfile: säilö toimii nyt oletuksena holvin käyttäjänä</li>
+<li>Tapahtumat (yritys): Lisää tapahtumailmoitustuki vuokratapahtumiin.</li>
+<li>Tapahtumat (yritys): Välitä tapahtumailmoitukset ensisijaisesta klusterista toissijaisiin klustereihin</li>
+<li>kmip (yritys): Lisää kokeellinen API suorittaaksesi KMIP-pyyntöjä.</li>
+<li>Lisenssien käytön raportointi (yritys): Lisää mittareita myönnettyjen PKI-varmenteiden lukumäärälle.</li>
+<li>Lisenssien käytön raportointi (yritys): Käyttöraportit sisältävät nyt uudet lisenssin metatietokentät <code>issuer</code>, <code>edition</code>, <code>add_ons</code>, <code>license_start_time</code>, <code>license_expiration_time</code> ja <code>license_termination_time</code>.</li>
+<li>Lisenssien käytön raportointi: Lisätty kulutuksen laskutusmittarit.</li>
+<li>pki: Hylkää ilmeisen vaaralliset vahvistuskohteet ACME HTTP-01:n ja TLS-ALPN-01:n haastevahvistuksen aikana</li>
+<li>Käytännöt: lisää varoitus luetteloiden vertailusta käytettäessä sallittuja_parametreja tai denied_parameters-asetuksia</li>
+<li>rotaatio: Varmista, että jaettujen polkujen rotaatiot suoritetaan vain ensisijaisen klusterin aktiivisessa solmussa. Varmista, että paikallisten polkujen rotaatiot suoritetaan klusterin paikallisessa aktiivisessa solmussa.</li>
+<li>sdk/kierto: Estä kiertoyritykset vain luku -tilassa</li>
+<li>sdk: Lisää NewTestDockerCluster-tuki ulkoisten laajennusten suorittamiseen samassa säilössä kuin palvelin.  Lisää myös tuki näille laajennuksille paljastaaksesi omat kuuntelijansa, kuten KMIP tekee.</li>
+<li>sdk: Lisää alias_metadata tokenutil-kenttiin, joita todennusmetodiroolit käyttävät.</li>
+<li>Secret-sync (yritys): Lisätyt telemetrialaskurit täsmäytyssilmukan toimintoja varten, mukaan lukien havaittujen korjausten määrä, uudelleenyritysyritykset ja toimintojen tulokset (onnistuminen tai epäonnistuminen sisäisten/ulkoisten syytunnisteiden kanssa).</li>
+<li>Secret-sync (yritys): Lisätty telemetrialaskurit synkronointi-/synkronointitoimintoihin tilan erittelyllä kohdetyypin mukaan ja paljastetut toimintolaskurit kohdeluettelossa API-vastaus.</li>
+<li>Secret-sync: lisää rinnakkaissynkronointituki salaisen avaimen tarkkuuden assosiaatioiden synkronointiin ja synkronoinnin poistamiseen</li>
+<li>Secrets-pki (yritys): Lisää vastaustiedot jäsennetyssä muodossa rekisteröintiprotokollien valvontalokiin.</li>
+<li>Secrets-sync (yritys): Lisätty tuki boolen force_delete-lipulle (oletus: false). Kun se on tosi, tämä lippu sallii kohteen poistamisen, vaikka sen yhteyksiä ei voida poistaa synkronoinnista. Tätä vaihtoehtoa tulisi käyttää vain viimeisenä keinona poistaa, koska kaikki ulkoiselle palveluntarjoajalle jo synkronoidut salaisuudet jäävät orvoiksi ja vaativat manuaalisen puhdistamisen.</li>
+<li>Secrets-sync (yritys): Parannettu käyttökokemusta asennuksen elinkaaren muutosten aikana käynnistämällä välitön ulkoisten salaisuuksien synkronoinnin poistaminen, kun Secrets Enginen kiinnitys poistetaan tai poistetaan käytöstä. Siirtämällä tämä logiikka taustan täsmäytyssilmukasta suoraan takaisinsoittoon, järjestelmä estää havaitut &quot;vuodot&quot; ja varmistaa, että ulkoiset salaiset resurssit siivotaan synkronisesti Holvin irrotuksen kanssa.</li>
+<li>Secrets/tietokanta: Lisää juuren rotaatiotuki Snowflake-tietokannan salaisuuksiin moottoreille avainparin tunnistetiedoilla.</li>
+<li>Secrets/keymgmt (yritys): Lisää tuki usean alueen AWS KMS -avaimille.</li>
+<li>Secrets/kmip (Enterprise): Noudata määritettyä best_effort_wal_wait_duration, kun lähetät kmip-pyyntöjä.</li>
+<li>Secrets/ldap: Käyttäjät voivat nyt täysin hallita ja virittää LDAP-salaisuuksia. Tämä sisältää mahdollisuuden tarkastella, muokata ja määrittää LDAP-moottoria.</li>
+<li>Secrets/pki (yritys): Palauta POSTPKIOoperation-ominaisuus SCEP GetCACaps -päätepisteessä saadaksesi paremman vanhan client-tuen.</li>
+<li>Secrets/pki (yritys): Vahvista koko ketju yhteisten kriteerien tilassa; lisää kenttä vahvistaaksesi aikatarkistukset</li>
+<li>Secrets/pki (yritys): Kun common_criteria_mode-ominaisuuden lippu on käytössä, NotBeforea käsitellään aina nollana.</li>
+<li>Secrets/pki (yritys): Kun common_criteria_mode-ominaisuuden lippu on käytössä, pakota vähimmäismäärä avainten käyttöä kullekin ulkoavaimen käyttöjoukolle RFC 5280 -osion 4.2.1.12 perusteella PKI-roolipäivitysten aikana.</li>
+<li>Secrets/pki: Lisää ACME-määrityskentät challenge_permitted_ip_ranges- ja challenge_excluded_ip_ranges-määritykset hallitaksesi, mitkä IP-osoitteet ovat sallittuja ja mitkä eivät ole sallittuja haastetarkistuksessa.</li>
+<li>Secrets/pki: Lisää uusin CRL-laajennus (Delta CRL Distribution Points) perus-CRL:iin</li>
+<li>Secrets/pki: Vältä lataamasta myöntäjän tietoja useita kertoja varmenteen allekirjoitusta kohti</li>
+<li>Secrets/pki: Sisällytä varmenteen AuthorityKeyID vastauskenttiin API-päätepisteille, jotka myöntävät, allekirjoittavat tai hakevat varmenteita.</li>
+<li>Secrets/pki: OCSP täyttää vastauksen tiedot valvontalokin vastausmerkintöjen uudessa <code>supplemental_audit_data</code>-osiossa. Tiedot, kuten issuer_id, next_update, ocsp_status, serial_number, revoked_at, näkyvät oletuksena hmac-arvoina, ellei niitä ole lisätty kiinnittimen <code>audit-non-hmac-response-keys</code>-avainsarjaan.</li>
+<li>Secrets/pki: yhteiset kriteerit -tilassa älä salli varmenteiden lataamista ilman trust-ketjua.</li>
+<li>Secrets/transit, ydin: Nosta satunnaisten tavujen rajaa, jotka voidaan hakea satunnaisten tavujen APIs kautta.  Ja lisää mahdollisuus saada PRNG-satunnaisia ​​tavuja satunnaisten lähteiden kylvämiseksi. Huomaa, että suurten tavumäärien pyynnöt lisäävät Holvin muistin käyttöä vastaavasti.</li>
+<li>Secrets/transit: Paranna muiden kuin PKCS#8-avaimien tuontivirheitä vaatimaan selkeästi PKCS#8:aa.</li>
+<li>sys (yritys): Lisää sys/billing/certificates API-päätepiste noutaaksesi myönnettyjen PKI-varmenteiden määrän.</li>
+<li>transit (yritys): Lisää kontekstiparametri dataavaimiin ja johdetun avaimen päätepisteeseen, jotta DEK:ien johdettu avaimen salaus sallitaan.</li>
+<li>ui/activity (yritys): Lisää selventävä teksti selittääksesi &quot;Alkukäyttö&quot; -sarakkeessa on vain aikaleimat clientsille, joita käytettiin alun perin 1.21-versioon päivityksen jälkeen.</li>
+<li>ui/activity (yritys): Salli client-käytön manuaalinen kysely, jos lisenssin alkamisajan hakemisessa on ongelmia.</li>
+<li>ui/activity (yritys): Vähennä toimintojen vientiin API kohdistuvia pyyntöjä hakemalla uusia tietoja vain, kun kojelauta latautuu alun perin tai päivitetään manuaalisesti.</li>
+<li>ui/activity (yritys): Tukee kuukausien suodatusta ISO-aikaleiman tai näyttöarvon mukaan.</li>
+<li>ui/activity: Näytä kokonaissumma uusien kuukausittaisten clients-arvojen sijaan HCP-hallituille klusteille</li>
+<li>ui/pki: Lisää tuen <code>server_flag</code>-, <code>client_flag</code>-, <code>code_signing_flag</code>- ja <code>email_protection_flag</code>-parametrien määrittämiseen roolin luomista/päivitystä varten.</li>
+<li>ui: Lisää &quot;Määrityspolku&quot;- ja &quot;Määritysten metatietojen polku&quot; -kentät KV v2:n salaiset polut -sivulle, joka näyttää polut ilman /v1/-etuliitettä käytettäväksi käytännöissä, Vault Agent -kokoonpanoissa ja muissa loogiseen polkuun viittaavissa työkaluissa.</li>
+<li>ui: Kun cli on tehnyt Tallenna tai Hylkää tallentamattomien muutosten modaalissa, käyttäjä navigoi nyt aiottuun kohdelinkkiin.</li>
+<li>ui: Näytä virheet johdonmukaisesti koko sovelluksessa ja näytä API-viestit, jos saatavilla.</li>
+<li>ui: Päivitä sidenav-suunnittelu ja lisää ylänavigointipalkki.
+VIKAKORJAUKSET:</li>
+<li>activity (yritys): sys/internal/counters/activity tulostaa oikean liitostyypin, kun sitä kutsutaan ei-root-nimiavaruudesta</li>
+<li>agent/pkiexternalca: Korjaa tunnuksen jakelu PKI-järjestelmään ja HTTP-01-haastepalvelimen sammutus estää varmenteiden hankinnan ja uudelleenyritykset</li>
+<li>agentti: Korjaa Vault Agent, joka hylkää välimuistissa olevat tunnukset ohimenevien palvelinvirheiden yhteydessä uudelleen yrittämisen sijaan</li>
+<li>tarkastus/tiedosto: Logiikka, joka estää suoritettavien bittien asettamisen valvontalaitteissa, pakotettiin sulkemisen yhteydessä eikä vain uutta valvontalaitetta luotaessa, mikä aiheutti virheen sulkemisessa, jos olemassa olevalla valvontalaitteella oli suorittamisoikeudet.  Logiikka nyt varoittaa ja poistaa exec-bitit sulkemisvirheiden estämiseksi.</li>
+<li>auth/approle (yritys): Korjattu virhe, joka esti säännöllisen siistikäynnin suorituskyvyn toissijaisessa</li>
+<li>auth/approle (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/aws (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/cert (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/gcp: Korjaa ajoittaiset kontekstin peruutetut virheet Workload Identity Federation (WIF) -todennusta varten</li>
+<li>auth/github (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/ldap (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/okta (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/radius (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/scep (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth/spiffe: Korjaa ongelma, joka liittyy roolin päivittämiseen sen aiemmin sisältämillä päällekkäisillä workload_id_pattern-arvoilla.</li>
+<li>auth/userpass (yritys): Rooliparametri <code>alias_metadata</code> täyttää nyt aliaksen mukautetun metatietokentän aliaksen metatietojen sijaan.</li>
+<li>auth: korjattu paniikki, kun uusimisen yhteydessä toimitetaan kokonaisluku lease_id-tunnuksena.</li>
+<li>Ydin (Enterprise): korjaa kohdistamaton atomipiikki replikointikoodissa 32-bittisillä alustoilla.</li>
+<li>ydin (yritys): Vältä päällekkäisiä sinettien uudelleenkääreitä ja varmista, että klusterin toissijaiset osat käärivät uudelleen sinetin siirron jälkeen.</li>
+<li>ydin (yritys): Puskuroi POST-runko binääripoluille, jotta se voidaan lukea uudelleen ei-loogisissa edelleenlähetysyrityksissä. Korjaa ongelman SCEP-, EST- ja CMPv2-varmenteiden myöntämisessä entiteettien hitaalla replikaatiolla</li>
+<li>ydin (yritys): Korjaa kaatuminen, kun tiivisteen HSM irrotetaan</li>
+<li>core/activitylog (yritys): Ratkaise vakausongelma, jossa Vault Enterprise voi joutua paniikkiin kuukauden lopun laskutustoimintojen siirtyessä.</li>
+<li>ydin/identiteetti (yritys): Korjaa liiallinen kirjautuminen, kun päivität olemassa olevia aliaksia</li>
+<li>core/managed-keys (yritys): Korjaa virhe, joka esti PKCS#11-hallittujen avainten max_parallel-kentän päivittämisen.</li>
+<li>core/managed-keys (yritys): Korjaa ongelma, joka esti 'mac'- ja 'generate_random' -avainkäytön asettamisen.</li>
+<li>Ydin/managed-keys (yritys): client-tunnistetietoja ei pitäisi vaatia käytettäessä Azure Managed Identitiesia hallituissa avaimissa.</li>
+<li>ydin/kierto: vältä aikavyöhykkeiden siirtämistä jättämällä huomiotta cron.SpecSchedule</li>
+<li>Ydin: Korjaa virhe, jossa MFA-vastauksen todennusjonon puhdistamiseen tarkoitettu taustasäie suoritetaan PR- ja DR-toissijaisissa osissa.</li>
+<li>ydin: tulkitse kaikki uudet rotation managerin rotation_schedules UTC-muodossa välttääksesi tz-localin tahattoman käytön</li>
+<li>oletusauth: Korjaa ongelma, kun määritetään &quot;root&quot; nimenomaisesti oletusauth-käyttöliittymässä</li>
+<li>Tapahtumat (yritys): Korjaa menetetyt tapahtumat, kun useat tapahtumat clients määrittävät saman nimiavaruuden ja tapahtumatyyppisuodattimet ja yksi client katkaisee yhteyden.</li>
+<li>http: ohita JSON raja jäsennys klusterin kuuntelijassa</li>
+<li>Identiteetti: Korjaa ongelma, jossa Holvi saattaa kuluttaa enemmän muistia kuin on tarkoitettu raskaan todennuskuormituksen aikana.</li>
+<li>Identiteetti: Korjaa päällekkäisten ja/tai riippuvien entiteettialiasten eheys.</li>
+<li>kmip (yritys): Korjaa bugi, joka aiheuttaisi paniikkia Create Key Pair -toiminnoissa, joissa ei määritetä yksityiselle tai julkiselle avaimelle mitään attribuutteja.</li>
+<li>ldap auth (yritys): Korjaa Active Directoryn pääkäyttäjän salasanan kierto ottamalla käyttöön UTF-16LE-koodaus ja skeemakohtainen käsittely. Lisää uuden 'schema'-asetuskentän (oletus on 'openldap' taaksepäin yhteensopivuuden takaamiseksi).</li>
+<li>lokikirjaus: Korjattu ongelma, jossa <code>log_requests_level</code>-määrityksiä ei noudatettu SIGHUP-uudelleenlatauksessa, kun se asetettiin pois päältä tai poistettiin asetustiedostosta.</li>
+<li>laajennukset (yritys): Korjaa virhe, jossa tallennustilaa muokkaavia ulkoisia laajennuksia koskevat pyynnöt eivät täyttäneet X-Vault-Index-vastausotsikkoa.</li>
+<li>Plugins: Korjaa regressio liitännässä sdk, jossa ulkoiset laajennukset voivat paniikkiin kirjoittaessaan/poistaessaan tallennustilaa.</li>
+<li>kiintiöt: Vault suojaa nyt laajennuksia ResolveRole-toimintojen avulla paniikkikohtaukselta kiintiöiden luomisen yhteydessä.</li>
+<li>replikointi (yritys): korjaa harvinainen rodun aiheuttama paniikki, kun otat käyttöön toissijaisen Consul-tallennustilan.</li>
+<li>rotaatio: Korjaa virhe, jossa suorituskyvyn toissijainen paniikki joutuisi, jos kirjoitus tehdään paikalliseen kiinnitykseen</li>
+<li>salainen synkronointi (yritys): Korjaa paniikki sarjaliitännässä API, kun käytät Holvin välityspalvelinta token-sidottuilla CIDR:illä. Paniikki johtui puuttuvista yhteystiedoista CIDR-tarkistuksen aikana.</li>
+<li>salainen synkronointi (yritys): kiinteä paniikki, joka johtuu nollasta osoittimen viittauksesta assosiaatioiden sovittelussa. Lisätty suojatarkistuksia estämään pääsyn nollaviittauksiin, mikä tekee yhdistysten käsittelystä tehokkaampaa.</li>
+<li>Secret-sync (yritys): Korjaa kilpailuehto secretsSetRemoveHandlerissa sarjoittamalla MemDB-tapahtuman käyttöoikeudet.</li>
+<li>Secret-sync (yritys): Parannettu unsync-virheiden käsittely käsittelemällä tapaukset, joissa kohdetta ei enää ole, onnistuneena.</li>
+<li>Secrets (pki): Salli sertifikaattien myöntäminen ilman server_flag-avaimen käyttöä SCEP-, EST- ja CMPV2-protokollista.</li>
+<li>Secrets-sync (yritys): Korjattu virhe, jossa viimeisimmän KV-V2-salaisen version poistaminen aiheutti siihen liittyvän ulkoisen salaisuuden poistamisen kokonaan. Synkronointityö toteuttaa nyt versiovarausmekanismin korkeimman saatavilla olevan aktiivisen version löytämiseksi ja synkronoimiseksi, mikä varmistaa jatkuvuuden ja estää ulkoisen salaisen resurssin tahattoman poistamisen.</li>
+<li>Secrets-sync (yritys): Korjaa ongelma, jossa salaisuuksia ei synkronoitu oikein kohteen konfiguraatiomuutosten jälkeen.</li>
+<li>Secrets-sync (yritys): Korjaa ongelma, jossa synkronointivaraston poistamista voitiin yrittää, kun synkronointi on poistettu käytöstä.</li>
+<li>secrets-sync: secrets-sync APIs palauttaa asianmukaiset client-sivuvirhekoodit, kun pyyntö on virheellinen.</li>
+<li>Secrets/Azure: Varmista Azure Enterprise Secrets -laajennuksen oikea asennus.</li>
+<li>Secrets/pki (yritys): Osoita välimuistin mitätöintiongelmia suorituskyvyn valmiustilasolmujen CMPv2:lla.</li>
+<li>Secrets/pki (yritys): Korjaa ongelmat SCEP:n avulla suorituskyvyn valmiustilassa olevissa solmuissa, jotka epäonnistuvat määrityksen mitätöintiongelmien ja tallennustilaan kirjoittamisvirheiden vuoksi</li>
+<li>Secrets/pki (yritys): Korjaa SCEP:hen liittyvät tiivistelmävirheet, kun pyynnöt sisälsivät oktettiyhdistelmiä</li>
+<li>Secrets/pki (yritys): Muokkaa SCEP GetCACaps -päätepistettä vastaamaan dynaamisesti määritettyjä salaus- ja tiivistelmäalgoritmeja.</li>
+<li>Secrets/pki: Palautusvirhe myönnettäessä/allekirjoitettaessa varmenteita, joiden NotAfter on ennen NotBeforea tai joiden voimassaoloaika ei ole varmentajan sisällä.</li>
+<li>Secrets/pki: Päätepisteen root/sign-intermediate endpoint max_path_length -parametria rajoittaa nyt allekirjoittaneen CA:n max_path_length, jos se on asetettu.</li>
+<li>Secrets/pki: Juuri/merkki-välipäätepiste ei saa epäonnistua, kun se toimitetaan CSR:lle, jossa on perusrajoituslaajennus, joka sisältää isCa:n arvoksi tosi</li>
+<li>Secrets/pki: Varoita, jos maa-kenttä rooleissa ja CA:ita luotaessa ei ole ISO 3166 -yhteensopiva</li>
+<li>Secrets/pki: salli glob-tyyliset DNS-nimet kohdassa alt_names.</li>
+<li>Secrets/transit (yritys): Korjaa virheet, jotka estävät ML-DSA- ja SLH-DSA-avaimien käytön sen jälkeen, kun käytäntö on luettu tallennustilasta.</li>
+<li>Secrets/transit: Korjaa nollaosoittimen paniikki palautettaessa väärin muotoiltuja varmuuskopiotietoja.</li>
+<li>ui (yritys): Korjaa KV v2, joka ei näytä salaisuuksia nimitiloissa.</li>
+<li>ui (yritys): Korjaa kirjautumislomakkeen, jotta syöte hahmontuu oikein, kun tunnus on suositeltava kirjautumistapa nimiavaruudessa.</li>
+<li>ui/pki: Korjaa <code>key_usage</code>-laajennuksen varmenteen jäsennyksen, jotta tiedot vastaavat tarkasti varmenteen arvoja.</li>
+<li>ui/pki: Korjaa roolin luomisen ja päivityksen, jotta <code>basic_constraints_valid_for_non_ca</code> on asetettu oikein.</li>
+<li>ui: Korjaa KV v2:n metatietoluettelopyynnön epäonnistuminen käytännöissä ilman polussa olevaa kauttaviivaa.</li>
+<li>ui: Korjaa salaisuustaulukon sivutus, kun vaihdat sivukokoa.</li>
+<li>ui: Korjaa kirjautumislomakkeen niin, että <code>?with=&lt;path&gt;</code>-kyselyparametri näyttää oikein vain määritetyn liitännän, kun <code>listing_visibility=&quot;unauth&quot;</code>:llä on määritetty useita saman todennustyypin liitäntöjä</li>
+<li>ui: Korjattu regressio, joka esti käyttäjiä, joilla oli KV v1 -salaisuuksien luonti- ja päivitysoikeudet, avaamasta muokkausnäkymää. Käyttöliittymä tunnistaa nyt nämä ominaisuudet oikein ja sallii muokkauksen ilman täydellistä lukuoikeutta.</li>
+<li>ui: Palauttaa Kubernetes CA-varmenteen todennusmenetelmän määrityslomakkeen kentän tyypin tiedostovalitsimeen</li>
+<li>ui: Päivitä LDAP-tilien sisäänkirjautumistaulukko näyttääksesi hierarkkiset LDAP-kirjastot</li>
+<li>ui: Päivitä LDAP-kirjastojen määrä vastaamaan solmujen kokonaismäärää hakemistojen määrän sijaan</li>
+<li>ui: korjaa uusintatunnisteen painikkeen renderöinti estettyjen uusintatoimintojen osalta.</li>
+<li>ui: poista tarpeeton &quot;valtuustietotyyppi&quot;-lomakesyöttö luodessasi AWS-salaisuuksia</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/hashicorp/vault/releases/tag/v2.0.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener">hashicorp/vault<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/hashicorp/vault/releases/tag/v2.0.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vault/2.0.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v2.0.1</span> </a> <a href="/releases/vault/1.21.4/"> <span class="k">Edellinen →</span> <span class="t">v1.21.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/hashicorp/vault/releases/tag/v2.0.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/hashicorp/vault" target="_blank" rel="noopener"> <span>hashicorp/vault</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/vault/vault_v2.0.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/vault/2.2.2/"> <span class="v">v2.2.2</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/vault/2.2.1/"> <span class="v">v2.2.1</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/vault/2.2.0/"> <span class="v">v2.2.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/vault/2.1.2/"> <span class="v">v2.1.2</span> <span class="d">26-10-07</span> </a> </li><li> <a href="/releases/vault/2.1.1/"> <span class="v">v2.1.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/vault/2.1.0/"> <span class="v">v2.1.0</span> <span class="d">26-09-01</span> </a> </li><li> <a href="/releases/vault/2.0.4/"> <span class="v">v2.0.4</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/vault/2.0.3/"> <span class="v">v2.0.3</span> <span class="d">26-06-17</span> </a> </li> </ul> <a href="/fi/releases/vault/" class="mono rail-all"> Näytä kaikki 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

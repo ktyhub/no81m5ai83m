@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pulsar v2.8.3 Release review — STAGS NextStack</title><meta name="description" content="Fix detecting number of NICs in EC2 #14252."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/pulsar/2.8.3/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pulsar v2.8.3 Release review — STAGS NextStack"><meta property="og:description" content="Fix detecting number of NICs in EC2 #14252."><meta property="og:url" content="https://www.stags.cn/fi/releases/pulsar/2.8.3/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/pulsar/2.8.3/#article","headline":"pulsar v2.8.3 Release review","datePublished":"2022-04-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/pulsar"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/pulsar/2.8.3/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/pulsar/pulsar_v2.8.3/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/pulsar/">pulsar</a> </nav> <h1 class="detail-title"> <span class="p">pulsar</span> v2.8.3 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/pulsar/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener">apache/pulsar<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1073 se · 5 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">laastari</span> <span><span class="k">Julkaistu</span>2022年4月8日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/pulsar/2.8.3/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：pulsar v2.8.3" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">pulsar v2.8.3 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Admin CLI su</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Pulsar Ad</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Secrets hidden</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Pulsar Admin e</text>
+<text x="340.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12950, #13059</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Broker co</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No isAllowAuto</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Added isAllowA</text>
+<text x="527.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12786, #14252</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--live)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auto-upda</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">policies.is_al</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Policy value g</text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14409</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Admin CLI</text>
+<text x="756.4" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Config fi</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Topic/subscr</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Async RES</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Sync methods c</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Non-blocking c</text>
+<text x="340.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13666, #13668, #13745</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Non-persi</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Subscription e</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Non-persistent</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13685, #13611</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tenant an</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Deleting tenan</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Tenant deletio</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13020, #13571</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Function </text>
+<text x="756.4" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Namespace</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Authorizatio</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Authoriza</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Tenant permiss</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Tenant permiss</text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13138, #12514, #13477</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">KeyShared</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Subscription c</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Stuck subscrip</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14014</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Schema co</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Read schema co</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Compatibility </text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13938, #13831</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--amber)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Plugin cl</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ContextClassLo</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">NarClassLoader</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13589, #13501</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TLS and s</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Cipher params </text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Cipher paramet</text>
+<text x="932.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13322, #12938</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Binary wi</text>
+<text x="974.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Persistent s</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BookKeepe</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">BookKeeper 4.1</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">BookKeeper 4.1</text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13714, #12906</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cursor ma</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Individually d</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Deleted messag</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14261, #14256, #13629, #13746, #13533</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">waitingCu</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Potential heap</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Leak fixed</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13939</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Third-par</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Postgres drive</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Postgres 42.2.</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#14119, #13695, #13694, #13552, #13822, #13821, #13820, #13819, #13764</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ZooKeeper</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BookKeepe</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A stability- and security-focused release: no new features beyond config/admin additions, but widespread cursor, subscription, authz and CVE fixes make it a safe recommended upgrade.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>pulsar v2.8.3</h1>
+<h3>Tärkeitä huomautuksia</h3>
+<ul>
+<li>Korjaa NIC:ien havaitsemisen määrä EC2:ssa <a href="https://github.com/apache/pulsar/pull/14252">#14252</a>. Jos Pulsar ei voi määrittää verkkokortin nopeutta isännästä, aseta <code>loadBalancerOverrideBrokerNicSpeedGbps</code>.</li>
+<li>Bump BookKeeper 4.14.3 <a href="https://github.com/apache/pulsar/pull/12906">12906</a></li>
+<li>Lisää välittäjän konfiguraatio <code>isAllowAutoUpdateSchema</code> <a href="https://github.com/apache/pulsar/pull/12786">12786</a></li>
+</ul>
+<h3>Turvallisuus</h3>
+<ul>
+<li>Päivitä Postgres-ohjain 42.2.25:ksi päästäksesi eroon CVE-2022-21724 <a href="https://github.com/apache/pulsar/pull/14119">14119</a></li>
+<li>Päästä eroon CVE:istä Solr-liittimessä <a href="https://github.com/apache/pulsar/pull/13822">13822</a></li>
+<li>Päästä eroon CVE:istä InfluxDB-liittimessä <a href="https://github.com/apache/pulsar/pull/13821">13821</a></li>
+<li>Päästä eroon CVE:istä erädatageneraattorissa <a href="https://github.com/apache/pulsar/pull/13820">13820</a></li>
+<li>Päästä eroon aerospikillä tuoduista CVE:istä <a href="https://github.com/apache/pulsar/pull/13819">13819</a></li>
+<li>[owasp] estää väärän positiivisen Avro CVE-2021-43045 <a href="https://github.com/apache/pulsar/pull/13764">13764</a></li>
+<li>Päivitä protobuf muotoon 3.16.1 osoitteeseen CVE-2021-22569 <a href="https://github.com/apache/pulsar/pull/13695">13695</a></li>
+<li>Päivitä Jackson malliin 2.12.6 <a href="https://github.com/apache/pulsar/pull/13694">13694</a></li>
+<li>Päivitä Log4j muotoon 2.17.1 osoitteeseen CVE-2021-44832 <a href="https://github.com/apache/pulsar/pull/13552">13552</a></li>
+<li>Salausparametrit eivät toimi KeyStoreSSLContextissä <a href="https://github.com/apache/pulsar/pull/13322">13322</a></li>
+<li>[välittäjä] Poista vuokralaisen luvan vahvistus, kun luettelo osioituna-aihe <a href="https://github.com/apache/pulsar/pull/13138">13138</a></li>
+<li>Käytä JDK:n oletustietoturvatoimittajaa, kun Conscrypt ei ole käytettävissä <a href="https://github.com/apache/pulsar/pull/12938">12938</a></li>
+<li>[Authorization] Palauttaa, jos nimiavaruuskäytännöt ovat vain luku -tilassa <a href="https://github.com/apache/pulsar/pull/12514">12514</a></li>
+</ul>
+<h3>Pulsar Admin</h3>
+<ul>
+<li>Varmista, että policy.is_allow_auto_update_schema ei ole null <a href="https://github.com/apache/pulsar/pull/14409">14409</a></li>
+<li>pulsar admin paljastaa salaisuuden lähteelle ja nielulle <a href="https://github.com/apache/pulsar/pull/13059">13059</a></li>
+<li>Korjaa poistuvat vuokralaiset, joilla on aktiivisia nimiavaruuksia 500:lla. <a href="https://github.com/apache/pulsar/pull/13020">13020</a></li>
+<li>[funktio] pulsar admin paljastaa toiminnon [12950] (https://github.com/apache/pulsar/pull/12950) salaisuudet</li>
+</ul>
+<h3>Kirjanpitäjä</h3>
+<ul>
+<li>Päivitä BK:ksi 4.14.4 ja Grpc:ksi 1.42.1 <a href="https://github.com/apache/pulsar/pull/13714">13714</a></li>
+<li>Bump BookKeeper 4.14.3 <a href="https://github.com/apache/pulsar/pull/12906">12906</a></li>
+</ul>
+<h3>Välittäjä</h3>
+<ul>
+<li>Korjaa väärä parametri lokissa. <a href="https://github.com/apache/pulsar/pull/14309">14309</a></li>
+<li>Korjauserän määrä on negatiivinen ongelma. <a href="https://github.com/apache/pulsar/pull/14288">14288</a></li>
+<li>Virheenkorjaus: IllegalArgumentException: Virheellinen jakso 0.0 koron laskemiseen <a href="https://github.com/apache/pulsar/pull/14280">14280</a></li>
+<li>Puhdista yksitellen poistetut viestit ennen merkki-poistokohtaa <a href="https://github.com/apache/pulsar/pull/14261">14261</a></li>
+<li>Jos merkki-poistotoiminto epäonnistuu, merkitse kohdistin &quot;likaiseksi&quot; <a href="https://github.com/apache/pulsar/pull/14256">14256</a></li>
+<li>Kiinteä tunnistusmäärä NIC-kortteja EC2:ssa <a href="https://github.com/apache/pulsar/pull/14252">14252</a></li>
+<li>Poista kirjaamaton viesti. <a href="https://github.com/apache/pulsar/pull/14246">14246</a></li>
+<li>Muuta välittäjän tuottajan aidan tukitasoa <a href="https://github.com/apache/pulsar/pull/14196">14196</a></li>
+<li>Korjaa kumulatiivisen kuittaustilan NPE ja virheellinen unack-viestien määrä <a href="https://github.com/apache/pulsar/pull/14021">14021</a></li>
+<li>KeyShared stickyHashRange -tilaus: estä juuttunut tilaus, jos kuluttaja käynnistyy uudelleen <a href="https://github.com/apache/pulsar/pull/14014">14014</a></li>
+<li>Leikkaa määritysarvomerkkijono, joka sisältää tyhjän etuliitteen tai jälkiliitteen <a href="https://github.com/apache/pulsar/pull/13984">13984</a></li>
+<li>odottaaCursorsin mahdollinen keon muistivuoto <a href="https://github.com/apache/pulsar/pull/13939">13939</a></li>
+<li>Korjaa lukuskeeman yhteensopivuusstrategian prioriteetti <a href="https://github.com/apache/pulsar/pull/13938">13938</a></li>
+<li>NPE, kun get isAllowAutoUploadSchema <a href="https://github.com/apache/pulsar/pull/13831">13831</a></li>
+<li>Korjaa puhelun synkronointimenetelmä asynkronisessa levossa API kohteelle &quot;<code>internalGetSubscriptionsForNonPartitionedTopic</code>&quot; <a href="https://github.com/apache/pulsar/pull/13745">13745</a></li>
+<li>Korjaa lukkiutumista käyttämällä zookeeper-kierrettä pääkirjan luomiseen <a href="https://github.com/apache/pulsar/pull/13744">13744</a></li>
+<li>Korjaa tehoton forEach silmukalle <a href="https://github.com/apache/pulsar/pull/13742">13742</a></li>
+<li>[Issue 13640] Korjaa ei-pysyvä aiheen tilausvirhe. <a href="https://github.com/apache/pulsar/pull/13685">13685</a></li>
+<li>Korjaa virheellinen telineen nimi, koska vedonvälittäjän liitosteline epäonnistui <a href="https://github.com/apache/pulsar/pull/13683">13683</a></li>
+<li>Vältä puhelun synkronointimenetelmää asynkronisessa lepotilassa API pakotettua poistamista varten <a href="https://github.com/apache/pulsar/pull/13668">13668</a></li>
+<li>Vältä puhelun synkronointimenetelmää asynkronisessa lepotilassa API tilauksen poistamiseksi <a href="https://github.com/apache/pulsar/pull/13666">13666</a></li>
+<li>Korjaa getInternalStats satunnainen LeaderInfon puute <a href="https://github.com/apache/pulsar/pull/13656">13656</a></li>
+<li>Korjaa lukija ohitti jäljellä olevat tiivistetyt tiedot aiheen purkamisen aikana. <a href="https://github.com/apache/pulsar/pull/13629">13629</a></li>
+<li>[Issue 13479] InactiveTopicPolicy korjasi sisäisen aiheen vaikutuksen. <a href="https://github.com/apache/pulsar/pull/13611">13611</a></li>
+<li>Korjaa virhe: Infinity-arvo suorittimen tai kaistanleveyden käytölle <a href="https://github.com/apache/pulsar/pull/13609">13609</a></li>
+<li>Muuta &quot;<code>ContextClassLoader`` to ``NarClassLoader</code>&quot; BrokerInterceptorissa [13589] (https://github.com/apache/pulsar/pull/13589)</li>
+<li>Korjaa NPE nimiavaruuspaketin purkamisen yhteydessä <a href="https://github.com/apache/pulsar/pull/13571">13571</a></li>
+<li>päivitä lokin sisältö <a href="https://github.com/apache/pulsar/pull/13540">13540</a></li>
+<li>Palauta viestin tunnus tiivistetystä pääkirjasta, kun tiivistyskohdistin saavuttaa aiheen loppuun <a href="https://github.com/apache/pulsar/pull/13533">13533</a></li>
+<li>Muuta ContextClassLoader NarClassLoaderiksi AdditionalServletissä <a href="https://github.com/apache/pulsar/pull/13501">13501</a></li>
+<li>fix(Auth): Korjaa useita rooleja authz ei voi käsitellä tyhjiä rooleja <a href="https://github.com/apache/pulsar/pull/13477">13477</a></li>
+<li>Korjaa viimeisen viestitunnuksen saaminen tyhjästä kompaktista pääkirjasta <a href="https://github.com/apache/pulsar/pull/13476">13476</a></li>
+<li>Korjaa NPE:n järjestelmän aiheiden käytäntöpalvelussa <a href="https://github.com/apache/pulsar/pull/13469">13469</a></li>
+<li>Korjaa kilpailuolosuhteet sulkevissa tuottajissa ja kuluttajissa <a href="https://github.com/apache/pulsar/pull/13428">13428</a></li>
+<li>Korjaa eräviestin kuittaus ei vähennä hyväksymättömien viestien määrää. <a href="https://github.com/apache/pulsar/pull/13383">13383</a></li>
+<li>[Issue 13194][pulsar-broker] Korjaa kuollut silmukka kohteessa BacklogQuotaManager.dropBacklogForTimeLimit <a href="https://github.com/apache/pulsar/pull/13249">13249</a></li>
+<li>Muokkaa NamespacesBase#internalGetPublishRate <a href="https://github.com/apache/pulsar/pull/13237">13237</a> palautustulosta</li>
+<li>Optimoi hallitun pääkirjan omistajuustarkistus <a href="https://github.com/apache/pulsar/pull/13222">13222</a></li>
+<li>Sulje vanha tiivistetty pääkirja, kun avaat uuden. <a href="https://github.com/apache/pulsar/pull/13210">13210</a></li>
+<li>korjaa irtoavia sykettä ns <a href="https://github.com/apache/pulsar/pull/13208">13208</a></li>
+<li>Korjaa, kun poistat aiheen NotFoundExceptionilla, älä palaa clientiin. <a href="https://github.com/apache/pulsar/pull/13203">13203</a></li>
+<li>Päivitä kursorin viimeinen aktiivinen aikaleima nollattaessa kohdistinta <a href="https://github.com/apache/pulsar/pull/13166">13166</a></li>
+<li>Poista vuokralaisen käyttöoikeuksien vahvistus luettelosta osioitu-aihe <a href="https://github.com/apache/pulsar/pull/13138">13138</a></li>
+<li>Käytä nykyistä resourceUsage-arvoa historianaKäyttö, kun johtaja vaihtuu ThresholdShedderissä <a href="https://github.com/apache/pulsar/pull/13136">13136</a></li>
+<li>Älä yritä poistaa vireillä olevaa vahvistusvarastoa, elleivät tapahtumat ole käytössä <a href="https://github.com/apache/pulsar/pull/13041">13041</a></li>
+<li>Korjaa NPE:ssä <code>PersistentTopic.checkSubscriptionTypesEnable</code> <a href="https://github.com/apache/pulsar/pull/12961">12961</a></li>
+<li>Korjaa väärä isEmpty menetelmä ConcurrentOpenLongPairRangeSet <a href="https://github.com/apache/pulsar/pull/12953">12953</a></li>
+<li>Oikea poistomenetelmän parametri v1-aiheelle <a href="https://github.com/apache/pulsar/pull/12936">12936</a></li>
+<li>Puhdista ei-pysyvien osioitujen aiheiden metatiedot. <a href="https://github.com/apache/pulsar/pull/12910">12910</a></li>
+<li>Korjaa vahingossa poistettu aihepolitiikan kuuntelija. <a href="https://github.com/apache/pulsar/pull/12904">12904</a></li>
+<li>Korjaa aktiivisten nimiavaruuksien vuokralaisten poistaminen 500:lla. <a href="https://github.com/apache/pulsar/pull/12848">12848</a></li>
+<li>[Issue 12757] Add Broker Config isAllowAutoUpdateSchema <a href="https://github.com/apache/pulsar/pull/12786">12786</a></li>
+<li>Poista käyttämättömät kuuntelijat, jos sillä ei ole kuuntelijoita. <a href="https://github.com/apache/pulsar/pull/12654">12654</a></li>
+<li>Puhdista ei-pysyvien osioitujen aiheiden metatiedot. <a href="https://github.com/apache/pulsar/pull/12550">12550</a></li>
+<li>[managedledger] NPE OpAddEntryssä ManagedLedgerin sulkeutuessa <a href="https://github.com/apache/pulsar/pull/12364">12364</a></li>
+<li>Korjaa ongelmat 11964, umpikujassa oleva virhe käytettäessä avainjaettua tilaa <a href="https://github.com/apache/pulsar/pull/11965">11965</a></li>
+</ul>
+<h3>Rakenna</h3>
+<ul>
+<li>[C++] Korjaa varoitusmakron [14402] (https://github.com/apache/pulsar/pull/14402) aiheuttama GCC-käännösvirhe</li>
+<li>[C++] Korjausta Version.h ei löydy, kun CMake-binaarihakemisto on mukautettu <a href="https://github.com/apache/pulsar/pull/13324">13324</a></li>
+<li>[Issue 9888] lisää python3.9 manylinux2014-koontiversioon <a href="https://github.com/apache/pulsar/pull/10954">10954</a></li>
+</ul>
+<h3>C++ Client</h3>
+<ul>
+<li>Korjaa varoitusmakron [14402] (https://github.com/apache/pulsar/pull/14402) aiheuttama GCC-käännösvirhe</li>
+<li>Korjaa pulsar client cpp koontivirhe tiedostossa gcc-4.8.5 [14053] (https://github.com/apache/pulsar/pull/14053)</li>
+<li>Fix hasMessageAvailable palauttaa väärän arvon viimeiselle viestille <a href="https://github.com/apache/pulsar/pull/13883">13883</a></li>
+<li>Korjausta Version.h ei löydy, kun CMake-binaarihakemisto on mukautettu <a href="https://github.com/apache/pulsar/pull/13324">13324</a></li>
+<li>Korjaus macOS:ssä CMake saattaa löytää virheen tehostuksen-python libs polku <a href="https://github.com/apache/pulsar/pull/13193">13193</a></li>
+</ul>
+<h3>CI</h3>
+<ul>
+<li>Päivitä Windows runner -käyttöjärjestelmä Windows-2022:ksi ja generaattoriksi [14368] (https://github.com/apache/pulsar/pull/14368)</li>
+<li>Korvaa vanhentunut &quot;adopt&quot; OpenJDK-jakelu &quot;temurin&quot;:lla GitHub Actions -määrityksessä <a href="https://github.com/apache/pulsar/pull/12945">12945</a></li>
+</ul>
+<h3>Pulsar CLI</h3>
+<ul>
+<li>Feat(cli): tukee automaattista palautuspalvelua pulsarissa cli <a href="https://github.com/apache/pulsar/pull/12985">12985</a></li>
+<li>[pulsar-perf] Kirjoita histogrammitiedostoja kulumiskomennolle <a href="https://github.com/apache/pulsar/pull/12569">12569</a></li>
+</ul>
+<h3>Java Client</h3>
+<ul>
+<li>Korjaa viestin lisääminen mahdollisten ongelmien luetteloon <a href="https://github.com/apache/pulsar/pull/14377">14377</a></li>
+<li>Korjaus lähetys deadLetterTopic ei toimi, kun maxRedeliverCount <a href="https://github.com/apache/pulsar/pull/14317">14317</a></li>
+<li>Korjaa aikayksikkövirhe errMsg:ssä, kun tuottajan lähetys epäonnistuu. <a href="https://github.com/apache/pulsar/pull/14299">14299</a></li>
+<li>Korjaa PersistentAcknowledgementsGroupingTracker-sarjan BitSet-ongelma. <a href="https://github.com/apache/pulsar/pull/14260">14260</a></li>
+<li>Tarkista <code>getTlsTrustStorePath</code> NPE, kun käyttäjä unohtaa asettaa sen. <a href="https://github.com/apache/pulsar/pull/14253">14253</a></li>
+<li>[Issue 12262] Korjaa kulutusvirhe, kun BatchReceivePolicy#maxNumBytes &lt; viestin koko <a href="https://github.com/apache/pulsar/pull/14139">14139</a></li>
+<li>Käytä <code>scheduleWithFixedDelay</code>:tä <code>scheduleAtFixedRate</code>:n sijaan Java-tuottajan eräajastimessa <a href="https://github.com/apache/pulsar/pull/14125">14125</a></li>
+<li>Lisää oletusaikakatkaisu OAuth2-metatietojen ratkaisijalle <a href="https://github.com/apache/pulsar/pull/14056">14056</a></li>
+<li>Fix send chunking message epäonnistui, kun tilausavain on asetettu. <a href="https://github.com/apache/pulsar/pull/13699">13699</a></li>
+<li>Korjattu tuottajan semaforilupaongelma <a href="https://github.com/apache/pulsar/pull/13682">13682</a></li>
+<li>Korjaa virheellinen usean aiheen viesti saatavilla <a href="https://github.com/apache/pulsar/pull/13634">13634</a></li>
+<li>Käytä PulsarByteBufAllocatoria puskurin varaamiseen paloille <a href="https://github.com/apache/pulsar/pull/13536">13536</a></li>
+<li>Korjaa resurssivuoto, kun tuottajan luonti epäonnistui <a href="https://github.com/apache/pulsar/pull/13505">13505</a></li>
+<li>Korjaa semafori- ja muistivuoto, kun kappaleet eivät onnistuneet asettamaan jonoon <a href="https://github.com/apache/pulsar/pull/13454">13454</a></li>
+<li>Korjaa käytössä olevien salausten virheelliset asetukset BoringSSL:n <a href="https://github.com/apache/pulsar/pull/13435">13435</a> varoituksen korjaamiseksi</li>
+<li>[Tuottaja] Muuta aikayksiköt ns:stä ms:iin <a href="https://github.com/apache/pulsar/pull/13057">13057</a></li>
+<li>Korjaa kuluttaa viestitilausongelma käytettäessä kuuntelijaa. <a href="https://github.com/apache/pulsar/pull/13023">13023</a></li>
+<li>Käytä sendAsynciä sen sijaan, että lähetät, kun tuotat viestin, jos haluat yrittää aihetta uudelleen. <a href="https://github.com/apache/pulsar/pull/12946">12946</a></li>
+<li>[Java Client] Vältä IllegalStateException ClientCnx-virheenkorjauslokeissa <a href="https://github.com/apache/pulsar/pull/12899">12899</a></li>
+<li>[pulsar-client] Lisää conf backoff -arvot <a href="https://github.com/apache/pulsar/pull/12520">12520</a></li>
+<li>Lisää lokivirheseuranta semaforien määrän vuotoa varten <a href="https://github.com/apache/pulsar/pull/12410">12410</a></li>
+</ul>
+<h3>Tiivistys</h3>
+<ul>
+<li>Korjaa lukija ohitti jäljellä olevat tiivistetyt tiedot aiheen purkamisen aikana. <a href="https://github.com/apache/pulsar/pull/13629">13629</a></li>
+<li>Palauta viestin tunnus tiivistetystä reskontrasta, kun tiivistyskohdistin saavuttaa aiheen loppuun <a href="https://github.com/apache/pulsar/pull/13533">13533</a></li>
+<li>[välittäjä] Korjaa viimeisen viestitunnuksen saaminen tyhjästä kompaktista pääkirjasta <a href="https://github.com/apache/pulsar/pull/13476">13476</a></li>
+</ul>
+<h3>Toiminnot</h3>
+<ul>
+<li>Korjaus(funktiot): GoInstanceConfigissa määritetty puuttuva suoritusaika <a href="https://github.com/apache/pulsar/pull/13031">13031</a></li>
+<li>[toiminto] pulsar admin paljastaa toiminnon [12950] (https://github.com/apache/pulsar/pull/12950) salaisuudet</li>
+</ul>
+<h3>Pulsar IO</h3>
+<ul>
+<li>Pulsar-järjestelmänvalvoja paljastaa lähteen ja nielun salaisuuden <a href="https://github.com/apache/pulsar/pull/13059">13059</a></li>
+<li>Hyväksy client builder, jos debezium-liittimeen ei ole annettu palvelun URL-osoitetta [12145] (https://github.com/apache/pulsar/pull/12145)</li>
+<li>[Cherry-pick] Siirrä client builder debezium-tietokantahistoriaan <a href="https://github.com/apache/pulsar/pull/12112">12112</a></li>
+<li>Hyväksy client builder, jos palvelu-URL-osoitetta ei ole annettu debezium-liittimelle [14040] (https://github.com/apache/pulsar/pull/14040)</li>
+</ul>
+<h3>Avainjaettu tilaus</h3>
+<ul>
+<li>[Issue 12885] Korjaa tilaamaton kuluttava tapaus Key_Shared-tilauksessa. <a href="https://github.com/apache/pulsar/pull/12890">12890</a></li>
+</ul>
+<h3>Pulsarin metatiedot</h3>
+<ul>
+<li>AbstractMetadataStore: mitätöi childrenCache oikein solmun luomisen yhteydessä <a href="https://github.com/apache/pulsar/pull/14177">14177</a></li>
+</ul>
+<h3>Mittarit</h3>
+<ul>
+<li>Korjaus: bugi kun kaikkiKaikki ämpäri <a href="https://github.com/apache/pulsar/pull/13467">13467</a></li>
+</ul>
+<h3>Pulsar-välityspalvelin</h3>
+<ul>
+<li>Korjaa pulsarin välityspalvelimen [14078] (https://github.com/apache/pulsar/pull/14078) portin loppuminen ja yhteysongelmat</li>
+<li>Salli IO- ja hyväksyntäsäikeiden määritykset välityspalvelimessa [14054] (https://github.com/apache/pulsar/pull/14054)</li>
+<li>Poista tarpeeton Pulsar Client käyttö Pulsar Proxysta <a href="https://github.com/apache/pulsar/pull/13836">13836</a></li>
+</ul>
+<h3>Python Client</h3>
+<ul>
+<li>Käytä Clang-muodon tarkistusta python-kääreelle <a href="https://github.com/apache/pulsar/pull/13418">13418</a></li>
+</ul>
+<h3>Kaava</h3>
+<ul>
+<li>Korjaa jäsennys BigDecimal <a href="https://github.com/apache/pulsar/pull/14019">14019</a></li>
+<li>Korjaa pulsar json- tai avro-primitiiviskeemalla. <a href="https://github.com/apache/pulsar/pull/12886">12886</a></li>
+</ul>
+<h3>SQL</h3>
+<ul>
+<li>Tuki protobuf/timestamp <a href="https://github.com/apache/pulsar/pull/13287">13287</a></li>
+<li>Korjaa aikakentän käyttövirhe <a href="https://github.com/apache/pulsar/pull/12249">12249</a></li>
+</ul>
+<h3>Testi</h3>
+<ul>
+<li>Parannettu 9 hiutaletestiä.</li>
+</ul>
+<h3>Työkalut</h3>
+<ul>
+<li>Korjaa NPE cmdTopicsissa <a href="https://github.com/apache/pulsar/pull/13450">13450</a></li>
+<li>[pulsar-perf] Tukee listenerThreads-määritystä. <a href="https://github.com/apache/pulsar/pull/12892">12892</a></li>
+<li>[docs] Korjaa asiakirja pulsar-admin vedonvälittäjille cmd <a href="https://github.com/apache/pulsar/pull/12542">12542</a></li>
+</ul>
+<h3>Aihekäytäntö</h3>
+<ul>
+<li>[välittäjä] Vältä säikeen lukkiutumista luotaessa aihepolitiikan lukua <a href="https://github.com/apache/pulsar/pull/13837">13837</a></li>
+<li>Korjattu sisäinen aiheefekti InactiveTopicPolicylla. <a href="https://github.com/apache/pulsar/pull/13816">13816</a></li>
+</ul>
+<h3>Kauppa</h3>
+<ul>
+<li>Korjaa topicTransactionBuffer-kahvan tyhjä tilannekuva (#12758) <a href="https://github.com/apache/pulsar/pull/14510">14510</a></li>
+<li>Korjaa tapahtumajärjestelmän aiheen luonti silmukassa <a href="https://github.com/apache/pulsar/pull/12889">12889</a></li>
+<li>Korjaa tapahtumajärjestelmän aiheen luonti silmukassa. <a href="https://github.com/apache/pulsar/pull/12749">12749</a></li>
+</ul>
+<h3>Websocket</h3>
+<ul>
+<li>Korjaa <code>ClassCastException</code> when user create <code>MultiTopicReader</code>. <a href="https://github.com/apache/pulsar/pull/14316">14316</a></li>
+</ul>
+<h3>Riippuvuus</h3>
+<ul>
+<li>Päivitä Gson-versio 2.8.6 versioon 2.8.9 <a href="https://github.com/apache/pulsar/pull/13610">13610</a></li>
+<li>Päivitä commons-cli muotoon 1.5.0 <a href="https://github.com/apache/pulsar/pull/14094">14094</a></li>
+<li>Yhdistä netty-versio malliin 4.1.74.Final <a href="https://github.com/apache/pulsar/pull/14257">14257</a></li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/apache/pulsar/releases/tag/v2.8.3" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/apache/pulsar" target="_blank" rel="noopener">apache/pulsar<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/apache/pulsar/releases/tag/v2.8.3" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pulsar/2.9.2/"> <span class="k">← Seuraavaksi</span> <span class="t">v2.9.2</span> </a> <a href="/releases/pulsar/2.8.2/"> <span class="k">Edellinen →</span> <span class="t">v2.8.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/pulsar/releases/tag/v2.8.3" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/pulsar" target="_blank" rel="noopener"> <span>apache/pulsar</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/pulsar/pulsar_v2.8.3/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div> <div class="rail-card"> <div class="rail-title">Project deep dive</div> <ul class="rail-list"> <li> <a href="/zh/analysis/pulsar/"> <span>Project deep dive →（中文）</span> <span class="d" aria-hidden="true">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/pulsar/5.0.1/"> <span class="v">v5.0.1</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/pulsar/5.0.0/"> <span class="v">v5.0.0</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.2.5/"> <span class="v">v4.2.5</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/4.0.14/"> <span class="v">v4.0.14</span> <span class="d">26-10-05</span> </a> </li><li> <a href="/releases/pulsar/5.0.0-m2/"> <span class="v">v5.0.0-M2</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/pulsar/4.2.4/"> <span class="v">v4.2.4</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.0.13/"> <span class="v">v4.0.13</span> <span class="d">26-08-03</span> </a> </li><li> <a href="/releases/pulsar/4.2.3/"> <span class="v">v4.2.3</span> <span class="d">26-07-06</span> </a> </li> </ul> <a href="/fi/releases/pulsar/" class="mono rail-all"> Näytä kaikki 100 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

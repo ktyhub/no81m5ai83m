@@ -1,0 +1,620 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>transformers v5.23.0 Release review — STAGS NextStack</title><meta name="description" content="Inkling 2 Small is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs, and it is intended for use"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/transformers/5.23.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="transformers v5.23.0 Release review — STAGS NextStack"><meta property="og:description" content="Inkling 2 Small is a multimodal model from Thinking Machines Lab that accepts text and image inputs and generates text outputs, and it is intended for use"><meta property="og:url" content="https://www.stags.cn/ru/releases/transformers/5.23.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/transformers/5.23.0/#article","headline":"transformers v5.23.0 Release review","datePublished":"2026-11-13","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/transformers"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/transformers/5.23.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/transformers/transformers_5.23.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/transformers/">transformers</a> </nav> <h1 class="detail-title"> <span class="p">transformers</span> v5.23.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/transformers/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>5433 слова · 25 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>13 нояб. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/transformers/5.23.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：transformers v5.23.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">transformers v5.23.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New model do</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Inkling2 </text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no Inkling2 do</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/inkl</text>
+<text x="270.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50682</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JEV docum</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no JEV docs</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/jev </text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50054</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LFM3 / LF</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no LFM3 docs</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/lfm3</text>
+<text x="504.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50322/#50392</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Dots 3 No</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no dots3_note </text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/dots</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47844</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">IQuestCod</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no IQuestCoder</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/ique</text>
+<text x="737.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50579</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">InternLM3</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no InternLM3 d</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">model_doc/inte</text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50578</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Transform</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Blog post</text>
+<text x="1013.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Model loadin</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Decision </text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no decision pi</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">experimental '</text>
+<text x="309.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50054</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Auto-clas</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no mappings fo</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">auto classes l</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50579/#50578/#50054</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--amber)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ep_router</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ep_router EP s</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">removed (break</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#49615</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--accent)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MXFP4 GPT</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">direct expert </text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">routed through</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#49613</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generatio</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Trainer/t</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core model i</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Inkling2 </text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">594B/17B-activ</text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50682</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JEV decis</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">JevForDecision</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50054</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LFM3-Text</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">hybrid gated s</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50322</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LFM3-VL m</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">hybrid vision </text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50392</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Dots 3 No</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MoE causal LM </text>
+<text x="737.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47844</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">deepgemm_</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">existing DeepG</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">breaking chang</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Llama mod</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Perceptio</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Model config</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">IQuestCod</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new config cla</text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50579</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">InternLM3</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">new config map</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50578</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JEV head </text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">head.safetenso</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#50054</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Checkpoin</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no FP8 support</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">BF16 and FP8 i</text>
+<text x="776.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#47844</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LlamaConf</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">safetenso</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich model-support release adding six new model families plus an experimental decision pipeline, with breaking changes to expert-parallel routing (ep_router removal, ep_dispatch_experts, deepgemm_megamoe).</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>трансформаторы v5.23.0</h1>
+<h1>Выпуск v5.23.0</h1>
+<h2>Новые дополнения к моделям</h2>
+<h3>Инклинг2</h3>
+<img width="1200" height="675" alt="image" src="https://github.com/user-attachments/assets/9115e142-1be3-4f79-a51d-ea0e5c25b152" />
+Inkling 2 Small — это мультимодальная модель от Thinking Machines Lab, которая принимает ввод текста и изображений и генерирует текстовый вывод. Она предназначена для использования на английском и других языках, а также на нескольких языках кодирования. Его языковая магистраль имеет 48 слоев декодера со смешанным набором экспертов, каждый из которых маршрутизирует токены 8 из 384 экспертов, что дает всего 594 байта и 17 байт активных параметров. Он сохраняет декодер Inkling (обученное относительное внимание, короткие причинные свертки, слои смешанных экспертов) и добавляет остатки внимания блоков, закрытое внимание с обученным приемником и динамические свертки ключ/значение. Изображения кодируются преобразователем изображения на основе Perception Encoder и проецируются во встраивания языковой модели, одно встраивание на участок размером 40x40 пикселей.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/inkling2) | [Сообщение в блоге](https://thinkingmachines.ai/news/inkling-2-small/)
+* Добавьте inkling2 (#50682) от @guarin в [#50682](https://github.com/huggingface/transformers/pull/50682).
+### ДЖЕВ
+JEV — это голова принятия решений, которая оценивает метки с одним токеном с линейным слоем на последнем токене подсказки, с программным ограничением, как у логитов головы языковой модели. `JevForDecision` — это модель контрольно-пропускного пункта и его головки, которая считывает файлы головок, поставляемые рядом с грузами (`head.safetensors` и `judge_config.json` для JEV). Эта же головка также используется GEV и считывает 255 кодов ответов pplx-decider и d3, и ее можно запускать через экспериментальный конвейер `decision` или напрямую с помощью `decide`.
+**Примечание.** JEV и конвейер принятия решений в настоящее время находятся на экспериментальной стадии. Их API, конфигурация и поведение могут измениться по мере продолжения разработки. Их следует использовать с осторожностью в производственных средах.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/jev)
+* Добавьте ядро решения Jev + (#50054) от @ArthurZucker в [#50054](https://github.com/huggingface/transformers/pull/50054)
+###ЛФМ3
+<img width="732" height="815" alt="image" src="https://github.com/user-attachments/assets/5a67fe26-2cee-4bbf-bc51-65e8f843b756" />
+LFM3 — третье поколение моделей Liquid Foundation от Liquid AI. Как и LFM2, это гибридная архитектура, которая сочетает в себе закрытые короткие свертки с вниманием сгруппированных запросов, при этом уровни внимания разделены между уровнями полного внимания и уровнями скользящего окна. Уровни внимания применяют RMSNorm к заголовкам запроса и ключа и группируют их выходные данные с помощью сигмоиды для каждой головы. Каждый уровень применяет сэндвич-норму к выходным сигналам оператора и прямой связи перед добавлением остатков.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/lfm3)
+* [Модель] Семейство LFM3: LFM3-Text (#50322) от @paulpak58 в [#50322](https://github.com/huggingface/transformers/pull/50322)
+### Точки 3 Предварительный просмотр заметки
+Dots 3 Note Preview — это причинно-следственная языковая модель, созданная специалистами, которая принимает исходный текст, изображения, видео и аудио. Он использует кодировщик общего видения для изображений и видео, а также аудиокодер в стиле Whisper, и оба кодировщика проецируют свои выходные данные в скрытое пространство языковой модели перед авторегрессионной генерацией текста. Поддерживаются выводы BF16 и FP8.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/dots3_note)
+* Добавлена поддержка модели предварительного просмотра dots3-note (#47844) от @miraclezqc в [#47844](https://github.com/huggingface/transformers/pull/47844).
+###ЛФМ3-ВЛ
+LFM3-VL — это семейство моделей языка видения от Liquid AI, построенное на языковой модели LFM3. Он снимает изображения и видео в исходном разрешении вместе с текстом. Он сочетает в себе гибридный кодер изображения (линейный патчификатор, закрытые по глубине 2D-слои свертки и двунаправленные слои внимания с группированными запросами с 2D-вращающимися внедрениями) с проектором и языковой моделью LFM3. Проектор объединяет каждый блок функций патча 2x2 в один языковой токен через норму уровня и двухуровневый MLP.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/lfm3_vl)
+* [Модель] Семейство LFM3: LFM3-VL (#50392) от @paulpak58 в [#50392](https://github.com/huggingface/transformers/pull/50392)
+### IQuestCoder
+IQuest-Coder-V1 — это семейство моделей языка кода, разработанное IQuest Lab, доступное в размерах 7B, 14B и 40B с базовым, инструктирующим и мыслительным вариантами. Его архитектура такая же, как у Llama, поэтому автоматические классы Transformers загружают его с помощью LlamaModel и LlamaForCausalLM, и только IQuestCoderConfig является специфичным для IQuestCoder. Зацикленные контрольные точки `IQuest-Coder-V1-*-Loop-*` используют другую архитектуру и не поддерживаются.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/iquestcoder)
+* Добавьте IQuestCoder (#50579) от @hmellor в [#50579](https://github.com/huggingface/transformers/pull/50579).
+### СтажерLM3
+InternLM3 — это языковая модель с настройкой инструкций 8B, разработанная Шанхайской лабораторией искусственного интеллекта (контрольная точка: internlm/internlm3-8b-instruct). Его архитектура такая же, как у Llama, поэтому автоматические классы загружают в него реализацию Llama (LlamaModel и LlamaForCausalLM), и только InternLM3Config является специфичным для InternLM3. Конфигурация называет смещения внимания `qkv_bias`, а выходные проекции и смещения MLP `bias`. InternLM3Config загружает их как `attention_bias` и `mlp_bias` и требует, чтобы они были равными, как в выпущенных контрольных точках.
+**Ссылки:** [Документация](https://huggingface.co/docs/transformers/main/en/model_doc/internlm3)
+* Добавьте InternLM3 (#50578) от @hmellor в [#50578](https://github.com/huggingface/transformers/pull/50578)
+## Критические изменения
+* 🚨 Удалите экспертный параллельный стиль `ep_router` (#49615) от @IlyasMoutawwakil.
+* 🚨 Запустите эксперты MXFP4 GPT-OSS через `ep_dispatch_experts` (#49613) от @IlyasMoutawwakil.
+* 🚨 Реализация `deepgemm_megamoe` EP для DeepGEMM Mega MoE (#49606), автор @IlyasMoutawwakil
+* 🚨 Уменьшите `[audio]` до torchaudio + soundfile + soxr (отбросьте librosa и фонемайзер) (#50610) от @eustlb
+* 🚨 Устарела поддержка декодирования Wav2Vec2ProcessorWithLM и pyctcdecode/kenlm LM (#50408) от @eustlb.
+* 🚨 Экспортеры: `ExportedModel`, сохранение/загрузка Hub, один серверный реестр (#50029) от @IlyasMoutawwakil.
+* 🚨 Переместить настройки обработки по умолчанию в класс (#49089) от @guarin.
+* :rotating_light: [`kernels`] Увеличенная версия (#50307) от @vasqu
+* :rotating_light: Наконец-то удалите дельты веревок из ModelOutput! (#50153) от @zucchini-nlp
+* 🚨 Безопасное сохранение графиков pi0 (#50160) от @molbap
+* 🚨 [обслуживать] [ломающее] уведомление об обновлении для пользователей Mac (# 49730) от @SunMarc
+* 🚨 собрать и расширить один раз tp/ep_plan/fsdp_plan (#49527) от @3outeille
+## Экспортеры: экспортируйте, делитесь и запускайте любую модель на своем сервере (#50029, #50032, #50309, #50311).
+https://github.com/user-attachments/assets/2b17b2ab-b2b8-4e34-a983-4a7177330e4e
+Каждый экспорт теперь возвращает `ExportedModel`. Вы вызываете ее как исходную модель (те же kwargs, тот же выходной класс), отправляете ее в хаб и загружаете обратно в собственную среду выполнения серверной части. Тот же API поддерживает Dynamo, ONNX Runtime, OpenVINO и ExecuTorch.
+```python
+from transformers import AutoModel, AutoTokenizer
+from transformers.exporters import ExportedModel, OnnxConfig, OnnxExporter
+<p>model = AutoModel.from_pretrained(&quot;google/embeddinggemma-2&quot;)
+tokenizer = AutoTokenizer.from_pretrained(&quot;google/embeddinggemma-2&quot;)
+inputs = tokenizer([&quot;Exporters are here!&quot;], return_tensors=&quot;pt&quot;)</p>
+<p>exported = OnnxExporter().export(model, inputs, OnnxConfig(dynamic=True, ort_fusions=&quot;cuda&quot;))
+exported.push_to_hub(&quot;my-org/embeddinggemma-2-onnx&quot;)</p>
+<p>exported_model = ExportedModel.from_pretrained(&quot;my-org/embeddinggemma-2-onnx&quot;, device=&quot;cuda&quot;)
+outputs = exported_model(**inputs)  # same output class as model(**inputs)</p>
+<pre><code>- **Сплавлено для среды выполнения**: `OnnxConfig(ort_fusions=&quot;cpu&quot; | &quot;cuda&quot; | &quot;webgpu&quot; | &quot;dml&quot;)` перезаписывает график в операции с объединенным трансформатором ONNX Runtime во время экспорта: внимание, `GroupQueryAttention` поверх кэша KV, ротация, норм и `MoE`. Экспорт OpenVINO теперь привлекает внимание объединенных ядер ЦП OpenVINO, экспертов RoPE, MoE и сжатых весов int8/int4, что позволяет декодировать 2.4–3.9× быстрее, чем раньше.
+- **Быстрее, чем `torch.compile`**: на EmbeddingGemma2 (8 × 128 токенов) среда выполнения ONNX с TensorRT EP на 7.6× быстрее, чем энергичный PyTorch, и 1.4× быстрее, чем `torch.compile` на A100. OpenVINO на 4.1× быстрее, чем Aiding, и на 2.2× быстрее, чем `torch.compile` на Xeon Platinum 8570 (4.9× и 2.6× с весами int8).
+- **Общий доступ**: экспорт сохраняется и загружается как модель, при необходимости в `subfolder` репозитория модели. Его `export.json` записывает конфигурацию, формы ввода, версии пакетов и имена входов/выходов. Квантованный экспорт (PT2E, NNCF, ONNX Runtime) сохраняется и запускается таким же образом.
+🚨 `export()` возвращает `ExportedModel`, а программа ONNX — `onnx_ir.Model`. Опции `output_path` для `OnnxConfig` и `OpenVINOConfig` заменены на `save_pretrained`. Пользовательские серверные части регистрируются с помощью `register_backend`.
+📚 Документы: https://huggingface.co/docs/transformers/main/en/exporters.
+## Видение
+В этом выпуске исправлен ряд ошибок модели видения: конвейеры классификации теперь соответствуют `problem_type`, а некоторые модели получили исправленное поведение (порядок осей Step3.7 RoPE, упакованная изоляция внимания MiniMax-M3-VL, позиции Qwen VL с повторно используемыми кэшами, выравнивание интерполяции PaddleOCR-VL, маскировка Kosmos2 SDPA и обработка плавающих изображений Emu3). Заполнение чанками теперь сохраняет введенные изображения на
+* исправление(конвейеры): учитывайте тип_проблемы в конвейерах классификации изображений и видео (#50582), автор @surendra902 в [#50582]
+* Исправлен порядок пространственных осей W/H Step3.7 Vision RoPE (#50547) от @caohch-1 в [#50547].
+* Поднимите ValueError для изображений с плавающей запятой, выходящих за пределы диапазона, в Convert_to_rgb (#50487) от @n24q02m в [#50487].
+* CI: установите OpenVINO и NNCF в ежедневный образ графического процессора (#50422) от @IlyasMoutawwakil в [#50422].
+* Исправлена изоляция внимания упакованного зрения MiniMax-M3-VL (#50346) с помощью @take-lying- Flat в [#50346].
+* Исправлены позиции Qwen VL при повторном использовании текстового кэша с новым изображением (#50427) @Arnav66692 в [#50427].
+* [Docker] Обновите образы Nvidia CI и Flash Attn CI для сжигания 2.15 / cu132 (#50467) от @ydshieh в [#50467]
+* Исправлено выравнивание интерполяции положения видения PaddleOCR-VL (#50384), автор @scyyh11 в [#50384].
+* Исправлен сбой процессора изображений Emu3 для изображений с плавающей запятой (#50226), выполненный @simpleqt в [#50226].
+* Создайте идентификаторы позиций обзора в стиле Idefics с помощью torch.where (#49917) от @shoumikhin в [#49917].
+* Сохраняйте входные изображения в первом фрагменте фрагментированного презаполнения (#49753) от @digit50 в [#49753].
+* Документация: обратите внимание в руководстве по миграции v5, что скрытые_состояния[-1] моделей машинного зрения являются преднормальными (#50303) @ravediamond в [#50303].
+* Удалите обрыв кеша GitHub API из изображений AMD docker (#49351), автор @tarekziade в [#49351].
+* [документация] Различия в бэкэнде Vision (#50131) автора @stevhliu в [#50131]
+* [Kosmos2] Исправлено применение SDPA причинной маски в проекции изображения в текст (#50118) от @tarekziade в [#50118].
+## Распараллеливание
+В этом выпуске улучшены распределенное обучение и логический вывод. Экспертный параллелизм получает выбираемый `ep_implementation` (все-сокращение для вывода, удобного для графа CUDA, все-все для обучения). Тренер теперь уменьшает градиенты FSDP/HSDP только в последней микропартии, а нормализация количества токенов исправлена ​​для использования истинного деления. Исправления тензорной параллельности касаются приемников внимания (включая внимание Beam) и сравнения связанных весов на TPU.
+* Экспертные параллельные реализации для `ep_dispatch_experts`: all-reduce при выводе, all-to-all при обучении (#49429) от @IlyasMoutawwakil в [#49429]
+* [тесты FSDP] Форк ЦП ранжируется с сервера форка вместо того, чтобы создавать их (#50444) @ydshieh в [#50444]
+* [распределено - TPU] Исправлено сравнение связанных весов TPU при использовании TP (#50406) от @tengomucho в [#50406].
+* [`distributed`] Тренер: уменьшите градиенты FSDP/HSDP только в последней микро-партии (#50286) с помощью @3outeille в [#50286]
+* Обновлен тест на отсутствие ключей FSDP не ранга 0 после #45649 (#50260) от @SunMarc в [#50260].
+* [`Beam`] Исправлен TP на attn (#50302) от @vasqu в [#50302]
+* Исправлено/тренировано количество параллельных токенов 50212 (#50214) от @BlazeSR10hawk в [#50214].
+* Повторно используйте ранги тестов TP/EP в разных тестах вместо того, чтобы создавать их для каждого теста (#49986) @3outeille в [#49986]
+* обработка локального приемника в TP (#49567) от @3outeille в [#49567]
+## Кэш
+В этом выпуске исправлено несколько проблем с корректностью кэша: внимание к предварительному заполнению статического кэша в общих слоях KV Gemma4, позиции Qwen VL при повторном использовании кэша с новым изображением или видео, а также переупорядочение состояния сжатия DeepSeek-V4 во время поиска луча. Он также улучшает совместное использование кэша для Mistral Large 4 и добавляет объединение экспорта OpenVINO для кэша KV и внимания. Меньшие изменения касаются исправлений CI и тестов, включая память vLLM CI.
+* Gemma4: исправлен статический кеш, обслуживающий пустые слоты кэша в общих слоях KV при предварительном заполнении (#50528), автор @ydshieh в [#50528].
+* vLLM CI: исправлена установка и KV-кэш памяти, добавлено задание отчета об ошибках (#50436) от @ydshieh в [#50436]
+* Исправлено переупорядочение кэша сжатия DeepSeek-V4 для поиска лучей (#50348) с помощью @take-lying- Flat в [#50348].
+* Экспортер OpenVINO: пусть OpenVINO объединяет внимание, RoPE, кэш KV и сжатые matmuls (#50311) от @IlyasMoutawwakil в [#50311]
+* [tests] Закрепите дату шаблона чата в тесте статического кэша FA Llama (#50296) от @tarekziade в [#50296]
+* Исправлен тест кэша (#50320) от @Cyrilvallez в [#50320].
+* Улучшено совместное использование кэша Mistral Large 4 (#50305) @Cyrilvallez в [#50305].
+## Ядра
+В этом выпуске исправлено несколько проблем с ядром концентратора: исправлен идентификатор репозитория ядра MPS RMSNorm, сопоставление MegaBlocksMoeMLP восстановлено для MXFP4 GPT-OSS, а неудачная загрузка ядра с флэш-вниманием теперь повторяется вместо того, чтобы оставлять модели незарегистрированными. Он также повышает минимальную версию `kernels` (исправляет проблемы ROCm и ошибку с несколькими графическими процессорами), повышает ядра mamba-ssm до версии v4.
+* Исправлен идентификатор репозитория ядра концентратора MPS RMSNorm (#50714), созданный @tarekziade в [#50714].
+* [`GptOss`] Исправлен тест автодиспетчера ядра (#50630) от @vasqu в [#50630].
+* [`kernels`] Увеличьте минимальную версию (#50509) от @vasqu в [#50509]
+* Повторите загрузку ядра внимания после неудачного `lazy_import_flash_attention` (#50391) @albertvillanova в [#50391].
+* Проверьте отправленное ядро FA3 для каждого устройства (#50304) @Abdennacer-Badaoui в [#50304].
+* версия обновления для ядра mamba-ssm и fla (#50294) от @kaixuanliu в [#50294]
+* Восстановите сопоставление ядра концентратора `MegaBlocksMoeMLP` для MXFP4 GPT-OSS (#50150) @jiqing-feng в [#50150].
+## Внимание
+В этом выпуске исправлен ряд ошибок внимания: изоляция зрения-внимания в MiniMax-M3-VL, декодирование SDPA в `torch.compile`, нетерпеливые NaN в Qwen4-Exp с левым заполнением, непреднамеренная причинная маска в проекции SDPA Kosmos-2 и выбор маски полного внимания по умолчанию, из-за которого неправильно выбирались линейные слои. Он также повторяет неудачную загрузку ядра, исключает заполнение из штрафа за повторение и позволяет оператору O
+* [`SDPA`] Исправлено декодирование при компиляции (#50388) @vasqu в [#50388].
+* Исключите заполнение с маской внимания из штрафа за повторение (#50149) от @BlazeSR10hawk в [#50149].
+* Исправлены NaN с повышенным вниманием Qwen4-Exp с левым заполнением (#49923), выполненные @take-lying- Flat в [#49923].
+* [Маскирование] Пропуск линейных слоев для маски полного внимания по умолчанию (#50059) от @paulpak58 в [#50059].
+## Поколение
+В этом выпуске исправлено несколько ошибок генерации: дополненная генерация в RecurrentGemma, пакетное декодирование в Falcon-H1, переупорядочение кэша поиска лучей в DeepSeek-V4, а также пакетные метаданные и оценки лучей в `TextGenerationPipeline`. Он также позволяет сохранять неизмененный `GenerationConfig` без ошибок строгой проверки, позволяет избежать копирования кэша KV при декодировании с вниманием к групповым запросам (GQA) и исправляет ошибку `Attribut
+* Исправьте дополненную генерацию RecurrentGemma, объявив ее `layer_types` (#50577) @ydshieh в [#50577].
+* Исправлена форма RMSNorm Gated Falcon-H1 во время пакетного декодирования (#50507) с помощью @take-lying- Flat в [#50507].
+* Разрешить сохранение неизмененной конфигурации генерации (#49914) от @benthecarman в [#49914].
+* Сложите заголовки запросов GQA на заголовки KV при декодировании вместо повторения K/V (#49743) от @Yooniel в [#49743].
+* исправление (конвейеры): сохранение метаданных пакетной генерации (#50210) от @BlazeSR10hawk в [#50210]
+* Исправлена ошибка AttributeError в LinearAttentionLayer в тесте создания экспорта (#50140), автор @ydshieh в [#50140].
+## Квантование
+В этом выпуске исправлено несколько ошибок квантования: записи FP8 `modules_to_not_convert` теперь переименовываются как имена весов, поэтому такие модули, как `f_a_proj` и `f_b_proj`, больше не квантуются неправильно. Эксперты MXFP4 теперь деквантуют до запрошенного типа dtype вместо того, чтобы всегда использовать bfloat16. Сопоставление ядра концентратора `MegaBlocksMoeMLP` восстановлено для MXFP4 GPT-OSS, что исправляет
+* исправлена некоторая ошибка в тесте квантования xpu ci (#49910) @sywangyi в [#49910]
+* Переименуйте записи FP8 `modules_to_not_convert`, например имена весов (#50354) @albertvillanova в [#50354].
+* [документация] Общие задачи квантования (#50095) от @stevhliu в [#50095]
+* Деквантуйте эксперты MXFP4 в запрошенный dtype (#50256) с помощью @qgallouedec в [#50256].
+* [документация] Квантование (#50093) от @stevhliu в [#50093]
+## Аудио
+Этот выпуск делает обработку звука более корректной и надежной. `AudioClassificationPipeline` теперь учитывает тип проблемы модели (необработанные выходные данные для регрессии, сигмовидная форма для нескольких меток, softmax в противном случае), а VibeVoice и VibeVoice-ASR избегают синхронизации графического процессора при удалении заполнения звука и получают аргумент `sample` для отключения шума VAE для детерминированных выходных данных. Шаблоны чатов также могут использовать аудио, декодированное из видео, с помощью `{&quot;type&quot;: &quot;aud
+* Тесты: пропуск тестов аудиомодели при отсутствии torchaudio или librosa (#50423) от @IlyasMoutawwakil в [#50423]
+* исправление (конвейеры): соблюдайте тип проблемы с классификацией аудио (#50329) от @BlazeSR10hawk в [#50329]
+* [VibeVoice] Избегайте синхронизации графического процессора при удалении аудиозаполнения (#50417) пользователем @hmellor в [#50417].
+* [VibeVoice] Добавьте аргумент `sample` для отключения шума VAE в аудиофункциях (#50179) от @hmellor в [#50179].
+* Аудио из видео в jinja (#49382) от @zucchini-nlp в [#49382]
+## Исправления и улучшения
+* CI-пропуск, CI-нет пропуска? (#50690) от @zucchini-nlp в [#50690]
+* [`Gemma4`] Исправлена нарезка FA (#50681) @vasqu в [#50681].
+* Восстановление адаптера PEFT корневого уровня при возобновлении работы с контрольной точки с… (#50368) пользователем @ziywang50 в [#50368].
+* Гранит для Docling (#49012) от @nassarofficial в [#49012]
+* Переместите оставшиеся планы MoE с маской маршрутизатора на `ep_dispatch_experts` (#49607) автора @IlyasMoutawwakil в [#49607].
+* исправление (токенизаторы): перестать рассматривать отсутствующую версию Transformers_version как Mistral (#49733) @cdcailf в [#49733]
+* Загрузите выпущенные контрольные точки A.X-K1 без неожиданных или отсутствующих ключей (#50644) от @hmellor в [#50644].
+* Исправлена ошибка, из-за которой get_json_schema обрезала многострочные описания аргументов (#50606), созданные @YusefSyed в [#50606].
+* Заставить распределенные тесты Trainer фактически возобновлять работу с контрольных точек (#49723), автор @Titus-von-Koeller в [#49723].
+* Исправьте _init_weights Mask2Former, чтобы он соответствовал исходной инициализации Meta (#50596) @KMaruthi2002 в [#50596].
+* Исправлена точность маршрутизатора Inkling в BF16 и автокаст (#50621) с помощью @take-lying- Flat в [#50621].
+* Контроль качества: сделайте `make run-mic` более удобным для чтения и таргетинга (#50652), автор @tarekziade в [#50652].
+* Исправлен `HfArgumentParser` на Python 3.15 (#50651) автор @qgallouedec в [#50651].
+* Избегайте изменения примеров входных данных в DataCollatorForMultipleChoice (#50611) с помощью @LKL-ZREO в [#50611].
+* Исправлены выходные данные XVector семейства wav2vec2, когда слои TDNN выгружаются (#50646) @ydshieh в [#50646].
+* [`Offloading`] Исправлены тесты для некоторых моделей (#50631) от @vasqu в [#50631].
+* [`FA`] Исправлены тесты FA для уникальных моделей (#50632) от @vasqu в [#50632].
+* Экспортеры: запускайте экспортированные модели во время выполнения своей серверной части (`ModelRunner`) (#50032) @IlyasMoutawwakil в [#50032].
+* Экспортеры: объединение среды выполнения ONNX во время экспорта (`OnnxConfig(ort_fusions=...)`) (#50309), автор @IlyasMoutawwakil в [#50309].
+* ⚠️ i [`distributed`] Установите флажок `forward` слоя, а не `__call__`, чтобы хуки FSDP2 оставались за пределами контрольной точки (#50490) @3outeille в [#50490]
+* Исправлена ошибка, из-за которой Ministral3 и Mistral4 игнорировали упакованные последовательности под FlashAttention (#50450) от @EvanZhuang в [#50450].
+* Поддержка Enum в get_json_schema, повышение пользовательских классов (#50583) от @Rocketknight1 в [#50583].
+* Вызов ValueError для пустого диалога с continue_final_message в render_jinja_template (#50604) от @Mengxi-Xu в [#50604]
+* Контроль качества: перейдите в файл Transformers-mlinter 0.1.6 (#50071) от @tarekziade в [#50071].
+* исправлена опечатка в документации — @Peter-Bergman изменил «энкодер-декодер» на «энкодер-декодер» (#50591) в [#50591]
+* Отменить «Добавить входной аргумент `transcription` в `apply_transcription_request ` (#49869)» (#50587) @ebezzam в [#50587]
+* Bump doc-builder (#50550) от @stevhliu в [#50550]
+* [docs] Захват вывода (#50529) @stevhliu в [#50529]
+* Уточняем, что причинные метки LM сдвинуты внутри (#44642) @joshuaswanson в [#44642].
+* Избегайте синхронизации устройства -&gt; хоста в load_balancing_loss_func (#50463) от @ntenenz в [#50463].
+* Исправлена группировка RMSNorm в неслитном пути Mamba2 (#49744) с помощью @take-lying-flat в [#49744].
+* Исправлен некорректный тест экспорта ONNX для моделей `ForPreTraining` в стиле wav2vec2 (argmax почти равен) (#50575), автор @ydshieh в [#50575].
+* Черновик обновлений правил участия/агента (#49783) от @Rocketknight1 в [#49783].
+* Контроль качества. Добавьте направляющую для микрофона в Make (#50407) от @tarekziade в [#50407].
+* [serge] Исправлена ошибка 8 интеграционных тестов для модели `grounding_dino` с `output_mismatch` (значения тензора различаются (6), другое (#49886), автор @sergereview[bot] в [#49886]
+* Исправлена проблема с `test_causal_lm_loss_honors_shift_labels` (#50533) автора @ydshieh в [#50533].
+* [Исправлено] Предотвращение повторного переименования веса в save_pretrained для ALM (#50265) от @mrutkows в [#50265]
+* [документация] Контент для конкретного агента (#50276) от @stevhliu в [#50276]
+* Тестер всегда проходит `per_layer_config` (#50486) от @zucchini-nlp в [#50486]
+* Удаление незначащих ключей из сообщений в `apply_chat_template` (#45422) от @qgallouedec в [#45422].
+* [Модели] Исправлено полное обучение torch.compile для моделей при Layerdrop=0.0 (#50475), автор @aarushdubey в [#50475].
+* [маскирование] Исправление упакованных последовательностей для произвольных форм маски (#50513) от @Cyrilvallez в [#50513]
+* Исправлена проблема с `test_eager_matches_batched_and_grouped_inference` в fp16/bf16 (#50500) от @ydshieh в [#50500].
+* Пропустите повтор запроса/заголовка ключа для сгруппированных заголовков значений в закрытой DeltaNet (#49141) с помощью @manav-simile в [#49141].
+* Исправлены ненадежные тесты эквивалентности серверной части с помощью Pillow 13 (продолжение #50105) (#50510) от @ydshieh в [#50510].
+* исправление: пересылка схем инструментов в анализаторы ответов (#50385) от @BlazeSR10hawk в [#50385]
+* Doge: обратите внимание, что разделение маршрутизатора MoE не является причинно-следственным при полном прямом проходе (#50420) @Andreas-Hum в [#50420].
+* Обновите буфер inv_freq longrope (#50480) @hmellor в [#50480].
+* Сохраните базу и масштаб mHC GLM-5.3-Flash в формате float32 (#50413) от @albertvillanova в [#50413].
+* исправлены неудачные случаи для модели балки (#50235) от @kaixuanliu в [#50235]
+* [torch 2.15] Обновление ожидаемых значений qwen3_vl_moe интеграционного теста FA2 (#50481) от @ydshieh в [#50481]
+* fix(gemma3n): Фиксация величин AltUp вместо использования эпсилон-тензора ЦП (#50457) от @harshaljanjani в [#50457]
+* [Mistral Large 4] Исправлена ошибка test_left_padding_compatibility (#50479) от @ydshieh в [#50479].
+* [torch 2.15] Обновление ожидаемых значений интеграционного теста для A10 (cuda 8.6) (#50478) от @ydshieh в [#50478]
+* Уточните сообщение об ошибке Warmup_steps для Warmup_steps &gt;= 0 (#50364) от @adi274903 в [#50364].
+* [Gemma4] Остановить предварительное заполнение на последнем слое, владеющем KV, когда logits_to_keep=1 (#49640) @pculliton в [#49640]
+* Исправлена дублированная строка документации (#50446) от @Cyrilvallez в [#50446].
+* рутина(ci): обновить ссылки на рабочие процессы (#50436) (#50437) с помощью @hf-security-analysis[bot] в [#50437]
+* [serge] Исправление 2 интеграционных тестов для модели `pegasus`, не выполненных с `other` (other (2)) (#49507), автор @sergereview[bot] в [#49507]
+* Укрепите нашу песочницу Jinja (#50431) от @Rocketknight1 в [#50431].
+* Весовая загрузка: операции преобразования объявляют поддержку «многие ко многим» и четыре небольших исправления загрузчика (#49773) от @IlyasMoutawwakil в [#49773].
+* [загрузка] Исправлена ошибка, из-за которой @Cyrilvallez молча игнорировал несовпадающие ключи (#50433) в [#50433].
+* Сохраняйте только проецируемые скрытые состояния при извлечении функций VLM (#49594) @hmellor в [#49594].
+* [Mistral Large 4] Исправлена ошибка test_cached_decode_matches_cacheless (#50435) от @ydshieh в [#50435].
+* [`Colpali`] Исправлены тесты разгрузки (#50432) от @vasqu в [#50432].
+* Исправьте! (#50430) от @zucchini-nlp в [#50430]
+* [vLLM] Добавлен подсчет токенов Omni и смещения замены текста для серверной части Transformers (#49435) от @harshaljanjani в [#49435]
+* Создание подконфигурации в тестировщиках (#49528) @zucchini-nlp в [#49528]
+* [`distributed`] Поддержка HSDP с экспертным параллелизмом (#50293) от @3outeille в [#50293]
+* [`distributed`] Добавьте HSDP (`dp_replicate_size`) в `DistributedConfig` (#50285) от @3outeille в [#50285]
+* ZeRO-3: считывайте веса только для ранга 0 и преобразуйте их по одной группе за раз (#50284) с помощью @3outeille в [#50284]
+* Проверка количества мультимодальных токенов в процессорах (#49976) @zucchini-nlp в [#49976].
+* Удалите устаревшие ссылки (#50374) от @zucchini-nlp в [#50374].
+* Исправлена конфигурация Mistral Large 4 (#50418) от @Cyrilvallez в [#50418].
+* Исправлена ошибка `Gemma4Audio2TextModelTest::test_training_gradient_checkpointing_use_reentrant_true` (#50410) автора @ydshieh в [#50410].
+* Исправлена ошибка `T5GemmaModelTest::test_decoder_model_past_with_large_inputs` (#50409) автора @ydshieh в [#50409].
+* Не выбирайте torchcodec, если он не загружается или не имеет FFmpeg (#50362) от @eustlb в [#50362]
+* [CB] Отключите потоки на MPS, чтобы исправить непрерывную пакетную обработку с помощью горелки 2.15 (#50404) от @Isalia20 в [#50404].
+* Продолжайте включать контрольные точки на моделях, которые определяют только градиент_checkpointing_enable (#50349) от @qgallouedec в [#50349].
+* Исправлена проблема с `Owlv2ModelTest::test_eager_matches_sdpa_inference_01_fp16_pad_left` (#50403) автора @ydshieh в [#50403].
+* Исправлена ошибка `PocketTTSAudioTokenizerModelTest::test_batching_equivalence` на процессоре (#50402), автор @ydshieh в [#50402].
+* исправление (конвейеры): проверка меток пакета обнаружения нулевых выстрелов (#50318) @BlazeSR10hawk в [#50318]
+* [`distributed`] Разделите экспертные градиенты один раз, когда `efsdp_size == 1` (#50292) на @3outeille в [#50292]
+* [compressed-tensors] улучшенный путь через преобразование (#50238) от @ArthurZucker в [#50238]
+* Обновите PR CI, чтобы использовать фонарик 2.15 (#50361) от @ydshieh в [#50361].
+* Не трогайте внутренние флаги компиляции в фрагментированном префиле (#50358) @Cyrilvallez в [#50358].
+* [`Rope`] Исправление послойной верёвки при манипуляциях с затемнением головы (#49864), автор @vasqu в [#49864].
+* [`FA`] Исправлена манипуляция с затемнением головы для более специальных моделей (#49862), выполненная @vasqu в [#49862].
+* Добавьте входной аргумент `transcription` в `apply_transcription_request` (#49869) от @ebezzam в [#49869].
+* Отменить лингвистические изменения (#50345) @vasqu в [#50345].
+* исправление: сохранение нескольких кандидатов в мультимодальных конвейерах (#50198) от @BlazeSR10hawk в [#50198]
+* Замените torch.FloatTensor на torch.Tensor вне файлов модели (#50182) на @qgallouedec в [#50182]
+* Ленивый импорт torchcodec в Processing_utils (#50325) от @eustlb в [#50325]
+* Замените torch.FloatTensor на torch.Tensor в файлах модели (#50183) на @qgallouedec в [#50183]
+* Восстановите 512-байтовые скользящие окна BLT (энтропийный патчер + локальный кодер/декодер) (#49188) от @hyunW3 в [#49188].
+* [Видео] Требовать одну запись метаданных для каждого видео и отклонять return_metadata=False (#50060) от @paulpak58 в [#50060].
+* Исправлена проблема с одноэлементным именем model_input_names, вызывающая общее состояние (#42051) пользователя @yashwantbezawada в [#42051].
+* fix(fetcher): проверка подмодуля с учетом регистра в файловых системах без учета регистра (Windows) (#50326), автор @ydshieh в [#50326]
+* fix(cosmos3_edge): удар backend_equivalence_atol для Pillow 13.x (отсутствует в #50105) (#50327), автор @ydshieh в [#50327]
+* feat(ci): средство записи данных во время выполнения — отслеживание импорта преобразователей для каждого тестового файла (#50312), автор @ydshieh в [#50312]
+* Сохранять работу переопределений устаревших методов проверки градиента (#50310) от @qgallouedec в [#50310].
+* perf(pipelines): подмодули конвейера с отложенной загрузкой в конвейерах/__init__.py (#50173) от @ydshieh в [#50173]
+* Исправлено сочетание потерь при балансировке нагрузки Doge при объединении экспертных нагрузок с упорядоченными по рангу p… (#50266), автор @Andreas-Hum в [#50266].
+* Предотвращение глубокой скорости от опускания веревочных буферов (# 50275) от @Cyrilvallez в [# 50275]
+* [`FA`] Исправлены старые модели, которые не используют правильный интерфейс (#49859) от @vasqu в [#49859].
+* Исправлено отсутствие .layers в EncoderDecoderCache в тестах экспорта факела (#50263), автор @ydshieh в [#50263].
+* Добавьте тесты совместимости SGLang в Transformers CI (#48891) от @adarshxs в [#48891].
+* [`Moe`] Исправлен откат с группировкой мм (#49857) от @vasqu в [#49857].
+* Тип тензора вывода шаблона чата (#50103) от @zucchini-nlp в [#50103]
+* [Распространено] Установите `device_id` только для NCCL (#50281) от @michaelbenayoun в [#50281]
+* [Инструктор] Компилируйте со статическими фигурами, когда серверная часть представляет собой нейрон (#49617), автор @qgallouedec в [#49617]
+* [Улучшение] Формализуйте совместное использование KV (#47290) с помощью @remi-or в [#47290].
+* Документация: удалите повторяющийся секрет hf_token в build_documentation.yml (#50168) пользователя @mishig25 в [#50168].
+* Исправлена ошибка, из-за которой `bboxes` перезаписывался перед использованием в `prepare_example` (#50218) пользователем @Jose-Marcial-GF в [#50218].
+* fix(tests_fetcher): обработка синтаксиса реэкспорта `X as X` и дублирование записей модуля (#50253) от @ydshieh в [#50253]
+* Прочитайте add_bos_token и add_eos_token из файлов GGUF (#49649) от @francip в [#49649].
+* работа со значениями Nan для агрегирования потерь (#50172) от @SunMarc в [#50172]
+* Исправлена регрессия OOM для FSDP2 + cpu_ram_efficient_loading на больших моделях (#45649), автор @AmineDiro в [#45649].
+* [serge] Исправлен регресс двух интеграционных тестов из-за коммита 7d3ae42ee810 (PR #49811) (#50098), выполненного @sergereview[bot] в [#50098].
+* Исправлены тесты resize_embeddings для deepspeed (#49909) от @kaixuanliu в [#49909].
+* исправлены неудачные тестовые случаи для модели Pocket_tts (#50159) от @kaixuanliu в [#50159]
+* fix(tests_fetcher): повсюду используйте пути posix, удалите все шаблоны os.path.sep/os.path.join (#50219) от @ydshieh в [#50219]
+* [Gemma4] Передайте num_frames_per_video для get_video_features вперед (#50237) от @yzkkai в [#50237]
+* исправлена загрузка паноптических масок семейства DETR с помощью load_image_as_tensor (#50234) от @dhekimian в [#50234]
+* обновление torch 2.15 для xpu (#50236) от @sywangyi в [#50236]
+* Используйте глобусы, созданные лингвистами, во всем репозитории, чтобы новые модели не затрагивали .gitattributes (#50181) @ArthurZucker в [#50181].
+* Перекрытие модульных суффиксов — разрешить немодельные классы (#49754) от @zucchini-nlp в [#49754]
+* [PaliGemma] Примените окончательное мягкое ограничение logit (#50156) от @alejandrorodriguezalvarez884-dot в [#50156]
+* [CI] Бот Docs (#49999) от @stevhliu в [#49999]
+* Исправлена инициализация ZeRO-3 для составных моделей, созданных с помощью _from_config (#49982) @kaixuanliu в [#49982].
+* предоставить частный параметр в `trainer.push_to_hub` (#49874) @not-lain в [#49874]
+* Тренер: `save_pretrained` для каждого ранга модели PEFT (#49316) от @michaelbenayoun в [#49316].
+* исправление (glm4v): повысить backend_equivalence_atol до 0.5 для совместимости с Pillow 13 (#50170), автор @ydshieh в [#50170]
+* Разрешить нетокенизированный вывод из `apply_transcription_request` (#49944) @hmellor в [#49944]
+* необходимо проверить model_type и model_name (#50128) от @itazap в [#50128]
+* Добавьте envvar `TRANSFORMERS_SDPA_FORCE_GQA` в `sdpa_attention_forward` (#49459) от @jakobknauer в [#49459].
+* Исправлено вычисление p-значения `WatermarkDetector` (#50123), выполненное @jonasschaefer в [#50123].
+* тест: классы конвейера с отложенной загрузкой для устранения шума на этапе сбора (#50158), автор @ydshieh в [#50158]
+* Удалите torch.jit.script (#50082) пользователя @Rocketknight1 в [#50082].
+* Документация: сборка только на английском языке, остальные языки переводятся автоматически (#50120) пользователем @mishig25 в [#50120].
+* Пометить сгенерированные файлы как созданные лингвистом (#50061) @ArthurZucker в [#50061].
+* Для стандартизации обработки требуется (#50042) @guarin в [#50042].
+* v5.23.0-dev0 (#50155) от @ArthurZucker в [#50155]
+* [LwDetr] Инициализируйте головки кодировщиков, такие как головки обнаружения (#50041), автор @tarekziade в [#50041].
+* [OneFormer] Исправлен вычисление потерь при is_training=False (#50039), выполненное @tarekziade в [#50039].
+* Аннотации конфигурации (#50067) от @zucchini-nlp в [#50067].
+* Разделите параметры, хранящиеся в float32, в отдельной группе FSDP2 (#49501) с помощью @qgallouedec в [#49501]
+* [Qwen4 Exp] Исправлена ошибка, из-за которой _no_split_modules называл несуществующий класс (#50138) от @eilamc14 в [#50138].
+* Исправлено проверочное хранилище (#49899) от @zucchini-nlp в [#49899].
+* Обновите документацию и тесты OCR MiniCPM (#50134) от @guarin в [#50134].
+* Добавлен значок панели управления CI при открытии запроса на включение (#50106) от @tarekziade в [#50106].
+* [документы] исправьте ссылку MiniCPM-OCR (#50052) от @airlsyn в [#50052]
+* Удалены просроченные циклы устаревания (#50037) @Cyrilvallez в [#50037].
+* Не передавайте code_revision в классы моделей, отличные от Auto, в конвейерах (#50126) от @Rocketknight1 в [#50126].
+* feat(ci): выявляет ранее существовавшие сбои в комментарии PR-замедления (#50122) от @ydshieh в [#50122]
+* [Исправлено] Удаление документа WIP для Ml4 (#50124) от @remi-или в [#50124]
+* [`FA`] Меньше нестабильных тестов FA (#49861) от @vasqu (прямая фиксация в основной системе)
+## Значительный вклад сообщества
+Следующие участники внесли существенные изменения в библиотеку по сравнению с последней версией:
+* @tarekziade
+    * Исправлен идентификатор репозитория ядра концентратора MPS RMSNorm (#50714).
+    * Контроль качества: сделайте `make run-mic` более удобным для чтения и нацеливания (#50652).
+    * Контроль качества: перейдите в файл Transformers-mlinter 0.1.6 (#50071).
+    * Контроль качества / Добавьте направляющую для микрофона в Make (#50407).
+    * [тесты] Закрепите дату шаблона чата в тесте статического кэша FA Llama (#50296).
+    * Удалите обрыв кеша GitHub API из образов AMD docker (#49351).
+    * [Kosmos2] Исправлено применение SDPA причинной маски в проекции изображения в текст (#50118).
+    * [LwDetr] Инициализация головок кодировщиков, таких как головки обнаружения (#50041).
+    * [OneFormer] Исправлен расчет потерь при is_training=False (#50039).
+    * Добавлен значок панели управления CI при открытии запроса на включение (#50106).
+* @vasqu
+    * [`Gemma4`] Исправлена нарезка FA (#50681).
+    * [`Offloading`] Исправлены тесты для некоторых моделей (#50631)
+    * [`FA`] Исправлены тесты FA для уникальных моделей (#50632).
+    * [`GptOss`] Исправлен тест автодиспетчера ядра (#50630).
+    * [`kernels`] Минимальная версия Bump (#50509)
+    * [`Colpali`] Исправлены тесты разгрузки (#50432).
+    * [`SDPA`] Исправлено декодирование при компиляции (#50388).
+    * [`Rope`] Исправлена послойная веревка при манипуляциях с затемнением головы (#49864).
+    * [`FA`] Исправлена манипуляция с тусклостью головы для более специальных моделей (#49862).
+    * Отменить лингвистические изменения (#50345).
+    * :rotating_light: [`kernels`] Увеличенная версия (#50307)
+    * [`Beam`] Исправлен TP на attn (#50302)
+    * [`FA`] Менее нестабильные тесты FA (#49861).
+    * [`FA`] Исправлены старые модели, которые не используют правильный интерфейс (#49859).
+    * [`Moe`] Исправлен возврат сгруппированных мм (#49857).
+* @nassarofficial
+    * Гранит для Docling (#49012)
+* @miraclezqc
+    * Добавлена поддержка модели предварительного просмотра dots3-note (#47844).
+* @беру-лежа-квартиру
+    * Исправлена точность маршрутизатора Inkling в BF16 и автокасте (#50621).
+    * Исправлена группировка RMSNorm в неслитном пути Mamba2 (#49744).
+    * Исправлена форма закрытого RMSNorm Falcon-H1 во время пакетного декодирования (#50507).
+    * Исправлена изоляция внимания упакованного обзора MiniMax-M3-VL (#50346).
+    * Исправлено переупорядочение кэша сжатия DeepSeek-V4 для поиска лучей (#50348).
+    * Исправлены NaN Qwen4-Exp с левым заполнением (# 49923).
+* @ydshieh
+    * Исправлены выходные данные XVector семейства wav2vec2, когда слои TDNN выгружены (#50646).
+    * Исправьте дополненную генерацию RecurrentGemma, объявив ее `layer_types` (#50577).
+* Исправлен некорректный тест экспорта ONNX для моделей `ForPreTraining` в стиле wav2vec2 (argmax почти равен) (#50575).
+    * Gemma4: исправлен статический кеш, обслуживающий пустые слоты кеша в общих слоях KV при предварительном заполнении (#50528).
+    * Исправлена проблема с `test_causal_lm_loss_honors_shift_labels` (#50533).
+    * Исправить нестабильный `test_eager_matches_batched_and_grouped_inference` в fp16/bf16 (#50500)
+    * Исправлены ненадежные тесты эквивалентности серверной части с помощью Pillow 13 (продолжение #50105) (#50510).
+    * [Тесты FSDP] Форк ЦП ранжируется на форк-сервере, а не порождает их (# 50444)
+    * [torch 2.15] Обновление ожидаемых значений интеграционного теста qwen3_vl_moe FA2 (#50481)
+    * [Mistral Large 4] Исправлена ошибка test_left_padding_compatibility (#50479).
+    * [torch 2.15] Обновление ожидаемых значений интеграционного теста для A10 (cuda 8.6) (#50478)
+    * [Docker] Обновите образы Nvidia CI и Flash Attn CI, чтобы зажечь 2.15/cu132 (#50467)
+    * vLLM CI: исправлена ошибка установки и KV-кэша памяти, добавлено задание отчета об ошибках (#50436).
+    * [Mistral Large 4] Исправлена ошибка test_cached_decode_matches_cacheless (#50435).
+    * Исправлен ненадежный `Gemma4Audio2TextModelTest::test_training_gradient_checkpointing_use_reentrant_true` (#50410).
+    * Исправлена проблема с `T5GemmaModelTest::test_decoder_model_past_with_large_inputs` (#50409).
+    * Исправлена проблема с `Owlv2ModelTest::test_eager_matches_sdpa_inference_01_fp16_pad_left` (#50403).
+    * Исправлена ошибка `PocketTTSAudioTokenizerModelTest::test_batching_equivalence` на процессоре (#50402).
+    * Обновите PR CI для использования фонаря 2.15 (#50361).
+    * fix(fetcher): проверка подмодуля с учетом регистра в файловых системах без учета регистра (Windows) (#50326)
+    * fix(cosmos3_edge): удар backend_equivalence_atol для Pillow 13.x (отсутствует в #50105) (#50327)
+    * feat(ci): рекордер времени выполнения — отслеживание импорта преобразователей для каждого тестового файла (#50312)
+    * perf(pipelines): подмодули конвейера с отложенной загрузкой в конвейерах/__init__.py (#50173)
+    * Исправлено отсутствие .layers в EncoderDecoderCache в тестах экспорта факела (#50263).
+    * fix(tests_fetcher): обработка синтаксиса реэкспорта `X as X` и дублирование записей модуля (#50253)
+    * fix(tests_fetcher): повсюду используйте пути posix, удалите все шаблоны os.path.sep/os.path.join (#50219)
+    * исправление (glm4v): увеличить backend_equivalence_atol до 0.5 для совместимости с Pillow 13 (#50170)
+    * тест: классы конвейера с отложенной загрузкой для устранения шума на этапе сбора (#50158)
+    * Исправлена ошибка AttributeError в LinearAttentionLayer в тесте создания экспорта (#50140).
+    * feat(ci): выявление ранее существовавших сбоев в комментариях к PR-замедлению (#50122)
+* @eustlb
+    * 🚨 Уменьшите `[audio]` до torchaudio + soundfile + soxr (отбросьте librosa и фонемайзер) (#50610)
+    * 🚨 Устарело декодирование Wav2Vec2ProcessorWithLM и pyctcdecode/kenlm LM (#50408).
+    * Не выбирайте torchcodec, если он не загружается или не имеет FFmpeg (#50362).
+    * Лениво импортируйте торчкодек в Processing_utils (#50325).
+* @ebezzam
+    * Вернуть «Добавить входной аргумент `transcription` в `apply_transcription_request ` (#49869)» (#50587).
+    * Добавьте входной аргумент `transcription` в `apply_transcription_request` (#49869).
+* @paulpak58
+    * [Модель] Семейство LFM3: LFM3-VL (#50392)
+    * [Модель] Семейство LFM3: LFM3-Text (#50322)
+    * [Видео] Требовать одну запись метаданных для каждого видео и отказываться от return_metadata=False (#50060)
+    * [Маскирование] Пропуск линейных слоев для маски полного внимания по умолчанию (#50059).
+* @АртурЦукер
+    * Добавить Jev + ядро принятия решений (#50054)
+    * [compressed-tensors] улучшенный путь через преобразование (#50238)
+    * Используйте глобусы, созданные лингвистами, во всем репозитории, чтобы новые модели не затрагивали .gitattributes (#50181).
+    * Пометить сгенерированные файлы как созданные лингвистом (#50061).
+    * v5.23.0-dev0 (#50155)
+* @harshaljanjani
+    * fix(gemma3n): Фиксация величин AltUp вместо использования эпсилон-тензора ЦП (#50457)
+* [vLLM] Добавлен подсчет токенов Omni и смещения замены текста для серверной части Transformers (# 49435).
+* @remi-or
+    * [Улучшение] Формализовать совместное использование KV (#47290).
+    * [Исправлено] Удаление документа WIP для Ml4 (#50124)
+---
+&gt; **Источник** [huggingface/transformers](https://github.com/huggingface/transformers) · `v5.23.0` · 13 ноября 2026 г. · [выпуск исходной версии](https://github.com/huggingface/transformers/releases/tag/v5.23.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*
+</code></pre></section>  <p class="upstream-link"> <a href="https://github.com/huggingface/transformers/releases/tag/v5.23.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener">huggingface/transformers<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/huggingface/transformers/releases/tag/v5.23.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/transformers/5.22.2/"> <span class="k">Предыдущий →</span> <span class="t">v5.22.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/transformers/releases/tag/v5.23.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/transformers" target="_blank" rel="noopener"> <span>huggingface/transformers</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/transformers/transformers_5.23.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/transformers/5.23.0/" aria-current="true"> <span class="v">v5.23.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/transformers/5.22.2/"> <span class="v">v5.22.2</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/transformers/5.22.1/"> <span class="v">v5.22.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/transformers/5.22.0/"> <span class="v">v5.22.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21.1/"> <span class="v">v5.21.1</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/transformers/5.21/"> <span class="v">v5.21</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/transformers/5.20.2/"> <span class="v">v5.20.2</span> <span class="d">26-10-19</span> </a> </li><li> <a href="/releases/transformers/5.20.1/"> <span class="v">v5.20.1</span> <span class="d">26-10-16</span> </a> </li> </ul> <a href="/ru/releases/transformers/" class="mono rail-all"> Показать все (20) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.11.0 Release review — STAGS NextStack</title><meta name="description" content="直接说结论：pytorch v2.11.0 是安全修补兼行为调整，建议先核对兼容项再升级。[事实] 原始清单里有：添加了对中间张量上的向后挂钩的支持；修复 identifymutatedtensors() 中 Triton 编译失败时的崩溃问题；GraphPickler 改进：支持自定义忽略的元数据字段键。"><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/pytorch/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.11.0 Release review — STAGS NextStack"><meta property="og:description" content="直接说结论：pytorch v2.11.0 是安全修补兼行为调整，建议先核对兼容项再升级。[事实] 原始清单里有：添加了对中间张量上的向后挂钩的支持；修复 identifymutatedtensors() 中 Triton 编译失败时的崩溃问题；GraphPickler 改进：支持自定义忽略的元数据字段键。"><meta property="og:url" content="https://www.stags.cn/fi/releases/pytorch/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/pytorch/2.11.0/#article","headline":"pytorch v2.11.0 Release review","datePublished":"2026-03-23","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/pytorch/2.11.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.11.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/pytorch/">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.11.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/pytorch/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">pytorch/pytorch<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2047 se · 10 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年3月23日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/pytorch/2.11.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：pytorch v2.11.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">pytorch v2.11.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-facing </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PyPI pip </text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">pip install to</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">pip install to</text>
+<text x="340.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172663</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.hub</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">trust_repo def</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">trust_repo def</text>
+<text x="527.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#174101</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--accent)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.nn.</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">optional args </text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">optional args </text>
+<text x="714.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172238</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="899.2" cy="70" r="5" fill="var(--amber)"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">varlen_at</text>
+<text x="756.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">is_causal=True</text>
+<text x="901.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="756.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">removed; causa</text>
+<text x="901.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172245</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">download.</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Runtime flow</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">XPU Graph</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no XPU graph e</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">XPU graph exec</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DeviceMes</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">process groups</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">DeviceMesh sto</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">RNN/LSTM </text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">RNN/LSTM not e</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">RNN/LSTM GPU e</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.com</text>
+<text x="756.4" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distribut</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--amber)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Volta (SM</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CUDA 12.8/12.9</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Volta dropped </text>
+<text x="340.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172598</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">FlexAtten</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no FlashAttent</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">FlashAttention</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Different</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no differentia</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">differentiable</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--live)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MPS (Appl</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited MPS op</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">comprehensive </text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.com</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Binary artif</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PyPI whee</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CUDA 12.x bund</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">CUDA 13.0 bund</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172663</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CuDNN dep</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CuDNN version </text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">CuDNN 9.15.1 (</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#172598</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DebugInfo</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">always ~/.cach</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">honors $XDG_CA</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#168232</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.hub</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-heavy 2.11 (FA4, differentiable collectives, MPS/XPU expansion) but a hard upgrade: PyPI moves to CUDA 13.0, Volta/Maxwell/Pascal are dropped, and torch.hub plus varlen_attn signatures break — pin index URLs and audit call sites before upgrading.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>pytorch v2.11.0</h1>
+<h1>PyTorch 2.11.0 Release Notes</h1>
+<ul>
+<li><a href="#highlights">Kohokohdat</a></li>
+<li><a href="#taaksep%C3%A4in-inyhteensopiva-muutoksia">Taaksepäin yhteensopimattomat muutokset</a></li>
+<li><a href="#deprecations">poistot</a></li>
+<li><a href="#new-features">Uudet ominaisuudet</a></li>
+<li><a href="#parannus">Parannukset</a></li>
+<li><a href="#bug-fixes">Virheenkorjauksia</a></li>
+<li><a href="#suorituskyky">Suorituskyky</a></li>
+<li><a href="#dokumentaatio">Dokumentaatio</a></li>
+<li><a href="#kehitt%C3%A4j%C3%A4%C3%A4">Kehittäjät</a></li>
+<li><a href="#turvallisuus">Turvallisuus</a></li>
+</ul>
+<h1>Kohokohdat</h1>
+<taulukko>
+  <tr>
+    <td>
+      Lisätty tuki <strong>erotteleville kollektiiveille</strong> hajautettua koulutusta varten
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <strong>FlexAttentionilla</strong> on nyt <strong>FlashAttention-4</strong>-taustajärjestelmä <strong>Hopperin</strong> ja <strong>Blackwell</strong>-grafiikkasuorittimiin
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <strong>MPS (Apple Silicon)</strong> Kattava operaattorilaajennus
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Lisätty <strong>RNN/LSTM</strong> GPU-vientituki
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Lisätty <strong>XPU Graph</strong> -tuki
+    </td>
+  </tr>
+</table>
+Lisätietoja näistä korostetuista ominaisuuksista on [julkaisublogiviestissä] (https://pytorch.org/blog/pytorch-2-11-release-blog/). Alla on tämän julkaisun täydelliset release note:t.
+# Taaksepäin yhteensopimattomat muutokset
+## Release Engineering
+### Volta (SM 7.0) GPU-tuki poistettu CUDA 12.8- ja 12.9-binääriversioista (#172598)
+  PyTorch 2.11:stä alkaen CUDA 12.8 ja 12.9 esirakennetut binaarit eivät enää sisällä tukea Volta GPU:ille (laskentaominaisuus 7.0, esim. V100). Tämä muutos oli tarpeen, jotta voidaan päivittää CuDNN 9.15.1, joka ei ole yhteensopiva Voltan kanssa.
+  Volta-grafiikkasuorittimia käyttävien käyttäjien, jotka tarvitsevat CUDA 12.8+:n, tulisi käyttää CUDA 12.6 -versioita, jotka sisältävät edelleen Volta-tuen. Vaihtoehtoisesti voit rakentaa PyTorchin lähteestä Voltan mukana `TORCH_CUDA_ARCH_LIST`:ssä.
+  Versio 2.10:
+  ```
+  # CUDA 12.8 builds supported Volta (SM 7.0)
+  pip install torch --index-url https://download.pytorch.org/whl/cu128
+  # Works on V100
+  ```
+  Versio 2.11:
+  ```
+  # CUDA 12.8 builds no longer support Volta
+  # For V100 users, use CUDA 12.6 builds instead:
+  pip install torch --index-url https://download.pytorch.org/whl/cu126
+  ```
+### PyPI-renkaiden mukana toimitetaan nyt CUDA 13.0 CUDA 12.x:n sijaan ([#172663](https://github.com/pytorch/pytorch/issues/172663), [ilmoitus](https://dev-discuss.pytorch.org/t/transitioning-pypi-cuda-wheels-to-cuda-13-0-as-the-stable-release-2-11/3325))
+  PyTorch 2.11:stä alkaen PyPI:n `pip install torch` asentaa oletuksena CUDA 13.0 -pyörät sekä Linux x86_64:lle että Linux aarch64:lle. Aiemmin PyPI-pyörät toimitettiin CUDA 12.x:n kanssa ja vain Linux x86_64 CUDA -pyörät olivat saatavilla PyPI:ssä. Käyttäjät, joiden järjestelmiin on asennettu vain CUDA 12.x -ajurit, voivat kohdata virheitä suorittaessaan `pip install torch`:n määrittämättä hakemisto-URL-osoitetta.
+  Lisäksi CUDA 13.0 tukee vain Turingia (SM 7.5) ja uudempia GPU-arkkitehtuureja Linux x86_64:ssä. Maxwell- ja Pascal-grafiikkasuorittimia ei enää tueta CUDA 13.0:ssä. Käyttäjien, joilla on näitä vanhempia GPU:ita, tulisi käyttää sen sijaan CUDA 12.6 -koontiversioita.
+  CUDA 12.6 ja 12.8 binäärit ovat edelleen saatavilla `download.pytorch.org`:n kautta.
+  Versio 2.10:
+  ```bash
+  # PyPI wheel used CUDA 12.x
+  pip install torch
+  ```
+  Versio 2.11:
+  ```bash
+  # PyPI wheel now uses CUDA 13.0
+  pip install torch
+<h1>To get CUDA 12.8 wheels instead:</h1>
+<p>pip install torch --index-url https://download.pytorch.org/whl/cu128</p>
+<h1>To get CUDA 12.6 wheels (includes Maxwell/Pascal/Volta support):</h1>
+<p>pip install torch --index-url https://download.pytorch.org/whl/cu126</p>
+<pre><code>## Python Käyttöliittymä
+### `torch.hub.list()`, `torch.hub.load()` ja `torch.hub.help()` `trust_repo`-parametrin oletusarvo on `&quot;check&quot;` `None`:n sijaan. Vaihtoehto `trust_repo=None` on poistettu. (#174101)
+Aikaisemmin `trust_repo=None`:n ohittaminen (tai oletusarvoon luottaminen) latasi ja suoritti koodia untrusted-tietovarastoista äänettömästi vain varoituksella. Nyt oletusarvoinen `&quot;check&quot;`-käyttäytyminen pyytää käyttäjää nimenomaisesti vahvistamaan ennen koodin suorittamista arkistoista, jotka eivät ole trusted-luettelossa.
+Käyttäjien, jotka ovat nimenomaisesti läpäisseet `trust_repo=None`:n, on päivitettävä koodinsa. Tämä ei vaikuta käyttäjiin, jotka ovat jo ohittaneet `trust_repo=True`:n, `trust_repo=False`:n tai `trust_repo=&quot;check&quot;`:n.
+Versio 2.10:
+```python
+# Default trust_repo=None — downloads with a warning
+torch.hub.load(&quot;user/repo&quot;, &quot;model&quot;)
+# Explicit None — same behavior
+torch.hub.load(&quot;user/repo&quot;, &quot;model&quot;, trust_repo=None)
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python"># Default trust_repo=&quot;check&quot; — prompts for confirmation if repo is not trusted
+torch.hub.load(&quot;user/repo&quot;, &quot;model&quot;)
+# To skip the prompt, explicitly trust the repo
+torch.hub.load(&quot;user/repo&quot;, &quot;model&quot;, trust_repo=True)
+</code></pre>
+<h2>taskulamppu.nn</h2>
+<h3>Lisää liukuikkunoiden tuki <code>varlen_attn</code>:lle <code>window_size</code>:n kautta, jolloin valinnaiset argumentit ovat vain avainsana (#172238)</h3>
+<p><code>torch.nn.attention.varlen_attn</code>:n allekirjoitus on muuttunut: <code>*</code> (vain avainsanojen erotin) on lisätty valinnaisten argumenttien eteen. Aikaisemmin valinnaiset argumentit, kuten <code>is_causal</code>, <code>return_aux</code> ja <code>scale</code>, voitiin välittää sijainnin mukaan. ne on nyt välitettävä avainsanaargumentteina. Myös uusi <code>window_size</code>-avainsanaargumentti on lisätty.</p>
+<pre><code class="language-python"># Before (2.10)
+output = varlen_attn(query, key, value, cu_seq_q, cu_seq_k, max_q, max_k, True, None, 1.0)
+
+# After (2.11) — pass as keyword argument
+output = varlen_attn(query, key, value, cu_seq_q, cu_seq_k, max_q, max_k, window_size=(-1, 0), return_aux=None, scale=1.0)
+</code></pre>
+<h3>Poista <code>is_causal</code>-lippu kohteesta <code>varlen_attn</code> (#172245)</h3>
+<p><code>is_causal</code>-parametri on poistettu tiedostosta <code>torch.nn.attention.varlen_attn</code>. Syy-huomio ilmaistaan ​​nyt <code>window_size</code>-parametrin kautta: käytä <code>window_size=(-1, 0)</code> kausaaliseen peittoon tai <code>window_size=(W, 0)</code> kausaaliseen huomioimiseen liukuvalla ikkunalla, jonka koko on <code>W</code>. Oletusarvo <code>window_size=(-1, -1)</code> vastaa täyttä (ei-syy-) huomiota.</p>
+<pre><code class="language-python"># Before (2.10)
+output = varlen_attn(query, key, value, cu_seq_q, cu_seq_k, max_q, max_k, is_causal=True)
+
+# After (2.11) — use window_size instead
+output = varlen_attn(query, key, value, cu_seq_q, cu_seq_k, max_q, max_k, window_size=(-1, 0))
+</code></pre>
+<h2>Jaettu</h2>
+<h3><code>DebugInfoWriter</code> kunnioittaa nyt <code>$XDG_CACHE_HOME</code>:ää välimuistihakemistostaan C++-koodilla, mikä on Python-puolen mukaista. Aiemmin se käytti aina <code>~/.cache/torch</code>:ää. (#168232)</h3>
+<p>Tämä välttää ongelmat, joissa <code>$HOME</code>:tä ei ole asetettu tai sitä ei voi kirjoittaa. Käyttäjät, jotka luottivat <code>~/.cache/torch</code>:n käyttöön <code>$XDG_CACHE_HOME</code>:stä riippumatta, voivat nähdä virheenkorjaustiedot kirjoitettuna eri paikkaan.
+Versio 2.10:</p>
+<pre><code># C++ DebugInfoWriter always wrote to ~/.cache/torch
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code># C++ DebugInfoWriter now respects $XDG_CACHE_HOME/torch (same as Python code)
+# Falls back to ~/.cache/torch if $XDG_CACHE_HOME is not set
+</code></pre>
+<h3><code>DeviceMesh</code> tallentaa nyt prosessiryhmärekisterin (<code>_pg_registry</code>) suoraan, jolloin <code>torch.compile</code> voi jäljittää <code>get_group()</code>:n kautta. (#172272)</h3>
+<p>Tämä saattaa rikkoa koodin, joka ohittaa <code>init_process_group</code>:n, lataa tallennetun DTensorin (rakentaa DeviceMesh ilman PG:itä) ja myöhemmin luo PG:t erikseen — <code>torch.compile</code>:n ajon aikana PG-haku epäonnistuu. Käyttäjien tulee varmistaa, että prosessiryhmät on alustettu ennen DeviceMeshin rakentamista.
+Versio 2.10:</p>
+<pre><code class="language-python"># PGs resolved via global _resolve_process_group at runtime
+mesh = DeviceMesh(...)  # PGs could be created later
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python"># PGs now stored on DeviceMesh._pg_registry; must exist at mesh creation
+dist.init_process_group(...)  # Must be called before creating mesh
+mesh = DeviceMesh(...)
+</code></pre>
+<h2>Hajautettu (DTensor)</h2>
+<h3><code>DTensor.to_local()</code> taaksepäin muuntaa nyt <code>Partial</code>-sijoittelut oletuksena <code>Replicate</code>:ksi, kun <code>grad_placements</code> ei ole käytössä. (#173454)</h3>
+<p>Aikaisemmin <code>to_local()</code>:n kutsuminen <code>Partial</code> DTensorissa säilytti <code>Partial</code>:n sijoituksen taaksepäin gradientissa, mikä saattoi tuottaa vääriä kaltevuksia yhdistettynä <code>from_local()</code>:n kanssa. Nyt taaksepäin siirtyminen yhdistää automaattisesti <code>Partial</code>:n eteenpäin suuntautuvat sijoittelut <code>Replicate</code>-kaltevuussijoitteluihin, mikä vastaa <code>from_local()</code>:n toimintaa.
+Käyttäjät, jotka luottivat aiempaan toimintaan (jossa <code>to_local()</code>:n taaksepäin säilyneet <code>Partial</code>-liukuvärit) voivat nähdä erilaisia ​​liukuväriarvoja. Varmista oikein, että välitä <code>grad_placements</code> <code>to_local()</code>:ksi.
+Versio 2.10:</p>
+<pre><code class="language-python"># Partial placement preserved in backward — could produce incorrect gradients
+local_tensor = partial_dtensor.to_local()
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python"># Partial → Replicate in backward by default (correct behavior)
+local_tensor = partial_dtensor.to_local()
+# Or explicitly specify grad_placements for full control:
+local_tensor = partial_dtensor.to_local(grad_placements=[Replicate()])
+</code></pre>
+<h3><code>_PhiloxState.seed</code> ja <code>_PhiloxState.offset</code> palauttavat nyt <code>torch.Tensor</code>:n <code>int</code>:n sijaan (#173876)</h3>
+<p>DTensor RNG:n sisäinen <code>_PhiloxState</code>-luokka muutti <code>seed</code>- ja <code>offset</code>-ominaisuuksiaan palauttamaan tensorit Python-ints:n sijaan, ja asettajat odottavat nyt tensoreja. Tämä tekee RNG-tilasta yhteensopivan PT2-jäljityksen kanssa (aiemmat <code>.item()</code>-kutsut eivät olleet fake-tensor-ystävällisiä).
+Koodi, joka lukee suoraan <code>_PhiloxState.seed</code>:n tai <code>_PhiloxState.offset</code>:n ja käsittelee niitä intteinä, katkeaa. Soita numeroon <code>.item()</code> saadaksesi int-arvon. Kierrä arvo tensoriin asettaessasi.
+Versio 2.10:</p>
+<pre><code class="language-python">from torch.distributed.tensor._random import _PhiloxState
+
+philox = _PhiloxState(state)
+seed: int = philox.seed          # returned int
+philox.offset = 42               # accepted int
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python">from torch.distributed.tensor._random import _PhiloxState
+
+philox = _PhiloxState(state)
+seed: int = philox.seed.item()   # now returns Tensor; call .item() for int
+philox.offset = torch.tensor([42], dtype=torch.int64)  # must pass Tensor
+</code></pre>
+<h2>ROCm</h2>
+<h3>caffe2-tuki on poistettu kokonaan ROCm PyTorchin hipify-esikäsittelystä. Tämä tunnetaan nimellä &quot;hipify v2&quot; -käyttäytyminen. (#174087, #174300, #174388, #174499, #175098)</h3>
+<h4>hipify v1 tausta</h4>
+<p>Kun caffe2 ja PyTorch olivat erillisiä projekteja, ROCm-tukistrategiat olivat erilaisia.  Caffe2:ssa kaikki tiedostot ja luokat nimettäisiin uudelleen kaavalla CUDA:sta HIP, Cudasta hipiksi, cudasta hipiksi ja niin edelleen.  PyTorch ei nimennyt luokkia uudelleen, vaan loi uusia tiedostoja noudattaen samaa uudelleennimeämismallia (esim. aten/src/ATen/cuda/CUDABlas.h muotoon aten/src/ATen/hip/HIPBlas.h).  Tämän seurauksena caffe2:lla oli erillinen laitetausta nimeltä &quot;HIP&quot; (nimetty uudelleen nimellä &quot;CUDA&quot;), kun taas ROCm PyTorch naamioitui &quot;cuda&quot;-laitteeksi (<code>torch.empty(1, device=&quot;cuda&quot;)</code>).  Kun caffe2- ja PyTorch-projektit yhdistettiin, tämä aiheutti ristiriidan välillä, jossa caffe2 odotti käyttävänsä &quot;HIP&quot;-laitetta, kun taas PyTorch odotti &quot;cuda&quot;-laitetta.  Tämän epäsuhtaisuuden lieventämiseksi luotiin &quot;Masquerading&quot;-luokat hakemistoon aten/src/ATen/hip/impl.</p>
+<ul>
+<li>HIPAllocatorMasqueradingAsCUDA.h</li>
+<li>HIPCachingAllocatorMasqueradingAsCUDA.h</li>
+<li>HIPGuardImplMasqueradingAsCUDA.h</li>
+<li>HIPStreamMasqueradingAsCUDA.h
+Näitä luokkia käytettiin usein läpinäkyvästi ROCm PyTorchin lähdetiedostojen hipify-esikäsittelyn aikana.  Kaikki tiedostot c10/- ja caffe2/-tiedostoissa hipittiin käyttämällä caffe2-uudelleennimeämiskäyttäytymistä, kun taas kaikki muut &quot;PyTorch&quot;-tiedostot käyttivät toista strategiaa.  Masquerading-luokat korvaisivat CUDA-vastineensa hipify-esikäsittelyn aikana.  Esimerkiksi c10/cuda/CUDAStream.h:n CUDAStream korvattaisiin nimellä aten/src/ATen/hip/impl/HIPStreamMasqueradingAsCUDA.h:n HIPStreamMasqueradingAsCUDA.  Nämä Masquerading-luokat kutsuvat taustalla olevaa caffe2-koodia ja luovat &quot;HIP&quot;-laitteita, ja Masquerading-luokat palauttavat laitteen arvoon &quot;cuda&quot;.</li>
+</ul>
+<h4>hipify v2 uusi käyttäytyminen</h4>
+<p>Hipify v2 (#174087, #174300, #174388, #174499, #175098) tekee seuraavat muutokset:</p>
+<ul>
+<li>Naamiointiluokat ovat vanhentuneet. Muokattu ohuiksi kuoriksi olemassa olevien luokkien ympärille taaksepäin yhteensopivuuden takaamiseksi.</li>
+<li>Älä nimeä &quot;CUDA&quot;-luokkia uudelleen nimellä &quot;HIP&quot;. Nimeä vain uudelleen CUDA Runtime APIs. Tiedostot nimetään edelleen pois paikaltaan.</li>
+<li>Poistaa caffe2-kiertotavat HIP-laitteelta verrattuna CUDA-laitteeseen.
+Tästä muutoksesta on tehty suurta huolellisuutta taaksepäin yhteensopivaksi.  Vaikka PyTorch rakentaa nykyään puhtaasti käyttämällä hipify v2 -käyttäytymistä, myöhemmän virran PyTorch-laajennusprojektit, jotka sisälsivät nimenomaan Masquerading-otsikot tai nimeltään Masquerading APIs, voivat vaikuttaa epäonnistuneisiin koontiversioihin.  Esimerkiksi, ennen kuin taaksepäin yhteensopivuus toteutui, xformers-projekti ei ollut pystynyt rakentamaan hipify v2 -muutoksilla.  <a href="https://github.com/facebookresearch/xformers/pull/1351">PR esittelee muutokset, jotka olivat alun perin välttämättömiä koontivirheiden kiertämiseksi,</a>, mutta sellaiset muutokset eivät ole enää tarpeellisia sen jälkeen, kun hipify v2 BC-murtokäyttäytymistä on parannettu.</li>
+</ul>
+<h2>taskulamppu.vienti</h2>
+<h3><code>torch.export.export_for_training</code> on poistettu (#171714)</h3>
+<p><code>export_for_training</code> oli aiemmin saatavana erillisenä API-mallina mallien vientiin samalla kun säilytettiin koulutuksen semantiikka. Tämä toiminto on poistettu. Käyttäjien tulisi käyttää sen sijaan <code>torch.export.export</code>:tä, joka palauttaa saman kaavion kuin edellinen <code>export_for_training</code>.</p>
+<h2>ONNX</h2>
+<h3><strong>Poista vaihtoehto <code>fallback</code> mallista <code>torch.onnx.export</code></strong> (#173189)</h3>
+<p><code>fallback</code>-parametri on poistettu tiedostosta <code>torch.onnx.export()</code>. Aikaisemmin, kun <code>fallback=True</code>, viejä siirtyi automaattisesti takaisin vanhalle TorchScript-pohjaiselle viejälle, jos dynamo viejä epäonnistui. Tämä varaosa poistettiin, koska se oli liian monimutkainen, vaati erilaisia ​​syötteitä, tuotti erilaisia ​​malleja ja piilotti virheet uudelta viejältä.
+<strong>Siirto:</strong> Poista <code>fallback=True</code> (tai <code>fallback=False</code>) <code>torch.onnx.export()</code>-puheluistasi. Jos tarvitset varakäyttäytymistä, ota se käyttöön eksplisiittisesti omassa koodissasi nappaamalla poikkeukset ja soittamalla vanhalle viejälle erikseen.</p>
+<pre><code class="language-python"># Before
+torch.onnx.export(model, args, &quot;model.onnx&quot;, dynamo=True, fallback=True)
+
+# After
+torch.onnx.export(model, args, &quot;model.onnx&quot;, dynamo=True)
+</code></pre>
+<h3><strong>Poista ylikuormituksen täsmäytyslogiikka ONNX-välittäjästä</strong> (#165083)</h3>
+<p><code>torch.onnx.export()</code>:n parametri <code>custom_translation_table</code> ei enää hyväksy toimintoluetteloa jokaiselle polttimelle. Aiemmin käyttäjät saattoivat välittää luettelon ylikuormitetuista ONNX-toiminnoista (esim. yksi kelluvien tensoreille, toinen loogisista tensoreille), ja lähettäjä valitsi automaattisesti oikean ylikuormituksen syöttötyyppien perusteella. Tämä monimutkainen tyyppisovituslogiikka on poistettu, koska torchlib ei enää käytä ylikuormituksia samalle opset-versiolle.
+<code>custom_translation_table</code>:n tyyppi muuttui <code>dict[Callable, Callable | Sequence[Callable]]</code>:stä <code>dict[Callable, Callable]</code>:ksi. <code>Sequence</code>:n antaminen arvoksi nostaa nyt <code>TypeError</code>:n.
+<strong>Siirto:</strong> Tarjoa yksi toiminto käyttäjää kohti ylikuormitusluettelon sijaan. Jos tarvitset tyypistä riippuvaa toimintaa, käsittele sitä yksittäisen funktion sisällä.</p>
+<pre><code class="language-python"># Before
+custom_translation_table = {
+    torch.ops.aten.logical_and.default: [custom_impl_float, custom_impl_bool],
+}
+
+# After
+custom_translation_table = {
+    torch.ops.aten.logical_and.default: custom_impl,
+}
+</code></pre>
+<h2>Kvantisointi</h2>
+<h3>PT2E-kvantisointivirta (<code>torch.ao.quantization.pt2e</code> ja <code>torch.ao.quantization.quantizer</code>) on poistettu PyTorchista ja siirretty [torchaoon] (https://github.com/pytorch/ao). (#169151)</h3>
+<p>Seuraavat moduulit ja luokat on poistettu:</p>
+<ul>
+<li><code>torch.ao.quantization.pt2e</code> (mukaan lukien <code>DuplicateDQPass</code>, <code>PortNodeMetaForQDQ</code>, vientityökalut, graafiset apuohjelmat, numeerinen virheenkorjaus, alennusohjelmat)</li>
+<li><code>torch.ao.quantization.quantizer</code> (mukaan lukien <code>ComposableQuantizer</code>, <code>EmbeddingQuantizer</code>, <code>X86InductorQuantizer</code>, <code>XPUInductorQuantizer</code>, <code>XNNPACKQuantizer</code>, <code>QuantizationSpec</code>, <code>QuantizationAnnotation</code>, <code>QuantizationConfig</code> jne.)
+Käyttäjien, jotka luottavat PT2E-kvantisointivirtaan, tulisi siirtyä <code>torchao</code>-pakettiin, joka nyt isännöi näitä API:itä.
+Versio 2.10:</li>
+</ul>
+<pre><code class="language-python">from torch.ao.quantization.pt2e import prepare_pt2e, convert_pt2e
+from torch.ao.quantization.quantizer.x86_inductor_quantizer import X86InductorQuantizer
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python"># Install torchao: pip install torchao
+from torchao.quantization.pt2e import prepare_pt2e, convert_pt2e
+from torchao.quantization.pt2e.quantizer.x86_inductor_quantizer import X86InductorQuantizer
+</code></pre>
+<h1>Poistot</h1>
+<h2>Lineaarinen algebra</h2>
+<ul>
+<li>Lineaaristen algebran operaatioiden MAGMA-taustaosa on nyt vanhentunut ja se poistetaan tulevassa julkaisussa. <code>torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)</code>:n asettaminen tai aiemmin määritetyn MAGMA-asetuksen palauttaminen antaa nyt käytöstäpoistovaroituksen. cuSOLVER pysyy oletusarvona. (#172823)
+Jos näet cuSOLVERin käytössä virheitä, joita ei ilmennyt MAGMA:n kanssa, ilmoita ongelmasta GitHub. Voit hiljentää varoituksen lopettamalla MAGMA-taustaohjelman nimenomaisen valitsemisen:
+Versio 2.10:
+<pre><code class="language-python"># No warningtorch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)
+</code></pre>Versio 2.11:
+<pre><code class="language-python"># Issues a deprecation warning — remove this call to use the default cuSOLVER backendtorch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)
+</code></pre></li>
+<li><code>torch.linalg.svd</code> ei enää lähetä MAGMA:lle. MAGMA-taustaosa on vanhentunut ja cuSOLVERia käytetään nyt ehdoitta, mikä tarjoaa merkittäviä nopeutta (2x–400x matriisin koosta ja erämitoista riippuen). (#172824)
+Aiemmin asetus <code>torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)</code> reititti SVD:n MAGMA:n kautta. Tämä asetus ohitetaan nyt SVD:ssä, ja cuSOLVER on aina käytössä.
+Versio 2.10:
+<pre><code class="language-python">torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)U, S, Vh = torch.linalg.svd(x)  # Uses MAGMA
+</code></pre>Versio 2.11:
+<pre><code class="language-python"># MAGMA preference is ignored; cuSOLVER is always usedU, S, Vh = torch.linalg.svd(x)  # Uses cuSOLVER
+</code></pre></li>
+<li><code>torch.linalg.solve_triangular</code> ja <code>torch.triangular_solve</code> eivät enää lähetä MAGMA:lle CUDA:ssa. cuBLASia käytetään nyt ehdoitta, mikä tarjoaa 2x–24x nopeuksia useimmille matriisikokoille (pienissä matriiseissa saattaa näkyä pieniä ~0,6x regressioita). (#174109)
+Versio 2.10:
+<pre><code class="language-python">torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)torch.linalg.solve_triangular(A, B, upper=False)  # Uses MAGMA
+</code></pre>Versio 2.11:
+<pre><code class="language-python"># MAGMA preference is ignored; cuBLAS is always usedtorch.linalg.solve_triangular(A, B, upper=False)  # Uses cuBLAS
+</code></pre></li>
+<li><code>torch.linalg.lstsq</code> ei enää lähetä MAGMA:lle. cuSOLVER/cuBLAS on nyt käytössä ehdoitta, mikä tarjoaa 1,7x–620x nopeuksia matriisin koosta ja erän mitoista riippuen. (#174779)
+Versio 2.10:
+<pre><code class="language-python">torch.backends.cuda.preferred_linalg_library(&quot;magma&quot;)result = torch.linalg.lstsq(A, B)  # Uses MAGMA
+</code></pre>Versio 2.11:
+<pre><code class="language-python"># MAGMA preference is ignored; cuSOLVER/cuBLAS is always usedresult = torch.linalg.lstsq(A, B)  # Uses cuSOLVER/cuBLAS
+</code></pre></li>
+</ul>
+<h2>Jaettu</h2>
+<h3><code>torch.distributed.symmetric_memory.enable_symm_mem_for_group</code> on vanhentunut. Kauppa voidaan hakea suoraan <code>ProcessGroup.getStore()</code>:n kautta C++:ssa, mikä tekee tästä kutsusta tarpeeton. (#172163)</h3>
+<p>Versio 2.10:</p>
+<pre><code class="language-python">from torch.distributed.symmetric_memory import enable_symm_mem_for_group
+enable_symm_mem_for_group(group)
+</code></pre>
+<p>Versio 2.11:</p>
+<pre><code class="language-python"># No longer needed — store is accessed directly from the ProcessGroup
+</code></pre>
+<h1>Uusia ominaisuuksia</h1>
+<h2>Python Käyttöliittymä</h2>
+<ul>
+<li>Lisätty <code>native_handle</code>-ominaisuus <code>torch.Stream</code>:hen, joka tarjoaa yhtenäisen tavan hakea taustaohjelmakohtainen läpinäkymätön stream-kahva (esim. <code>cudaStream_t</code> CUDA:lle, <code>sycl::queue*</code> XPU:lle). Tämä on hyödyllistä stream-kahvojen välittämisessä kolmannen osapuolen kirjastoille, kuten Tritonille. (#171040)
+<pre><code class="language-python">stream = torch.accelerator.current_stream()handle = stream.native_handle  # backend-specific stream handle
+</code></pre></li>
+</ul>
+<h2>Autograd</h2>
+<ul>
+<li>Lisää <code>Function.clear_saved_tensors_on_access</code>-luokkaattribuutti automaattisesti vapautettuihin tallennettuihin tensoreihin niiden käytön jälkeen (#173833)</li>
+</ul>
+<h2>taskulamppu.nn</h2>
+<ul>
+<li>Lisää mekanismi oletusflash attn impl:n palauttamiseksi <code>activate_flash_attention_impl</code>:n jälkeen (#169866)</li>
+<li>Lisää <code>scale</code> for softmax kohtaan varlen attn (#171199)</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.11.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">pytorch/pytorch<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/pytorch/pytorch/releases/tag/v2.11.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pytorch/2.12.0/"> <span class="k">← Seuraavaksi</span> <span class="t">v2.12.0</span> </a> <a href="/releases/pytorch/2.10.0/"> <span class="k">Edellinen →</span> <span class="t">v2.10.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/pytorch/pytorch_v2.11.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0/"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1/"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0/"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0/"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0/" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0/"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/fi/releases/pytorch/" class="mono rail-all"> Näytä kaikki 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

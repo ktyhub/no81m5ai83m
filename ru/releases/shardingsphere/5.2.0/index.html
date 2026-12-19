@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>shardingsphere 5.2.0 Release review — STAGS NextStack</title><meta name="description" content="shardingsphere 5.2.0 Release review: from machine-translated upstream notes"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/shardingsphere/5.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="shardingsphere 5.2.0 Release review — STAGS NextStack"><meta property="og:description" content="shardingsphere 5.2.0 Release review: from machine-translated upstream notes"><meta property="og:url" content="https://www.stags.cn/ru/releases/shardingsphere/5.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/shardingsphere/5.2.0/#article","headline":"shardingsphere 5.2.0 Release review","datePublished":"2022-09-08","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/shardingsphere"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/shardingsphere/5.2.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/shardingsphere/shardingsphere_5.2.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/shardingsphere/">shardingsphere</a> </nav> <h1 class="detail-title"> <span class="p">shardingsphere</span> 5.2.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/shardingsphere/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/apache/shardingsphere" target="_blank" rel="noopener">apache/shardingsphere<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1588 слова · 8 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>8 сент. 2022 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/shardingsphere/5.2.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：shardingsphere 5.2.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">shardingsphere 5.2.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-visible</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DistSQL m</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no migration o</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">CREATE/ALTER/S</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Helm char</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no default ser</text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">default server</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--accent)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Proxy sta</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">bundled JVM on</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">uses JRE defin</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI help </text>
+<text x="756.4" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Project d</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Data migr</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no dedicated m</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">dedicated Dist</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Proxy net</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">listens on def</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">listens on spe</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Proxy con</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">openGauss Prox</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">connects witho</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Read/writ</text>
+<text x="756.4" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">JDBC driv</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SQL parse</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited DDL/Ut</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PostgreSQL, Or</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Encrypt r</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no index/creat</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">create index o</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SQL trans</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no Spring inte</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">spring namespa</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--accent)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Interval </text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no JSR-310 Yea</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">JSR-310 Year a</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Load bala</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Migration</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">weak job progr</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">improved job p</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Bundled J</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">openGauss JDBC</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">openGauss JDBC</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--live)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Increment</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">json column ma</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">leak fixed</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cluster m</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cache con</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Broad capability release: new migration DistSQL and audit features plus large parser coverage expansion, with mostly additive and fix-type changes and no breaking rewrites.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>шардингсфера 5.2.0</h1>
+<h3>Новая функция</h3>
+<ol>
+<li>Поддержка аудита SQL для функции сегментирования.</li>
+<li>Поддержка функции отображения списка процессов MySQL и идентификатора списка процессов уничтожения.</li>
+<li>Масштабирование: добавьте выделенный DistSQL для миграции данных.</li>
+<li>Масштабирование: базовая поддержка переноса данных в гетерогенную базу данных.</li>
+<li>DistSQL: новый синтаксис <code>CREATE MIGRATION PROCESS CONFIGURATION</code>.</li>
+<li>DistSQL: новый синтаксис <code>ALTER MIGRATION PROCESS CONFIGURATION</code>.</li>
+<li>DistSQL: новый синтаксис <code>SHOW MIGRATION PROCESS CONFIGURATION</code>.</li>
+<li>DistSQL: новый синтаксис <code>ADD MIGRATION SOURCE RESOURCE</code>.</li>
+<li>DistSQL: новый синтаксис <code>SHOW SQL_TRANSLATOR RULE</code>.</li>
+<li>DistSQL: новый синтаксис <code>CREATE SHARDING AUDITOR</code>.</li>
+<li>DistSQL: новый синтаксис <code>ALTER SHARDING AUDITOR</code>.</li>
+<li>DistSQL: новый синтаксис <code>SHOW SHARDING AUDIT ALGORITHMS</code>.</li>
+</ol>
+<h3>Улучшение</h3>
+<ol>
+<li>Поддержка видимой функции столбца для MySQL, Oracle, SQLServer и H2.</li>
+<li>Поддержка декартовой конфигурации продукта для разделения чтения и записи.</li>
+<li>Поддержка пространства имен Spring и использование spring boot для переводчика sql.</li>
+<li>Поддержка JSR-310 года и месяца в алгоритме IntervalShardingAlgorithm.</li>
+<li>Поддержка обновления/удаления таблицы широковещания.</li>
+<li>Поддержка создания индекса в перезаписи оператора таблицы (столбца) при шифровании конфигурации.</li>
+<li>Поддержка курсора openGauss, извлечения, перемещения, закрытия оператора для сегментирования, разделения чтения и записи.</li>
+<li>Поддержка перезаписи столбца шифрования, когда столбец выполнения имеет значение null в предикате.</li>
+<li>Поддержка шифрования, показа, создания столбцов логики возврата таблицы.</li>
+<li>Поддержка создания таблицы с перезаписью индексного оператора при шифровании конфигурации.</li>
+<li>Поддержка PostgreSQL создания синтаксического анализа операторов.</li>
+<li>Поддержка PostgreSQL для создания анализа операторов материализованного представления.</li>
+<li>Поддержка анализа вложенных комментариев PostgreSQL.</li>
+<li>Поддержка PostgreSQL изменения анализа заявления о подписке.</li>
+<li>Поддержка PostgreSQL создания синтаксического анализа групповых операторов.</li>
+<li>Поддержка PostgreSQL изменения синтаксического анализа статических операторов.</li>
+<li>Поддержка PostgreSQL создания синтаксического анализа операторов внешней таблицы.</li>
+<li>Поддержка PostgreSQL изменения синтаксического анализа операторов сервера.</li>
+<li>Поддержка PostgreSQL создания синтаксического анализа операторов оболочки внешних данных.</li>
+<li>Поддержка PostgreSQL создания синтаксического анализа триггера события.</li>
+<li>Поддержка анализа метки безопасности PostgreSQL.</li>
+<li>Поддержка анализа оператора переиндексации PostgreSQL.</li>
+<li>Поддержка PostgreSQL переназначения принадлежащего оператора и обновления анализа оператора материализованного представления.</li>
+<li>Поддержка PostgreSQL для подготовки синтаксического анализа транзакций.</li>
+<li>Поддержка PostgreSQL для создания синтаксического анализа оператора сортировки.</li>
+<li>Поддержка анализа оператора блокировки PostgreSQL.</li>
+<li>Поддержка анализа правил изменения PostgreSQL.</li>
+<li>Поддержка анализа уведомлений PostgreSQL.</li>
+<li>Поддержка анализа оператора прослушивания PostgreSQL.</li>
+<li>Поддержка функции изменения Oracle и анализа оператора изменения иерархии.</li>
+<li>Поддержка Oracle изменяет синтаксический анализ подключаемой базы данных.</li>
+<li>Поддержка Oracle, изменение синтаксического анализа журналов материализованного представления.</li>
+<li>Поддержка анализа операторов изменения дисковой группы Oracle.</li>
+<li>Поддержка анализа операторов изменения Oracle.</li>
+<li>Поддержка анализа операторов кластера oracle alter.</li>
+<li>Поддержка анализа заявления о политике аудита oracle.</li>
+<li>Поддержка анализа оператора типа индекса Oracle.</li>
+<li>Поддержка анализа операторов таблицы блокировки Oracle.</li>
+<li>Поддержка Oracle, изменение синтаксического анализа Java-операторов.</li>
+<li>Поддержка анализа операторов встроенных ограничений Oracle.</li>
+<li>Поддержка анализа операторов геометрического оператора openGauss.</li>
+<li>Оптимизация MySQL видимого/невидимого анализа операторов создания/изменения таблицы.</li>
+<li>Поддержка области действия переменной с префиксом @@ при анализе оператора SET MySQL.</li>
+<li>Поддержка процедуры создания MySQL с анализом создания представления.</li>
+<li>Поддержка анализа сегментов столбца в операторе создания индекса таблицы.</li>
+<li>Поддержка курсора openGauss, извлечения, перемещения, закрытия оператора для сегментирования, разделения чтения и записи.</li>
+<li>Поддержка перезаписи столбца шифрования, когда столбец выполнения имеет значение null в предикате.</li>
+<li>Поддержка шифрования, показа, создания столбцов логики возврата таблицы.</li>
+<li>Поддержка создания таблицы с перезаписью индексного оператора при шифровании конфигурации.</li>
+<li>Поддержка анализа ALTER LOCKDOWN PROFILE в Oracle.</li>
+<li>Поддержка синтаксического анализа ALTER MATERIALIZED VIEW в Oracle.</li>
+<li>Поддержка анализа ALTER MATERIALIZED ZONEMAP в Oracle.</li>
+<li>Поддержка синтаксического анализа ALTER LIBRARY в Oracle.</li>
+<li>Поддержка анализа ALTER INMEMORY JOIN GROUP в Oracle.</li>
+<li>Поддержка синтаксического анализа DROP OPERATOR в Oracle.</li>
+<li>Поддержка синтаксического анализа DROP RESTORE POINT в Oracle.</li>
+<li>Поддержка синтаксического анализа CREATE RESTORE POINT в Oracle.</li>
+<li>Поддержка синтаксического анализа DROP INMEMORY JOIN GROUP в Oracle.</li>
+<li>Поддержка синтаксического анализа create_bit_xor_table в MySQL.</li>
+<li>Поддержка синтаксического анализа оператора MySQL DO.</li>
+<li>Поддержка парсинга DropServer в openGauss.</li>
+<li>Поддержка синтаксического анализа CREATE AGGREGATE в openGauss.</li>
+<li>Поддержка анализа ALTER ROUTINE в PostgreSQL.</li>
+<li>Добавьте оператор создания приведения PostgreSQL.</li>
+<li>Добавьте PostgreSQL Создание агрегатного оператора.</li>
+<li>Поддержка оператора выборки/перемещения/закрытия курсора в PostgreSQL.</li>
+<li>Поддержка синтаксического анализа ALTER PUBLICATION в PostgreSQL.</li>
+<li>Добавьте PostgreSQL оператор создания метода доступа.</li>
+<li>Поддержка синтаксического анализа ALTER POLICY в PostgreSQL.</li>
+<li>Поддержка синтаксического анализа ALTER OPERATOR в PostgreSQL.</li>
+<li>Добавьте оператор копирования PostgreSQL.</li>
+<li>Добавьте комментарий PostgreSQL.</li>
+<li>Поддержка оператора прослушивания в postgreSQL.</li>
+<li>Поддержка оператора курсора DECLARE.</li>
+<li>Добавьте конфигурацию сервера по умолчанию в диаграммы управления.</li>
+<li>Соберите драйвер openGauss JDBC в дистрибутив прокси.</li>
+<li>ShardingSphere-Proxy прослушивает указанные IP-адреса.</li>
+<li>Поддержка COM_STMT_SEND_LONG_DATA в прокси-сервере MySQL.</li>
+<li>Поддержка псевдонима SELECT VERSION() в прокси-сервере MySQL.</li>
+<li>Исправлена ошибка, из-за которой прокси-сервер openGauss не мог подключиться, если не определен ресурс.</li>
+<li>Поддержка использования JRE, определенной в JAVA_HOME в сценарии запуска ShardingSphere-Proxy.</li>
+<li>Избегайте блокировки client при возникновении OOM в ShardingSphere-Proxy.</li>
+<li>Поддержка использования c3p0 в ShardingSphere-JDBC.</li>
+<li>Поддержка SET NAMES со значением, заключенным в двойные кавычки.</li>
+<li>Connection.prepareStatement с аргументами столбцов доступен в ShardingSphere-JDBC.</li>
+<li>Масштабирование: улучшите подключение и повторное подключение MySQL.</li>
+<li>Масштабирование: исправление столбца MySQL json может привести к утечке при инкрементной задаче.</li>
+<li>Масштабирование: добавьте проверку разрешений для источников данных PostgreSQL.</li>
+<li>Масштабирование: поддержка добавочной миграции для режима MySQL MGR.</li>
+<li>Масштабирование: повысить стабильность выполнения работ.</li>
+<li>Масштабирование: запуск задания DistSQL и его синхронный возврат.</li>
+<li>Масштабирование: таблица поддержки миграции инвентаря имеет первичный ключ и уникальный ключ.</li>
+<li>Масштабирование: закройте базовый ElasticJob при остановке задания.</li>
+<li>Масштабирование. Улучшите генерацию имен слотов логической репликации для PostgreSQL и openGauss.</li>
+<li>Масштабирование: запрос DistSQL может быть выполнен, когда база данных не выбрана.</li>
+<li>DistSQL: добавьте worker_id в набор результатов <code>SHOW INSTANCE LIST</code> и <code>SHOW INSTANCE INFO</code>.</li>
+<li>DistSQL: улучшить результат <code>EXPORT DATABASE CONFIG</code></li>
+<li>DistSQL: поддержка большего количества баз данных для <code>FORMAT SQL</code>.</li>
+<li>DistSQL: оптимизируйте логику выполнения <code>CREATE TRAFFIC RULE</code>.</li>
+<li>DistSQL: добавьте параметр <code>writeDataSourceQueryEnabled</code> для RDL READWRITE_SPLITTING RULE.</li>
+<li>DistSQL: поддержка <code>assistEncryptor</code> для шифрования RDL.</li>
+<li>DistSQL: добавлена проверка типа алгоритма сегментирования при <code>CREATE SHARDING TABLE RULE</code>.</li>
+<li>Поддержка обнаружения баз данных для настройки нескольких групп высокой доступности в одной логической базе данных.</li>
+<li>Поддержка ShardingSphere-Proxy для запуска с пустой библиотекой логики.</li>
+<li>Поддержка изоляции событий EventBus по экземплярам.</li>
+<li>Поддержка базы данных для обнаружения изменений в главном узле и перезапуск задачи обнаружения пульса.</li>
+<li>Поддержка ShardingSphere-Proxy для генерации нового идентификатора работника при перерегистрации в режиме кластера.</li>
+<li>Выдается исключение при вставке значения выражения в теневой столбец при выполнении вставки.</li>
+<li>Поддержка распределенных транзакций в нескольких логических базах данных.</li>
+<li>Поддержка выполнения усечения в XA и PostgreSQL.</li>
+<li>Поддержка изменения правила локальной транзакции с помощью DistSQL.</li>
+<li>Поддержка глобального менеджера транзакций</li>
+<li>Удалить поддержку транзакций филиалов на прокси.</li>
+</ol>
+<h3>Исправление ошибки</h3>
+<ol>
+<li>Исправлена ошибка обновления метаданных отдельной таблицы, вызванная фильтрацией DataSourceContainedRule.</li>
+<li>Исправлено исключение синтаксического анализа, вызванное нулевым значением типа большого двоичного объекта MySQL.</li>
+<li>Исправьте ошибку анализа оператора сброса PostgreSQL/openGauss.</li>
+<li>Исправлена неправильная перезапись параметров при использовании сегментирования и шифрования.</li>
+<li>Исправьте неудачное преобразование классов, связанных с месяцем, в IntervalShardingAlgorithm.</li>
+<li>Исправлено исключение NullPointerException, когда оператор выбора объединения содержит подзапрос.</li>
+<li>Исправьте неправильный результат перезаписи шифрования из-за неправильного порядка метаданных.</li>
+<li>Исправьте ошибку анализа функции обрезки MySQL.</li>
+<li>Исправьте значения вставки MySQL с ошибкой анализа _binary.</li>
+<li>Исправлена синтаксическая ошибка MySQL, которую невозможно передать в client.</li>
+<li>Избегайте блокировки EventLoop из-за закрытия ресурсов JDBC.</li>
+<li>Правильные флаги состояния сервера, возвращаемые прокси-сервером MySQL.</li>
+<li>Исправлена возможная проблема с утечкой соединения, если прокси-сервер client отключался во время транзакции.</li>
+<li>Исправлена возможная проблема с согласованностью выполнения оператора, когда прокси-сервер client отключен.</li>
+<li>Избегайте загрязнения пулового соединения выполнением операторов SET.</li>
+<li>Заставить SHOW TABLES FROM работать в ShardingSphere-Proxy</li>
+<li>Исправление: PostgreSQL DDL не мог быть выполнен с помощью расширенного запроса.</li>
+<li>Исправлена ошибка, из-за которой SHOW VARIABLES не могло быть выполнено в прокси-сервере PostgreSQL без ресурса.</li>
+<li>Исправьте FileNotFoundException при использовании драйвера ShardingSphere с SpringBoot fatjar.</li>
+<li>Масштабирование. Устранена проблема, связанная с тем, что таблица содержит как первичный ключ, так и уникальный индекс при миграции инвентаря.</li>
+<li>Масштабирование: улучшение инкрементной миграции, поддержка последней позиции в середине события пакетной вставки.</li>
+<li>Масштабирование: исправлена ошибка, вызванная нулевым значением поля при инкрементной миграции openGauss.</li>
+<li>DistSQL: исправлено неправильное имя стратегии в результате <code>SHOW SHARDING TABLE RULES</code>.</li>
+<li>DistSQL: исправить текущую конфигурацию правила, которая была изменена заранее при <code>ALTER SHARDING TABLE RULE</code>.</li>
+<li>DistSQL: исправлена утечка соединения при <code>ALTER RESOURCE</code>.</li>
+<li>DistSQL: исправить ошибку <code>CREATE TRAFFIC RULE</code>, когда алгоритм балансировки нагрузки равен нулю.</li>
+<li>Исправлена ошибка, из-за которой задача мониторинга пульса не останавливалась при обнаружении базы данных и удалении логической библиотеки.</li>
+<li>Исправлен режим кластера ShardingSphere-JDBC, загружающий всю логическую базу данных.</li>
+<li>Исправлена ошибка, из-за которой идентификатор работника, сгенерированный SnowflakeKeyGenerateAlgorithm в режиме кластера, мог превышать максимальное значение.</li>
+<li>Исправьте <code>DistSQL</code>, добавив исключение алгоритма теневого копирования без источника теневых данных.</li>
+<li>Исправлена путаница в источниках данных между базами данных, вызванная одинаковым именем источника данных в нескольких логических базах данных.</li>
+<li>Исправить сбой выполнения RUL DistSQL в транзакции.</li>
+<li>Исправлено начало для PostgreSQL и openGauss.</li>
+<li>Агент: исправлена ошибка нулевого значения в contextManager при сборе данных метрик.</li>
+</ol>
+<h3>API Изменения</h3>
+<ol>
+<li>Удалите функцию передачи SQL в источник данных.</li>
+<li>Добавьте новое AssistedQueryEncryptorName и удалите интерфейс QueryAssistedEncryptAlgorithm.</li>
+<li>Рефакторинг разделения чтения и записи api для улучшения пользовательского опыта.</li>
+<li>Удалите конфигурацию с поддержкой проверки дубликатов таблиц.</li>
+<li>Удалите ненужный элемент конфигурации с включенной конфигурацией show-process-list.</li>
+<li>Масштабирование: измените ключевое слово для части миграции данных DistSQL.</li>
+<li>Масштабирование: переработка части миграции данных DistSQL.</li>
+<li>DistSQL: унификация спецификации типа параметра</li>
+<li>DistSQL: разделить <code>SHOW INSTANCE MODE</code> на <code>SHOW MODE INFO</code> и <code>SHOW INSTANCE INFO</code>.</li>
+<li>DistSQL: измените <code>DROP SCALING jobId</code> на <code>CLEAN MIGRATION jobId</code>.</li>
+<li>DistSQL: удалить <code>COUNT INSTANCE RULES</code></li>
+<li>Добавление базы данных обнаружило, что высокая доступность поддерживает автономный режим всех подчиненных библиотек, а основная библиотека берет на себя настройку трафика чтения.</li>
+<li>SnowflakeKeyGenerateAlgorithm поддерживает настройку идентификатора работника в автономном режиме.</li>
+<li>Замените <code>sourceDataSourceName</code> на <code>productionDataSourceName</code> в конфигурации Shadow API.</li>
+<li>Полномочия: удалите устаревший собственный поставщик полномочий.</li>
+</ol>
+<h3>Рефакторинг</h3>
+<ol>
+<li>Рефакторинг метаданных ShardingSphere для разделения фактических метаданных и логических метаданных.</li>
+<li>Используйте ConnectionContext, QueryContext для удаления ThreadLocal в FetchOrderByValueQueuesHolder, TrafficContextHolder, SQLStatementDatabaseHolder и TransactionHolder.</li>
+<li>Измените значение по умолчанию для версии ShardingSphere-Proxy в контрольной диаграмме.</li>
+<li>Контейнер Docker завершится, если ShardingSphere-Proxy не удалось запустить.</li>
+<li>Helm Charts из репозитория ShardingSphere переносятся в подпроект shardingsphere-on-cloud.</li>
+<li>Масштабирование: множество рефакторингов для лучшего повторного использования кода.</li>
+<li>DistSQL: добавьте новую категорию с именем RUL.</li>
+<li>Рефакторинг модуля расписания и разделение его на кластерное и автономное расписание.</li>
+<li>Удалите режим памяти, сохраните автономный режим и режим кластера.</li>
+<li>Рефакторинг логики загрузки таблицы метаданных и логики персистентности.</li>
+<li>Рефакторинг распределенных блокировок для сохранения максимально лаконичного дизайна интерфейса.</li>
+<li>Рефакторинг: унификация создания прокси-контейнеров в ИТ из модулей ENV</li>
+<li>Рефакторинг: унификация конфигурации для контейнера, созданного testcontainer.</li>
+</ol>
+<h3>Журнал изменений</h3>
+<ol>
+<li><a href="https://github.com/apache/shardingsphere/milestone/20">ВЕХА</a></li>
+</ol></section>  <p class="upstream-link"> <a href="https://github.com/apache/shardingsphere/releases/tag/5.2.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/apache/shardingsphere" target="_blank" rel="noopener">apache/shardingsphere<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/apache/shardingsphere/releases/tag/5.2.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/shardingsphere/5.2.1/"> <span class="k">← Следующий</span> <span class="t">5.2.1</span> </a> <a href="/releases/shardingsphere/5.1.2/"> <span class="k">Предыдущий →</span> <span class="t">5.1.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/shardingsphere/releases/tag/5.2.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/shardingsphere" target="_blank" rel="noopener"> <span>apache/shardingsphere</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/shardingsphere/shardingsphere_5.2.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div> <div class="rail-card"> <div class="rail-title">Project deep dive</div> <ul class="rail-list"> <li> <a href="/zh/analysis/shardingsphere/"> <span>Project deep dive →（中文）</span> <span class="d" aria-hidden="true">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/shardingsphere/5.5.3/"> <span class="v">5.5.3</span> <span class="d">26-02-28</span> </a> </li><li> <a href="/releases/shardingsphere/5.5.2/"> <span class="v">5.5.2</span> <span class="d">25-01-22</span> </a> </li><li> <a href="/releases/shardingsphere/5.5.1/"> <span class="v">5.5.1</span> <span class="d">24-10-22</span> </a> </li><li> <a href="/releases/shardingsphere/5.5.0/"> <span class="v">5.5.0</span> <span class="d">24-04-30</span> </a> </li><li> <a href="/releases/shardingsphere/5.4.1/"> <span class="v">5.4.1</span> <span class="d">23-10-21</span> </a> </li><li> <a href="/releases/shardingsphere/5.4.0/"> <span class="v">5.4.0</span> <span class="d">23-07-08</span> </a> </li><li> <a href="/releases/shardingsphere/5.3.2/"> <span class="v">5.3.2</span> <span class="d">23-03-30</span> </a> </li><li> <a href="/releases/shardingsphere/5.3.1/"> <span class="v">5.3.1</span> <span class="d">23-01-10</span> </a> </li> </ul> <a href="/ru/releases/shardingsphere/" class="mono rail-all"> Показать все (58) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

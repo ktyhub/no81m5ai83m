@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.11.0 Release review — STAGS NextStack</title><meta name="description" content="netdata v2.11.0 Release review: from machine-translated upstream notes"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/netdata/2.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.11.0 Release review — STAGS NextStack"><meta property="og:description" content="netdata v2.11.0 Release review: from machine-translated upstream notes"><meta property="og:url" content="https://www.stags.cn/ru/releases/netdata/2.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/netdata/2.11.0/#article","headline":"netdata v2.11.0 Release review","datePublished":"2026-08-12","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/netdata/2.11.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_2.11.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/netdata/">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.11.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/netdata/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2802 слова · 13 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>12 авг. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/netdata/2.11.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：netdata v2.11.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">netdata v2.11.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New network/</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Network M</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">technical prev</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Logs tab </text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">journald/filel</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">adds OTLP log </text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--accent)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Prometheu</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">custom prometh</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">prometheus-pro</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--amber)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Platform </text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">RHEL 7.x, Cent</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">end of full su</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Documenta</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior docs</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">updated docs f</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--accent)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Mobile ap</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">restricted pla</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">opened to free</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent das</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert not</text>
+<text x="1013.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Deployment, </text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Netdata C</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior fleet vi</text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">new Fleet Mana</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Netdata A</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">attach own MCP</text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="202" r="5" fill="var(--accent)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Query API</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no limit/lates</text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">adds limit for</text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Silencing</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">timezone-naive</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">DST-safe timez</text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cloud das</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior renderin</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">updated dashbo</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Streaming</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior streamin</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stability and </text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Health al</text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cloud Spa</text>
+<text x="1013.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="214.3" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Network F</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="216.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">technical prev</text>
+<rect x="244.3" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="276.5" cy="334" r="5" fill="var(--live)"/>
+<text x="258.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Network T</text>
+<text x="258.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="278.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="258.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">technical prev</text>
+<rect x="306.5" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"/>
+<text x="320.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SNMP Trap</text>
+<text x="320.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="320.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">trap receiver </text>
+<rect x="368.8" y="318" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="401.1" cy="334" r="5" fill="var(--accent)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SNMP devi</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">229 profiles</text>
+<text x="403.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">273 profiles</text>
+<rect x="431.1" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="445.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AWS Cloud</text>
+<text x="445.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="445.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">47 service pro</text>
+<rect x="493.3" y="318" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--accent)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Prometheu</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">old collector </text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">rebuilt on V2 </text>
+<rect x="555.6" y="318" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="587.9" cy="334" r="5" fill="var(--accent)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Unified l</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">separate log r</text>
+<text x="589.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">one faceted hi</text>
+<rect x="617.9" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="650.1" cy="334" r="5" fill="var(--live)"/>
+<text x="631.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Database </text>
+<text x="631.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior engine</text>
+<text x="652.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="631.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stability/memo</text>
+<rect x="680.1" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"/>
+<text x="694.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ACLK</text>
+<text x="694.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior ACLK</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="694.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stability/memo</text>
+<rect x="742.4" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ML subsys</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior ML</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stability/memo</text>
+<rect x="804.7" y="318" width="50.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="836.9" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">libnetdat</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior libnetda</text>
+<text x="838.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">stability/memo</text>
+<rect x="866.9" y="318" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--accent)"/>
+<text x="880.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Windows p</text>
+<text x="880.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior perflib</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="880.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">reworked perfl</text>
+<rect x="929.2" y="318" width="50.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="961.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">macOS col</text>
+<text x="943.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">prior macOS bu</text>
+<text x="963.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="943.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">native macOS r</text>
+<rect x="991.5" y="318" width="50.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1005.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Health en</text>
+<text x="1005.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1053.7" y="318" width="50.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1067.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">V2 collec</text>
+<text x="1067.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Log stora</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">receiver-speci</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">unified log st</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Collector</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no cache fast </text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">collector-cach</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SNMP vend</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">229 profiles</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">273 device pro</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CloudWatc</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">absent</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">47 service pro</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Time-seri</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent con</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Strong upgrade for network/SNMP, logs, multi-cloud and large-fleet users, with previews still moving and mandatory migration planning for RHEL/CentOS 7 and Amazon Linux 2.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>сетевые данные v2.11.0</h1>
+<h2>Содержание</h2>
+<ul>
+<li><a href="#v2110-release-summary">Сводка</a></li>
+<li><a href="#v2110-release-highlights">Основные моменты</a>
+<ul>
+<li>[Панель сетевого монитора (техническая предварительная версия)] (#v2110-highlight-network-monitor)</li>
+<li><a href="#v2110-highlight-network-flows">Сетевые потоки: NetFlow, IPFIX и sFlow (техническая предварительная версия)</a></li>
+<li><a href="#v2110-highlight-topology">Топология сети и зависимости приложений (техническая предварительная версия)</a></li>
+<li><a href="#v2110-highlight-snmp-traps">Прослушиватель ловушек SNMP</a></li>
+<li><a href="#v2110-highlight-snmp-coverage">Расширенный охват устройств SNMP</a></li>
+<li><a href="#v2110-highlight-otel-logs">Журналы: прием OpenTelemetry и унифицированный механизм журналирования</a></li>
+<li><a href="#v2110-highlight-cloudwatch">Коллектор AWS CloudWatch</a></li>
+<li><a href="#v2110-highlight-new-collectors">Новые коллекционеры</a></li>
+<li><a href="#v2110-highlight-endpoints">Мониторинг конечных точек: macOS, Windows, FreeBSD и Linux</a></li>
+<li>[Капитальный ремонт коллектора Prometheus] (#v2110-highlight-prometheus)</li>
+<li><a href="#v2110-highlight-queries">Механизм запросов и API</a></li>
+<li>[Облако Netdata: устранение неполадок AI и MCP] (#v2110-highlight-cloud-ai)</li>
+<li>[Облако Netdata: оповещения и уведомления] (#v2110-highlight-cloud-alerts)</li>
+<li>[Облако Netdata: управление и масштабирование автопарка] (#v2110-highlight-cloud-nav)</li>
+<li>[Облако Netdata: информационные панели и диаграммы] (#v2110-highlight-cloud-dashboards)</li>
+<li><a href="#v2110-highlight-security">Усиление безопасности</a></li>
+<li><a href="#v2110-highlight-rhel7-eol">Окончание полной поддержки RHEL 7.x, CentOS 7.x и Amazon Linux 2</a></li>
+</ul>
+</li>
+<li><a href="#v2110-acknowledgements">Благодарности</a></li>
+<li><a href="#v2110-%D0%B2%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B">Вклады</a>
+<ul>
+<li><a href="#v2110-contributions-collectors">Коллекционеры</a></li>
+<li><a href="#v2110-contributions-packaging">Упаковка/Установка</a></li>
+<li><a href="#v2110-contributions-documentation">Документация</a></li>
+<li><a href="#v2110-contributions-other">Другие заметные изменения</a></li>
+</ul>
+</li>
+<li><a href="#v2110-deprecation-notice">Уведомление об устаревании</a></li>
+<li><a href="#v2110-support-options">Варианты поддержки</a></li>
+</ul>
+<h2>Сводка выпуска <a id="v2110-release-summary"></a></h2>
+<p>Netdata всегда была исключительно хороша в одном: сообщать вам, в секунду и без каких-либо настроек,
+что происходит <strong>внутри</strong> машины. v2.11.0 — это релиз, в котором это перестает быть границей.
+Здесь происходят две вещи, и вместе они меняют то, что <em>является</em> Netdata.
+<strong>Сначала Netdata изучает сеть.</strong> Новая информационная панель <strong>Network Monitor</strong> обеспечивает инвентаризацию устройств, метрики, топологию,
+потоки, ловушки и оповещения в одном месте. За этим <strong>Network Flows</strong> получает NetFlow, IPFIX и sFlow от ваших маршрутизаторов.
+коммутаторы и межсетевые экраны, а также превращает необработанные записи в многогранное представление о том, кто с кем разговаривает. <strong>Топология сети</strong> прогулки
+ваши устройства через SNMP и рисуют карту уровней 2 и 3 — соседи LLDP, базы данных пересылки, OSPF и BGP
+смежности — в то время как <strong>Сопоставление зависимостей приложений</strong> делает то же самое для вашего программного обеспечения, считывая ваши хосты Linux
+ядра для отображения того, с чем взаимодействует каждый процесс, контейнер и рабочая нагрузка Kubernetes, без необходимости инструментирования. <strong>Ловушка SNMP
+Listener</strong> превращает Netdata в получатель ловушек, который декодирует ловушки из более чем 800 профилей поставщиков в
+диаграммы и читаемые сообщения вместо необработанных OID. С учетом всего этого охват устройств SNMP вырос с <strong>229 до 273.
+профили</strong>. Обычные правила Netdata по-прежнему применяются: профили уже написаны, сбор и хранение остаются за вами.
+инфраструктуру, и здесь мало что нужно настраивать, кроме указания Netdata, где находятся устройства. Сетевой Монитор, Сеть
+Потоки и топология сети поставляются в виде <strong>технических предварительных версий</strong> — достаточно полных, чтобы их можно было запустить уже сегодня, и они открыты для каждого пользователя Netdata.
+в режиме предварительного просмотра и по-прежнему быстро движется.
+<strong>Во-вторых, что не менее важно, журналы становятся первоклассной основой платформы.</strong> В этом выпуске добавлено <strong>OpenTelemetry
+журналы</strong> — записи журнала OTLP принимаются, сохраняются и запрашиваются с той же вкладки <strong>Журналы</strong>, которая уже обслуживает журнал systemd.
+и события Windows с приемниками <code>journald</code>, <code>filelog</code> и <code>syslog</code>, настраиваемым сохранением, преобразованием журнала в метрику.
+и анализ неструктурированных строк. Более глубокое изменение носит архитектурный характер: теперь тот же фасетный механизм журналирования с высокой мощностью.
+поддерживает <strong>журнал systemd, события Windows, журналы OpenTelemetry, ловушки SNMP и сетевые потоки</strong>. Пять очень разных
+типы сигналов, одна поверхность запроса, и все это хранится в вашей собственной инфраструктуре.
+Помимо этих двух, этот выпуск дополняет набор основных облаков новым <strong>сборщиком AWS CloudWatch</strong> — аналогом
+сборщик Azure Monitor, добавленный в v2.10.0, — и перестраивает сборщик <strong>Prometheus</strong> на основе реального механизма перемаркировки.
+с профилями приложений. За всем этим скрывается самая большая работа по обеспечению стабильности и безопасности памяти, которую мы когда-либо создавали.
+в одном выпуске: 87 дополнительных частей для ядра базы данных, потоковой передачи, ACLK, работоспособности, машинного обучения и libnetdata.
+Расширены возможности Netdata по мониторингу конечных точек. <strong>мониторинг macOS был полностью перестроен</strong>: унифицировано
+регистрирует данные через платформу Apple OSLog, графический процессор, датчики SMC и IOHID, вентиляторы, питание и аккумулятор, тепловое давление и NVMe.
+health, ни одного из которых раньше нельзя было достичь без перехода на <code>log show</code> и <code>powermetrics</code> вручную. Windows добавлена
+<strong>Мониторинг Active Directory</strong> и <strong>SMB</strong> на переработанном уровне Perflib, во FreeBSD добавлен <strong>мониторинг системных вызовов</strong> и
+В Linux добавлен <strong>мониторинг подсистемы аудита</strong>. Один агент, четыре оконечные операционные системы, разрешение в секунду на каждой.
+В <strong>Netdata Cloud</strong> устранение неполадок с помощью ИИ стало более точным и актуальным: теперь вы можете подключать свои собственные серверы MCP.
+в ваше пространство Netdata — GitHub, PagerDuty и Atlassian, а также на ваши собственные серверы — и Netdata AI будет использовать их, пока
+расследование. Кроме того, новые представления <strong>Управление автопарком</strong> отображают узлы в виде шестиугольников состояния, а представления «Узлы» и «Предупреждения» были изменены.
+перестроен, чтобы можно было свободно общаться в <strong>комнатах с 50 000 узлов</strong>, правила отключения звука получили расписание с привязкой к часовому поясу, а также мобильное приложение
+открыт для всех на бесплатных планах.
+| Особенность | Основные моменты | Подробности |
+|:-----------------------------------------------------------------------------------------------|:--------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Панель мониторинга сетевого монитора | Одно место для всей сети<br/><em>Технический обзор</em> | • Инвентаризация устройств, поставщики, состояние здоровья и наиболее популярные собеседники.<br/>• Обзор, устройства, метрики, топология, NetFlow, ловушки и оповещения.<br/>• Трафик для каждого устройства и каждого интерфейса, скорость и частота ошибок |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Сетевые потоки</a> | NetFlow v5/v9, IPFIX, sFlow<br/><em>Технический обзор</em> | • Новый высокопроизводительный плагин анализа потоков с собственным четырехуровневым журналом<br/>• Учет Cisco ASA NSEL<br/>• Расширение диапазонов IP-адресов облачных провайдеров, данных BGP/RIPE RIS и маркировки частных IP-адресов |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Топология сети</a> | Обнаружение топологии L2 и L3<br/><em>Технический обзор</em> | • Топология уровня 2 на основе LLDP, FDB и STP<br/>• Сегменты подсети L3 плюс смежности OSPF и BGP<br/>• Поиск поставщика MAC OUI и обратное обогащение DNS |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping">Сопоставление зависимостей приложений</a> | Карты сервисов для каждого хоста, без инструментов<br/><em>Технический обзор</em> | • С чем взаимодействует каждый процесс, читайте из таблицы сокетов ядра<br/>• Приписывается контейнеру, образу, системному модулю и поду/рабочей нагрузке Kubernetes (Linux)<br/>• Перегруппируйте карту по имени процесса, контейнеру или PID |
+| <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">Прослушиватель ловушек SNMP</a> | Более 800 профилей ловушек поставщиков | • Декодирование ловушек на основе профилей в диаграммы и записи журнала<br/>• Пополнение ловушек и их пересылка в SIEM<br/>• Настраивается через пользовательский интерфейс динамической настройки |
+| Расширенный охват устройств SNMP | 273 профиля устройств по сравнению с 229 | • Улучшения Cisco Catalyst, Cisco Nexus, FortiGate и Check Point<br/>• Мониторинг сеансов BGP и мониторинг лицензий сетевых устройств<br/>• Контекстные имена SNMPv3, сопоставления значений битовых масок, режим <code>ping_only</code> |
+| Журналы | Один двигатель, пять типов сигналов | • OpenTelemetry (OTLP) прием, запрос и хранение журналов<br/>• приемники журналов, файловых и системных журналов; преобразование журнала в метрику<br/>• Тот же многогранный механизм теперь поддерживает журнал, события Windows, ловушки и потоки |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/amazon-cloudwatch">Коллектор AWS CloudWatch</a> | 47 профилей услуг, более 800 показателей | • Автоматическое обнаружение ресурсов с фильтрацией тегов и поддержкой нескольких учетных записей<br/>• Оповещения о состоянии запасов, в т.ч. целевое состояние балансировщика нагрузки и MSK<br/>• Политики запросов для управления затратами API на разреженные метрики |
+| Новые коллекционеры | Cato Networks, PAN-OS и другие | • Мониторинг SASE и межсетевого экрана для Cato Networks и Palo Alto PAN-OS<br/>• Новые сборщики конечных точек для macOS, Windows, Linux и FreeBSD<br/>• Обнаружение HTTP-сервисов, тепловые карты диапазона и агрегирование серий диаграмм |
+| Мониторинг конечных точек | macOS, Windows, FreeBSD, Linux | • Собственные журналы macOS, графический процессор, датчики, вентиляторы, питание, температура и состояние NVMe<br/>• Windows Active Directory и SMB на переработанном уровне Perflib<br/>• Системные вызовы FreeBSD; Подсистема аудита Linux и мониторинг <code>nfds</code> |
+| [Капитальный ремонт коллектора Prometheus] (https://learn.netdata.cloud/docs/collecting-metrics/prometheus-profile-format) | Переименование и профили приложений | • Механизм полной смены меток с перемаркировкой показателей на уровне задания.<br/>• Обнаружение приложений на основе профилей для контекстов диаграммы.<br/>• Однопроходный анализатор потоков, перенесенный в платформу сборщика V2 |
+| Механизм запросов и API | Топ-N запросов и корректность | • Новый параметр <code>limit</code> для запросов первых N измерений<br/>• Новая временная группировка <code>latest</code> с быстрым путем к кэшу сборщика<br/>• Исправления детерминированного ограничения мощности и группировки по агрегированию |
+| Netdata Cloud: устранение неполадок ИИ и MCP | Принесите свои собственные серверы MCP | • Подключите GitHub, PagerDuty и Atlassian Cloud к пространству через OAuth<br/>• Netdata AI использует подключенные инструменты в разговорах и отчетах<br/>• Инструменты только для чтения, поддерживается Netdata<br/>• Многоалгоритмное прогнозирование емкости с автоматическим выбором |
+| Netdata Cloud: оповещения и уведомления | Замалчивание, маркировка, неправильная конфигурация | • Правила отключения звука с привязкой к часовому поясу, безопасные для летнего времени и автоматическим сроком действия.<br/>• Ярлыки хостов включены в каждый канал уведомлений<br/>• Администраторы пространства уведомляются о неправильно настроенных оповещениях<br/>• Новая интеграция групповой электронной почты для общих списков рассылки<br/>• Мобильное приложение теперь бесплатно для всех |
+| Netdata Cloud: управление автопарком и масштабирование | комнаты на 50 000 узлов | • Новые представления управления парком узлов с шестиугольниками групп узлов<br/>• Переработанная домашняя страница с географической картой парка<br/>• Узлы и оповещения остаются плавными при очень высокой кратности |
+| Netdata Cloud: информационные панели и диаграммы | Новые карты и агрегаты | • Временная шкала состояний, тепловая карта, количество предупреждений, разбивка узлов и карты инвентаризации<br/>• Списки воспроизведения информационной панели, а также импорт и экспорт<br/>• Процентное соотношение групп и агрегирование времени <code>latest</code> |
+| Стабильность, безопасность и производительность | Надежность производства | • Ускоренный запуск агента за счет оптимизированной загрузки контекста хоста.<br/>• Конечные точки MCP защищены выделенным списком ACL и токенами-носителями.<br/>• Большие усилия по обеспечению безопасности памяти в ядре базы данных, потоковой передаче и ACLK |</p>
+<h2>Основные моменты выпуска <a id="v2110-release-highlights"></a></h2>
+<h3>Панель мониторинга сетевого монитора — техническая предварительная версия <a id="v2110-highlight-network-monitor"></a></h3>
+<blockquote>
+<p>[!ПРИМЕЧАНИЕ]
+<strong>Технический обзор</strong>. Следующие возможности — <strong>Сетевой монитор</strong>, <strong>Сетевые потоки</strong>, <strong>Топология сети</strong> и
+<strong>Сопоставление зависимостей приложений</strong> — поставляются в виде технических предварительных версий. Все описанное здесь работает и сегодня и открыто для
+каждого пользователя Netdata в режиме предварительного просмотра. Что все еще движется, так это форма вокруг них: мы расширяем охват,
+доработка интерфейсов и разработка того, как эти возможности в конечном итоге будут упакованы и поддержаны, поэтому ожидайте их
+объем и доступность для дальнейшего развития в следующих нескольких выпусках. Отзывы о предварительном просмотре имеют реальный вес, пожалуйста, сообщите
+нам то, что вам нужно, через любой из <a href="#v2110-support-options">каналов поддержки</a> ниже.
+Все, что представлено ниже, отображается в одном новом месте интерфейса: специальной вкладке <strong>Сетевой монитор</strong>, на которой
+инвентаризация устройств, метрики, топология, потоки и ловушки вместе, а не как отдельные инструменты.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/network-monitor-dashboard.png" alt="Панель мониторинга сетевого монитора, показывающая количество устройств по типу, работоспособность сети, ошибки и отключения, устройства по поставщикам, наиболее популярные устройства по трафику и инвентаризацию устройств" />
+| Подвкладка | Что это показывает |
+|:--------------|:-------------------------------------------------------------------------------------------------------|
+| <strong>Обзор</strong> | Подсчет устройств по типу, работоспособности сети, ошибкам и падениям, устройствам по поставщикам, наиболее популярным устройствам по трафику и полной инвентаризации устройств |
+| <strong>Устройства</strong> | Каждое обнаруженное сетевое устройство с указанием производителя, типа и адреса |
+| <strong>Показатели</strong> | Показатели для каждого устройства и интерфейса: входящий/исходящий трафик, скорость интерфейса, частота ошибок и сброса |
+| <strong>Топология</strong> | Обнаруженная карта слоев 2 и 3 |
+| <strong>НетФлоу</strong> | Анализ потока с полнофункциональным поиском, описанным ниже |
+| <strong>Ловушки</strong> | Декодированные ловушки SNMP в виде диаграмм и записей журнала с возможностью поиска |
+| <strong>Оповещения</strong> | Оповещения, возникающие на сетевых устройствах |
+В результате инженер, исследующий сетевую проблему, начинает с <em>&quot;какие устройства у меня есть и являются ли они?&quot;
+Health»</em> и позволяет детализировать потоки, топологию или ловушки, не покидая страницу.</p>
+</blockquote>
+<h3>Сетевые потоки: NetFlow, IPFIX и sFlow — Технический обзор <a id="v2110-highlight-network-flows"></a></h3>
+<p>Netdata теперь может получать и анализировать записи сетевых потоков. Новый
+Плагин <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows">Network Flows</a> принимает <strong>NetFlow v5/v9, IPFIX и sFlow</strong> от
+маршрутизаторы, коммутаторы и межсетевые экраны и превращает их в многогранное представление о том, кто с кем разговаривает в вашей сети, с возможностью поиска.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/netflow-sankey.png" alt="Сетевые потоки Sankey группируют потоки по исходным AS, протоколам и целевым AS, с помощью боковой панели фасетного фильтра" />
+Потоки можно группировать и сортировать по любому полю и отображать в виде таблицы, диаграммы Санки, временных рядов или страны, штата и
+карты города.</p>
+<h4>Что вы получаете</h4>
+<p>| Особенность | Подробности |
+|:----------------------------|:----------------------------------------------------------------------------------------------------------------|
+| <strong>Многопротокольный прием</strong> | NetFlow v5 и v9, IPFIX и sFlow на настраиваемых прослушивателях |
+| <strong>Cisco ASA NSEL</strong> | Записи учета брандмауэра, включая события подключения и NAT |
+| <strong>Четырёхуровневый местный журнал</strong> | Необработанные записи плюс сводные данные за 1 минуту, 5 минут и 1 час, хранящиеся на агенте |
+| <strong>Обогащение</strong> | Диапазоны IP-адресов облачных провайдеров, данные маршрутизации BGP/RIPE RIS, маркировка частных IP-адресов и обратный DNS |
+| <strong>Фасетный поиск</strong> | Фильтруйте и группируйте потоки в интерактивном режиме на вкладке <strong>Live</strong> |
+| <strong>Учетные графики</strong> | Метрики для каждого слушателя и источника по полученным, обработанным и удаленным записям |</p>
+<h4>Где живут данные</h4>
+<p>Данные потока остаются на агенте. Коллекция и четырехуровневый журнал остаются локальными в настроенном <code>journal_dir</code> —
+по умолчанию <code>${NETDATA_CACHE_DIR}/flows</code>, обычно <code>/var/cache/netdata/flows/</code> для собственных пакетов.</p>
+<blockquote>
+<p>[!ВАЖНО]
+Во время <strong>Tech Preview</strong> <strong>Network Flows</strong> доступен также на бесплатном уровне сообщества и требует наличия агента, подключенного к Netdata Cloud, и &gt; вошедшего в систему пользователя, роль которого в пространстве разрешает конфиденциальные функции. Если вы видите <strong>Подключите этот агент к Netdata, чтобы использовать эту функцию</strong>, плагин &gt; работает — блокировка — это контроль доступа, а не сбой.  Подключение агента не перемещает и не разгружает его хранилище потоков. См.
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/network-flows/installation">требования доступа</a> для получения подробной информации.
+Плагин поставляется в статических сборках и сборках Docker.</p>
+</blockquote>
+<h3>Топология сети и зависимости приложений — техническая предварительная версия <a id="v2110-highlight-topology"></a></h3>
+<p>Netdata теперь использует вашу инфраструктуру дважды. Новый механизм топологии SNMP создает <strong>карты уровней 2 и 3</strong> ваших
+сеть с самих устройств. На ваших хостах Linux Network Viewer создает вторую карту: <strong>какой каждый процесс,
+контейнер и рабочая нагрузка Kubernetes</strong>, читайте прямо из ядра.
+![Карта топологии сети SNMP, показывающая обнаруженные устройства Cisco, Juniper и Aruba и их смежные области, с режимами карты и стратегиями вывода] (https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-topology-overview.png)</p>
+<h4>Обнаружение топологии</h4>
+<p>| Слой | Обнаружено | Производит |
+|:-------------|:---------------------------------------------------------|:-------------------------------------------------------------|
+| <strong>Слой 2</strong> | Соседи LLDP, базы данных пересылки (FDB), STP | Смежность между коммутаторами и коммутаторами |
+| <strong>Слой 3</strong> | Адресация интерфейса и данные подсети | Сегменты подсети L3 и смежность подсетей |
+| <strong>Маршрутизация</strong> | Таблицы соседей OSPF, таблицы одноранговых узлов BGP | Каналы смежности OSPF и BGP между маршрутизаторами |
+Обнаруженные устройства дополнены поиском поставщиков MAC OUI и обратным DNS, поэтому на карте помечены реальные поставщики и
+имена хостов, а не необработанные адреса.</p>
+<h4>Сопоставление зависимостей приложений</h4>
+<p>В том же представлении топологии, которое отображает ваши коммутаторы, отображается и ваше программное обеспечение. На отслеживаемом хосте Netdata считывает
+таблицу сокетов ядра и превращает ее в карту зависимостей: с чем общается каждый процесс, через какой порт —
+в Linux приписывается <strong>контейнеру, образу, системному модулю или поду Kubernetes, пространству имен и рабочей нагрузке</strong>, которому он принадлежит.
+Инструментировать нечего. <strong>Никаких языковых агентов, дополнительных программ, изменений кода и сервисной сетки.</strong> Это
+сокеты, которые уже есть в вашем ядре, перечисляются заново каждый раз, когда вы открываете карту, и рисуются в виде графика — на хостах вы находитесь
+уже мониторинг, без настройки.</p>
+<ul>
+<li><strong>Атрибуция по рабочей нагрузке</strong> — каждый процесс на карте имеет свою командную строку и пользователя, от имени которого он запускается,
+плюс контейнер, образ, модуль systemd или модуль Kubernetes, пространство имен и стоящая за ним рабочая нагрузка.</li>
+<li><strong>Группируйте карту по своему усмотрению</strong> — сворачивайте по имени процесса, контейнеру или PID. Служба с восемью рабочими
+Процессы — это один блок, когда вам нужна архитектура, и восемь, когда вам нужен один плохо ведущий себя работник.</li>
+<li><strong>Агрегированный или подробный</strong> — график зависимостей по умолчанию или тот же график плюс отдельные доказательства сокета.
+за каждой ссылкой.</li>
+<li><strong>Linux, FreeBSD и macOS</strong> — атрибуты контейнера и Kubernetes предназначены только для Linux; на FreeBSD и macOS карта
+извлекается из процессов и конечных точек. В Windows таблицы «Сетевые подключения» и «Сетевые протоколы» остаются
+доступен, последний поддерживает SMB.
+Сегодня каждый хост рисует свою собственную карту: процессы на одном хосте напрямую связаны друг с другом и пирингуются в других местах.
+отображаются как адреса, которыми они являются.</li>
+</ul>
+<blockquote>
+<p>[!СОВЕТ]
+См. документацию <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/topologies">Топология сети</a>.
+для настройки и поддерживаемых устройств, а также
+[Сопоставление зависимостей приложений] (https://learn.netdata.cloud/docs/network-performance-monitoring/topologies/application-dependency-mapping)
+для чего предназначена карта подключений и на каких платформах.</p>
+</blockquote>
+<h3>Прослушиватель ловушек SNMP <a id="v2110-highlight-snmp-traps"></a></h3>
+<p>Netdata теперь может действовать как <strong>приемник ловушек SNMP</strong>. Новый
+<a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">SNMP Trap Listener</a> принимает ловушки от сетевых устройств, декодирует их
+используя профили, и превращает их в диаграммы и записи журнала с возможностью поиска.
+<img src="https://raw.githubusercontent.com/netdata/docs-images/refs/heads/master/release-notes/v2.11.0/snmp-trap-logs.png" alt="SNMP-ловушки декодируются в диаграмму распределения событий и читаемые сообщения журнала с аспектами для имени ловушки, серьезности, поставщика и IP-адреса источника" />
+Вместо непрозрачного OID приходит ловушка <code>IF-MIB::linkDown</code> с сообщением <em>&quot;Соединение отключено на интерфейсе 30
+MikroTik-router&quot;</em> — отображается по имени ловушки, фильтруется и доступен для поиска наряду с другими вашими журналами.
+| Особенность | Подробности |
+|:---------------------------|:-----------------------------------------------------------------------------------------|
+| <strong>Более 800 профилей поставщиков</strong> | Определения ловушек, охватывающие широкий круг поставщиков сетевого оборудования |
+| <strong>Декодирование на основе профилей</strong> | Ловушки сопоставляются с профилями и отображаются в виде значимых диаграмм и полей, а не необработанных OID |
+| <strong>Обогащение</strong> | Источники ловушек пополняются и дедуплицируются |
+| <strong>Пересылка SIEM</strong> | Пересылать декодированные ловушки в SIEM |
+| <strong>Конфигурация пользовательского интерфейса</strong> | Настройте прослушиватели через пользовательский интерфейс динамической настройки |</p>
+<blockquote>
+<p>[!СОВЕТ]
+См. <a href="https://learn.netdata.cloud/docs/network-performance-monitoring/snmp-traps">Документацию по SNMP Traps</a> для настройки прослушивателя, поле
+ссылка, обогащение и пересылка SIEM.</p>
+</blockquote>
+<h3>Расширенный охват устройств SNMP <a id="v2110-highlight-snmp-coverage"></a></h3>
+<p>В этом выпуске количество профилей устройств SNMP выросло с <strong>229 до 273</strong>, а механизм профилей получил несколько возможностей.</p>
+<ul>
+<li><strong>Усовершенствования поставщиков</strong>: Cisco Catalyst, Cisco Nexus, Fortinet FortiGate, Check Point и Netgear (обнаружение топологии).</li>
+<li><strong>Мониторинг сеансов BGP</strong> для сетевых устройств.</li>
+<li><strong>Мониторинг лицензий сетевых устройств</strong>, чтобы вы могли предупредить об истечении срока действия лицензии.</li>
+<li>Поддержка <strong>имя контекста SNMPv3</strong>.</li>
+<li><strong>Конфигурация структурированного сопоставления</strong> и <strong>сопоставление значений битовой маски</strong>, поэтому битовые поля статуса поставщика становятся читаемыми состояниями.</li>
+<li><strong>Режим <code>ping_only</code></strong> для устройств, для которых требуется доступность без полного обхода SNMP.</li>
+<li>Более надежный сбор: <code>snmpEngineTime</code> в качестве основного источника бесперебойной работы, исправлено более низкое значение <code>MaxOIDs</code> по умолчанию, равное 20.
+повторите сериализацию и допустите недопустимые необязательные типизированные значения строк.</li>
+</ul></section>  <p class="upstream-link"> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.11.1/"> <span class="k">← Следующий</span> <span class="t">v2.11.1</span> </a> <a href="/releases/netdata/2.10.4/"> <span class="k">Предыдущий →</span> <span class="t">v2.10.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.11.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/netdata/netdata_2.11.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3/"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2/"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1/"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0/" aria-current="true"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4/"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3/"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/ru/releases/netdata/" class="mono rail-all"> Показать все (21) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

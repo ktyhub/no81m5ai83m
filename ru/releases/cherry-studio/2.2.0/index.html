@@ -1,0 +1,704 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>cherry-studio v2.2.0 Release review — STAGS NextStack</title><meta name="description" content="Cherry Studio 2.2.0 - Skill Marketplace, Notifications, and Agent Runtime"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/cherry-studio/2.2.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="cherry-studio v2.2.0 Release review — STAGS NextStack"><meta property="og:description" content="Cherry Studio 2.2.0 - Skill Marketplace, Notifications, and Agent Runtime"><meta property="og:url" content="https://www.stags.cn/ru/releases/cherry-studio/2.2.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/cherry-studio/2.2.0/#article","headline":"cherry-studio v2.2.0 Release review","datePublished":"2026-11-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/CherryHQ/cherry-studio"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/cherry-studio/2.2.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/cherry-studio/cherry-studio_2.2.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/cherry-studio/">cherry-studio</a> </nav> <h1 class="detail-title"> <span class="p">cherry-studio</span> v2.2.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/cherry-studio/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">CherryHQ/cherry-studio<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>6192 слова · 29 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>10 нояб. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/cherry-studio/2.2.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：cherry-studio v2.2.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">cherry-studio v2.2.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Marketplace,</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="236.9" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Marketpla</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Scattered skil</text>
+<text x="238.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Unified Market</text>
+<rect x="266.9" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="321.8" cy="70" r="5" fill="var(--live)"/>
+<text x="280.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Notificat</text>
+<text x="280.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No notificatio</text>
+<text x="323.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="280.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Sidebar-adjace</text>
+<rect x="351.8" y="54" width="72.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="406.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="365.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Scheduled</text>
+<text x="365.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Duplicate Sett</text>
+<text x="408.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="365.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Dedicated side</text>
+<rect x="436.7" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="491.6" cy="70" r="5" fill="var(--live)"/>
+<text x="450.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subscript</text>
+<text x="450.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No quota visib</text>
+<text x="493.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="450.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Usage/monthly </text>
+<rect x="521.6" y="54" width="72.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="576.5" cy="70" r="5" fill="var(--accent)"/>
+<text x="535.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Edit and </text>
+<text x="535.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Created anothe</text>
+<text x="578.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="535.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Replaces messa</text>
+<rect x="606.5" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="661.5" cy="70" r="5" fill="var(--live)"/>
+<text x="620.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Branch co</text>
+<text x="620.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No jump betwee</text>
+<text x="663.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="620.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Click branch c</text>
+<rect x="691.5" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="746.4" cy="70" r="5" fill="var(--live)"/>
+<text x="705.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Customiza</text>
+<text x="705.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Fixed shortcut</text>
+<text x="748.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="705.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Customizable s</text>
+<rect x="776.4" y="54" width="72.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="831.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="790.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Selection</text>
+<text x="790.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Simple selecti</text>
+<text x="833.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="790.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Dedicated agen</text>
+<rect x="861.3" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="916.2" cy="70" r="5" fill="var(--live)"/>
+<text x="875.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Conversat</text>
+<text x="875.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No deletion fl</text>
+<text x="918.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="875.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Conversation d</text>
+<rect x="946.2" y="54" width="72.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1001.1" cy="70" r="5" fill="var(--accent)"/>
+<text x="960.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Paintings</text>
+<text x="960.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">GPT Image 2.6 </text>
+<text x="1003.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="960.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Flare/Sunburst</text>
+<rect x="1031.1" y="54" width="72.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="1045.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Notes ref</text>
+<text x="1045.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No save of sel</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1045.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Save selected </text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Agent runtim</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent def</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Previous defau</text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">New agents def</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backgroun</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Subagents not </text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Independently </text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Checkpoin</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No checkpoint </text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Sessions fork </text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent mem</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Memory not edi</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">View and edit </text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session d</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited sessio</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Grouped subage</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent fil</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No copy of fil</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Copy file or f</text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="202" r="5" fill="var(--live)"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Windows p</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Processes not </text>
+<text x="971.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed Windows </text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"/>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Claude Co</text>
+<text x="1013.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Login and ARM6</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed Claude C</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Provider eng</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="255.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Agent per</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Subagents requ</text>
+<text x="257.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Pi and Pi Dura</text>
+<rect x="285.8" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="359.6" cy="334" r="5" fill="var(--live)"/>
+<text x="299.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Provider </text>
+<text x="299.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">API keys writt</text>
+<text x="361.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="299.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Keys no longer</text>
+<rect x="389.6" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="403.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Bedrock p</text>
+<text x="403.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prompt caching</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="403.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed Bedrock </text>
+<rect x="493.3" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="567.1" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP stric</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Strict-provide</text>
+<text x="569.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed strict-p</text>
+<rect x="597.1" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="670.9" cy="334" r="5" fill="var(--live)"/>
+<text x="611.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenAI/Az</text>
+<text x="611.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Optional argum</text>
+<text x="672.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="611.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed OpenAI/A</text>
+<rect x="700.9" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="714.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Ollama Ag</text>
+<text x="714.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Tool calls bro</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed Ollama A</text>
+<rect x="804.7" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="878.4" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Packaged </text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OCR broken in </text>
+<text x="880.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed packaged</text>
+<rect x="908.4" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="982.2" cy="334" r="5" fill="var(--live)"/>
+<text x="922.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model cat</text>
+<text x="922.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No LongCat 2.5</text>
+<text x="984.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="922.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Added LongCat </text>
+<rect x="1012.2" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"/>
+<text x="1026.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Generated</text>
+<text x="1026.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Generated imag</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1026.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Use as Referen</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Session pers</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session p</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No native pers</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Pi Durable run</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--accent)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Conversat</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Edit/resend cr</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">No new version</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Qwen defa</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Old default en</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Default API en</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="466" r="5" fill="var(--live)"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Diagnosti</text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Contained prov</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">No longer cont</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="466" r="5" fill="var(--live)"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Scheduled</text>
+<text x="943.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No paginated h</text>
+<text x="1088.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="943.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Paginated run </text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-heavy 2.2.0 with a Marketplace, notification center, and Pi Durable agent runtime; upgrade recommended for Agent-heavy users and for the API-key logging security fix, while stable users not hitting addressed failures may skip; note the breaking edit-and-resend behavior and changed Qwen endpoints.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><p>#вишнёвая студия v2.2.0</p>
+<h2>Загрузки (v2.2.0)</h2>
+<p>| Платформа | Архитектура | Скачать |
+| --- | --- | --- |
+| Окна | х64 | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-win-x64-setup.exe">Установщик</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-win-x64-portable.exe">Портативный</a> |
+| Окна | рука64 | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-win-arm64-setup.exe">Установщик</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-win-arm64-portable.exe">Портативный</a> |
+| macOS | Apple, кремний (arm64) | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-mac-arm64.dmg">DMG</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-mac-arm64.zip">ZIP</a> |
+| macOS | Intel (x64) | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-mac-x64.dmg">DMG</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-mac-x64.zip">ZIP</a> |
+| Линукс | х64 | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-x64.AppImage">AppImage</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-x64.deb">DEB</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-x64.rpm">RPM</a> |
+| Линукс | рука64 | <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-arm64.AppImage">AppImage</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-arm64.deb">DEB</a> · <a href="https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.0/Cherry-Studio-2.2.0-linux-arm64.rpm">RPM</a> |
+&lt;подробности&gt;</p>
+<summary>Release Note</summary>
+Cherry Studio 2.2.0 — Рынок навыков, уведомления и среда выполнения агента
+✨ Новые возможности
+- [Торговая площадка] Просматривайте каталоги навыков, внешние источники навыков, шаблоны агентов и ресурсы MCP на одной торговой площадке с пошаговой установкой и целенаправленным управлением MCP и навыками.
+- [Уведомления] Новый ящик уведомлений рядом с боковой панелью собирает результаты задач и официальные объявления с индикаторами непрочитанных сообщений, предварительным просмотром ответов и объявлениями на вашем языке.
+- [Запланированные задачи] Запланированные задачи теперь имеют специальную боковую панель с обсуждениями задач, историей выполнения с разбивкой на страницы и управлением выполненными или пропущенными задачами. Дубликат страницы настроек был удален.
+- [Cherry Cloud] Использование подписки и ежемесячные квоты отображаются в настройках и на панели учетной записи со значками планов, точками входа в подписку, уведомлением о квоте над входными данными и уведомлением о том, когда подписка становится активной.
+- [Помощник по выбору] Спросить агента и действия, связанные с агентом, открывают специальное окно агента для выбранного текста. Windows может сворачиваться в капсулы, следовать правилам автоматического закрытия и продолжать сеанс в главном окне.
+- [Агент] Новые агенты по умолчанию используют среду выполнения Pi Durable, которая изначально сохраняет сеансы и независимо передает фоновые субагенты. Сеансы могут разветвляться на завершенных контрольных точках, сохраняя при этом независимое состояние.
+- [Агент] Просмотр и редактирование памяти агента из конфигурации агента.
+- [Агент] Сведения о сеансе показывают сгруппированные субагенты, ход выполнения задачи и использование контекста на компактной карточке.
+- [Агент] Редактирование и повторная отправка теперь заменяет сообщение и удаляет все после него, не создавая новую версию истории. Файлы не восстанавливаются; сначала разветвите, чтобы сохранить исходный разговор.
+- [Чат] Click счетчик ветвей в сообщении для перехода между альтернативными ответами с предварительным просмотром в переключателе.
+- [Чат] Сгенерированные изображения предлагают использовать в качестве эталона для моделей, которые принимают ввод изображений.
+- [Картины] Изображение GPT 2.6 Flare и Sunburst поддерживают сложность сцены и вывод анимированных изображений в формате GIF, а рабочие процессы ComfyUI могут использовать прикрепленные входные изображения.
+- [Модели] Добавлены LongCat 2.5 и Hunyuan 4 с вводом изображения, а также элементы управления рассуждением для Qwen 3.8 Flash Next.
+- [Файлы] Скопируйте сам файл или папку в систему clipboard из панели файлов агента.
+- [Заметки] Сохраните выбранный текст разговора в «Заметках» и ссылайтесь на заметки из ввода в чате с помощью @.
+- [Перевести] Скопируйте готовый перевод как полноразмерное изображение PNG.
+- [Экспорт] Экспортируйте конфигурации сервера MCP как JSON и экспортируйте несколько помощников в один файл.
+- [Навыки] Выберите, какие управляемые навыки экспортируются в ~/.agents/skills для внешних агентов.
+- [Ярлыки] Числовые ярлыки переключают разговоры и вкладки, а новые ярлыки переключают помощников и темы; все можно настроить в настройках.
+- [Разговоры] Безвозвратно удалять разговоры из меню «Список», «Дополнительно» и «История», а также удалять владельцев из меню списка и группы после подтверждения, указывающего имя элемента.
+- [Markdown] URL-адреса пустых изображений в ответах теперь отображаются как встроенные изображения.
+- [Мини-приложения] В каталоге появились новые сайты для творчества и продуктивности, а в меню «Дополнительно» можно перезапустить мини-приложение.
+- [HTML-артефакт] Скопируйте источник HTML-артефакта со встроенной панели инструментов источника.
+💄 Улучшения
+- [Чат] Regenerate доступен под сообщениями пользователей и использует выбранную в данный момент модель.
+- [Чат] Якоря разговоров появляются с первого хода; отдельная боковая панель инструментов навигации была заменена стрелкой вниз.
+- [Агент] Использование контекста сообщает о емкости среды выполнения, предполагаемых категориях и ресурсах последовательно во всех средах выполнения, включая субагенты.
+- [Агент] Переключение режима разрешений во время выполнения задачи применяется к следующему вызову инструмента, а не к ожиданию следующего сообщения.
+- [Агент] Режимы «План» и «Цель» доступны как явные действия на панели быстрого доступа, а неподдерживаемые действия по истории отключены.
+- [UI] Ярлыки контекстного меню отображаются в виде компактных колпачков клавиш, маркеры изменения размера используют нейтральные цвета, а нижние элементы букв clipped исправлены.
+- [Предварительный просмотр файла] Предварительный просмотр Word помещается на панели, и в большинстве типов файлов отображаются правильные значки и метки.
+- [Модели] Обновлены брендинг Qwen AI Platform и Qwen Cloud, ссылки и конечные точки API по умолчанию. Ключи Qwen Token Plan теперь работают с генерацией изображений.
+- [Клод] Баннер загрузки среды выполнения отображается правильно, и среда выполнения называется Клод.
+- [Настройки] При сбросе настроенного хоста провайдера API требуется подтверждение.
+- [О программе] Упрощенная информация о продукте с помощью кнопки «Звезда», адреса электронной почты и инструментов разработчика, закрепленных внизу.
+- [Веб-поиск] В предупреждении теперь указывается поставщик, который фактически выполнил поиск, когда он отступает.
+🐛 Исправлены ошибки
+- [Чат] Отредактированные сообщения обновляются сразу же в открытом разговоре.
+- [Чат] При отправке сообщения больше не воссоздается существующая история, а блоки кода перед выделением показывают читаемый источник.
+- [Чат] Изображения ниже минимального края поставщика дополняются, а не прерывают запрос.
+- [Чат] Возврат вниз анимируется плавно, а следование снизу возобновляется после повторной отправки.
+- [Чат] Ручная высота композитора сохраняется при вводе и вставке.
+- [Чат] Подсказка с инструкциями базы знаний больше не просачивается во ввод после возврата из настроек.
+- [Агент] Сеансы больше не остаются занятыми после сбоя ожидающего соединения во время закрытия, а прерванные субагенты отображаются как остановленные.
+- [Агент] Фоновые продолжения остаются в существующем ответе, а маркеры рассуждения отображаются правильно при использовании.
+- [Агент] Остановка задачи в Windows теперь завершает ее дочерние процессы.
+- [Агент] move_to_trash и save_attachment работают внутри управляемых рабочих пространств и сообщают о реальной причине сбоя.
+- [Агент] Встроенная защита от удаления больше не блокирует безобидный текст, в котором упоминается удаление.
+- [Агент] Карточки одобрения инструментов удаляются, когда время их выполнения исчезает, а не застревает в разговоре.
+- [Модели] Оперативное кэширование работает для моделей Claude на AWS Bedrock.
+- [Модели] Инструменты OpenAI и Azure OpenAI Responses больше не обрабатывают необязательные аргументы должным образом.
+- [Модели] Запросы агента Ollama снова работают после вызовов инструментов.
+- [MCP] Инструменты MCP без параметров работают со строгими поставщиками, и при установке существующего сервера MCP повторно используется его определение.
+- [Поставщики] Ошибки, вызванные неподдерживаемыми параметрами, больше не указывают на то, что модель была удалена; недействительные встроенные изображения считаются отклоненными запросами.
+- [Поставщики] Модели реранжирования OpenRouter обнаруживаются правильно, а потоки вызовов инструментов Mistral больше не завершаются сбоем при отсутствии идентификатора.
+- [Примечания] Полнотекстовый поиск перечисляет совпадающие строки и снова переходит к ним, а форматирование панели инструментов применяется до того, как редактор перейдет в фокус.
+- [Редактор] Встроенные математические выражения больше не заменяют соседний текст, а многострочные среды LaTeX остаются неизменными.
+- [Настройки] Средства выбора резервной модели предупреждают, когда настроенные модели недоступны.
+- [Знания] Неверные URL-адреса базы знаний отклоняются перед сохранением.
+- [Локальные модели] На карточках моделей объясняется, когда общая среда выполнения отсутствует и декодер FunASR INT8 был заменен.
+- [Диктовка] Теперь появились требования к модели распознавания речи.
+- [Вкладки] Состояние закрепленной вкладки сохраняется, а заархивированные элементы больше не остаются отключенными после переключения вкладки.
+- [Правая панель] Сортировка тем перетаскиванием снова работает.
+- [Браузер] Принимаются пустые адреса IPv6.
+- [Редактор файлов] Спецификация UTF-8 больше не удаляет следующий контент.
+- [Безопасность] Ключи поставщика API больше не записываются в журналы или диагностические пакеты.
+- [Окна] Функция «Закрыть панель уведомлений» теперь фактически скрывает главное окно.
+- [Помощник по выбору] Инструмент «Ножницы Windows» исключен из поиска выделенного фрагмента.
+- [Использование компьютера] Неподтвержденную очистку среды выполнения можно восстановить без перезапуска Cherry Studio.
+- [Клод] Claude Code устанавливается в Windows ARM64, а Linux показывает руководство вместо запуска без сеансовой шины.
+- [Tesseract] OCR загружает свой движок в упакованных сборках.
+- [Агент] Запоминайте последнее открытое или закрытое состояние карты сведений о сеансе во всех сеансах и перезапусках приложения.
+- [Агент] Исправлена ​​ошибка, из-за которой агенты Claude Code (вход в систему) на macOS завершали работу с сообщением «Не вошли в систему · Пожалуйста, запустите / вход» даже после входа в систему с помощью `claude /login`.
+- [Подписка] Версия для Китая теперь фиксирует изменения в подписке, как только служба уведомлений сервера подключается к сети, без перезапуска приложения.
+- [Подписка] В китайской версии изменения подписки (активация, продление, срок действия и т. д.) отображаются в центре уведомлений.
+- [Рабочая область] Согласованные цвета и размеры значков, более четкие метки и настройки агентов на китайском языке, восстановлен контраст всплывающих подсказок и более плавные вкладки, изменение размера панели, ярлыки разговоров и уведомления.
+- [API Gateway] Сохраняйте инструкции агента, схемы инструментов и подсказки кэша при пересылке запросов и предотвращайте непреднамеренное выполнение инструментов или повторные попытки внутри шлюза.
+- [UI] Восстановление анимации закрытия всплывающих окон, исправление размеров и стилей редактора подсказок и памяти, а также предотвращение устаревших действий или черновиков при повторном открытии диалогов.
+- [Агенты] Включите команды PowerShell для Pi и Pi Durable в Windows без необходимости использования Git Bash.
+- [Настройки] Сгруппируйте встроенные инструменты во вторичном меню настроек и переместите выбор языка интерфейса в специальный раздел «Язык» в разделе «Общие».
+- [Агенты] Субагенты Pi и Pi Durable теперь по умолчанию обходят разрешения, избегая обычных запросов на одобрение инструментов. Никаких действий не требуется.
+- [Навигация] Восстановление настроек боковой панели на Windows и других платформах, отличных от macOS, а также в полноэкранном режиме macOS; показывать всплывающую подсказку со сведениями о сеансе под кнопкой после задержки наведения.
+⚡ Производительность
+- [Чат] Подготовка больших текстовых вложений больше не блокирует интерфейс.
+- [Агент] Большие списки сеансов обновляются более плавно.
+</подробнее>
+## Что изменилось
+* docs(resource-list): предлагать чтение списков разговоров во время событий от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23206.
+* рефакторинг (pi-runtime): привяжите собственных поставщиков Pi к внутреннему шлюзу с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21436.
+* рутина (релиз): синхронизировать метаданные v2.1.10 от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23252.
+* исправлено (локальная модель): используйте совместимый декодер FunASR INT8 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23243.
+* feat(analytics): отчет о выпуске пакета для настольных компьютеров от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23234
+* исправление (chat-message-outline): сохраняйте контур над полосой композитора, созданный @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23195
+* Удалите динамические инструменты с пустым именем из воспроизведения сообщения @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23233.
+* feat(about-settings): оптимизация «О программе», отзывов и инструментов разработчика от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23208
+* исправлено (pi-runtime): пропущено хранилище для конечных точек, совместимых с Google OpenAI, с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23274
+* ci(deps): повышение уровня действий/узла настройки с 6 до 7 с помощью @dependentbot[bot] в https://github.com/CherryHQ/cherry-studio/pull/23285.
+* ci(deps): повышение количества действий/оформлений с 6 до 7 с помощью @dependentabot[bot] в https://github.com/CherryHQ/cherry-studio/pull/23286.
+* ci(deps): повысить уровень действий/артефакта загрузки с 4 до 7 с помощью @dependentabot[bot] в https://github.com/CherryHQ/cherry-studio/pull/23287.
+* исправление (поставщик): принять запуск инструмента Bedrock без ввода данных (патч 4.0.96) от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23350
+* рефакторинг (список ресурсов): сохранить помощники списка в одном модуле от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23357
+* рефакторинг (помощники рендеринга): удалите дублированные заметки и помощники проверки работоспособности от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23356.
+* рефакторинг(assistant-mutations): сохраните один крючок мутации для помощников от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23355
+* рефакторинг (рендерер): удалить остаточную цепочку типов v1 от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23353
+* perf(resource-list): обеспечивает стабильность действий списка между обработчиками хостов с помощью @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23352.
+* docs(artifact-pane): предложить удалить оболочку только для тестирования от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23358.
+* исправление (веб-поиск): сообщать пользователю, когда поиск возвращается к другому провайдеру, с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23342
+* feat(agent-runtime): добавление встроенного наблюдения за сеансом и расширений контекста от @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21437
+* feat(agent-runtime): добавление расширений задач и пользовательских вопросов в собственные сеансы с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21438.
+* docs(website-docs): предложить двунаправленную синхронизацию контента от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23201.
+* feat(website-docs): добавление двунаправленной синхронизации и локального предварительного просмотра от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23204.
+* feat(agent-runtime): запуск субагентов переднего плана с помощью собственных разветвлений сеансов с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21578
+* feat(agent-runtime): сохранение целей и проверка собственного контекста сеанса с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21607
+* исправлено (api-шлюз): опущено поле инструмента «Строгий» для целей, не отвечающих на запросы, с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23382.
+* рутина: версии пакетов от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23388
+* исправление (поставщик): получение хоста изображения DashScope из настроенного URL-адреса базы чата с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23381
+* исправлено (многофункциональный редактор): встроенный математический ввод не заменял соседний текст @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23372
+* feat(agent-runtime): продолжить использование фоновых субагентов из собственного хранилища с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21693
+* исправлено (pi-runtime): пропущено хранилище для пользовательских маршрутов завершения чата от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23337
+* docs(agent-behavior): предложите пакет поведения агента, нейтрального к использованию, от @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21995.
+* feat(agent-behavior): добавьте пакет поведения агента, нейтральный к использованию (ядро правил, порты, оркестровка, поддельное поведение) от @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/21996
+* feat(agent-runtime-pi): реализовать порты управления поведением агента в coding-agent с помощью @MyPrototypeWhat в https://github.com/CherryHQ/cherry-studio/pull/22014
+* исправлено (редактор файлов): курсор оставался внутри выделения активной строки @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23391
+* feat(композитор): справочные примечания из @упоминаний @louisfy в https://github.com/CherryHQ/cherry-studio/pull/20196
+* refactor(artifact-pane): удалите оболочку только для тестирования от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23390
+* perf(agent-sessions): повторно отображает только измененную строку сеанса @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23389.
+* feat(agent-runtime): коррелирует принадлежащие дочерние входы и ответы терминала от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22010
+* fix(windows-tests): сделать полный набор тестов переносимым от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/20309
+* исправление (e2e-регрессия): изолируйте HOME запущенного приложения, чтобы тесты CLI не перезаписывали реальные учетные данные @cherry-qa[bot] в https://github.com/CherryHQ/cherry-studio/pull/23118.
+* Восстановление автоматических повторных попыток при неудачном запуске канала с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23385.
+* docs(resource-list): удалить меню принадлежащих групп из списка бесед. Спецификация @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23404
+* исправление (виртуальный список): заголовки групп оставались закрепленными во время прокрутки @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23327
+* fix(anthropic-cache): сохраняйте точки останова Cache_control в пределах ограничений Anthropic с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23407
+* подвиг (модели): поддержка LongCat 2.5 от @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23425
+* fix(anthropic-cache): считать только сериализованные точки останова и сохранять порядок TTL с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23418
+* исправлено (инструмент-схема): выключение инструментов ответов из строгого режима по умолчанию пользователем @pczhao1210 в https://github.com/CherryHQ/cherry-studio/pull/23415
+* feat(skills): разрешить экспорт каждого навыка в ~/.agents/skills с помощью @radianceded в https://github.com/CherryHQ/cherry-studio/pull/20356
+* Исправлена сериализация истории вызовов инструмента Ollama Agent с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23394.
+* Предоставьте Qwen 3.8 Flash Следующие элементы управления усилиями для совместимых поставщиков от @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23393.
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23437
+* исправление (браузер): включить среду выполнения CDP по требованию, чтобы страницы не могли обнаружить консоль с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23436
+* рутина (патчи): удалите потерянные файлы патчей эпохи пряжи от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23433.
+* test(rich-editor): избегайте подсветки фона в приспособлении поиска строк от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23445
+* исправление (binary-manager): @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23448 не позволял кэшу сборки uv располагаться вне разнесенных путей macOS.
+* feat(agent-runtime): сохранение собственных контекстов и фактов отправки @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22071
+* test(e2e): программа регрессии с передачей 56 случаев на macOS и Windows от @cherry-qa[bot] в https://github.com/CherryHQ/cherry-studio/pull/23427.
+* feat(agent-session): сохранять отредактированные ветки сообщений @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22077.
+* исправление (чат): возвращать окно просмотра в положение «следить снизу» после принятой повторной отправки @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23456
+* perf(channel-stream): объединить обновления канала в реальном времени перед очисткой @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23460.
+* feat(export): восстановить экспорт MCP JSON и добавить экспорт пакетного помощника с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23465
+* документы (основные зависимости): предлагают объединить зависимости JavaScript основного процесса. Спецификация @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23464
+* feat(file-pane): скопируйте сам файл в ОС clipboard с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23477
+* исправление (сообщения): удаление зависимостей маршрутизатора из навигации по сообщениям @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/22981
+* feat(selection-assistant): добавление привязок агентов и явных бегунов к действиям выбора с помощью @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/22990.
+* feat(selection-assistant): открывать действия агента в окне агента выбора от @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/23065
+* feat(помощник по выбору): @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/23089 применяет правила штата и передает проект к окну агента отбора.
+* feat(помощник по выбору): свернуть запущенные окна агентов в капсулы от @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/23097
+* подвиг (помощник по выбору): свернуть окна агента из желтого света macOS от @EurFelux в https://github.com/CherryHQ/cherry-studio/pull/23158
+* feat(pi-runtime): интеграция общего поведения с сеансами рабочего стола от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22107.
+* исправление(переместить в корзину): позволить рабочим пространствам управляемых агентов попасть в корзину с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23492
+* исправление (панель вкладок): нижняя часть заголовка оставалась видимой для @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23526
+* perf(main-dependents): объединить пакеты анализа документов в основную сборку от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23527.
+* fix(data-api): редактирование учетных данных в отладочных выводах средства регистрации запросов, полученных @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23512.
+* feat(agent): добавьте в https://github.com/CherryHQ/cherry-studio/pull/23008 средство просмотра и редактирования памяти в приложении от @linktao159357.
+* feat(мини-приложение): добавлено действие перезапуска в меню «Дополнительно» от @HappyAny в https://github.com/CherryHQ/cherry-studio/pull/19649.
+* feat(agent-session): сохранение и потоковая передача независимых дочерних разговоров Пи от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22689
+* fix(openrouter): обнаруживайте модели реранжирования и меняйте рейтинг через их провайдера с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23471
+* fix(i18n): в подсказке привязки на русском языке от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23296 произнесите команду «Отключить связь» вместо «Удалить».
+* feat(рассуждение): воспроизвести отредактированный подписанный текст мышления как <think> от @JuLuogo в https://github.com/CherryHQ/cherry-studio/pull/23472
+* исправлено (категория ошибки): прекращено чтение устаревших параметров как устаревших моделей @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23314
+* исправление (api-шлюз): продолжение внутренних запросов агента после урегулирования хвостов инструментов @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23470
+* исправлено (многофункциональный редактор): @cherry-coding[bot] доставляет команды пользовательского формата до того, как будет достигнут фокус в https://github.com/CherryHQ/cherry-studio/pull/23462
+* feat(composer): локализовать описания встроенных слэш-команд @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23410
+* fix(openclaw): рассматривать предупреждения схемы stderr как диагностику, а не как несовместимость от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23489
+* исправление (чат): якоря диалога оставались видимыми в узких столбцах сообщений с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23412
+* рефакторинг (agent-sessions): переместите сеансы в папку функций от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23413.
+* исправление (помощник по выбору): исключение хостов скриншотов системы Windows с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23335
+* рефакторинг(ai-stream): поделитесь прогнозами сообщений на рабочем столе от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22698
+* исправление (code-cli): сохранение возможности использования действий со строками поставщика без наведения курсора с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23511
+* рефакторинг (native-integrations): переместите панель выбора и системную речь @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23537.
+* docs(website-docs): выравнивайте содержимое перед включением синхронизации с помощью @cherry-docs-sync[bot] в https://github.com/CherryHQ/cherry-studio/pull/23544.
+* исправлено (область прокрутки): унифицирована прокрутка приложений и стабилизировано расстояние между боковыми панелями (автор @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23515).
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23546
+* feat(pi-durable): интегрируйте общее поведение с сеансами рабочего стола от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22755.
+* perf(main-dependents): объединить пакеты каналов и удаленного доступа в основную сборку @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23530.
+* perf(main-dependentlines): объединяйте медиа- и системные пакеты в основную сборку @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23533.
+* feat(мини-приложения): обновление записей каталога с использованием общих значков SVG от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/21553.
+* perf(основные зависимости): свяжите агент SDK, удалите устаревшие правила упаковки, исправьте ядро Tesseract от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23536.
+* исправление (главное окно): скрытие окна в панели задач Windows (#23487) с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23539
+* рутина (claude-code): обновите SDK до 0.3.311 и определите миграцию во время выполнения @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22766.
+* fix(ai-params): удалить top-k из запросов Claude с фиксированной выборкой от @MasterZRC в https://github.com/CherryHQ/cherry-studio/pull/23547
+* feat(agent-runtime-claude-code): добавить собственный доступ к потокам и наблюдение @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22809
+* исправлено (диалог редактирования агента): скрытие вкладки «Навыки» для запечатанных встроенных агентов, созданных @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23542.
+* рутина (электрон): обновление до 45.2.2 и лучше - sqlite3 13.0.3 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23548
+* тест (e2e-регрессия): расширить охват настольных компьютеров и усилить кроссплатформенность с помощью @cherry-qa[bot] в https://github.com/CherryHQ/cherry-studio/pull/22618.
+* fix(voice): отображает требования к модели распознавания речи для диктовки @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23567
+* исправление (правая панель): открывались всплывающие подсказки под верхней панелью инструментов @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23573
+* исправление (заголовок страницы): отображение нижних заголовков @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23607
+* исправлено (общие настройки): в настройках пользователя @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/20925 отображаются недоступные резервные модели.
+* рефакторинг(темы): переместите темы в папку функций от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23589.
+* docs(export): уточнить настройку исключения цитирования также применимо к экспорту Word с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23581.
+* исправлено(feishu-channel): сохранять молчание, когда политика упоминания отклоняет сообщение от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23590
+* fix(mcp): повторное использование существующего определения сервера MCP при установке @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23614
+* документы (центр уведомлений): предложить редизайн ящика и результатов задач от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23054.
+* исправление (кэш): избегайте загрузки Electron в сервисных тестах @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23632
+* fix(agent-memory): переместил редактор в конфигурацию агента @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23633
+* исправлено (сообщения агента): возобновлялось следование снизу после отправки @MasterZRC в https://github.com/CherryHQ/cherry-studio/pull/23559
+* fix(agent-memory): удалены неиспользуемые переводы описаний @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23637
+* исправление (предварительный просмотр файла): полное сопоставление значков файлов и меток на рабочем столе, выполненное @LWWZH в https://github.com/CherryHQ/cherry-studio/pull/23624.
+* refactor(agent-session-context): удалить помощники контекста только для тестирования от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23641
+* feat(provider-registry): добавьте изображение GPT 2.6 Flare and Sunburst от @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23648
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23650
+* рефакторинг(агент-сессия-контекст): удалить отброшенную родословную, прочитанную в резервеBranchTx @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23658
+* рефакторинг(агент-сессия-сообщение): прочитать собственный путь одним запросом от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23656
+* исправление (навигация в чате): немедленное отображение якорей и удаление боковых кнопок от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23655
+* исправлено (preference-tests): отдельный холодный импорт от настройки каждого теста @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23659
+* fix(shortcut): разрешает сочетания клавиш для символов, созданных @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/22648
+* perf(agent-session-message): проецировать только столбцы токенов из строк контекста, созданные @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23642.
+* исправлено (синхронизация реестра): модели GPT Image 2.6 сохранялись в устаревших каталогах @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23687.
+* feat(message-anchor): добавьте на поворотный рельс навигацию с помощью клавиатуры и средства чтения с экрана, созданную @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23692.
+* feat(ярлыки): добавление горячих клавиш для переключения помощников и тем пользователем @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23682
+* feat(markdown): отображать URL-адреса голых сетевых изображений как встроенные изображения, созданные @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23681
+* исправление (claude-code): уничтожение всего дерева процессов при остановке задачи агента в Windows с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23103
+* feat(sidebar): добавьте сочетания клавиш Ctrl/Cmd+1–9 для открытия элементов боковой панели с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23689.
+* feat(notification-center): добавление унифицированного левого ящика и обновления объявлений от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23060.
+* feat(task-notifications): показывать компактные результаты и предварительный просмотр ответов от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23061
+* feat(notification-center): добавьте локализованные объявления и доступ к меню учетной записи от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23668.
+* исправление (e2e-регрессия): стабилизация фазовой очистки и оставшихся регрессий @cherry-qa[bot] в https://github.com/CherryHQ/cherry-studio/pull/23428
+* исправление (примечания): восстановление перехода на строку из совпадений полнотекстового поиска @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23732
+* fix(anthropic-cache): отправлять точки кэша Bedrock для моделей Claude от @Haarris в https://github.com/CherryHQ/cherry-studio/pull/23726
+* рутина(deps): обновите eslint-plugin-react-hooks до 7.1.1 от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23735
+* perf(renderer-hooks): исключить влияние событий эффектов из зависимостей @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23736
+* perf(remote-access): останавливать таймеры простоя, пока удаленный доступ не используется @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23733.
+* исправлено (жизненный цикл): прекращено отслеживание функций очистки, удаленных до остановки @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23734
+* рефакторинг (домашняя страница): удалить неиспользуемое событие открытия вручную SHOW_ASSISTANTS от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23738
+* исправление (основные зависимости): отправьте ai и zod один раз и выбросьте остатки упаковки @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23743
+* исправление (мышление): прекращение воспроизведения пустых блоков антропного мышления, созданных @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23744
+* исправление (ярлык): заставить ESC выйти из полноэкранного режима с учетом композиции IME и полноэкранного состояния, созданного @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23664
+* исправление (чат): размещение вложенных изображений ниже минимального края поставщика с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23757
+* fix(e2e): восстановите привязку контракта пользовательского интерфейса app.shell в корнях главного окна с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23759
+* документы (навыки): предложите ярлыки навыков и групповое групповое назначение в селекторе навыков агента с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/22958.
+* рефакторинг (среда выполнения агента): унифицировать выполнение рабочего стола и проецирование сообщений @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22856.
+* docs(agent-context): определить использование контекста, принадлежащего @DeJeune, в https://github.com/CherryHQ/cherry-studio/pull/23146.
+* feat(agent-runtime): унифицировать использование контекста пассивного потока @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23164
+* perf(agent-session-message): прочитайте путь редактирования один раз для каждого снимка от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23653.
+* perf(child-thread-projection): обратный поиск псевдонима индекса один раз при каждой загрузке истории @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23652
+* perf(child-thread-projection): избегайте полнострочного чтения и квадратичного сканирования при переупорядочении архива @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23651.
+* fix(pi-durable): сообщать о прерванных субагентах, остановленных @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23631
+* perf(ai-stream): сообщения темы проекта для каждого сброшенного пакета от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23630.
+* исправлено (синхронизация реестра): скрытие изображения GPT 2.6 GIF в устаревших каталогах @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23765
+* исправлено (время выполнения агента): изолировать доставку наблюдений @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23767
+* feat(provider-registry): добавьте Hy4 в Tencent и TokenHub от @Contentment003111 в https://github.com/CherryHQ/cherry-studio/pull/23535
+* feat(qwen-provider): обновление фирменного оформления, ссылок и конечных точек по умолчанию от @shigzz в https://github.com/CherryHQ/cherry-studio/pull/23704.
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23769
+* docs(agent-notes): предложите цель разговора для каналов обмена мгновенными сообщениями с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23768.
+* refactor(agent-runtime-pi-durable): разрешает дочерние отношения из собственных записей @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23772
+* исправлено (синхронизация реестра): фильтровать неподдерживаемые элементы управления изображения GPT 2.6, созданные @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23771.
+* исправление (категория ошибки): классифицируйте недопустимые полезные данные встроенного изображения как bad_request, а неrate_limit с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23719.
+* исправлено (время выполнения агента): повторное использование собственных типов и помощников SDK от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23780
+* исправление (ярлыки): унификация нумерованного диалога и навигации по вкладкам от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23778
+* fix(ai-stream): назовите неудачный этап и зарегистрируйте причину прекращения потока ответов из-за @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23752.
+* рефакторинг (агент-сессия): унифицировать хранилище сообщений проекции потоков от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23783
+* исправлено (ошибка поставщика): укажите причину необработанных успешных ответов @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23762
+* исправление (обработка файлов): уменьшение размера изображений большого размера перед распознаванием текста системой Windows с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23711.
+* feat(translate): скопировать переведенный вывод в виде изображения @louisfy в https://github.com/CherryHQ/cherry-studio/pull/23698
+* исправление (assistant-files): сделать move_to_trash и save_attachment доступными для использования @NatsUIJM в https://github.com/CherryHQ/cherry-studio/pull/23598
+* исправлено (api-шлюз): требовать контент для записей антропных сообщений от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23643
+* docs(chat-markdown): укажите последовательные вкладки блоков кода от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23181.
+* docs(spec): предлагать иллюстрации в ответах помощника @leezehuan в https://github.com/CherryHQ/cherry-studio/pull/23551.
+* документы (удаленный доступ): предложить принадлежащий client P2P-транспорт от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23636.
+* документы (mcp-skills): предложить интеграцию протокола client от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/22350.
+* docs(agent-notes): предложить спецификацию для четкого контекста разговора по явному запросу @William20100221 в https://github.com/CherryHQ/cherry-studio/pull/23329.
+* исправление (редактирование файла): сохранение содержимого в соответствии со спецификацией UTF-8, созданной @yunyv в https://github.com/CherryHQ/cherry-studio/pull/22699.
+* исправление (адрес веб-просмотра): нормализация голых хостов обратной связи IPv6 с помощью @yunyv в https://github.com/CherryHQ/cherry-studio/pull/23309
+* исправлено (цитаты): сохранение Unicode на границе усечения предварительного просмотра X пользователем @yunyv в https://github.com/CherryHQ/cherry-studio/pull/23106.
+* исправление (html-артефакт): сохранение многострочных заголовков предварительного просмотра, созданных @yunyv в https://github.com/CherryHQ/cherry-studio/pull/22697
+* исправление (рендеринг): состояние загрузки сохраняется, когда запрос метаданных заменяется @HHHSL в https://github.com/CherryHQ/cherry-studio/pull/21539
+* исправление (сериализуемое): сохранение общих нециклических ссылок @yunyv в https://github.com/CherryHQ/cherry-studio/pull/22923.
+* исправление (каталог ресурсов): черновик мастера создания сохранялся при переключении вкладок, созданный @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23302
+* исправлено (api-шлюз): поверхностный класс 504 при тайм-ауте простоя восходящего потока вместо непрозрачного 500 от @xxiaoxiong в https://github.com/CherryHQ/cherry-studio/pull/22080
+* исправлено (диагностика ошибок): классифицировать отклонения контент-фильтра провайдера как контент с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/22351
+* исправление (mcp-npx-search): проверьте все записи сервера README на наличие образцов npx от @yunyv в https://github.com/CherryHQ/cherry-studio/pull/23219.
+* исправление (картины): восстановление состояния терминала для генерации кэшированных изображений @felixren7 в https://github.com/CherryHQ/cherry-studio/pull/22707
+* feat(html-artifact): добавление действия копирования исходного кода на встроенную панель инструментов исходного кода с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23180.
+* исправление (композитор): восстановление живых токенов при восстановлении контента с пустым начальным значением черновика от @Leeeeizz в https://github.com/CherryHQ/cherry-studio/pull/23457
+* исправлено (панель быстрого доступа): не допускалось возврата при фильтрации подсказок @yunyv в https://github.com/CherryHQ/cherry-studio/pull/23080.
+* feat(provider-settings): подтвердите перед сбросом хоста провайдера API с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23071.
+* исправление (архив): имя записи задания, блокирующей безвозвратное удаление @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23070
+* feat(selection): сохранить выделенный текст разговора в заметках @louisfy в https://github.com/CherryHQ/cherry-studio/pull/23453.
+* исправление (вкладки): сохранение закрепленной вкладки в фиксированной точке с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/22774
+* исправление (архив): освобождение состояния занятости пакета при переключении вкладок, выполненное @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23224
+* feat(messages): сделать счетчик ветвей прямым переключателем ветвей с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23720
+* feat(agent-composer): подсказка в режиме планирования, активируемая набором текста, созданная @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23774
+* Исправлена сортировка тем на правой панели с помощью перетаскивания, созданная пользователем @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23779.
+* docs(provider-registry): предложить встроенного провайдера Fortytwo от @obantysh в https://github.com/CherryHQ/cherry-studio/pull/23635.
+* исправлено (discord-channel): запрос онлайн-присутствия на шлюзе IDENTIFY с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23812
+* исправлено (подсказка): местами нейтральные цвета светлого и темного режима от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23828
+* i18n(skill-import): поясните поддержку перетаскивания папок в подсказке @LWWZH в https://github.com/CherryHQ/cherry-studio/pull/23839.
+* документы (агенты): предлагают точки входа привязки канала обмена мгновенными сообщениями на уровне агента с помощью @ 404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23859.
+* docs(agent-notes): предложить спецификацию восстановления рабочего каталога агента от @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23860.
+* исправление (удаленный доступ): запретить доступ к хранилищу идентификационных ключей на пути активации шлюза с помощью @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23827
+* рефакторинг (рендерер): унифицировать анализ URL-адреса маршрута приложения за parseAppRouteUrl от @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23691
+* исправление (область прокрутки): восстановлена ширина большого пальца и закругленные концы от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23876.
+* исправлено(перевести): восстановить настройку темы захвата изображений в CI, созданную @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23883
+* исправлено (selection-toolbar): размер окна панели инструментов с собственным масштабом, созданным @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23502
+* Исправлены пути без потоковой передачи, чтобы они соответствовали разрешению модели потоковой передачи, созданной @ 404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23793.
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23885
+* Устраните проблему № 23059, обновив BinaryManager пользователем @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23781.
+* исправлено (mistral): допускались отклонения вызовов инструмента завершения чата без идентификатора от @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23747
+* исправление (время выполнения агента): сохранение управления запросами через шлюз @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23878
+* исправлено (уценка): блоки LaTeX `\begin{env}` остаются нетронутыми, когда строка имеет вид `=` или `---`, созданный @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23541.
+* fix(file-preview): поместите предварительный просмотр Word на панель и отбросьте серый коврик от @angri450 в https://github.com/CherryHQ/cherry-studio/pull/23122.
+* Поддержка входных изображений в рабочих процессах ComfyUI с помощью @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23270.
+* исправление (предпочтение): изолировать тесты подписки от реального Electron от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23887
+* исправление (проверка): включить контракты тем пользовательского интерфейса для изменений средства рендеринга, выполненных @EurFelux, в https://github.com/CherryHQ/cherry-studio/pull/23879
+* docs(scheduled-tasks): укажите специальную страницу задач и взаимодействие с @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23207.
+* feat(scheduled-tasks): фильтрация страниц задач и разбиение на страницы истории выполнения @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23220
+* feat(scheduled-tasks): разрешать и сохранять диалоги о задачах от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23221.
+* feat(scheduled-tasks): добавьте специальную страницу обсуждения задач от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23222.
+* рефакторинг (запланированные задачи): удалить повторяющуюся страницу настроек @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23725.
+* feat(scheduled-tasks): перенос управления выполненными и пропущенными задачами от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23877
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23894
+* рутина(deps): удалить неиспользуемые зависимости пакета рабочей области от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23893
+* feat(scheduler): запланированная задача кадра запускается при выполнении агента @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23851
+* feat(cherry-cloud): включить поверхности подписки в китайской версии от @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/22937.
+* исправление (упаковка): обрезание двоичных файлов Claude, использование ULFO и доработка статуса загрузки @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23895
+* feat(cherry-cloud): добавление точек подписки на селектор и боковую панель от @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/22938
+* рутина: версии пакетов от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23896
+* feat(cherry-cloud): объявляем о новой активной подписке @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/22939.
+* feat(composer): показывать уведомление о квоте над вводом @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/22940.
+* feat(cherry-cloud): показывать ежемесячное использование в настройках и на панели учетной записи @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/22941
+* feat(cherry-cloud): следите за уведомлениями о подписке на китайское издание от @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/23316.
+* feat(cherry-cloud): добавьте информацию об использовании подписки от @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/23405.
+* Исправление устаревших значений внешнего хранилища на скрытых вкладках с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23854.
+* исправлено (чат): разделение просмотра ответов в режиме складывания и выбора контекста @Doekin в https://github.com/CherryHQ/cherry-studio/pull/23889
+* Восстановите действие регенерации под сообщениями пользователя, выполненное @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23862.
+* исправление (сообщения): Учитывается автоматическое свертывание истории рассуждений агента, созданное @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23863
+* Отображение отсутствующего статуса общей среды выполнения на карточках локальной модели с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23837.
+* подвиг (обработка файлов): обновите процессор doc2x до версии 3-2026 с поддержкой структурированного макета от @XueHua-s в https://github.com/CherryHQ/cherry-studio/pull/23831.
+* fix(mcp): нормализовать схему ввода для инструментов MCP без параметров, созданную @404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23821
+* рутина (openai): обновите адаптер образа в AI SDK 6 от @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23678.
+* документы (картины): укажите сложность GPT Image 2.6 и анимацию @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23702.
+* подвиг (картины): добавьте сложность GPT Image 2.6 и анимацию от @ousugo в https://github.com/CherryHQ/cherry-studio/pull/23684.
+* рутинная работа: пакеты версий от @github-actions[bot] в https://github.com/CherryHQ/cherry-studio/pull/23908
+* рефакторинг (cherry-cloud): объединение владения подпиской и обновление контрактов @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23906.
+* feat(agent-details): добавьте компактную карточку с подробностями сеанса от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23899.
+* исправление (ветви сообщений): показывать предварительный просмотр в переключателе ветвей от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23910
+* исправление (ветви сообщений): восстановление основного CI с поддерживаемым событием фокуса от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23911
+* исправлено (изменение размера): используйте нейтральные цвета взаимодействия от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23912.
+* исправление (при использовании компьютера): разрешить пользователю восстановиться после неподтвержденной очистки среды выполнения, выполненной @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23913.
+* Инициализируйте части рассуждений ответов OpenAI перед дельтами с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23816.
+* рутинная работа (pi-runtime): обновите зависимости Pi до 1.5.0 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23915.
+* исправление (для использования на компьютере): обновить среду выполнения и открыть входной канал от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23918.
+* исправлено (время выполнения агента): сохранение сбоев и разблокировка надежного завершения работы @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23919
+* подвиг: добавить «Использовать как ссылку» к изображениям чата, созданным @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23847.
+* исправлено (агент-субагент): временно отключить продолжение чата @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23921
+* fix(agent-history): выравнивание действий встроенной истории и явных элементов управления режимами, созданных @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23904.
+* исправление (сеанс агента): отображение ярлыка открытия рабочей области в целевом меню от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23922
+* test(agent-right-pane): восстановить макет основной команды CI, созданный @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23923
+* исправлено (agent-sessions): показывать действия закрепления и архивирования при наведении @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23926
+* исправление (вложения чата): подготовка текста от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23927 исключена из основной темы.
+* исправление (время выполнения агента): сохранение идентичности ответа и актуальности контекста от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23925
+* рефакторинг (запланированные задачи): унифицировать владение сеансами в миграции 0035 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23924
+* test(ci-validation): восстановление изоляции основного работника CI и проверки сеанса @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23928.
+* test(claude-runtime): включить встроенные события простоя в приспособлении рабочего стола от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23929
+* исправление (tool-approval): упразднены карточки одобрения, среда выполнения которых удалена @NatsUIJM в https://github.com/CherryHQ/cherry-studio/pull/23754.
+* исправление (встроенный агент): сопоставление защиты от удаления исполняемых команд @NatsUIJM в https://github.com/CherryHQ/cherry-studio/pull/23597
+* feat(resource-list): восстановить прямое безвозвратное удаление @SiinXu в https://github.com/CherryHQ/cherry-studio/pull/21837.
+* feat(command-focus): маршрутизация клавиатуры и происхождение меню от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23917
+* исправлено (контекстное меню): отображение сочетаний клавиш в виде колпачков клавиш от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23940
+* docs(skill-marketplace): определите контракт на обнаружение и установку с помощью @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/23800.
+* feat(skill-marketplace): добавьте каталоги навыков, шаблоны агентов и обнаружение MCP от @WhiteZeek в https://github.com/CherryHQ/cherry-studio/pull/20978.
+* исправлено (создание агента): по умолчанию используется Pi Durable и скрывается конфигурация времени выполнения @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23937
+* исправлено (agent-sessions): скрытие значков состояния при отображении подсказок по ярлыкам @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23941
+* docs(команда): указать целевую маршрутизацию команды рендеринга с помощью @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23934
+* docs(agent-runtime-acp): укажите стабильный адаптер v1 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23916.
+* исправление (сеанс агента): сохранение фонового продолжения в существующих ответах @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23943
+* Исправлена регенерация для использования выбранной модели @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23865.
+* исправление (сообщения чата): сохранять историю и код отрисовки перед выделением @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23947
+* исправление (время выполнения на рабочем столе): устранение регрессий продукта, выявленных e2e @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23870.
+* test(agent-session): согласовать утверждение ответа проекции одобрения от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23955
+* исправление (command-focus): предотвращение циклов обновления и улучшенный возврат ошибок от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23960.
+* Выровняйте пределы ссылкиgener_image с картинами @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23374.
+* Отклоняйте недействительные URL-адреса базы знаний перед сохранением с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23366.
+* Закройте главное окно, нажав Cmd+W на последней вкладке с помощью @404-Page-Found с помощью @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23282.
+* исправлено (список сообщений): анимация общего возврата вниз от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23965
+* исправление (command-focus): сохранение стабильности вложений области при повторной отрисовке @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23957
+* тест (знания): утвердить устаревшие URL-адреса с помощью схемы восстановления @ 404-Page-Found в https://github.com/CherryHQ/cherry-studio/pull/23969.
+* fix(agent-session): разрыв сеанса при сбое ожидающего соединения во время закрытия @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23974
+* feat(pi-durable): поддержка вилок рабочего стола с общим сервером от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23956.
+* fix(tool-approval): уведомлять onAborted, когда сигнал одобрения прерывается @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23976
+* fix(ci): пропуск предварительной загрузки двоичных файлов в CI от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23982
+* feat(pi-durable): поддержка редактирования и повторной отправки @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23983
+* исправление (ссылки на веб-сайты): обновление официального сайта и доменов документации @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23973.
+* исправлено (композитор): сохранить высоту ручного ввода, вставив и набрав @cherry-coding[bot] в https://github.com/CherryHQ/cherry-studio/pull/23970
+* рефакторинг (tool-approval): унифицировать ожидающее отмену одобрения @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23984
+* feat(agent-runtime): применить переключатели режима разрешений к текущему ходу @1lck в https://github.com/CherryHQ/cherry-studio/pull/23971
+* fix(agent-session): заменить отредактированные хвосты без версий истории от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23989
+* исправлено (pi-durable): сохранение метаданных использования токенов рассуждения по очереди от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23985
+* рефакторинг (pi-runtime): совместное использование публикации дочерних задач между Pi и Durable от @kovsu в https://github.com/CherryHQ/cherry-studio/pull/23986
+* исправление (торговая площадка): унификация прокрутки и управления MCP от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/23975
+* исправление (чат): обновление отображаемого списка сообщений после редактирования сообщения @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23518
+* fix(ci): восстановить основные проверки торговой площадки от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/23994.
+* Быстрая ошибка, когда в Claude Code отсутствует сессионная шина Linux, @404-Page-Found с @Copilot в https://github.com/CherryHQ/cherry-studio/pull/23380.
+* исправлено (сведения об агенте): обратно перенесено отображение общей карты в v2.2.0 от @DeJeune в https://github.com/CherryHQ/cherry-studio/pull/24027.
+* исправление (выпуск): бэкпорт № 24030 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24032.
+* исправление (выпуск): бэкпорт № 24035 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24039.
+* исправление (выпуск): бэкпорт № 24036 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24040.
+* исправление (выпуск): бэкпорт № 24041 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24050.
+* исправление (выпуск): бэкпорт № 24037 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24052.
+* исправление (выпуск): бэкпорт № 24081 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24095.
+* исправление (выпуск): бэкпорт № 24113 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24121.
+* исправление (настройки): инструменты обратного переноса и языковая раскладка в v2.2.0 от @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24120
+* исправление (выпуск): бэкпорт № 24124 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24128.
+* исправление (выпуск): бэкпорт № 24123 в v2.2.0, автор @kangfenmao в https://github.com/CherryHQ/cherry-studio/pull/24131.
+## Новые участники
+* @radianceded внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/20356
+* @cherry-docs-sync[bot] внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23544.
+* @MasterZRC внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23547.
+* @Haarris внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23726.
+* @Contentment003111 внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23535.
+* @shigzz внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23704
+* @leezehuan внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23551
+* @William20100221 внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23329.
+* @felixren7 внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/22707.
+* @Leeeeizz внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23457.
+* @obantysh внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23635
+* @XueHua-s внесли свой первый вклад в https://github.com/CherryHQ/cherry-studio/pull/23831.
+**Полный Changelog**: https://github.com/CherryHQ/cherry-studio/compare/v2.1.10...v2.2.0
+---
+> **Источник** [CherryHQ/cherry-studio](https://github.com/CherryHQ/cherry-studio) · `v2.2.0` · 10 ноября 2026 г. · [выпуск основной версии](https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener">CherryHQ/cherry-studio<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/cherry-studio/2.2.1/"> <span class="k">← Следующий</span> <span class="t">v2.2.1</span> </a> <a href="/releases/cherry-studio/2.1.10/"> <span class="k">Предыдущий →</span> <span class="t">v2.1.10</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/CherryHQ/cherry-studio" target="_blank" rel="noopener"> <span>CherryHQ/cherry-studio</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/cherry-studio/cherry-studio_2.2.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div> <div class="rail-card"> <div class="rail-title">Project deep dive</div> <ul class="rail-list"> <li> <a href="/zh/analysis/cherry-studio/"> <span>Project deep dive →（中文）</span> <span class="d" aria-hidden="true">↗</span> </a> </li> </ul> </div>  <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/cherry-studio/2.2.3/"> <span class="v">v2.2.3</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/cherry-studio/2.2.2/"> <span class="v">v2.2.2</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/cherry-studio/2.2.1/"> <span class="v">v2.2.1</span> <span class="d">26-11-12</span> </a> </li><li> <a href="/releases/cherry-studio/2.2.0/" aria-current="true"> <span class="v">v2.2.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/cherry-studio/2.1.10/"> <span class="v">v2.1.10</span> <span class="d">26-10-31</span> </a> </li><li> <a href="/releases/cherry-studio/2.1.9/"> <span class="v">v2.1.9</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/cherry-studio/2.1.8/"> <span class="v">v2.1.8</span> <span class="d">26-10-26</span> </a> </li><li> <a href="/releases/cherry-studio/2.1.7/"> <span class="v">v2.1.7</span> <span class="d">26-10-19</span> </a> </li> </ul> <a href="/ru/releases/cherry-studio/" class="mono rail-all"> Показать все (74) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

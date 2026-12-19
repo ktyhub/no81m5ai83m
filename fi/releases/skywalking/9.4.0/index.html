@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>skywalking v9.4.0 Release review — STAGS NextStack</title><meta name="description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/skywalking/9.4.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="skywalking v9.4.0 Release review — STAGS NextStack"><meta property="og:description" content="Don't download source codes from this page. Please follow build document, if you want to build source codes by yourself."><meta property="og:url" content="https://www.stags.cn/fi/releases/skywalking/9.4.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/skywalking/9.4.0/#article","headline":"skywalking v9.4.0 Release review","datePublished":"2023-03-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/apache/skywalking"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/skywalking/9.4.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/skywalking/skywalking_9.4.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/skywalking/">skywalking</a> </nav> <h1 class="detail-title"> <span class="p">skywalking</span> v9.4.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/skywalking/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1124 se · 6 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2023年3月9日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/skywalking/9.4.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：skywalking v9.4.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">skywalking v9.4.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI/UI/docs/</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Zipkin Le</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Zipkin Lens UI</text>
+<text x="340.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Zipkin Lens UI</text>
+<rect x="368.8" y="54" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="70" r="5" fill="var(--live)"/>
+<text x="382.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Grafana /</text>
+<text x="382.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No PromQL and </text>
+<text x="527.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PromQL and Gra</text>
+<rect x="555.6" y="54" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="70" r="5" fill="var(--accent)"/>
+<text x="569.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">elasticse</text>
+<text x="569.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">15s</text>
+<text x="714.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">5s</text>
+<rect x="742.4" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Build not</text>
+<text x="756.4" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="54" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Release d</text>
+<text x="943.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ServerSta</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No dedicated w</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New ServerStat</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Metric se</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Session cache </text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Refactored ses</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--amber)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Metric se</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Offset of metr</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Offset removed</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Cluster c</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No watch mecha</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Coordinator su</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="930.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">E2E test </text>
+<text x="818.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Istio test mat</text>
+<text x="932.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Istio 1.16 add</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session/o</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="190.9" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Micromete</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No Micrometer </text>
+<text x="192.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Micrometer add</text>
+<rect x="220.9" y="318" width="26.9" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="229.8" cy="334" r="5" fill="var(--amber)"/>
+<text x="234.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MAL rule </text>
+<text x="234.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">spring-sleuth.</text>
+<text x="231.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="234.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">spring-microme</text>
+<rect x="259.8" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="273.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Zipkin AP</text>
+<text x="273.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Memory leak pr</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="273.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Memory leak fi</text>
+<rect x="298.8" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MAL funct</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Incorrect mete</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Meter values c</text>
+<rect x="337.7" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="346.6" cy="334" r="5" fill="var(--live)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MetricsEx</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Incorrect anno</text>
+<text x="348.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Declarations c</text>
+<rect x="376.6" y="318" width="26.9" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--amber)"/>
+<text x="390.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MergableB</text>
+<text x="390.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Abandon logic </text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="390.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Abandon logic </text>
+<rect x="415.5" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="424.4" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Process r</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No component I</text>
+<text x="426.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Component IDs'</text>
+<rect x="454.4" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="468.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MetricsEx</text>
+<text x="468.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LastUpdateTime</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="468.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed to set L</text>
+<rect x="493.3" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Exp metri</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unexpected dot</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed unexpect</text>
+<rect x="532.2" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="541.2" cy="334" r="5" fill="var(--live)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">gRPC alar</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Cannot update </text>
+<text x="543.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed gRPC ala</text>
+<rect x="571.2" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="580.1" cy="334" r="5" fill="var(--live)"/>
+<text x="585.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ServiceMe</text>
+<text x="585.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Overwrote Serv</text>
+<text x="582.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="585.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed overwrit</text>
+<rect x="610.1" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="624.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TCP servi</text>
+<text x="624.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Lacked instanc</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="624.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Instance prope</text>
+<rect x="649.0" y="318" width="26.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="657.9" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Measure/stream</text>
+<text x="659.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">TTL-driven int</text>
+<rect x="687.9" y="318" width="26.9" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="696.8" cy="334" r="5" fill="var(--amber)"/>
+<text x="701.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ElasticSe</text>
+<text x="701.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">refresh_interv</text>
+<text x="698.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="701.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">refresh_interv</text>
+<rect x="726.8" y="318" width="26.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="740.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ElasticSe</text>
+<text x="740.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Extra periodic</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="740.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Optimized to a</text>
+<rect x="765.8" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ElasticSe</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No annotation </text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Added annotati</text>
+<rect x="804.7" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="813.6" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">component</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No priority de</text>
+<text x="815.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Supports prior</text>
+<rect x="843.6" y="318" width="26.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="857.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ShardingS</text>
+<text x="857.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Supported 5.1.</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="857.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Supports 5.3.1</text>
+<rect x="882.5" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="891.4" cy="334" r="5" fill="var(--live)"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Python HB</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No component I</text>
+<text x="893.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Added componen</text>
+<rect x="921.4" y="318" width="26.9" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="930.3" cy="334" r="5" fill="var(--live)"/>
+<text x="935.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Monitorin</text>
+<text x="935.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not supported</text>
+<text x="932.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="935.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MariaDB, AWS S</text>
+<rect x="960.3" y="318" width="26.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="969.3" cy="334" r="5" fill="var(--accent)"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">listServi</text>
+<text x="974.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Layer required</text>
+<text x="971.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="974.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Supports no la</text>
+<rect x="999.3" y="318" width="26.9" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1008.2" cy="334" r="5" fill="var(--accent)"/>
+<text x="1013.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">StorageDa</text>
+<text x="1013.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">String type</text>
+<text x="1010.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="1013.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">StorageID obje</text>
+<rect x="1038.2" y="318" width="26.9" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1052.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Istio/Net</text>
+<text x="1052.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1077.1" y="318" width="26.9" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1091.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Core OAP </text>
+<text x="1091.1" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">storage, ind</text>
+<rect x="182.0" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="210.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Zipkin / </text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="212.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">2.24.0</text>
+<rect x="240.4" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="466" r="5" fill="var(--accent)"/>
+<text x="254.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Apache pa</text>
+<text x="254.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="270.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="254.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">29</text>
+<rect x="298.8" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="327.1" cy="466" r="5" fill="var(--accent)"/>
+<text x="312.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Armeria</text>
+<text x="312.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="329.1" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="312.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">1.21.0</text>
+<rect x="357.1" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="371.1" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Java vers</text>
+<text x="371.1" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="371.1" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">11</text>
+<rect x="415.5" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="443.9" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">snakeyaml</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="445.9" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">2.0</text>
+<rect x="473.9" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="466" r="5" fill="var(--accent)"/>
+<text x="487.9" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Netty</text>
+<text x="487.9" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="504.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="487.9" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">4.1.86</text>
+<rect x="532.2" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="560.6" cy="466" r="5" fill="var(--accent)"/>
+<text x="546.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="546.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Prior version</text>
+<text x="562.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">0.3.0-rc1</text>
+<rect x="590.6" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="604.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Maven pom</text>
+<text x="604.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unclean pom.xm</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="604.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Cleaned up</text>
+<rect x="649.0" y="450" width="46.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="677.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">service_r</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">component_id c</text>
+<text x="679.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">component_ids </text>
+<rect x="707.4" y="450" width="46.4" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="735.8" cy="466" r="5" fill="var(--amber)"/>
+<text x="721.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">service_i</text>
+<text x="721.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">component_id c</text>
+<text x="737.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="721.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">component_id r</text>
+<rect x="765.8" y="450" width="46.4" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="794.1" cy="466" r="5" fill="var(--amber)"/>
+<text x="779.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Logical s</text>
+<text x="779.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unnecessary ad</text>
+<text x="796.1" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="779.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Removed</text>
+<rect x="824.1" y="450" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--live)"/>
+<text x="838.1" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="838.1" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Wrong group of</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="838.1" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed group</text>
+<rect x="882.5" y="450" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="910.9" cy="466" r="5" fill="var(--live)"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BanyanDB </text>
+<text x="896.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Incorrect DAO</text>
+<text x="912.9" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Corrected</text>
+<rect x="940.9" y="450" width="46.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="466" r="5" fill="var(--live)"/>
+<text x="954.9" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MAL slowS</text>
+<text x="954.9" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">time_bucket no</text>
+<text x="971.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="954.9" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixed</text>
+<rect x="999.2" y="450" width="46.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ElasticSe</text>
+<text x="1013.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1057.6" y="450" width="46.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1071.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Storage a</text>
+<text x="1071.6" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Major upgrade adding PromQL/Grafana and Zipkin Lens UI, BanyanDB/ElasticSearch storage and topology/schema enhancements, plus numerous metric session and cache fixes; note breaking schema and ShardingSphere changes.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>skywalking v9.4.0</h1>
+<h4>Lataa</h4>
+<p>https://skywalking.apache.org/downloads/</p>
+<h4>Huomaa</h4>
+<p><strong>Älä lataa lähdekoodeja tältä sivulta.
+Noudata <a href="https://github.com/apache/skywalking/tree/master/docs/en/guides/How-to-build.md#build-from-github">build document</a> ohjeita, jos haluat rakentaa lähdekoodit itse.</strong></p>
+<h4>PromQL- ja Grafana-tuki</h4>
+<p><img src="https://user-images.githubusercontent.com/5441976/223913008-829e5895-84cd-4f19-b8f9-c15664748872.png" alt="image" /></p>
+<h4>Zipkin Lens -käyttöliittymä mukana</h4>
+<img width="1911" alt="kuva" src="https://user-images.githubusercontent.com/5441976/223913255-3282ad98-cfb6-4571-9c42-a83b50a97970.png">
+#### AWS S3:n ja DynamoDB:n valvonta
+![image](https://user-images.githubusercontent.com/5441976/223913434-ea6c93dd-b4f4-4857-aff1-1d41986ac285.png)
+#### Projekti
+* Lisää Zipkin- ja Zipkin-objektiivin käyttöliittymäriippuvuus 2.24.0:hen.
+* Nosta Apache-emäpom-versio versioon 29.
+* Lisää Armeria-versio 1.21.0:ksi.
+* Puhdista maven `pom.xml`s.
+* Päivitä Java-versio 11:een.
+* Nosta snakeyaml 2.0:hen.
+#### OAP-palvelin
+* Lisää `ServerStatusService` ydinmoduuliin tarjotaksesi uuden tavan paljastaa käynnistystila muille moduuleille.
+* Lisää mikrometrin uutena komponenttina.(ID=141)
+* Refaktoroi istunnon välimuisti MetricsPersistentWorkerissa.
+* Välimuistin parannus - älä lue uusia mittareita tietokannasta pienikokoisina.
+```
+    // When
+    // (1) the time bucket of the server's latest stability status is provided
+    //     1.1 the OAP has booted successfully
+    //     1.2 the current dimensionality is in minute.
+    //     1.3 the OAP cluster is rebalanced due to scaling
+    // (2) the metrics are from the time after the timeOfLatestStabilitySts
+    // (3) the metrics don't exist in the cache
+    // the kernel should NOT try to load it from the database.
+    //
+    // Notice, about condition (2),
+    // for the specific minute of booted successfully, the metrics are expected to load from database when
+    // it doesn't exist in the cache.
+```
+* Poista metrisen istunnon aikakatkaisun siirtymä työntekijän luomisjärjestyksen mukaan.
+* Korjaa `MetricsExtension`-merkintöjen ilmoitukset manuaalisissa kokonaisuuksissa.
+* Tuki komponenttitunnusten prioriteetti prosessisuhteen mittareissa.
+* Poista hylkäämislogiikka MergableBufferedDatasta, joka aiheutti odottamattoman päivityksen epäonnistumisen.
+* Korjaa puuttuva sarja `LastUpdateTimestamp`, joka aiheutti mittausistunnon vanhenemisen.
+* Nimeä MAL-sääntö `spring-sleuth.yaml` uudelleen muotoon `spring-micrometer.yaml`.
+* Korjaa Zipkin API:n muistivuoto.
+* Poista ElasticSearch-indeksien `refresh_interval` riippuvuus `elasticsearch/flushInterval`-kokoonpanosta. nyt,
+  se käyttää sen sijaan `core/persistentPeriod` + 5s `refresh_interval`:nä kaikille indekseille.
+* Vaihda `elasticsearch/flushInterval` muotoon 5s (oli 15s).
+* Optimoi ElasticSearch BulkProcessorin `flushInterval` välttääksesi ylimääräisen säännöllisen huuhtelun jatkuvissa massavirroissa.
+* Odottamaton piste lisätään, kun exp on puhdas metrinen nimi ja expPrefix != null.
+* Tuki seuranta MariaDB.
+* Poista mittaus-/virtauskohtaiset intervalliasetukset BanyanDB:stä.
+* Lisää globaaleja asetuksia, joita käytetään yleisten määritysten (esim. `segmentIntervalDays`, `blockIntervalHours`) ohittamiseen BanyanDB:ssä.
+* Käytä TTL-ohjattuja intervalliasetuksia `measure-default`-ryhmälle BanyanDB:ssä.
+* Korjaa väärä ei-aikasuhteellisten metatietojen ryhmä BanyanDB:ssä.
+* Refaktoroi `StorageData#id` uuteen StorageID-objektiin merkkijonotyypistä.
+* Tuki useita komponenttitunnuksia palvelutopologiatasolla.
+* Lisää `ElasticSearch.Keyword`-merkintä ilmoittaaksesi kohdekentän tyypiksi `keyword`.
+* [Breaking Change] `service_relation_client_side`:n ja `service_relation_server_side`:n sarake `component_id` on korvattu sarakkeella `component_ids`.
+* Tukee `priority`-määritelmää `component-libraries.yml`:ssä.
+* Paranna palvelun topologiakyselyä. Kun palvelinpuolelta havaitaan useita komponentteja,
+  solmun komponenttityyppi määräytyisi prioriteetin mukaan, joka oli satunnainen edellisessä julkaisussa.
+* Poista `component_id` `service_instance_relation_client_side`:stä ja `service_instance_relation_server_side`:stä.
+* Tee satelliittien E2E-testistä vakaampi.
+* Lisää Istio 1.16 testimatriisiin.
+* Rekisteröi ValueColumn tietueen tunnisteeksi BanyanDB-tallennuslaajennuksessa.
+* Yhdistä Netty 4.1.86:ksi.
+* Poista tarpeettomat lisäsarakkeet, kun tallennustila on loogisessa jakotilassa.
+* Klusterikoordinaattori tukee tarkkailumekanismia `RemoteClientManager`:n ja `ServerStatusService`:n ilmoittamiseen.
+* Korjaa ServiceMeshServiceDispatcher korvaa ServiceDispatcher-virheenkorjaustiedoston, kun se on auki SW_OAL_ENGINE_DEBUG.
+* Käytä `groupBy`- ja `in`-operaattoreita optimoidaksesi topologiakyselyn BanyanDB-tallennuslaajennukselle.
+* Tuki palvelimen tilan tarkkailija `MetricsPersistentWorker`:lle tarkistaaksesi, tarvitaanko alustus.
+* Korjaa mittarin arvot eivät ole oikein käytettäessä `sumPerMinLabeld` tai `sumHistogramPercentile` MAL-toimintoa.
+* Fix ei voi näyttää liitettyjä tapahtumia käytettäessä Zipkin Lens -käyttöliittymän kyselyjäljitystä.
+* Poista `time_bucket` sekä Stream- että Measure-tyypeistä BanyanDB-laajennuksesta.
+* Yhdistä `TIME_BUCKET` `Metrics`:stä ja `Record`:stä `StorageData`:ksi.
+* `layer`:tä ei tueta `listServices`-kyselyssä.
+* Korjaa `time_bucket` / `ServiceTraffic`, jota ei ole asetettu oikein MAL:n `slowSql`:ssä.
+* Korjaa BanyanDB:n TopN-tietuekysely DAO.
+* Säädä BanyanDB:n intervalliasetuksia.
+* Tuki AWS Cloud EKS:n seurantaa.
+* Yhdistä BanyanDB Java client muotoon 0.3.0-rc1.
+* Poista `id`-tunniste mitoista.
+* Lisää `Banyandb.MeasureField` merkitäksesi sarakkeen BanyanDB-mittauskenttään.
+* Lisää `BanyanDB.StoreIDTag` tallentaaksesi prosessin tunnuksen hakua varten.
+* [**Breaking Change**] ShardingSphere-Proxyn tuettu versio on päivitetty 5.1.2:stä 5.3.1:ksi. ShardingSpheren API:n muutosten vuoksi 5.3.1:tä edeltävät versiot eivät ole yhteensopivia.
+* Lisää eBPF-verkkoprofilointi E2E-testi tallennuskohtaan.
+* Korjaa TCP-palvelun ilmentymät ovat ilmentymien ominaisuuksien puute, kuten `pod` ja `namespace`, mikä aiheuttaa sen, että Pod-loki ei toimi TCP-työkuormilla.
+* Lisää Python HBase happybase -moduulikomponentin ID(94).
+* Korjaa gRPC-hälytys ei voi päivittää asetuksia dynaamisesta määrityslähteestä.
+* Lisää `batchOfBytes`-kokoonpano rajoittaaksesi bulkkihuuhtelun kokoa.
+* Lisää Python Websocket-moduulikomponentin tunnus (7018).
+* [Valinnainen] Optimoi yksittäisen jäljityksen kyselyn suorituskyky mukauttamalla reititystä ElasticSearch:ssä. SkyWalking-jäljityssegmentit ja Zipkin-jännevälit käyttävät jäljitystunnusta reitityksessä. Tämä on oletuksena OFF, ja sitä ohjaa `storage/elasticsearch/enableCustomRouting`.
+* Paranna OAP HTTP -palvelinta tukemaan HTTPS:ää
+* Poista käsittelijän skannaus otel-vastaanottimesta, manuaalinen alustus sen sijaan
+* Lisää aws-firehose-receiver tukemaan AWS CloudWatch -tietojen keräämistä (OpenTelemetry-muoto). Huomaa, ei HTTPS/TLS-asetuksia
+  tukea. Seuraamalla AWS Firehose -pyyntöä se käyttää [välityspalvelinpyyntöä] (https://en.wikipedia.org/wiki/Proxy_server#Web_proxy_servers)
+  (`https://...` `/aws/firehose/metrics`:n sijaan), on oltava välityspalvelin (Nginx, Envoy jne.).
+* Vältä Antlr-riippuvuuksien versiot voivat olla erilaisia ​​käännösajaltaan ja ajon aikana.
+* Nyt `PrometheusMetricConverter#escapedName` tukee myös `/`:n muuntamista `_`:ksi.
+* Lisää puuttuvat TCP-suorituskykymittarit.
+* Refaktoroi `@Column`-merkintä, vaihda `Column#name` ja `ElasticSearch.Column#columnAlias` ja nimeä `ElasticSearch.Column#columnAlias` uudelleen muotoon `ElasticSearch.Column#legacyName`.
+* Lisää Python HTTPX-moduulikomponentin tunnus (7019).
+* Siirrä testit junit 4:stä junitiin 5.
+* Refaktoroi http-pohjaiset hälytyslaajennukset ja pura yhteinen logiikka `HttpAlarmCallback`:hen.
+* Tukee Amazon Simple Storage Servicen (Amazon S3) mittareiden seurantaa
+* Tukiprosessi Sum metrics AGGREGATION_TEMPORALITY_DELTA tapauksella
+* Tukee Amazon DynamoDB -seurantaa.
+* Tuki prometheus HTTP API ja promQL.
+* `Scope` Entity of Metrics -kyselyn v1-protokollassa ei vaadi automaattista korjausta. Laajuus määräytyy itse mittarin perusteella.
+* Lisää selkeä `ReadTimeout` ConsulConfigurationWatcheriin välttääksesi `IllegalArgumentException: Cache watchInterval=10sec >= networkClientReadTimeout=10000ms`.
+* Korjaa `DurationUtils.getDurationPoints` ylitys, kun `startTimeBucket` on yhtä kuin `endTimeBucket`.
+* Tukiprosessi OpenTelemetry Eksponentiaalinen Histogrammimetriikka
+* Lisää FreeRedis-komponentin tunnus(3018).
+#### Käyttöliittymä
+* Lisää Zipkin Lens -käyttöliittymä verkkosovellukseen ja välityspalvelimena kontekstipolkuun `/zipkin`.
+* Siirrä rakennustyökalu vue cli:stä Vite4:ään.
+* Fix Instance Relation ja Endpoint Relation -koontinäytöt tulevat näkyviin.
+* Lisää mikrometrikuvake.
+* Päivitä MySQL-käyttöliittymä tukemaan MariaDB:tä.
+* Lisää AWS-valikko tukeaksesi AWS-seurantaa.
+* Lisää puuttuva FastAPI-logo.
+* Päivitä lokin tietosivu tukemaan JSON-sisällön muotoiltua näyttöä.
+* Korjaa koontiasetukset.
+* Vältä sitä, että et voi vetää prosessisolmuja ensimmäistä kertaa.
+* Lisää solmukansio ohitusluetteloon.
+* Lisää ElPopconfirm komponenttityyppeihin.
+* Lisää iframe-widget Zipkin-käyttöliittymään.
+* Optimoi kaavion työkaluvihjeitä tehdäksesi niistä ystävällisempiä.
+* Pistä json5 1.0.1:stä 1.0.2:ään.
+* Lisää websockets-kuvake.
+* Toteuta riippumaton tila widgeteille.
+* Pakkaa http-välimuistin semantiikka 4.1.0:stä 4.1.1:hen.
+* Päivitä OpenFunctionin valikot.
+* Lisää automaattinen tuore widgeteistä riippumattomaan tilaan.
+* Korjaus: tyhjennä jäljitystunnus loki- ja jäljityswidgeteistä yhdistämisen käytön jälkeen.
+* Korjaus: nollaa kyselyn kesto aika-alueen muutosten jälkeen.
+* Lisää AWS S3 -valikko.
+* Refaktorori: optimoi sivupalkkikomponentti tehdäksesi siitä ystävällisemmän.
+* Korjaa: poista kaksoisviesti kyselyn tuloksesta.
+* Lisää logo HTTPX:lle.
+* Refactor: optimoi liitettyjen tapahtumien visualisoinnin jäljityswidgetissä.
+* Päivitä BanyanDB client muotoon 0.3.1.
+* Lisää AWS DynamoDB -valikko.
+* Korjaus: lisää automaattinen jakso widgetien itsenäiseen tilaan.
+* Optimoi valikot ja lisää Windowsin valvontavalikko.
+* Lisää laskelma cpm5dAvg:lle.
+* lisää cpm5d-laskenta.
+* Korjaa tietojenkäsittelyvirhe eBPF-profilointiwidgetissä.
+* Tuki lainausmerkeille SlowSQL-lauseissa.
+* Korjaus: valikon väärä sijainti, kun cli-topologiasolmua muutetaan.
+#### Dokumentaatio
+* Poista Spring Sleuth -dokumentit ja lisää `Spring MicroMeter Observations Analysis` uusimmalla Java-agenttipuolella
+  parannus.
+* Päivitä `monitoring MySQL document` lisätäksesi `MariaDB`-osan.
+* Järjestä protokolla-asiakirjat selkeämmiksi API-dokumenteiksi.
+* Lisää dokumentaatio Zipkin-palvelimen korvaamisesta SkyWalking OAP:lla.
+* Lisää Lens UI -suhteelliset asiakirjat Zipkin-jäljitysosaan.
+* Lisää profilointi APIs.
+* Korjaa tausta-telemetria-asiakirja ja so11y-hallintapaneelidokumentti, koska OAP Prometheus -hakija poistettiin 9.3.0:n jälkeen
+Kaikki ongelmat ja vetopyynnöt ovat [täällä](https://github.com/apache/skywalking/milestone/160?closed=1)
+---
+> **Lähde** [apache/skywalking](https://github.com/apache/skywalking) · `v9.4.0` · 2023-03-09 · [julkaisu alkupäässä](https://github.com/apache/skywalking/releases/tag/v9.4.0)
+*Pilattu sanatarkasti indeksointia varten. Kaikki oikeudet kuuluvat alkupään projektille.*</section>  <p class="upstream-link"> <a href="https://github.com/apache/skywalking/releases/tag/v9.4.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/apache/skywalking" target="_blank" rel="noopener">apache/skywalking<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/apache/skywalking/releases/tag/v9.4.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/skywalking/9.5.0/"> <span class="k">← Seuraavaksi</span> <span class="t">v9.5.0</span> </a> <a href="/zh/release_note/skywalking/skywalking_9.3.0/"> <span class="k">Edellinen →</span> <span class="t">9.3.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/apache/skywalking/releases/tag/v9.4.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/apache/skywalking" target="_blank" rel="noopener"> <span>apache/skywalking</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/skywalking/skywalking_9.4.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/skywalking/11.1.0/"> <span class="v">v11.1.0</span> <span class="d">26-11-06</span> </a> </li><li> <a href="/releases/skywalking/11.0.0/"> <span class="v">v11.0.0</span> <span class="d">26-08-28</span> </a> </li><li> <a href="/releases/skywalking/10.4.0/"> <span class="v">v10.4.0</span> <span class="d">26-04-01</span> </a> </li><li> <a href="/releases/skywalking/10.3.0/"> <span class="v">v10.3.0</span> <span class="d">25-11-10</span> </a> </li><li> <a href="/releases/skywalking/10.2.0/"> <span class="v">v10.2.0</span> <span class="d">25-03-24</span> </a> </li><li> <a href="/releases/skywalking/10.1.0/"> <span class="v">v10.1.0</span> <span class="d">24-09-29</span> </a> </li><li> <a href="/releases/skywalking/10.0.1/"> <span class="v">v10.0.1</span> <span class="d">24-05-30</span> </a> </li><li> <a href="/releases/skywalking/10.0.0/"> <span class="v">v10.0.0</span> <span class="d">24-05-13</span> </a> </li> </ul> <a href="/fi/releases/skywalking/" class="mono rail-all"> Näytä kaikki 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

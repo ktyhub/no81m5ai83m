@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.10.0 Release review — STAGS NextStack</title><meta name="description" content="netdata v2.10.0 Release review: from machine-translated upstream notes"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/netdata/2.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.10.0 Release review — STAGS NextStack"><meta property="og:description" content="netdata v2.10.0 Release review: from machine-translated upstream notes"><meta property="og:url" content="https://www.stags.cn/ru/releases/netdata/2.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/netdata/2.10.0/#article","headline":"netdata v2.10.0 Release review","datePublished":"2026-04-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/netdata/2.10.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_v2.10.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/netdata/">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.10.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/netdata/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>3756 слова · 18 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>9 апр. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/netdata/2.10.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：netdata v2.10.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">netdata v2.10.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New user-fac</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nagios Pl</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets M</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Custom Da</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited compon</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Metrics, Logs,</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Alerting wor</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Sil</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Basic silencin</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Complete recur</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Tes</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Test alert def</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Ack</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Acknowledge al</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AI Conver</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Standalone AI </text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Resume/expand </text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New collecto</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nagios Pl</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Runs any Nagio</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Automatic reso</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets R</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Environment va</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets B</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">AWS Secrets Ma</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Collector co</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">38 default ser</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">go.d coll</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Existing go.d </text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Extended with </text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Time-seri</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert his</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich upgrade adding secrets management, Nagios/Azure collectors, and major alerting/dashboard enhancements with broad stability fixes.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>сетевые данные v2.10.0</h1>
+<h2>Содержание</h2>
+<ul>
+<li><a href="#v2100-release-summary">Сводка</a></li>
+<li><a href="#v2100-release-highlights">Основные моменты</a></li>
+<li><a href="#v2100-acknowledgements">Благодарности</a></li>
+<li><a href="#v2100-%D0%B2%D0%BA%D0%BB%D0%B0%D0%B4%D1%8B">Вклады</a>
+<ul>
+<li><a href="#v2100-contributions-collectors">Коллекционеры</a></li>
+<li><a href="#v2100-contributions-packaging">Упаковка/Установка</a></li>
+<li><a href="#v2100-contributions-documentation">Документация</a></li>
+<li><a href="#v2100-contributions-other">Другие заметные изменения</a></li>
+</ul>
+</li>
+<li><a href="#v2100-deprecation-notice">Уведомление об устаревании</a></li>
+<li><a href="#v2100-support-options">Варианты поддержки</a></li>
+</ul>
+<h2>Сводка выпуска <a id="v2100-release-summary"></a></h2>
+<p>Netdata v2.10.0 представляет управление секретами, сборщик подключаемых модулей Nagios, поддержку Azure Monitor и широкие улучшения стабильности.
+| Особенность | Основные моменты | Подробности |
+|:--------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|: ------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management">Управление секретами</a> | 4 типа преобразователей, 4 бэкэнда | • Переменные среды, файлы, команды и ссылки на хранилище секретов<br/>• AWS Secrets Manager, Azure Key Vault, GCP Secret Manager, HashiCorp Vault |
+| Расширенные диалоги с искусственным интеллектом | Интеграция отчетов и оповещений | • Возобновить и расширить созданные ИИ отчеты <br/> • Спросить ИИ об активных оповещениях или диаграммах, их основных причинах и рекомендуемых действиях по устранению |
+| Расширенное оповещение | Замалчивание, оценка и признание | • Полная поддержка правил повторения для отключения оповещений <br/> • Проверка определений оповещений на основе исторических данных перед развертыванием <br/> • Подтверждение оповещений, над которыми вы работаете |
+| Улучшенные пользовательские панели мониторинга | Полная настройка | • Добавляйте метрики, журналы, события, список узлов, оповещения, интерактивные функции и текстовые компоненты <br/> • Дублируйте пользовательские информационные панели |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins">Коллектор плагинов Nagios</a> | Запустите любую проверку совместимости с Nagios | • Автоматические диаграммы данных о производительности<br/>• Оповещения на основе пороговых значений с логикой мягкого/жесткого состояния<br/>• Показатели выполнения (длительность, ЦП, память) |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor">Коллектор Azure Monitor</a> | <a href="https://github.com/netdata/netdata/tree/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default">38 профилей услуг</a>, более 1300 показателей | • Автоматическое обнаружение ресурсов через Azure Resource Graph<br/>• Мультиподписка, гибкая область действия по группам/регионам/тегам ресурсов |
+| Azure AD для сборщиков баз данных | MSSQL, PostgreSQL, универсальный SQL | • Субъект-служба, управляемое удостоверение и цепочка учетных данных по умолчанию<br/>• Беспарольная проверка подлинности для баз данных, размещенных в Azure |
+| Новые коллекторы для хранения данных | <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/storage-and-filesystems/dell-powerstore">Dell PowerStore</a>, <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/storage-and-filesystems/dell-powervault-me4-me5">Dell PowerVault</a> | • Мониторинг состояния оборудования, производительности, емкости и датчиков<br/>• Построен на базе коллектора V2 |
+| Расширенное покрытие коллекторов | vSphere, MSSQL, SNMP, Docker | • Хранилища данных/кластеры/пулы ресурсов vSphere<br/>• Мониторинг MSSQL Always On AG<br/>• Профили SNMP IPSec/VPN для FortiGate, Juniper, MikroTik, Check Point<br/>• Функция Docker <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/containers-and-vms/docker#containers">список контейнеров</a> |
+| OpenTelemetry Улучшения | Метрика капитальный ремонт трубопровода | • Правильная агрегация на основе слотов с настраиваемыми интервалами<br/>• Прием нескольких слотов с поддержкой внеочередного выполнения |
+| Стабильность и производительность | Надежность производства | • Ускоренный запуск агента<br/>• Оптимизация прогнозирования ML<br/>• Ускорение оповещений API<br/>• Множественные исправления сбоев и состояний гонки |</p>
+<h2>Основные моменты выпуска <a id="v2100-release-highlights"></a></h2>
+<h3>Управление секретами <a id="v2100-highlight-secrets-management"></a></h3>
+<p>Храните учетные данные сборщика вне текстовых файлов конфигурации. Netdata теперь позволяет вам <strong>ссылаться на секреты</strong> в конфигурациях сборщика, а не хранить их напрямую. Пароли, токены и ключи API обрабатываются во время выполнения из выбранного вами источника.</p>
+<h4>Резолверы</h4>
+<p>Netdata предоставляет четыре типа преобразователей: от простого до корпоративного уровня:
+| Резольвер | Синтаксис | Лучшее для |
+|:-------------------------|:-----------------------------------|:------------------------------------------------------------------------------|
+| <strong>Переменная среды</strong> | <code>${env:VAR_NAME}</code> | Секреты, уже внедренные в сервисную среду Netdata |
+| <strong>Файл</strong> | <code>${file:/absolute/path}</code> | Секреты, хранящиеся в локальных файлах на диске (Секреты Docker, Секреты Kubernetes, смонтированные как тома) |
+| <strong>Команда</strong> | <code>${cmd:/absolute/path args}</code> | Секреты, возвращаемые локальной командой trusted (например, 1Password CLI, пользовательские сценарии) |
+| <strong>Секретный магазин</strong> | <code>${store:&lt;kind&gt;:&lt;name&gt;:&lt;operand&gt;}</code> | Секреты управляются централизованно в облачных провайдерах или в Vault |</p>
+<h4>Поддерживаемые серверные части секретного хранилища</h4>
+<p>Для организаций, централизованно управляющих секретами, Netdata интегрируется с четырьмя серверными хранилищами секретов:
+| Бэкэнд | Вид | Формат операнда | Режимы аутентификации |
+|:---------------------------------------------------------------------------------------------------------------------|:-----------|:---------------------------|:-------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/aws-secrets-manager">Менеджер секретов AWS</a> | <code>aws-sm</code> | <code>secret-name[#key]</code> | Учетные данные среды, роль задачи ECS, профиль экземпляра EC2 |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/azure-key-vault">Хранилище ключей Azure</a> | <code>azure-kv</code> | <code>vault-name/secret-name</code> | Субъект-служба, управляемое удостоверение, цепочка учетных данных по умолчанию |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/google-secret-manager">Секретный менеджер Google</a> | <code>gcp-sm</code> | <code>project/secret[/version]</code> | Сервер метаданных, файл учетной записи службы |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/vault">Хранилище ХашиКорп</a> | <code>vault</code> | <code>path#key</code> | Токен, Файл токена |
+Настройте хранилища секретов с помощью <strong>Пользовательского интерфейса динамической настройки Netdata</strong> (<code>Collectors → go.d → SecretStores</code>) или с помощью файлов конфигурации под <code>/etc/netdata/go.d/ss/</code>.</p>
+<h4>Пример</h4>
+<p>Сборщик MySQL ссылается на свой пароль от хранилища HashiCorp:</p>
+<pre><code class="language-yaml"># /etc/netdata/go.d/mysql.conf
+jobs:
+  - name: mysql_prod
+    dsn: &quot;netdata:${store:vault:vault_prod:secret/data/netdata/mysql#password}@tcp(127.0.0.1:3306)/&quot;
+</code></pre>
+<p>Вы можете свободно смешивать типы преобразователей. Например, прочитайте имя пользователя из переменной среды и пароль из секретного хранилища в одном и том же значении конфигурации:</p>
+<pre><code class="language-yaml">jobs:
+  - name: mysql_prod
+    dsn: &quot;${env:MYSQL_USER}:${store:vault:vault_prod:secret/data/netdata/mysql#password}@tcp(127.0.0.1:3306)/&quot;
+</code></pre>
+<h4>Как это работает</h4>
+<p>— Секреты разрешаются каждый раз, когда запускается или перезапускается задание сборщика.
+— Обновление секретного хранилища автоматически перезапускает использующие его задания сборщика, чтобы они могли получить новые учетные данные.
+— Сами значения конфигурации секретного хранилища также поддерживают преобразователи <code>${env:...}</code>, <code>${file:...}</code> и <code>${cmd:...}</code>, поэтому учетные данные серверной части также не нужно хранить в виде обычного текста.</p>
+<blockquote>
+<p>[!СОВЕТ]
+Подробную настройку, руководства по аутентификации для конкретной серверной части и устранению неполадок см. в [документации по управлению секретами] (https://learn.netdata.cloud/docs/collecting-metrics/secrets-management).</p>
+</blockquote>
+<h3>Расширенные диалоги с искусственным интеллектом <a id="v2100-highlight-enhanced-ai-conversations"></a></h3>
+<p>Netdata AI Conversations теперь более эффективны.
+Теперь вы можете добавлять активные оповещения, диаграммы или отчеты, созданные искусственным интеллектом, чтобы начать разговор с искусственным интеллектом и предоставлять более качественные и содержательные ответы на ваши разговоры.
+<img width="622" height="498" alt="Image" src="https://github.com/user-attachments/assets/4330512b-51fe-445c-b1b9-7c398122de2c" /></p>
+<h3>Расширенное оповещение <a id="v2100-highlight-advanced-alerting"></a></h3>
+<p>В этом выпуске Netdata предоставляет нашим пользователям возможность:</p>
+<ul>
+<li>Графическая оценка оповещений по историческим данным перед их развертыванием.
+<img width="1185" height="841" alt="Image" src="https://github.com/user-attachments/assets/521ff06b-d808-4b12-93f9-4d5c5ef23952" /></li>
+<li>Создавайте сложные правила повторения при отключении оповещений для управления окнами обслуживания.
+<img width="1166" height="816" alt="Image" src="https://github.com/user-attachments/assets/a6c3f41c-ae50-4022-88f9-00b8decf87b5" /></li>
+<li>Подтверждайте оповещения, над которыми работают ваши команды.
+<img width="1244" height="332" alt="Image" src="https://github.com/user-attachments/assets/5af470bb-bafc-41a0-b60f-2226e8b20284" /></li>
+</ul>
+<h3>Улучшенные пользовательские информационные панели <a id="v2100-improved-custom-dashboards"></a></h3>
+<p>В этом выпуске мы улучшили поддержку пользовательских панелей мониторинга:</p>
+<ul>
+<li>Добавляйте диаграммы метрик, журналы, функции реального времени, ленты событий, количество активных оповещений, список узлов и т. д.</li>
+<li>Дублирование информационных панелей для создания новых пользовательских панелей на основе существующих.
+<img width="1285" height="777" alt="Image" src="https://github.com/user-attachments/assets/8e1469bc-3a1b-49d1-b761-c6a639582490" /></li>
+</ul>
+<h3>Сборщик плагинов Nagios <a id="v2100-highlight-nagios-plugins"></a></h3>
+<p>Запускайте [совместимые с Nagios плагины] (https://www.nagios-plugins.org/) и пользовательские сценарии непосредственно внутри Netdata с помощью нового [сборщика плагинов Nagios] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins). Любой исполняемый файл, соответствующий [формату вывода плагина Nagios] (https://nagios-plugins.org/doc/guidelines.html), работает «из коробки»: упакованные плагины Nagios, пользовательские сценарии оболочки или скомпилированные двоичные файлы.</p>
+<h4>Что вы получаете</h4>
+<p>| Особенность | Подробности |
+|:--------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>Проверьте государственный мониторинг</strong> | Отслеживает состояния ОК, ПРЕДУПРЕЖДЕНИЕ, КРИТИЧЕСКОЕ и НЕИЗВЕСТНО из кода завершения процесса |
+| <strong>Автоматические диаграммы производительности</strong> | Значения данных о производительности Nagios анализируются и отображаются автоматически |
+| <strong>Пороговые оповещения</strong> | Когда perfdata включает в себя пороговые значения предупреждений/критических значений, Netdata создает диаграмму состояний порогов (ОК/предупреждение/критический) и создает встроенные оповещения |
+| <strong>Показатели выполнения</strong> | Измеряет продолжительность выполнения, время процессора и использование памяти для каждой проверки |
+| <strong>Планирование в стиле Nagios</strong> | Настраиваемые интервалы проверок, интервалы повторных попыток, максимальное количество попыток проверки и периоды времени |
+| <strong>Логика мягкого/жесткого состояния</strong> | Неудовлетворительные результаты повторяют попытки с <code>retry_interval</code> до <code>max_check_attempts</code> перед срабатыванием предупреждений, предотвращая ложные сигналы тревоги из-за временных сбоев |</p>
+<h4>Встроенные оповещения</h4>
+<p>Сборщик поставляется с четырьмя оповещениями о наличии товара:
+| Оповещение | Триггеры, когда |
+|:-------------------------------------------|:-------------------------------------------------|
+| <code>nagios_job_execution_state_warn</code> | Проверка находится в жестком состоянии ПРЕДУПРЕЖДЕНИЕ |
+| <code>nagios_job_execution_state_crit</code> | Проверка находится в критическом жестком состоянии |
+| <code>nagios_job_perfdata_threshold_state_warn</code> | Метрика производительных данных превышает порог предупреждения |
+| <code>nagios_job_perfdata_threshold_state_crit</code> | Метрика производительности превышает критический порог |
+Все оповещения о запасах подавляют состояния мягкой повторной попытки. Оповещения срабатывают только после настроенных <code>max_check_attempts</code> последовательных сбоев.</p>
+<h4>Пример</h4>
+<pre><code class="language-bash"># /usr/local/lib/netdata/checks/check_api.sh
+#!/bin/sh
+resp=$(curl -s -o /dev/null -w &quot;%{http_code} %{time_total}&quot; --max-time 5 &quot;$1&quot; 2&gt;/dev/null)
+code=$(echo &quot;$resp&quot; | cut -d' ' -f1)
+time=$(echo &quot;$resp&quot; | cut -d' ' -f2)
+
+[ &quot;$code&quot; -ge 500 ] &amp;&amp; echo &quot;CRITICAL - HTTP $code | response_time=${time}s;~:2;~:5&quot; &amp;&amp; exit 2
+[ &quot;$code&quot; -ne 200 ] &amp;&amp; echo &quot;WARNING - HTTP $code | response_time=${time}s;~:2;~:5&quot; &amp;&amp; exit 1
+echo &quot;OK - HTTP $code | response_time=${time}s;~:2;~:5&quot;
+exit 0
+</code></pre>
+<pre><code class="language-yaml"># /etc/netdata/scripts.d/nagios.conf
+jobs:
+  - name: api_health
+    plugin: /bin/sh
+    args: [&quot;/usr/local/lib/netdata/checks/check_api.sh&quot;, &quot;http://localhost:8080/health&quot;]
+    check_interval: 1m
+    retry_interval: 15s
+    max_check_attempts: 3
+</code></pre>
+<p>При этом создаются диаграммы состояний проверки, метрики выполнения, а поскольку сценарий выдает производительные данные с пороговыми значениями (<code>response_time</code> с предупреждением &gt;2 с/критическим значением &gt;5 с), диаграмму автоматического времени ответа с диаграммой пороговых состояний и встроенными оповещениями.</p>
+<blockquote>
+<p>[!СОВЕТ]
+Полное руководство по установке, пошаговое описание пользовательских сценариев и настройку периода времени см. в [документации сборщика плагинов Nagios] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins).</p>
+</blockquote>
+<h3>Сборщик Azure Monitor <a id="v2100-highlight-azure-monitor"></a></h3>
+<p>Контролируйте всю свою инфраструктуру Azure из Netdata с помощью нового [сборщика Azure Monitor] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor). Он собирает метрики платформы из Azure Monitor Metrics API с помощью <strong>автоматического обнаружения ресурсов</strong>: укажите ваши подписки, и он найдет ваши ресурсы, сопоставит их со <a href="https://github.com/netdata/netdata/tree/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default">встроенными профилями</a> (предварительно настроенными наборами метрик) и начнет сбор метрик.</p>
+<blockquote>
+<p>[!ВАЖНО]
+Это <strong>альфа-функция</strong>. Формат конфигурации может измениться в следующих выпусках.</p>
+</blockquote>
+<h4>Что вы получаете</h4>
+<p>| Особенность | Подробности |
+|:---------------------------------|:---------------------------------------------------------------------------------------------------------------|
+| <strong>38 встроенных профилей услуг</strong> | Более 1300 показателей по вычислениям, базам данных, сетям, хранилищам, искусственному интеллекту и машинному обучению, аналитике, контейнерам и многому другому |
+| <strong>Автоматическое обнаружение</strong> | Обнаруживает ресурсы через Azure Resource Graph и включает соответствующие профили без настройки для каждого ресурса |
+| <strong>Мультиподписка</strong> | Мониторинг ресурсов в нескольких подписках Azure в одном задании сборщика |
+| <strong>Гибкая область обнаружения</strong> | Ограничьте обнаружение по группам ресурсов, регионам или тегам или используйте собственный KQL-запрос Azure Resource Graph |
+| <strong>Встроенные оповещения</strong> | Предварительно настроенные оповещения о критических состояниях ресурсов Azure |
+| <strong>Конфигурация пользовательского интерфейса</strong> | Настройка через пользовательский интерфейс динамической настройки Netdata без редактирования файлов |</p>
+<h4>Поддерживаемые услуги</h4>
+<p>| Категория | Услуги через профили |
+|:---------|:------------------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| <strong>Вычислить</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/virtual_machines.yaml">Виртуальная машина</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/vmss.yaml">Масштабируемый набор виртуальных машин</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/app_service.yaml">Служба приложений</a> (включая функции), <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_apps.yaml">Приложения-контейнеры</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_instances.yaml">Экземпляры контейнеров</a> |
+| <strong>Kubernetes</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/aks.yaml">AKS</a> |
+| <strong>Базы данных</strong> | [База данных SQL] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_database.yaml), [Эластичный пул SQL] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_elastic_pool.yaml), [Управляемый экземпляр SQL] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_managed_instance.yaml), [MySQL Flexible] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/mysql_flexible.yaml), [PostgreSQL Flexible] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/postgres_flexible.yaml), [Cosmos DB] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/cosmos_db.yaml), <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/redis_cache.yaml">Кэш для Redis</a> |
+| <strong>Сеть</strong> | [Балансировщик нагрузки] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/load_balancers.yaml), [Шлюз приложений] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/application_gateway.yaml), [Передняя дверь] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/front_door.yaml), [Брандмауэр] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/firewall.yaml), [Шлюз NAT] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/nat_gateway.yaml), [VPN-шлюз] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/vpn_gateway.yaml), [Цепь ExpressRoute] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/express_route_circuit.yaml), <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/express_route_gateway.yaml">ExpressRoute Шлюз</a> |
+| <strong>Хранение и аналитика</strong> | [Учетная запись хранения] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/storage_accounts.yaml), [Проводник данных] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/data_explorer.yaml), [Фабрика данных] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/data_factory.yaml), [Stream Analytics] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/stream_analytics.yaml), [Synapse Analytics] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/synapse.yaml), [Log Analytics] (https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/log_analytics.yaml) |
+| <strong>Сообщения</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/event_hubs.yaml">Концентраторы событий</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/service_bus.yaml">Служебная шина</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/event_grid.yaml">Сетка событий</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/iot_hub.yaml">Центр Интернета вещей</a> |
+| <strong>ИИ и машинное обучение</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/cognitive_services.yaml">Когнитивные службы</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/machine_learning.yaml">Машинное обучение</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/application_insights.yaml">Application Insights</a> |
+| <strong>Интеграция</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/api_management.yaml">API Управление</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/logic_apps.yaml">Logic Apps</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/key_vault.yaml">Key Vault</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_registry.yaml">Реестр контейнеров</a> |</p>
+<blockquote>
+<p>[!СОВЕТ]
+Подробные инструкции по настройке, параметрам аутентификации, настраиваемым профилям и настройке см. в [Руководстве по настройке сборщика Azure Monitor] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor#setup).</p>
+</blockquote>
+<h2>Благодарности <a id="v2100-acknowledgments"></a></h2>
+<ul>
+<li>@kiwixz для увеличения размера UDP-буфера statsd в соответствии с MTU локального хоста, предотвращая усечение пакетов.</li>
+<li>@DarkByteZero за исправление тайм-аута главных запросов MongoDB, взаимоблокировки netdev_mutex и сбоя использования apps.plugin после освобождения.</li>
+</ul>
+<h2>Вклады <a id="v2100-contributions"></a></h2>
+<h3>Коллекционеры <a id="v2100-contributions-collectors"></a></h3>
+<p>&lt;подробности открыты&gt;</p>
+<summary><b>Улучшения</b></summary>
+- Переработан конвейер метрик OpenTelemetry с правильной агрегацией на основе слотов, приемом нескольких слотов с поддержкой внеочередного выполнения, настраиваемыми интервалами и оптимизированной обработкой JSON (otel.plugin). ([#21771](https://github.com/netdata/netdata/pull/21771), [#21893](https://github.com/netdata/netdata/pull/21893), [#21896](https://github.com/netdata/netdata/pull/21896), [#22085](https://github.com/netdata/netdata/pull/22085), [@vkalintiris](https://github.com/vkalintiris))
+- Добавлена поддержка управления секретами, позволяющая хранить учетные данные сборщика во внешних хранилищах секретов, таких как AWS Secrets Manager, Azure Key Vault, GCP Secret Manager и HashiCorp Vault (go.d). ([#21951](https://github.com/netdata/netdata/pull/21951), [#22081](https://github.com/netdata/netdata/pull/22081), [#22083](https://github.com/netdata/netdata/pull/22083), [@ilyam8](https://github.com/ilyam8))
+— Сборщик скриптов.d переписан в платформу V2 с поддержкой состояния оповещений для пользовательских скриптов в стиле Nagios (go.d/scripts.d). ([#21908](https://github.com/netdata/netdata/pull/21908), [#22008](https://github.com/netdata/netdata/pull/22008), [@ilyam8](https://github.com/ilyam8))
+— Добавлен сборщик Azure Monitor для мониторинга облачных ресурсов Azure со встроенными оповещениями (go.d/azure_monitor). ([#21993](https://github.com/netdata/netdata/pull/21993), [#22007](https://github.com/netdata/netdata/pull/22007), [#22095](https://github.com/netdata/netdata/pull/22095), [@ilyam8](https://github.com/ilyam8))
+— Добавлена поддержка аутентификации Azure AD для MSSQL, PostgreSQL и универсальных сборщиков SQL (go.d). ([#21905](https://github.com/netdata/netdata/pull/21905), [#21995](https://github.com/netdata/netdata/pull/21995), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Добавлен сборщик массивов хранения данных Dell PowerVault ME4/ME5, позволяющий отслеживать состояние системы, состояние оборудования, производительность и емкость (go.d/powervault). ([#21936](https://github.com/netdata/netdata/pull/21936), [@ktsaou](https://github.com/ktsaou))
+- Добавлен сборщик массивов хранения данных Dell PowerStore с мониторингом кластера, устройства, тома, узла и оборудования (go.d/powerstore). ([#21929](https://github.com/netdata/netdata/pull/21929), [@ktsaou](https://github.com/ktsaou))
+— В сборщик MSSQL добавлен мониторинг группы доступности Always On с указанием состояния группы доступности, состояний реплик, показателей синхронизации и состояния кластера WSFC (go.d/mssql). ([#21927](https://github.com/netdata/netdata/pull/21927), [@ktsaou](https://github.com/ktsaou))
+- Добавлены профили мониторинга IPSec/VPN для FortiGate, Juniper, MikroTik и Check Point (go.d/snmp). ([#21926](https://github.com/netdata/netdata/pull/21926), [@ktsaou](https://github.com/ktsaou))
+— В apps.plugin добавлена группировка дерева процессов для каждой службы Windows с автоматическим обнаружением через диспетчер управления службами (apps.plugin). ([#21925](https://github.com/netdata/netdata/pull/21925), [@ktsaou](https://github.com/ktsaou))
+— В сборщик vSphere добавлен мониторинг хранилища данных, кластера и пула ресурсов с метриками емкости, операций ввода-вывода в секунду и задержки (go.d/vsphere). ([#21924](https://github.com/netdata/netdata/pull/21924), [@ktsaou](https://github.com/ktsaou))
+- Добавлена функция списка контейнеров Docker для интерактивного обзора контейнеров на панели управления (go.d/docker). ([#21868](https://github.com/netdata/netdata/pull/21868), [@ilyam8](https://github.com/ilyam8))
+— Увеличен размер UDP-буфера statsd в соответствии с MTU локального хоста, предотвращающий усечение пакетов (statsd). ([#21822](https://github.com/netdata/netdata/pull/21822), [@kiwixz](https://github.com/kiwixz))
+- Улучшен плагин Windows с видимостью диаграммы температуры процессора и улучшениями панели управления (windows.plugin). ([#21797](https://github.com/netdata/netdata/pull/21797), [@thiagoftsm](https://github.com/thiagoftsm))
+</подробнее>
+<подробности открыты>
+<summary><b>Исправления ошибок</b></summary>
+- Исправлен динамический откат конфигурации для сбоев обновления Service Discovery без прерывания работы (go.d). ([#21861](https://github.com/netdata/netdata/pull/21861), [@ilyam8](https://github.com/ilyam8))
+— Исправлено получение имени конвейера Service Discovery из исходного контекста (go.d). ([#22105](https://github.com/netdata/netdata/pull/22105), [@ilyam8](https://github.com/ilyam8))
+- Исправлены статические функции сборщика, которые не регистрировались при первом запуске задания (go.d). ([#21894](https://github.com/netdata/netdata/pull/21894), [@ilyam8](https://github.com/ilyam8))
+- Исправлен таймаут функции топ-запросов MongoDB из-за неправильного таймаута по умолчанию (go.d/mongodb). ([#21860](https://github.com/netdata/netdata/pull/21860), [@DarkByteZero](https://github.com/DarkByteZero))
+- Исправлен сборщик smartctl, рассматривающий нефатальные коды выхода как ошибки, когда данные о состоянии диска все еще действительны (go.d/smartctl). ([#21858](https://github.com/netdata/netdata/pull/21858), [@ilyam8](https://github.com/ilyam8))
+- Исправлена взаимоблокировка netdev_mutex при сбое чтения /proc/net/dev, приводящая к постоянной блокировке сетевых интерфейсов (proc.plugin). ([#21839](https://github.com/netdata/netdata/pull/21839), [@DarkByteZero](https://github.com/DarkByteZero))
+- Исправлен сбой apps.plugin use-after-free при разыменовании родительского указателя во время сбора процесса (apps.plugin). ([#21838](https://github.com/netdata/netdata/pull/21838), [@DarkByteZero](https://github.com/DarkByteZero))
+- Исправлено обнаружение службы, позволяющее пропускать неподдерживаемые конфигурации средства обнаружения вместо сбоя (go.d). ([#21818](https://github.com/netdata/netdata/pull/21818), [@ilyam8](https://github.com/ilyam8))
+- Исправлено обнаружение службы экспорта DCGM (go.d). ([#21800](https://github.com/netdata/netdata/pull/21800), [@ilyam8](https://github.com/ilyam8))
+</подробнее>
+<подробности>
+<summary><b>Другое</b></summary>
+— Обновлено обнаружение Azure Monitor и выбор профиля с использованием правильных режимов конфигурации (go.d/azure_monitor). ([#22088](https://github.com/netdata/netdata/pull/22088), [#22095](https://github.com/netdata/netdata/pull/22095), [@ilyam8](https://github.com/ilyam8))
+- Улучшен код плагина Windows с внутренними улучшениями и исправлениями (windows.plugin). ([#22039](https://github.com/netdata/netdata/pull/22039), [@thiagoftsm](https://github.com/thiagoftsm))
+- Представлена платформа сбора метрик версии 2 с поддержкой плавающих измерений, структурированной обработкой семейств и переработанным управлением функциями (go.d). ([#21769](https://github.com/netdata/netdata/pull/21769), [#21825](https://github.com/netdata/netdata/pull/21825), [#21850](https://github.com/netdata/netdata/pull/21850), [#21851](https://github.com/netdata/netdata/pull/21851), [#21859](https://github.com/netdata/netdata/pull/21859), [#21909](https://github.com/netdata/netdata/pull/21909), [#21979](https://github.com/netdata/netdata/pull/21979), [@ilyam8](https://github.com/ilyam8))
+— Код ответа функции «экземпляры не настроены» изменен на 422 (go.d). ([#21903](https://github.com/netdata/netdata/pull/21903), [@ilyam8](https://github.com/ilyam8))
+— Удален устаревший сборщик MSSQL из плагина Windows, завершен переход на go.d (windows.plugin). ([#21876](https://github.com/netdata/netdata/pull/21876), [#21886](https://github.com/netdata/netdata/pull/21886), [@thiagoftsm](https://github.com/thiagoftsm))
+— Реструктуризация внутренних компонентов агента go.d с улучшенным жизненным циклом dyncfg, атрибуцией регистраторов и организацией кодовой базы (go.d). ([#21803](https://github.com/netdata/netdata/pull/21803), [#21808](https://github.com/netdata/netdata/pull/21808), [#21817](https://github.com/netdata/netdata/pull/21817), [#21821](https://github.com/netdata/netdata/pull/21821), [#21830](https://github.com/netdata/netdata/pull/21830), [#21833](https://github.com/netdata/netdata/pull/21833), [#21840](https://github.com/netdata/netdata/pull/21840), [#21842](https://github.com/netdata/netdata/pull/21842), [@ilyam8](https://github.com/ilyam8))
+— В логгер go.d (go.d) добавлено условное и ограниченное по скорости ведение журнала. ([#21813](https://github.com/netdata/netdata/pull/21813), [@ilyam8](https://github.com/ilyam8))
+</подробнее>
+### Упаковка/установка <a id="v2100-contributions-packaging"></a>
+<подробности открыты>
+<summary><b>Все изменения</b></summary>
+— Оптимизированный профиль сборки выпуска для скорости выполнения с полным LTO и уровнем opt=3 (сборка). ([#22046](https://github.com/netdata/netdata/pull/22046), [@vkalintiris](https://github.com/vkalintiris))
+- Исправлен редактор конфигурации Windows по умолчанию в установщике (упаковке). ([#21957](https://github.com/netdata/netdata/pull/21957), [@stelfrag](https://github.com/stelfrag))
+— Исправлены разрешения systemd-journal.plugin при автономной установке (упаковка). ([#21953](https://github.com/netdata/netdata/pull/21953), [@ralphm](https://github.com/ralphm))
+— Добавлена Fedora 44 в CI и сборки пакетов (CI). ([#21943](https://github.com/netdata/netdata/pull/21943), [@Ferroin](https://github.com/Ferroin))
+- Исправлены управляющие файлы для пакетов DEB, вызывающие проблемы с удалением (упаковка). ([#21940](https://github.com/netdata/netdata/pull/21940), [@Ferroin](https://github.com/Ferroin))
+— Добавлен Ubuntu 26.04 в CI и сборки пакетов (CI). ([#21939](https://github.com/netdata/netdata/pull/21939), [@Ferroin](https://github.com/Ferroin))
+- Исправлена установка драйвера установщика Windows в разных версиях Windows (упаковка). ([#21911](https://github.com/netdata/netdata/pull/21911), [@thiagoftsm](https://github.com/thiagoftsm))
+— Обновлен набор инструментов Go до v1.26.0 (сборка). ([#21866](https://github.com/netdata/netdata/pull/21866), [@ilyam8](https://github.com/ilyam8))
+— Ubuntu 20.04 удален из CI и сборок пакетов после завершения восходящего потока (CI). ([#21647](https://github.com/netdata/netdata/pull/21647), [@Ferroin](https://github.com/Ferroin))
+— Увеличены минимальные языковые стандарты до C17 и C++17 с обновленными Protobuf и Abseil (сборка). ([#21574](https://github.com/netdata/netdata/pull/21574), [@Ferroin](https://github.com/Ferroin))
+— Обновлены libbpf и синхронизированы репозитории eBPF (сборка). ([#21982](https://github.com/netdata/netdata/pull/21982), [@thiagoftsm](https://github.com/thiagoftsm))
+</подробнее>
+### Документация <a id="v2100-contributions-documentation"></a>
+<подробности открыты>
+<summary><b>Все изменения</b></summary>
+- Добавлена и улучшена документация по управлению секретами с руководствами по серверной части секретного хранилища ([#22028](https://github.com/netdata/netdata/pull/22028), [#22030](https://github.com/netdata/netdata/pull/22030), [#22099](https://github.com/netdata/netdata/pull/22099), [#22106](https://github.com/netdata/netdata/pull/22106), [@ilyam8](https://github.com/ilyam8))
+- Добавлено руководство по настройке проверки подлинности Windows для сборщика MSSQL ([#22089](https://github.com/netdata/netdata/pull/22089), [@ilyam8](https://github.com/ilyam8))
+- Добавлен раздел по изменению порта по умолчанию ([#22084](https://github.com/netdata/netdata/pull/22084), [@nedi-app](https://github.com/apps/nedi-app))
+- В список поставщиков сборщиков SNMP добавлены NVIDIA/Cumulus/Mellanox ([#22063](https://github.com/netdata/netdata/pull/22063), [@nedi-app](https://github.com/apps/nedi-app))
+- Исправлено значение по умолчанию для SEND_EMAIL с YES на AUTO ([#22057](https://github.com/netdata/netdata/pull/22057), [@nedi-app](https://github.com/apps/nedi-app))
+- Уточнена архитектура протокола потоковой передачи как отличная от HTTP/HTTPS ([#22055](https://github.com/netdata/netdata/pull/22055), [@nedi-app](https://github.com/apps/nedi-app))
+- Переписан шаблон README диаграммы с ориентированным на пользователя содержимым ([#22049](https://github.com/netdata/netdata/pull/22049), [@ilyam8](https://github.com/ilyam8))
+- Добавлен раздел установки в README точек централизации метрик ([#22036](https://github.com/netdata/netdata/pull/22036), [@nedi-app](https://github.com/apps/nedi-app))
+- Добавлено руководство по навигации по настройкам пространства для удаления-node.md ([#22035](https://github.com/netdata/netdata/pull/22035), [@nedi-app](https://github.com/apps/nedi-app))
+- Изменен порядок разделов README сборщика для более удобного процесса регистрации ([#22033](https://github.com/netdata/netdata/pull/22033), [@ilyam8](https://github.com/ilyam8))
+- Исправлен конфликт имен интеграций ([#22031](https://github.com/netdata/netdata/pull/22031), [@ilyam8](https://github.com/ilyam8))
+- Обновлена документация по установщику Windows и плагинам ([#21888](https://github.com/netdata/netdata/pull/21888), [#22021](https://github.com/netdata/netdata/pull/22021), [@thiagoftsm](https://github.com/thiagoftsm))
+- Улучшена документация и метаданные сборщика Nagios ([#22014](https://github.com/netdata/netdata/pull/22014), [#22016](https://github.com/netdata/netdata/pull/22016), [#22020](https://github.com/netdata/netdata/pull/22020), [@ilyam8](https://github.com/ilyam8))
+- Добавлены права доступа к файлам и документация о владельце для претензии.conf ([#22017](https://github.com/netdata/netdata/pull/22017), [@nedi-app](https://github.com/apps/nedi-app))
+- Добавлено уведомление об устаревании конечной точки /api/v1/charts ([#21974](https://github.com/netdata/netdata/pull/21974), [@nedi-app](https://github.com/apps/nedi-app))
+- Добавлен раздел содержимого каталога cloud.d для запроса README ([#21966](https://github.com/netdata/netdata/pull/21966), [@nedi-app](https://github.com/apps/nedi-app))
+- Добавлен пример конфигурации SNMPv3 для нескольких устройств с привязками YAML ([#21955](https://github.com/netdata/netdata/pull/21955), [@ilyam8](https://github.com/ilyam8))
+- Обновлен URL-адрес кикстарта на канонический get.netdata.cloud ([#21938](https://github.com/netdata/netdata/pull/21938), [@Ancairon](https://github.com/Ancairon))
+- Улучшена видимость документов по автоматизации оповещений ([#21932](https://github.com/netdata/netdata/pull/21932), [@shyamvalsan](https://github.com/shyamvalsan))
+— Связаны имена параметров настройки с разделами подробной конфигурации в документации по интеграции ([#21897](https://github.com/netdata/netdata/pull/21897), [@ilyam8](https://github.com/ilyam8))
+— Уточнено хранение в родительском элементе с примерами многоуровневого хранилища ([#21887](https://github.com/netdata/netdata/pull/21887), [@ralphm](https://github.com/ralphm))
+- Вкладка «Верх» переименована во вкладку «Живой» во всей документации ([#21872](https://github.com/netdata/netdata/pull/21872), [#21873](https://github.com/netdata/netdata/pull/21873), [#21875](https://github.com/netdata/netdata/pull/21875), [@shyamvalsan](https://github.com/shyamvalsan), [@ilyam8](https://github.com/ilyam8))
+- Добавлена документация по навыкам работы с метриками запросов и часто задаваемые вопросы по устранению неполадок ([#21834](https://github.com/netdata/netdata/pull/21834), [#21836](https://github.com/netdata/netdata/pull/21836), [#21837](https://github.com/netdata/netdata/pull/21837), [@ktsaou](https://github.com/ktsaou))
+- Добавлено обязательное условие пользовательской статистики для показателей MySQL для каждого пользователя ([#21814](https://github.com/netdata/netdata/pull/21814), [@ilyam8](https://github.com/ilyam8))
+- Добавлен раздел документации по режиму ТВ ([#21812](https://github.com/netdata/netdata/pull/21812), [@Ancairon](https://github.com/Ancairon))
+- Обновлены ключевые слова консула для поиска ([#21787](https://github.com/netdata/netdata/pull/21787), [@Ancairon](https://github.com/Ancairon))
+- В документации уточнены ограничения хранения по умолчанию ([#21780](https://github.com/netdata/netdata/pull/21780), [@ktsaou](https://github.com/ktsaou))
+</подробнее>
+### Другие заметные изменения <a id="v2100-contributions-other"></a>
+<подробности открыты>
+<summary><b>Улучшения</b></summary>
+— Оптимизирована производительность прогнозирования ML с помощью кольцевого буфера, улучшена загрузка модели и более безопасная обработка центра кластера (ML). ([#21795](https://github.com/netdata/netdata/pull/21795), [#22042](https://github.com/netdata/netdata/pull/22042), [#22073](https://github.com/netdata/netdata/pull/22073), [#22104](https://github.com/netdata/netdata/pull/22104), [@stelfrag](https://github.com/stelfrag))
+— Ускорена фильтрация оповещений API с помощью снимков состояния хоста для эффективной предварительной фильтрации (здоровья). ([#21984](https://github.com/netdata/netdata/pull/21984), [@stelfrag](https://github.com/stelfrag))
+- Улучшена стабильность потоковой передачи за счет уменьшения проблем с временем завершения работы (потоковая передача). ([#21992](https://github.com/netdata/netdata/pull/21992), [@thiagoftsm](https://github.com/thiagoftsm))
+— Улучшен пинг netdatacli, чтобы правильно сообщать о готовности агента с разными кодами выхода (0 = готов, 1 = инициализация, 255 = недоступен) (демон). ([#21965](https://github.com/netdata/netdata/pull/21965), [@stelfrag](https://github.com/stelfrag))
+— Добавлено периодическое обновление часового пояса для правильной обработки летнего времени во всех компонентах (демон). ([#21944](https://github.com/netdata/netdata/pull/21944), [@stelfrag](https://github.com/stelfrag))
+- Улучшен регистратор за счет удаления спин-блокировки во время ввода-вывода для предотвращения взаимоблокировок (демон). ([#21928](https://github.com/netdata/netdata/pull/21928), [@stelfrag](https://github.com/stelfrag))
+— Улучшено время запуска и перезапуска агента с оптимизированными настройками mmap и предварительной загрузкой (dbengine). ([#21891](https://github.com/netdata/netdata/pull/21891), [@stelfrag](https://github.com/stelfrag))
+- Добавлен отказ от входящих потоковых подключений для локально собранных внод (стриминг). ([#21889](https://github.com/netdata/netdata/pull/21889), [@stelfrag](https://github.com/stelfrag))
+— Принудительные ограничения длины поля Pushover API для предотвращения сбоев уведомлений на длинных URL-адресах (работоспособность/уведомления). ([#21882](https://github.com/netdata/netdata/pull/21882), [@Copilot](https://github.com/Copilot))
+— В ACLK добавлена поддержка прокси-серверов SOCKS5 и SOCKS5H для сред, требующих прокси-серверов SOCKS (ACLK). ([#21831](https://github.com/netdata/netdata/pull/21831), [@stelfrag](https://github.com/stelfrag))
+— Добавлено расширение переменных среды в метках хостов с помощью синтаксиса ${VAR} и ${VAR:-default} (демон). ([#21796](https://github.com/netdata/netdata/pull/21796), [@ktsaou](https://github.com/ktsaou))
+— Добавлена поддержка SNI для потоковой передачи соединений SSL/TLS, обеспечивающая совместимость с обратным прокси-сервером (потоковая передача). ([#21715](https://github.com/netdata/netdata/pull/21715), [@Copilot](https://github.com/Copilot))
+— Сохранены символы UTF-8 в строковых полях RRD вместо замены их символами подчеркивания (демон). ([#21694](https://github.com/netdata/netdata/pull/21694), [@ktsaou](https://github.com/ktsaou))
+— Добавлена поддержка YAML в libnetdata и перенесен log2journal в общий парсер YAML (libnetdata). ([#20544](https://github.com/netdata/netdata/pull/20544), [@ktsaou](https://github.com/ktsaou))
+</подробнее>
+<подробности открыты>
+<summary><b>Исправления ошибок</b></summary>
+— Исправлена очистка PID eBPF, чтобы избежать использования после освобождения во время итерации (ebpf.plugin). ([#22098](https://github.com/netdata/netdata/pull/22098), [@stelfrag](https://github.com/stelfrag))
+- Исправлено неопределенное поведение при 64-битном анализе часового пояса TZif (демон). ([#22097](https://github.com/netdata/netdata/pull/22097), [@stelfrag](https://github.com/stelfrag))
+- Исправлен ACLK SIGABRT во время завершения работы, который мог привести к повреждению базы данных (ACLK). ([#22051](https://github.com/netdata/netdata/pull/22051), [@thiagoftsm](https://github.com/thiagoftsm))
+- Исправлен кеш SIGSEGV в aral во время обработки журнала v2 (dbengine). ([#22026](https://github.com/netdata/netdata/pull/22026), [@thiagoftsm](https://github.com/thiagoftsm))
+— Исправлен SIGSEGV при поиске записи контекстного измерения (dbengine). ([#22025](https://github.com/netdata/netdata/pull/22025), [@thiagoftsm](https://github.com/thiagoftsm))
+- Исправлена обработка часов в eBPF и других плагинах для предотвращения сбоев (ebpf.plugin). ([#22009](https://github.com/netdata/netdata/pull/22009), [@thiagoftsm](https://github.com/thiagoftsm))
+— Исправлен порядок блокировки во время обработки контекста, чтобы избежать взаимоблокировок (dbengine). ([#21996](https://github.com/netdata/netdata/pull/21996), [@stelfrag](https://github.com/stelfrag))
+- Исправлена утечка устаревшего тайм-аута неинициализированного vnode между определениями хоста (потоковая передача). ([#21983](https://github.com/netdata/netdata/pull/21983), [@stelfrag](https://github.com/stelfrag))
+— Исправлена потокобезопасность и обработка инициализации в сборе информации об оборудовании Windows (windows.plugin). ([#21885](https://github.com/netdata/netdata/pull/21885), [#21958](https://github.com/netdata/netdata/pull/21958), [@stelfrag](https://github.com/stelfrag))
+- Исправлено здоровье API для правильного получения и выпуска экземпляров RRD (здоровье). ([#21952](https://github.com/netdata/netdata/pull/21952), [@stelfrag](https://github.com/stelfrag))
+- Исправлена гонка данных при обучении ML во время остановки хоста (ML). ([#21844](https://github.com/netdata/netdata/pull/21844), [@stelfrag](https://github.com/stelfrag))
+— Исправлена очистка концентратора контекста с ограничением очереди и обработкой устаревших записей (dbengine). ([#21832](https://github.com/netdata/netdata/pull/21832), [@stelfrag](https://github.com/stelfrag))
+- Исправлено потенциальное использование после освобождения в выпуске метрики режима RAM (dbengine). ([#21809](https://github.com/netdata/netdata/pull/21809), [@stelfrag](https://github.com/stelfrag))
+— Исправлена проверка URL-адресов в облачной конфигурации, которая неправильно отклоняла действительные URL-адреса (ACLK). ([#21805](https://github.com/netdata/netdata/pull/21805), [@stelfrag](https://github.com/stelfrag))
+- Исправлен сбой при обработке поврежденных файлов журнала (dbengine). ([#21794](https://github.com/netdata/netdata/pull/21794), [@stelfrag](https://github.com/stelfrag))
+- Исправлено состояние гонки в очереди страниц кэша с повторной проверкой при блокировке (dbengine). ([#21793](https://github.com/netdata/netdata/pull/21793), [@stelfrag](https://github.com/stelfrag))
+- Исправлен сбой сборки FreeBSD 15.0 из-за изменения структуры ipfw (демон). ([#21843](https://github.com/netdata/netdata/pull/21843), [@Copilot](https://github.com/Copilot))
+- Исправлено состояние гонки во время операций с массивами измерений плагинов (plugins.d). ([#21628](https://github.com/netdata/netdata/pull/21628), [@stelfrag](https://github.com/stelfrag))
+</подробнее>
+<подробности>
+<summary><b>Другое</b></summary>
+— Удалены предупреждения компиляции на платформах Linux, Windows, BSD и удалены массивы переменной длины для совместимости с C11+ (сборка). ([#21827](https://github.com/netdata/netdata/pull/21827), [#21961](https://github.com/netdata/netdata/pull/21961), [#22024](https://github.com/netdata/netdata/pull/22024), [#22066](https://github.com/netdata/netdata/pull/22066), [#22091](https://github.com/netdata/netdata/pull/22091), [#22103](https://github.com/netdata/netdata/pull/22103), [@thiagoftsm](https://github.com/thiagoftsm), [@stelfrag](https://github.com/stelfrag))
+— Улучшены сообщения журнала DBENGINE со структурированными идентификаторами, префиксами уровней и правильными именами файлов (dbengine). ([#22045](https://github.com/netdata/netdata/pull/22045), [#22047](https://github.com/netdata/netdata/pull/22047), [#22053](https://github.com/netdata/netdata/pull/22053), [#22086](https://github.com/netdata/netdata/pull/22086), [@stelfrag](https://github.com/stelfrag))
+— Оптимизирована обработка памяти eBPF с помощью встроенного хранилища Judy и уменьшена фрагментация (ebpf.plugin). ([#22050](https://github.com/netdata/netdata/pull/22050), [@stelfrag](https://github.com/stelfrag))
+— Добавлены модульные тесты ML для функций обнаружения аномалий (ML). ([#22043](https://github.com/netdata/netdata/pull/22043), [@stelfrag](https://github.com/stelfrag))
+- Добавлен инструмент проверки словаря (libnetdata). ([#22041](https://github.com/netdata/netdata/pull/22041), [@stelfrag](https://github.com/stelfrag))
+- Создан каталог журнала, если он отсутствует перед настройкой просмотра inotify (otel.plugin). ([#22019](https://github.com/netdata/netdata/pull/22019), [@vkalintiris](https://github.com/vkalintiris))
+- Исправлены различные проблемы с укрытием в модулях часового пояса, ML и здоровья (разные). ([#21777](https://github.com/netdata/netdata/pull/21777), [#21878](https://github.com/netdata/netdata/pull/21878), [#21971](https://github.com/netdata/netdata/pull/21971), [#21986](https://github.com/netdata/netdata/pull/21986), [#22054](https://github.com/netdata/netdata/pull/22054), [#22094](https://github.com/netdata/netdata/pull/22094), [@thiagoftsm](https://github.com/thiagoftsm), [@stelfrag](https://github.com/stelfrag))
+— Изменен журнал каталога конфигурации отсутствующего пользователя на информационный уровень (демон). ([#21969](https://github.com/netdata/netdata/pull/21969), [@vkalintiris](https://github.com/vkalintiris))
+— Переработан анализ определения потокового соединения для возможности повторного использования (потоковая передача). ([#21921](https://github.com/netdata/netdata/pull/21921), [@stelfrag](https://github.com/stelfrag))
+— Оптимизированы обновления кэша UID/GID в плагине приложений до одного раза в цикл (apps.plugin). ([#21864](https://github.com/netdata/netdata/pull/21864), [@stelfrag](https://github.com/stelfrag))
+— Добавлена проверка ввода для определений соединений сокетов (libnetdata). ([#21881](https://github.com/netdata/netdata/pull/21881), [@stelfrag](https://github.com/stelfrag))
+— Уменьшен шум в журнале для предупреждений об ограничении индексации журнала в онлайн-файлах (просмотр журнала). ([#21816](https://github.com/netdata/netdata/pull/21816), [@vkalintiris](https://github.com/vkalintiris))
+— Улучшено ведение журнала прокси-сервера ACLK с подробностями протокола и статусом учетных данных (ACLK). ([#21789](https://github.com/netdata/netdata/pull/21789), [@stelfrag](https://github.com/stelfrag))
+- Исправлен потенциальный сбой в функции печати оценки выражения (libnetdata). ([#21790](https://github.com/netdata/netdata/pull/21790), [@stelfrag](https://github.com/stelfrag))
+— Улучшено удаление файлов данных с механизмом повторной попытки и синхронизацией (dbengine). ([#21781](https://github.com/netdata/netdata/pull/21781), [@stelfrag](https://github.com/stelfrag))
+— Скорректирована обработка пользовательского кольцевого буфера eBPF (ebpf.plugin). ([#21676](https://github.com/netdata/netdata/pull/21676), [@thiagoftsm](https://github.com/thiagoftsm))
+— Улучшено хранилище метаданных с подготовленными операторами для меток диаграмм и хостов (dbengine). ([#21492](https://github.com/netdata/netdata/pull/21492), [@stelfrag](https://github.com/stelfrag))
+- Добавлена поддержка плавающих размеров в протокол плагинов.d и структуру go.d (plugins.d, go.d). ([#21349](https://github.com/netdata/netdata/pull/21349), [#21825](https://github.com/netdata/netdata/pull/21825), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+</подробнее>
+## Уведомление об устаревании <a id="v2100-deprecation-notice"></a>
+### Изменено в этом выпуске
+### Важные изменения в следующем второстепенном выпуске
+### Важные изменения в следующем основном выпуске
+**Устаревшие компоненты**
+| Тип компонента | Версии устарели |
+|----------------|---------------------------|
+| APIs | v1, v2 |
+**Что это значит**
+Начиная со следующего основного выпуска, будут поддерживаться только v3 API и v3 Dashboard. Эти новые версии предлагают улучшенную производительность, расширенные функции и повышенную безопасность.
+## Варианты поддержки <a id="v2100-support-options"></a>
+По мере нашего роста мы по-прежнему стремимся предоставлять лучшую поддержку, которую когда-либо видели в решениях с открытым исходным кодом. Если у вас возникнут проблемы с любыми изменениями, внесенными в этот выпуск, или с какой-либо функцией агента Netdata, свяжитесь с нами по одному из следующих каналов:
+- [Премиум-поддержка] (https://www.netdata.cloud/support/): клиенты, желающие иметь прямой канал с Netdata и приоритетную поддержку с определенными соглашениями об уровне обслуживания, могут связаться с нами.
+- [Netdata Learn](https://learn.netdata.cloud): найдите документацию, руководства и справочные материалы для мониторинга и устранения неполадок ваших систем с помощью Netdata.
+- [Проблемы GitHub] (https://github.com/netdata/netdata/issues): используйте репозиторий Netdata, чтобы сообщить об ошибках или открыть запрос на новую функцию.
+- [GitHub Обсуждения](https://github.com/netdata/netdata/discussions): Присоединяйтесь к обсуждению процесса разработки Netdata и станьте его частью.
+- [Форумы сообщества](https://community.netdata.cloud/): посетите форумы сообщества и внесите свой вклад в совместную базу знаний.
+- [Сервер Discord] (https://discord.gg/2eduZdSeC7): зайдите в Netdata Discord и общайтесь с единомышленниками-системными администраторами, DevOps, SRE и другими специалистами по устранению неполадок. Его уже используют более 2000 инженеров!
+---
+> **Источник** [netdata/netdata](https://github.com/netdata/netdata) · `v2.10.0` · 09.04.2026 · [выпуск исходной версии](https://github.com/netdata/netdata/releases/tag/v2.10.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.10.1/"> <span class="k">← Следующий</span> <span class="t">v2.10.1</span> </a> <a href="/releases/netdata/2.9.0/"> <span class="k">Предыдущий →</span> <span class="t">v2.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/netdata/netdata_v2.10.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3/"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2/"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1/"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0/"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4/"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3/"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/ru/releases/netdata/" class="mono rail-all"> Показать все (21) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

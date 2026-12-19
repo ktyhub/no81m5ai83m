@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vitess v24.0.0 Release review — STAGS NextStack</title><meta name="description" content="判断：vitess v24.0.0 是行为变更，升级前要逐项核对说明。[事实] 原始清单里有：MySQL 协议：Clients 可以使用标准 MySQL COMBINLOGDUMP_GTID 复制协议命令进行连接 — 无需特殊的 VStream 感知适配器或直接"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/vitess/24.0.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="vitess v24.0.0 Release review — STAGS NextStack"><meta property="og:description" content="判断：vitess v24.0.0 是行为变更，升级前要逐项核对说明。[事实] 原始清单里有：MySQL 协议：Clients 可以使用标准 MySQL COMBINLOGDUMP_GTID 复制协议命令进行连接 — 无需特殊的 VStream 感知适配器或直接"><meta property="og:url" content="https://www.stags.cn/ru/releases/vitess/24.0.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/vitess/24.0.0/#article","headline":"vitess v24.0.0 Release review","datePublished":"2026-04-30","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/vitessio/vitess"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/vitess/24.0.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/vitess/vitess_v24.0.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/vitess/">vitess</a> </nav> <h1 class="detail-title"> <span class="p">vitess</span> v24.0.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/vitess/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener">vitessio/vitess<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>3031 слова · 14 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--major">главный</span> <span><span class="k">Опубликовано</span>30 апр. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/vitess/24.0.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：vitess v24.0.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">vitess v24.0.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI flags, S</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Window fu</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Window functio</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Window functio</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tablet ta</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Only keyspace/</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">USE keyspace:s</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vtctldcli</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Routing rules </text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Routing rules </text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTGate CL</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">--grpc-send-se</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Removed --grpc</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTTablet </text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No --init-tabl</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New experiment</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--accent)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTOrc CLI</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No --cell flag</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">New --cell fla</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="70" r="5" fill="var(--live)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VReplicat</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Start/stop ope</text>
+<text x="971.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New --shards f</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backup MA</text>
+<text x="1013.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">External decom</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="1013.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">External decom</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="285.4" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTGate se</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Session routin</text>
+<text x="287.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Session-scoped</text>
+<rect x="315.4" y="186" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="418.9" cy="202" r="5" fill="var(--accent)"/>
+<text x="329.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTOrc rec</text>
+<text x="329.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Recoveries exe</text>
+<text x="420.9" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="329.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Ordered recove</text>
+<rect x="448.9" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="552.3" cy="202" r="5" fill="var(--live)"/>
+<text x="462.9" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VReplicat</text>
+<text x="462.9" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Tablet-specifi</text>
+<text x="554.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="462.9" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Automatic tabl</text>
+<rect x="582.3" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="685.7" cy="202" r="5" fill="var(--live)"/>
+<text x="596.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Restore h</text>
+<text x="596.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited backup</text>
+<text x="687.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="596.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Restore hook i</text>
+<rect x="715.7" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="819.1" cy="202" r="5" fill="var(--live)"/>
+<text x="729.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Replica p</text>
+<text x="729.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Provisioning w</text>
+<text x="821.1" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MySQL CLONE su</text>
+<rect x="849.1" y="186" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="863.1" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTOrc top</text>
+<text x="863.1" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="982.6" y="186" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="996.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MoveTable</text>
+<text x="996.6" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTGate qu</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No view routin</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">View routing r</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Query ser</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">JSON_EXTRACT w</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">JSON_EXTRACT s</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--accent)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Tracing b</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OpenTracing-ba</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">OpenTelemetry </text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">QueryThro</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Static config,</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Observability </text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VTTablet </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unbounded wait</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Connection poo</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backup/re</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">External decom</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">External decom</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VReplicat</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Vindex ro</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, ind</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Schema tr</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Schema tracker</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Schema tracker</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Prometheu</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited Go run</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Extended Go ru</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">QueryThro</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Static throttl</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Event-driven c</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backup MA</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">MANIFEST carri</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">External decom</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Routing r</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Session s</text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A feature-rich upgrade adding window-function pushdown, view routing, tablet targeting and binlog streaming, with notable breaking changes around backup decompression and removed VTOrc APIs that require migration review.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><p>#витесс v24.0.0
+#Выпуск Витесс v24.0.0</p>
+<h2>Резюме</h2>
+<h3>Содержание</h3>
+<ul>
+<li><strong><a href="#major-changes">Основные изменения</a></strong>
+<ul>
+<li><strong><a href="#new-support">Новая поддержка</a></strong>
+<ul>
+<li><a href="#window-function-pushdown">Оконная функция вниз для сегментированных пространств клавиш</a></li>
+<li><a href="#view-routing-rules">Просмотр правил маршрутизации</a></li>
+<li><a href="#tablet-targeting">Таргетинг на планшеты с помощью оператора USE</a></li>
+<li><a href="#vtgate-binlog-dump">Поддержка потоковой передачи VTGate Binlog</a></li>
+<li><a href="#structured-logging">Структурированное журналирование</a></li>
+</ul>
+</li>
+<li><strong><a href="#breaking-changes">Критические изменения</a></strong>
+<ul>
+<li><a href="#vttablet-external-decompressor-manifest">Внешний декомпрессор больше не считывается из резервного МАНИФЕСТА по умолчанию</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes">Незначительные изменения</a></strong>
+<ul>
+<li><strong><a href="#minor-changes-vreplication">VReplication</a></strong>
+<ul>
+<li><a href="#vreplication-shards-flag-start-stop">Флаг <code>--shards</code> для запуска и остановки MoveTables/Reshard</a></li>
+<li><a href="#vreplication-tablet-error-retry">Автоматическая повторная попытка планшета при ошибках, связанных с планшетом</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtgate">VTGate</a></strong>
+<ul>
+<li><a href="#vtgate-removed-grpc-send-session-in-streaming">Удален флаг <code>--grpc-send-session-in-streaming</code></a></li>
+<li><a href="#vtgate-new-default-legacy-replication-lag-algorithm">Новое значение по умолчанию для флага <code>--legacy-replication-lag-algorithm</code></a></li>
+<li><a href="#vtgate-session-balancer-mode">Новый режим «сессии» для флага <code>--vtgate-balancer-mode</code></a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-query-serving">Обслуживание запросов</a></strong>
+<ul>
+<li><a href="#query-serving-json-extract-dynamic-args">JSON_EXTRACT теперь поддерживает аргументы динамического пути</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vttablet">VTTablet</a></strong>
+<ul>
+<li><a href="#vttablet-init-tablet-type-lookup">Новый экспериментальный флаг <code>--init-tablet-type-lookup</code></a></li>
+<li><a href="#vttablet-querythrottler-metrics">Метрики наблюдаемости QueryThrottler</a></li>
+<li><a href="#vttablet-querythrottler-config-watch">Обновления конфигурации, управляемой событиями QueryThrottler</a></li>
+<li><a href="#vttablet-conn-pool-waiter-cap">Ограничение ожидания пула соединений</a></li>
+</ul>
+</li>
+<li><strong>[Отслеживание](#отслеживание незначительных изменений)</strong>
+<ul>
+<li><a href="#tracing-opentelemetry">Поддержка трассировки OpenTelemetry</a></li>
+<li><a href="#tracing-opentracing-deprecation">Устаревшие серверные программы трассировки на основе OpenTracing</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-vtorc">VTOrc</a></strong>
+<ul>
+<li><a href="#vtorc-cell-flag">Новый флаг <code>--cell</code></a></li>
+<li><a href="#vtorc-ordered-recovery-semi-sync">Упорядоченное выполнение восстановления и развертывание полусинхронизации</a></li>
+<li><a href="#vtorc-deprecated-metric-removed">Устаревшая метрика VTOrc удалена</a></li>
+<li><a href="#vtorc-snapshot-topology-deprecation">Устаревшая функция топологии моментальных снимков</a></li>
+<li><a href="#vtorc-replication-analysis-api-%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD">Устаревшая конечная точка <code>/api/replication-analysis</code> удалена</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-metrics">Показатели</a></strong>
+<ul>
+<li><a href="#metrics-extended-go-runtime">Расширенные метрики времени выполнения Go через Prometheus</a></li>
+</ul>
+</li>
+<li><strong><a href="#minor-changes-backup-restore">Резервное копирование и восстановление</a></strong>
+<ul>
+<li>[Поддержка MySQL CLONE для предоставления реплик] (#mysql-clone-support)</li>
+<li><a href="#restore-hook-backup-engine-env">Улучшения хука восстановления</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2><a id="major-changes"/>Основные изменения</a></h2>
+<h3><a id="new-support"/>Новая поддержка</a></h3>
+<h4><a id="window-function-pushdown"/>Оконная функция вниз для сегментированных пространств клавиш</a></h4>
+<p>В этом выпуске представлена оптимизация, которая позволяет переносить оконные функции в отдельные сегменты, когда они разделены по столбцу, соответствующему уникальному виндексу.
+Раньше все запросы к оконным функциям требовали маршрутизации по одному сегменту, что ограничивало их применимость к сегментированным таблицам. Благодаря этому изменению запросы, в которых предложение <code>PARTITION BY</code> соответствует уникальному виндексу, теперь могут быть переданы и выполнены на каждом сегменте.
+Примеры и дополнительную информацию см. в <a href="https://vitess.io/docs/24.0/reference/compatibility/mysql-compatibility/#window-functions">документации</a>.</p>
+<h4><a id="view-routing-rules"/>Просмотр правил маршрутизации</a></h4>
+<p>Vitess теперь поддерживает правила маршрутизации для представлений и может применяться так же, как и таблицы с <code>vtctldclient ApplyRoutingRules</code>. Когда правило маршрутизации представления активно, VTGate переписывает запросы, ссылающиеся на исходное представление, чтобы вместо этого использовать определение целевого представления. Например, учитывая это правило маршрутизации:</p>
+<pre><code class="language-json">{
+  &quot;rules&quot;: [
+    {
+      &quot;from_table&quot;: &quot;source_ks.my_view&quot;,
+      &quot;to_tables&quot;: [&quot;target_ks.my_view&quot;]
+    }
+  ]
+}
+</code></pre>
+<p>И это определение представления:</p>
+<pre><code class="language-sql">CREATE VIEW target_ks.my_view AS SELECT id, name FROM user;
+</code></pre>
+<p>Запрос типа <code>SELECT * FROM source_ks.my_view</code> будет внутренне переписан на:</p>
+<pre><code class="language-sql">SELECT * FROM (SELECT id, name FROM target_ks.user) AS my_view;
+</code></pre>
+<p>Правила маршрутизации представлений требуют, чтобы трекер схемы отслеживал представления, а это означает, что VTGate необходимо запускать с флагом <code>--enable-views</code>, а VTTablet — с флагом <code>--queryserver-enable-views</code>. Целевое представление должно существовать в указанном пространстве ключей, чтобы правило маршрутизации работало правильно. Дополнительные сведения см. в [документации по правилам маршрутизации схемы] (https://vitess.io/docs/24.0/reference/features/schema-routing-rules/).</p>
+<h4><a id="tablet-targeting"/>Таргетинг на планшеты с помощью оператора USE</a></h4>
+<p>VTGate теперь поддерживает маршрутизацию запросов к определенному планшету по псевдониму с использованием расширенного синтаксиса оператора <code>USE</code>:</p>
+<pre><code class="language-sql">USE keyspace:shard@tablet_type|tablet_alias;
+</code></pre>
+<p>Например, чтобы настроить таргетинг на конкретную копию планшета:</p>
+<pre><code class="language-sql">USE commerce:-80@replica|zone1-0000000100;
+</code></pre>
+<p>После установки все последующие запросы в сеансе направляются на указанный планшет, пока не будут очищены стандартным оператором <code>USE keyspace</code> или <code>USE keyspace@tablet_type</code>. Это полезно для отладки, мониторинга каждого планшета, разогрева кэша и других операционных задач, где требуется ориентация на конкретный планшет.
+Примечание. При использовании таргетинга на планшеты необходимо указать сегмент. Как и таргетинг на сегменты, этот метод обходит маршрутизацию на основе vindex, поэтому используйте его с осторожностью.</p>
+<h4><a id="vtgate-binlog-dump"/>Поддержка потоковой передачи бинлогов</a></h4>
+<p>VTGate теперь поддерживает потоковую передачу binlog на основе GTID через два протокола:</p>
+<ul>
+<li><strong>Протокол MySQL</strong>: Clients может подключаться с помощью стандартной команды протокола репликации MySQL <code>COM_BINLOG_DUMP_GTID</code> — никаких специальных адаптеров с поддержкой VStream или прямого доступа к MySQL не требуется.</li>
+<li><strong>gRPC</strong>: новый потоковый RPC <code>BinlogDumpGTID</code> в <code>vtgateservice</code> обеспечивает собственный доступ к gRPC для пользовательских client без зависимости от протокола MySQL.
+Примечание. Поддерживается только потоковая передача на основе GTID. Потоковая передача на основе файла/позиции недоступна ни через <code>COM_BINLOG_DUMP</code>, ни через <code>COM_BINLOG_DUMP_GTID</code> и возвращает ошибку.
+Эта функция отключена по умолчанию. Включите его с помощью <code>--enable-binlog-dump</code>.
+<strong>Новые флаги:</strong></li>
+<li><code>--enable-binlog-dump</code>: включает поддержку дампа binlog. Без этого флага запросы на дамп binlog возвращают ошибку.</li>
+<li><code>--binlog-dump-authorized-users</code>: разделенный запятыми список пользователей, которым разрешено выполнять операции дампа binlog, или <code>%</code>, чтобы разрешить всем пользователям.
+<strong>Требования:</strong>
+При инициировании подключения к дампу binlog clients должен указать:</li>
+<li>Пустое имя файла</li>
+<li>Позиция файла (<code>filepos</code>) равна 4.</li>
+<li>Позиция GTID
+Для gRPC clients укажите пространство ключей, сегмент и, при необходимости, тип планшета или псевдоним планшета непосредственно в <code>BinlogDumpGTIDRequest</code>.
+<strong>Ограничения:</strong></li>
+<li>Каждый поток работает на одном планшете — агрегирование данных по сегментам не требуется.</li>
+<li>Нет автоматического переключения при сбое: если целевой планшет становится недоступным, поток прерывается, и client должен повторно подключиться к другому планшету.</li>
+<li>Несовместимо с операциями <code>MoveTables</code> или <code>Reshard</code>. Для таких случаев используйте VStream API.</li>
+</ul>
+<h4><a id="structured-logging"/>Структурированное ведение журнала</a></h4>
+<p>Vitess теперь по умолчанию использует структурированное ведение журнала JSON. Вывод журнала выдается как JSON на stderr. Чтобы настроить минимальный уровень журнала, передайте <code>--log-level</code> (один из <code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>; по умолчанию <code>info</code>). Чтобы получить удобочитаемый формат с автоматическим определением цвета, передайте <code>--log-format=text</code>. Чтобы вернуться к предыдущему бэкэнду <code>glog</code>, передайте <code>--log-structured=false</code>.
+<code>glog</code> устарел с версии 24 и будет удален в версии 25.</p>
+<h3><a id="breaking-changes"/>Критические изменения</a></h3>
+<h4><a id="vttablet-external-decompressor-manifest"/>Внешний декомпрессор больше не считывается из резервного манифеста по умолчанию</a></h4>
+<p>Команда внешнего распаковщика, хранящаяся в файле <code>MANIFEST</code> резервной копии, по умолчанию больше не используется во время восстановления. Раньше, если флаг <code>--external-decompressor</code> не был указан, VTTablet возвращался к команде, указанной в <code>MANIFEST</code>. Это представляло угрозу безопасности: злоумышленник, имеющий доступ на запись в хранилище резервных копий, мог модифицировать <code>MANIFEST</code> для выполнения произвольных команд на планшете.
+Начиная с версии 24, декомпрессор на основе <code>MANIFEST</code> игнорируется, если вы явно не согласитесь с новым флагом <code>--external-decompressor-use-manifest</code>. Если вы полагаетесь на такое поведение, добавьте этот флаг в конфигурацию VTTablet, но помните о последствиях для безопасности.
+Подробности см. в <a href="https://github.com/vitessio/vitess/pull/19460">#19460</a>.</p>
+<h2><a id="minor-changes"/>Незначительные изменения</a></h2>
+<h3><a id="minor-changes-vreplication"/>VReplication</a></h3>
+<h4><a id="vreplication-shards-flag-start-stop"/>Флаг <code>--shards</code> для запуска и остановки MoveTables/Reshard</a></h4>
+<p>Команды <code>start</code> и <code>stop</code> для рабочих процессов MoveTables и Reshard теперь поддерживают флаг <code>--shards</code>, позволяющий пользователям запускать или останавливать рабочие процессы на определенном подмножестве сегментов, а не на всех сегментах одновременно.
+<strong>Пример использования:</strong></p>
+<pre><code class="language-bash"># Start workflow on specific shards only
+vtctldclient MoveTables --target-keyspace customer --workflow commerce2customer start --shards=&quot;-80,80-&quot;
+
+# Stop workflow on specific shards only
+vtctldclient Reshard --target-keyspace customer --workflow cust2cust stop --shards=&quot;80-&quot;
+</code></pre>
+<h4><a id="vreplication-tablet-error-retry"/>Автоматическая повторная попытка планшета при ошибках, связанных с планшетом</a></h4>
+<p>Рабочие процессы VReplication теперь автоматически повторяют попытки с разными планшетами при обнаружении ошибок, связанных с конкретным планшетом. Раньше рабочие процессы без предпочтения ячейки по умолчанию использовали локальную ячейку и могли зависать при повторной попытке одного и того же неисправного планшета на неопределенный срок.
+Когда планшет обнаруживает такие ошибки, как очистка двоичного журнала (ошибка MySQL 1236 или 1789) или несоответствие набора GTID, VReplication добавляет этот планшет в список игнорирования и пробует использовать другие планшеты во всех ячейках. После того как все подходящие планшеты будут опробованы, список игнорирования очищается, и рабочий процесс повторяется с нуля.
+Это особенно полезно при развертывании нескольких ячеек, когда на планшете в локальной ячейке могут отсутствовать необходимые двоичные журналы, но они все еще есть на планшетах в других ячейках.</p>
+<h3><a id="minor-changes-vtgate"/>VTGate</a></h3>
+<h4><a id="vtgate-removed-grpc-send-session-in-streaming"/>Удален флаг <code>--grpc-send-session-in-streaming</code></a></h4>
+<p>Флаг VTGate <code>--grpc-send-session-in-streaming</code> был удален. Этот флаг устарел в версии 22 через <a href="https://github.com/vitessio/vitess/pull/17907">#17907</a> и по умолчанию установлен на <code>true</code>.
+Сеанс теперь всегда отправляется как последний пакет в ответе потоковой передачи для RPC <code>StreamExecute</code> и <code>StreamExecuteMulti</code>. Такое поведение необходимо для поддержки потоковых транзакций и не может быть отключено.
+<strong>Воздействие</strong>: Удалите любое использование флага <code>--grpc-send-session-in-streaming</code> из сценариев запуска или конфигурации VTGate.</p>
+<h4><a id="vtgate-new-default-legacy-replication-lag-algorithm"/>Новое значение по умолчанию для флага <code>--legacy-replication-lag-algorithm</code></a></h4>
+<p>Флаг VTGate <code>--legacy-replication-lag-algorithm</code> теперь по умолчанию имеет значение <code>false</code>, что по умолчанию отключает устаревший подход к обработке задержки репликации.
+Вместо этого используется более простой алгоритм, основанный исключительно на низкой задержке, высокой задержке и минимальном количестве планшетов, который оказался более стабильным во многих производственных средах. Подробное объяснение этих двух подходов [описано в этом комментарии к коду] (https://github.com/vitessio/vitess/blob/main/go/vt/discovery/replicationlag.go#L125-L149).
+В версии 25 этот флаг станет устаревшим, а в следующем выпуске он будет удален. Тем временем можно использовать устаревшее поведение, установив <code>--legacy-replication-lag-algorithm=true</code>. Это прекращение поддержки отслеживается в https://github.com/vitessio/vitess/issues/18914..</p>
+<h4><a id="vtgate-session-balancer-mode"/>Новый режим &quot;сессии&quot; для флага <code>--vtgate-balancer-mode</code></a></h4>
+<p>Флаг VTGate <code>--vtgate-balancer-mode</code> теперь поддерживает новый режим «сессии» в дополнение к существующим режимам «ячейка», «предпочтительная ячейка» и «случайный». В режиме сеанса каждый сеанс последовательно направляется на один и тот же планшет на протяжении всего сеанса.
+Чтобы включить режим сеанса, установите флаг при запуске VTGate:</p>
+<pre><code>--vtgate-balancer-mode=session
+</code></pre>
+<h3><a id="minor-changes-query-serving"/>Обслуживание запросов</a></h3>
+<h4><a id="query-serving-json-extract-dynamic-args"/>JSON_EXTRACT теперь поддерживает аргументы динамического пути</a></h4>
+<p>Функция <code>JSON_EXTRACT</code> теперь поддерживает аргументы динамического пути, такие как переменные привязки или результаты вызовов других функций. Раньше <code>JSON_EXTRACT</code> работал только со статическими строковыми литералами для аргументов пути.
+Обработка NULL теперь соответствует поведению MySQL. Функция возвращает NULL, если аргумент документа или пути имеет значение NULL.
+Аргументы статического пути по-прежнему оптимизируются, даже если они смешаны с динамическими аргументами, поэтому в существующих запросах не будет наблюдаться никакого снижения производительности.</p>
+<h3><a id="minor-changes-vttablet"/>VTTablet</a></h3>
+<h4><a id="vttablet-init-tablet-type-lookup"/>Новый экспериментальный флаг <code>--init-tablet-type-lookup</code></a></h4>
+<p>Новый экспериментальный флаг <code>--init-tablet-type-lookup</code> для VTTablet позволяет планшетам автоматически восстанавливать предыдущий тип планшета при перезапуске путем поиска существующей записи топологии, а не всегда с использованием статического значения <code>--init-tablet-type</code>.
+Если этот параметр включен, планшет использует свой псевдоним для поиска типа планшета в существующей записи топологии при перезапуске. Это позволяет планшетам сохранять измененные роли (например, RDONLY/DRAINED) при перезапуске без повторной настройки вручную. Если этот параметр отключен или запись топологии отсутствует, вместо нее будет использоваться стандартное значение <code>--init-tablet-type</code>.
+<strong>Примечание</strong>. При развертывании, управляемом оператором Vitess, обычно не сохраняются соответствующие записи планшета в топографии при замене модулей, поэтому эта функция будет иметь более ограниченный эффект в таких средах.</p>
+<h4><a id="vttablet-querythrottler-metrics"/>Метрики наблюдаемости QueryThrottler</a></h4>
+<p>VTTablet теперь предоставляет новые метрики для отслеживания поведения QueryThrottler.
+Добавлено четыре новых показателя:</p>
+<ul>
+<li><strong>QueryThrottlerRequests</strong>: общее количество запросов, оцененных регулятором запросов.</li>
+<li><strong>QueryThrottlerThrottled</strong>: количество регулируемых запросов.</li>
+<li><strong>QueryThrottlerTotalLatencyNs</strong>: общее время, затрачиваемое каждым запросом на регулирование запроса, включая оценку, проверки метрик и другие накладные расходы (в наносекундах).</li>
+<li><strong>QueryThrottlerEvaluateLatencyNs</strong>: время, необходимое для принятия решения о регулировании (в наносекундах).
+Все метрики включают метки для <code>Strategy</code>, <code>Workload</code> и <code>Priority</code>. Метрика <code>QueryThrottlerThrottled</code> имеет дополнительные метки для <code>MetricName</code>, <code>MetricValue</code> и <code>DryRun</code>, позволяющие определить, какая метрика вызвала регулирование и произошло ли это в режиме пробного запуска.
+Эти метрики помогают отслеживать шаблоны регулирования, определять, какие рабочие нагрузки регулируются, измерять издержки производительности и проверять поведение в режиме пробного запуска перед изменением конфигурации.</li>
+</ul>
+<h4><a id="vttablet-querythrottler-config-watch"/>Обновления конфигурации, управляемой событиями QueryThrottler</a></h4>
+<p>Конфигурация QueryThrottler теперь распространяется и сохраняется в записи <code>SrvKeyspace</code> на сервере топологии и управляется с помощью стандартных инструментов топологии. Раньше планшеты опрашивали изменения конфигурации каждые 60 секунд. Планшеты теперь используют наблюдение на основе событий (<code>WatchSrvKeyspace</code>) для немедленного получения обновлений при изменении конфигурации регулирования запросов. Все планшеты в пространстве ключей видят изменения конфигурации примерно одновременно, а изменения топологии сервера отслеживаются и подлежат аудиту.
+Это изменение заменяет предыдущий файловый загрузчик конфигурации на структуру конфигурации, определенную protobuf, хранящуюся в топологии. Новая конфигурация включает поля для включения/отключения регулирования, выбора стратегии регулирования и настройки правил, специфичных для стратегии.</p>
+<h4><a id="vttablet-conn-pool-waiter-cap"/>Ограничение ожидания пула подключений планшета</a></h4>
+<p>VTTablet теперь позволяет пользователям устанавливать ограничение на количество запросов, ожидающих соединения из пула соединений, для
+пулы соединений запросов, потоков и транзакций. Ограничения устанавливаются следующими флагами:</p>
+<ul>
+<li><code>--queryserver-config-query-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-stream-pool-waiter-cap</code></li>
+<li><code>--queryserver-config-txpool-waiter-cap</code>
+Все вышеперечисленное имеет значение по умолчанию <code>0</code>, что означает отсутствие ограничений, что сохраняет поведение предыдущей версии.</li>
+</ul>
+<h3><a id="minor-changes-tracing"/>Трассировка</a></h3>
+<h4><a id="tracing-opentelemetry"/>Поддержка трассировки OpenTelemetry</a></h4>
+<p>Vitess теперь поддерживает <a href="https://opentelemetry.io/">OpenTelemetry</a> в качестве механизма трассировки. Чтобы использовать его, установите <code>--tracer opentelemetry</code> на любой двоичный файл Vitess. Трассировки экспортируются через OTLP/gRPC, который можно настроить с помощью следующих флагов:</p>
+<ul>
+<li><code>--otel-endpoint</code>: конечная точка коллектора OpenTelemetry. Если пусто, используется переменная окружения <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>; если он также не установлен, для OTel SDK по умолчанию используется <code>localhost:4317</code>.</li>
+<li><code>--otel-insecure</code> (по умолчанию <code>false</code>): использовать небезопасное соединение с коллектором.</li>
+<li><code>--tracing-sampling-rate</code> (по умолчанию <code>0.1</code>): частота выборки для трассировок (общая для всех серверов трассировки).
+Любой OTLP-совместимый сервер (Jaeger v1.35+, Grafana Tempo, Datadog Agent и т. д.) может получать эти трассировки.</li>
+</ul>
+<h4><a id="tracing-opentracing-deprecation"/>Устаревшие серверные программы трассировки на основе OpenTracing</a></h4>
+<p>Следующие серверные программы трассировки устарели с версии 24 и будут удалены в версии 25:</p>
+<ul>
+<li><code>opentracing-jaeger</code> — использует библиотеку <a href="https://github.com/uber/jaeger-client-go">Jaeger client-go</a>, которая находится в архиве. Проект Jaeger <a href="https://www.jaegertracing.io/docs/next-release/getting-started/#migrating-from-jaeger-clients-to-opentelemetry-sdk">рекомендует перейти на OpenTelemetry</a>. Пользователям следует перейти на <code>--tracer opentelemetry</code> с OTLP-совместимой конечной точкой Jaeger (v1.35+).</li>
+<li><code>opentracing-datadog</code> — использует мост OpenTracing в <code>dd-trace-go</code>. Пользователям следует перейти на <code>--tracer opentelemetry</code> с конечной точкой приема OTLP агента Datadog.
+Опции <code>--tracer opentracing-jaeger</code> и <code>--tracer opentracing-datadog</code> продолжают работать в версии 24, но при запуске регистрируют предупреждение об устаревании. Следующие флаги Jaeger также устарели и будут удалены в версии 25:</li>
+<li><code>--jaeger-agent-host</code></li>
+<li><code>--tracing-sampling-type</code>
+<strong>Миграция</strong>: замените <code>--tracer opentracing-jaeger</code> на <code>--tracer opentelemetry</code> и <code>--jaeger-agent-host host:port</code> на <code>--otel-endpoint host:4317</code>. Убедитесь, что ваше развертывание Jaeger принимает OTLP (Jaeger v1.35+ по умолчанию прослушивает порт 4317).</li>
+</ul>
+<h3><a id="minor-changes-vtorc"/>VTORc</a></h3>
+<h4><a id="vtorc-cell-flag"/>Новый флаг <code>--cell</code></a></h4>
+<p>VTOrc теперь поддерживает флаг <code>--cell</code>, который указывает, в какой ячейке Vitess выполняется процесс VTOrc. Этот флаг является необязательным в версии 24, но будет необходим в версии 25+, аналогично флагу <code>--cell</code> VTGate.
+Если это предусмотрено, VTOrc проверяет наличие ячейки в службе топологии при запуске. Без флага VTOrc регистрирует предупреждение о требовании флага v25+.
+Это обеспечивает будущую проверку проблем между ячейками, при которой VTOrc сможет попросить другую ячейку проверить обнаруженные проблемы, прежде чем предпринимать действия по восстановлению. Флаг в настоящее время проверен, но еще не используется в логике восстановления VTOrc.
+<strong>Примечание</strong>. Если вы используете VTOrc в многосотовом развертывании, начните использовать флаг <code>--cell</code> прямо сейчас, чтобы подготовиться к требованиям v25.</p>
+<h4><a id="vtorc-ordered-recovery-semi-sync"/>Упорядоченное выполнение восстановления и полусинхронное развертывание</a></h4>
+<p>VTOrc теперь выполняет восстановление для каждого сегмента в определенном порядке, а не отдельно для каждого планшета. Задачи, имеющие зависимости от порядка (например, полусинхронная конфигурация), сначала выполняются последовательно, а независимые задачи выполняются одновременно. Это гарантирует, что зависимые восстановления происходят в правильной последовательности внутри сегмента.
+Основное улучшение, ориентированное на пользователя, касается развертываний полусинхронизации: VTOrc теперь гарантирует, что на репликах включена полусинхронизация перед обновлением первичной. Раньше включение полусинхронизации на основном сервере до того, как было готово достаточное количество реплик, могло привести к остановке записи, пока основной сервер ожидал полусинхронных подтверждений, которые ни одна реплика не была готова отправить.
+Подробности см. в <a href="https://github.com/vitessio/vitess/pull/19427">#19427</a>.</p>
+<h4><a id="vtorc-deprecated-metric-removed"/>Устаревшая метрика VTOrc удалена</a></h4>
+<p>Метрика <code>DiscoverInstanceTimings</code> была удалена из VTOrc в версии 24. Эта метрика устарела в версии 23.
+<strong>Миграция</strong>: вместо этого используйте <code>DiscoveryInstanceTimings</code>, который предоставляет ту же информацию о времени для действий по обнаружению экземпляра (бэкенд, экземпляр, другое).
+<strong>Воздействие</strong>. Панели мониторинга или системы оповещения, использующие <code>DiscoverInstanceTimings</code>, необходимо обновить для использования <code>DiscoveryInstanceTimings</code>.</p>
+<h4><a id="vtorc-snapshot-topology-deprecation"/>Устаревшая функция топологии моментальных снимков</a></h4>
+<p>Функция топологии моментальных снимков VTOrc, которая включается путем установки для <code>--snapshot-topology-interval</code> ненулевого значения, устарела с версии 24, и эту логику планируется удалить в версии 25.
+Отсутствие возможностей для чтения снимков, созданных этой функцией, в сочетании с тем, что серверная часть VTOrc находится в памяти, означает, что эта логика имеет ограниченную полезность. Это прекращение поддержки подробно объясняется и отслеживается в https://github.com/vitessio/vitess/issues/18691..
+<strong>Миграция</strong>: удалите флаг VTOrc <code>--snapshot-topology-interval</code> версий до версии 25.
+<strong>Воздействие</strong>: VTOrc больше не может создавать снимки топологии в своей внутренней базе данных.</p>
+<h4><a id="vtorc-replication-anasis-api-removed"/>Устаревшая конечная точка <code>/api/replication-analysis</code> удалена</a></h4>
+<p>Конечная точка <code>/api/replication-analysis</code> была удалена из VTOrc в версии 24. Вместо этого используйте <code>/api/detection-analysis</code>, который обеспечивает ту же функциональность.
+<strong>Миграция</strong>. Обновите все сценарии, системы мониторинга или средства автоматизации, вызывающие <code>/api/replication-analysis</code>, чтобы вместо них использовать <code>/api/detection-analysis</code>. Замещающая конечная точка принимает те же параметры запроса (<code>keyspace</code>, <code>shard</code>) и возвращает тот же формат ответа JSON.
+<strong>Воздействие</strong>. HTTP-запросы к <code>/api/replication-analysis</code> будут возвращать ошибку 404 Not Found.</p>
+<h3><a id="minor-changes-metrics"/>Метрики</a></h3>
+<h4><a id="metrics-extended-go-runtime"/>Расширенные метрики времени выполнения Go через Prometheus</a></h4>
+<p>Vitess теперь предоставляет полный набор метрик времени выполнения Go через Prometheus. Prometheus <code>GoCollector</code> по умолчанию предоставляет только три <code>runtime/metrics</code> (<code>/gc/gogc:percent</code>, <code>/gc/gomemlimit:bytes</code>, <code>/sched/gomaxprocs:threads</code>) плюс устаревший набор <code>go_memstats_*</code>. Начиная с версии 24, все компоненты Vitess предоставляют примерно 150 дополнительных метрик из пакета Go <code>runtime/metrics</code>.
+<strong>Новые показатели включают:</strong></p>
+<ul>
+<li>Гистограммы распределения кучи</li>
+<li>Подсчет циклов GC и гистограммы пауз</li>
+<li>Разбивка по классам памяти</li>
+<li>Сбои в состоянии горутины</li>
+<li>Гистограммы задержки планировщика</li>
+<li>Разбивка времени процессора по классам (пользователь, сборщик мусора, очистка, простой)
+Новый датчик <code>go_info_ext</code> также добавлен к меткам <code>compiler</code>, <code>GOARCH</code> и <code>GOOS</code>, предоставляя расширенную информацию о среде сборки, выходящую за рамки стандартной метрики <code>go_info</code>.
+<strong>Затронутые компоненты</strong>: vtgate, vttablet, vtctld, vtorc, vtbackup, mysqlctld.
+<strong>Настройка не требуется</strong> — метрики автоматически отображаются на конечной точке <code>/metrics</code> для всех компонентов, использующих серверную часть Prometheus.</li>
+</ul>
+<h3><a id="minor-changes-backup-restore"/>Резервное копирование и восстановление</a></h3>
+<h4><a id="mysql-clone-support"/>Поддержка MySQL CLONE для подготовки реплик</a></h4>
+<p>VTTablet и VTBackup теперь поддерживают использование собственного [плагина CLONE] (https://dev.mysql.com/doc/refman/en/clone-plugin.html) MySQL для предоставления новых реплик путем копирования данных непосредственно с планшета-донора по сети. Копирование данных на физическом уровне выполняется значительно быстрее, чем логическое резервное копирование и восстановление, особенно для больших наборов данных. Требуется MySQL 8.0.17+ и таблицы только для InnoDB.
+<strong>Новые флаги:</strong>
+| Флаг | Описание |
+|------|-------------|
+| <code>--mysql-clone-enabled</code> | Включите плагин MySQL CLONE и создайте клонированного пользователя во время инициализации MySQL. Требуется для всех планшетов, которые будут участвовать в операциях CLONE. |
+| <code>--clone-from-primary</code> | Клонируйте данные с основного планшета шарда вместо восстановления из резервной копии. Взаимоисключающе с <code>--clone-from-tablet</code>. |
+| <code>--clone-from-tablet</code> | Клонируйте данные с определенного планшета по псевдониму (например, <code>zone1-123</code>) вместо восстановления из резервной копии. Взаимоисключающе с <code>--clone-from-primary</code>. |
+| <code>--restore-with-clone</code> | Используйте MySQL CLONE на этапе восстановления вместо восстановления из резервной копии. Требуется <code>--clone-from-primary</code> или <code>--clone-from-tablet</code>. |
+| <code>--clone-restart-wait-timeout</code> | Тайм-аут ожидания перезапуска MySQL после завершения CLONE REMOTE. По умолчанию: 5 минут. |
+<strong>Клонировать конфигурацию пользователя:</strong>
+| Флаг | Описание |
+|------|-------------|
+| <code>--db-clone-user</code> | MySQL имя пользователя для операций CLONE (аутентификация донора). |
+| <code>--db-clone-password</code> | Пароль для пользователя CLONE. |
+| <code>--db-clone-use-ssl</code> | Используйте SSL при подключении к донору для операций CLONE. |
+<strong>Пример использования:</strong>
+Клонировать из основного шарда:</p>
+<pre><code class="language-bash">vttablet \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-primary \
+  ...
+</code></pre>
+<p>Клонировать с конкретного планшета:</p>
+<pre><code class="language-bash">vtbackup \
+  --mysql-clone-enabled \
+  --restore-with-clone \
+  --clone-from-tablet=zone1-0000000100 \
+  ...
+</code></pre>
+<p><strong>Примечание.</strong> На всех планшетах, участвующих в операциях CLONE (как донорах, так и получателях), во время инициализации MySQL должен быть установлен <code>--mysql-clone-enabled</code>, чтобы гарантировать загрузку плагина CLONE и существование клонированного пользователя.</p>
+<h4><a id="restore-hook-backup-engine-env"/>Усовершенствования хука восстановления</a></h4>
+<h2><strong>Расширенное покрытие перехватчиков</strong>: перехватчик <code>vttablet_restore_done</code> теперь срабатывает, когда восстановление запускается через <code>vtctldclient RestoreFromBackup</code>. Раньше этот перехват запускался только во время запуска планшета или операций клонирования.
+<strong>Новая переменная среды</strong>: перехватчик теперь устанавливает <code>TM_RESTORE_DATA_BACKUP_ENGINE</code>, чтобы указать, какой механизм резервного копирования использовался. Значение берется из поля <code>BackupMethod</code> манифеста резервного копирования.
+<code>TM_RESTORE_DATA_BACKUP_ENGINE</code> устанавливается только тогда, когда восстановление считывается из фактической резервной копии, а не для восстановления на основе клонирования или когда резервная копия не используется. Сценарии-перехватчики могут использовать это для выполнения действий, специфичных для механизма, в зависимости от того, использовался ли при восстановлении <code>builtin</code>, <code>xtrabackup</code> или другой механизм.</h2>
+<h2>Полную версию changelog для этой версии можно найти [здесь] (https://github.com/vitessio/vitess/blob/main/changelog/24.0/24.0.0/changelog.md).
+Релиз включает 460 объединенных запросов на извлечение.
+Спасибо всем нашим участникам: @ChaitanyaD48, @Devanshusharma2005, @MargaretMorehead, @anujagrawal380, @aparajon, @app/dependentbot, @app/promptless, @app/vitess-bot, @arthurschreiber, @c-r-dev, @chengyuan, @connorolaya, @dasl-, @dbussink, @demmer, @derekperkins, @ejortegau, @esignorelli, @farhann-saleem, @frouioui, @ghostframe, @harshit-gangal, @jdoupe, @khkim6040, @lizztheblizz, @maksimov, @mattlord, @maxenglander, @mcpherrinm, @mcrauwel, @mhamza15, @nickvanw, @pourtorabehsan, @rjlaine, @rvrangel, @sbaker617, @shlomi-noach, @siddharth16396, @stefanb, @stutibiyani, @systay, @tanjinx, @tetsuro-ohyama, @timvaillancourt, @ttran397, @twthorn, @varundeepsaini, @speedbot, @yushuqin</h2></section>  <p class="upstream-link"> <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener">vitessio/vitess<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/vitess/23.0.4/"> <span class="k">← Следующий</span> <span class="t">v23.0.4</span> </a> <a href="/releases/vitess/23.0.3/"> <span class="k">Предыдущий →</span> <span class="t">v23.0.3</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/vitessio/vitess/releases/tag/v24.0.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/vitessio/vitess" target="_blank" rel="noopener"> <span>vitessio/vitess</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/vitess/vitess_v24.0.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/vitess/24.0.5/"> <span class="v">v24.0.5</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/23.0.8/"> <span class="v">v23.0.8</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/vitess/24.0.4/"> <span class="v">v24.0.4</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/23.0.7/"> <span class="v">v23.0.7</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/vitess/24.0.3/"> <span class="v">v24.0.3</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/23.0.6/"> <span class="v">v23.0.6</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/vitess/24.0.2/"> <span class="v">v24.0.2</span> <span class="d">26-06-24</span> </a> </li><li> <a href="/releases/vitess/23.0.5/"> <span class="v">v23.0.5</span> <span class="d">26-06-24</span> </a> </li> </ul> <a href="/ru/releases/vitess/" class="mono rail-all"> Показать все (20) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

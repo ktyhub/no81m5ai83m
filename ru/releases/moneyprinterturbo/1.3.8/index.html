@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MoneyPrinterTurbo v1.3.8 Release review — STAGS NextStack</title><meta name="description" content="Added continuous progress reporting during stock footage downloads, clip processing, and final rendering, with task logs from background helper threads vis"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/moneyprinterturbo/1.3.8/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="MoneyPrinterTurbo v1.3.8 Release review — STAGS NextStack"><meta property="og:description" content="Added continuous progress reporting during stock footage downloads, clip processing, and final rendering, with task logs from background helper threads vis"><meta property="og:url" content="https://www.stags.cn/ru/releases/moneyprinterturbo/1.3.8/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/moneyprinterturbo/1.3.8/#article","headline":"MoneyPrinterTurbo v1.3.8 Release review","datePublished":"2026-10-03","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/harry0703/MoneyPrinterTurbo"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/moneyprinterturbo/1.3.8/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/MoneyPrinterTurbo/moneyprinterturbo_1.3.8/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/moneyprinterturbo/">MoneyPrinterTurbo</a> </nav> <h1 class="detail-title"> <span class="p">MoneyPrinterTurbo</span> v1.3.8 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/moneyprinterturbo/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2240 слова · 11 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">пластырь</span> <span><span class="k">Опубликовано</span>3 окт. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/moneyprinterturbo/1.3.8/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：MoneyPrinterTurbo v1.3.8" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">MoneyPrinterTurbo v1.3.8 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI, WebUI, </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="255.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local vid</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No local proje</text>
+<text x="257.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Opt-in CLI wit</text>
+<text x="257.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1549</text>
+<rect x="285.8" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="359.6" cy="70" r="5" fill="var(--live)"/>
+<text x="299.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WebUI pro</text>
+<text x="299.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No continuous </text>
+<text x="361.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="299.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Continuous pro</text>
+<text x="361.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1518</text>
+<rect x="389.6" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--live)"/>
+<text x="403.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Concurren</text>
+<text x="403.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single implici</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="403.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Separate stock</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1407</text>
+<rect x="493.3" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="567.1" cy="70" r="5" fill="var(--live)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Catalan W</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No Catalan loc</text>
+<text x="569.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Catalan WebUI </text>
+<rect x="597.1" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="670.9" cy="70" r="5" fill="var(--live)"/>
+<text x="611.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subtitle </text>
+<text x="611.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Custom fonts c</text>
+<text x="672.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="611.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fonts must res</text>
+<rect x="700.9" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"/>
+<text x="714.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Groq defa</text>
+<text x="714.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Retired defaul</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Updated defaul</text>
+<rect x="804.7" y="54" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="878.4" cy="70" r="5" fill="var(--live)"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subtitle </text>
+<text x="818.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Timestamps, pu</text>
+<text x="880.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Preserves time</text>
+<rect x="908.4" y="54" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="922.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subtitle </text>
+<text x="922.4" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1012.2" y="54" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1026.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WebUI exi</text>
+<text x="1026.2" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Task orchest</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="245.4" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Task queu</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Malformed queu</text>
+<text x="247.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Atomic Redis u</text>
+<text x="247.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1409, #1414</text>
+<rect x="275.4" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="289.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Rendering</text>
+<text x="289.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Shared interme</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="289.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">FFmpeg deadlin</text>
+<rect x="368.8" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="432.2" cy="202" r="5" fill="var(--live)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Video dow</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Non-streamed d</text>
+<text x="434.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Streamed downl</text>
+<rect x="462.2" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"/>
+<text x="476.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Paid/cred</text>
+<text x="476.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Followed redir</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="476.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">No redirects f</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1516, #1551</text>
+<rect x="555.6" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Narration</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Failed exports</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Validate audio</text>
+<rect x="649.0" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MuAPI vid</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not supported</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">MuAPI as video</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1367</text>
+<rect x="742.4" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="805.8" cy="202" r="5" fill="var(--live)"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local mat</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Weak upload fo</text>
+<text x="807.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved forma</text>
+<rect x="835.8" y="186" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"/>
+<text x="849.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Script/ke</text>
+<text x="849.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Weak validatio</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="849.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved valid</text>
+<rect x="929.2" y="186" width="81.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WebUI tas</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1022.6" y="186" width="81.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1036.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Rendering</text>
+<text x="1036.6" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">LLM provider</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LLM provi</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited provid</text>
+<text x="270.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Added Fluxion </text>
+<text x="270.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1367</text>
+<rect x="298.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="312.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">VoxCPM vo</text>
+<text x="312.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No reference-a</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Reference-cond</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1390</text>
+<rect x="415.5" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Color pro</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Inconsistent c</text>
+<text x="504.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">BT.709 convers</text>
+<text x="504.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1527</text>
+<rect x="532.2" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="546.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Whisper t</text>
+<text x="546.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Basic usage</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Concurrent ini</text>
+<rect x="649.0" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Subtitle </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Weak fallback;</text>
+<text x="737.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved timin</text>
+<rect x="765.8" y="318" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="779.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Groq prov</text>
+<text x="779.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Retired defaul</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Updated to cur</text>
+<rect x="882.5" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure TTS</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="318" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Pexels/Pi</text>
+<text x="1013.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Redis queues</text>
+<rect x="182.0" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Redis tas</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Non-atomic upd</text>
+<text x="270.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Atomic updates</text>
+<text x="270.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1409, #1414</text>
+<rect x="298.8" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="312.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Video dow</text>
+<text x="312.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Weak cache ide</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved cache</text>
+<rect x="415.5" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="466" r="5" fill="var(--live)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Temporary</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Poor cleanup; </text>
+<text x="504.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved clean</text>
+<rect x="532.2" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="546.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Provider </text>
+<text x="546.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Fewer provider</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New provider c</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1367</text>
+<rect x="649.0" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local pro</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not present</text>
+<text x="737.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Retained revis</text>
+<text x="737.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1549</text>
+<rect x="765.8" y="450" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="779.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Whisper m</text>
+<text x="779.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Pre-existing m</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">First-time use</text>
+<text x="854.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1390</text>
+<rect x="882.5" y="450" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Redis ins</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="450" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">resource/</text>
+<text x="1013.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A feature-rich, safety-hardening release: new providers and voice cloning plus an incremental project CLI, with significant fixes to queue reliability, render safety, and download/cache integrity; users should review concurrency defaults, font path rules, redirect behavior, and pinned models when upgrading.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>MoneyPrinterTurbo v1.3.8</h1>
+<p><a href="#en-v1.3.8">Английский</a> | <a href="#cn-v1.3.8">中文</a></p>
+<h2 id="en-v1.3.8">Основные моменты</h2>
+- Добавлены непрерывные отчеты о ходе выполнения во время загрузки видеоматериалов, обработки clip и окончательного рендеринга с журналами задач из фоновых вспомогательных потоков, видимыми в веб-интерфейсе.
+- Добавлен настраиваемый стандартный материал и параллелизм рендеринга clip. Параллелизм исходных материалов применяется к Pexels, Pixabay и Coverr; обе настройки по умолчанию равны **1 (последовательная обработка)**.
+- Добавлено клонирование эталонного аудио голоса VoxCPM и дополнительная настройка доставки для переноса темпа и эмоций, с локальной транскрипцией Whisper для редактируемых эталонных расшифровок.
+- Добавлены поставщики LLM Fluxion AI, Cheaper Inference, Requesty, FutureInfra, Y-API и iFlytek Spark (Astron MaaS).
+- Добавлен MuAPI в качестве источника видеоматериала с конфигурацией конечной точки модели и асинхронной генерацией.
+- Добавлена ​​каталонская локализация WebUI.
+— Улучшена согласованность цвета видео за счет использования матрицы преобразования BT.709 и метаданных цвета в основном конвейере рендеринга.
+- Добавлен дополнительный **локальный видеопроект CLI** с отслеживанием версий, сравнением изменений и повторным использованием неизмененных артефактов рендеринга при замене сцен, повествования или фоновой музыки.
+## Исправления и улучшения
+- Улучшены обновления задач Redis, вход в очередь и восстановление при запуске, чтобы уменьшить количество потерянных полей, конфликтов планирования и остановок очередей. Недействительные запросы в очереди больше не препятствуют отправке последующих задач, которые можно будет использовать.
+— Добавлены сроки для остановленных операций FFmpeg и улучшена очистка временных файлов. Неудачные кодировки больше не заменяют успешные видеовыходы неполными файлами.
+— Улучшен параллельный рендеринг за счет изоляции манифестов конкатенации и промежуточных clips между заданиями и комбинациями видео.
+— Удаленная загрузка потокового видео в кэш, добавлены ограничения на загрузку и проверка, а также улучшена идентификация и очистка кэша, чтобы избежать повторного использования неправильных ресурсов или удаления новых загрузок.
+- Улучшена обработка локальных материалов, включая поддерживаемые форматы загрузки, декодирование изображений, ориентацию камеры, цвета CMYK и отказ от обложек альбомов, ошибочно идентифицированных как видеоматериалы.
+- Сохраняются временные метки, отображаемые в тексте субтитров, знаки препинания в результатах слов Whisper и разрывы строк вручную. Отключенные субтитры больше не сохраняют устаревшие файлы титров.
+— Улучшен возврат времени субтитров и параллельная инициализация Whisper. Пустые результаты субтитров теперь явно терпят неудачу вместо публикации файлов подписей без подсказок.
+- Усиленное создание повествования для нескольких поставщиков: проверяйте аудио перед заменой существующих файлов, сохраняйте успешное повествование в случае сбоя экспорта и прекращайте небезопасные повторные попытки после того, как синтез уже принят.
+— Улучшена сборка сегментов паузы и преобразование синхронизации Azure, а также исправлен экспорт только для повествования, игнорирующий настроенную громкость звука.
+— Улучшена проверка генерации сценариев и ключевых слов, благодаря чему сообщения об ошибках поставщика не принимаются как сгенерированный контент. Обновлена ​​устаревшая модель Groq по умолчанию и переданы подсказки Claude Code через стандартный ввод.
+- Добавлена ​​предварительная проверка WebUI для местных материалов и пользовательского повествования. Улучшена сериализация кэша настроек, обновление активных задач, обработка исторических данных, проверка версий и очистка неудачной загрузки аудио.
+— Уточнены имена загружаемых файлов, пути к шрифтам субтитров, ограничения на размер мультимедиа и параметры рендеринга. Расширено покрытие дыма в Windows и исправлено декодирование вывода подпроцесса для использования UTF-8.
+- Отклонены перенаправления для нескольких подтвержденных или потенциально платных запросов, что снижает вероятность раскрытия учетных данных и случайных повторных отправок.
+- Улучшена проверка результатов загрузки и публикации и отслеживание восстановления. При публикации в очереди сохраняется выбранная учетная запись, а настройки конфиденциальности YouTube сохраняются даже без сгенерированных метаданных.
+— Улучшены URL-адреса загрузки API, специальные символы escaping, типы мультимедиа, обработка диапазона, логический анализ, нормализация происхождения CORS и ответы об ошибках проверки.
+— Обновлена ​​документация поставщика, пример конфигурации и помощник агента для лучшего соответствия поддерживаемым функциям CLI и источникам материалов.
+## Примечания по использованию и обновлению
+- **Обе настройки параллелизма по умолчанию равны 1.** Более высокий параллелизм стандартных материалов может привести к ограничению скорости поставщика; более высокий параллелизм рендеринга clip использует больше процессора и памяти. Увеличьте их в соответствии с вашим окружением.
+- Справочный звук VoxCPM и расшифровки доставки отправляются в ModelBest при запросе синтеза. Используйте только свой собственный голос или записи, на использование которых вам разрешено. Дополнительная локальная транскрипция Whisper может загрузить настроенную модель при первом использовании.
+- Рабочий процесс локального видеопроекта предназначен только для **CLI и первоначально ограничивается подготовкой местных материалов и повествования**. Он не добавляет видеоредактор WebUI и не генерирует автоматически сценарии, речь, субтитры или переходы. Сохраненные исходные снимки и версии требуют дополнительного дискового пространства.
+- Пользовательские шрифты субтитров должны разрешаться внутри каталога **`resource/fonts`** проекта. Внешние пути и символические ссылки, указывающие за пределы этого каталога, отклоняются.
+— Поставщики или шлюзы, которые перенаправляют запросы на создание, теперь требуют, чтобы их конечная конечная точка API была настроена напрямую. Неподтвержденный платный запрос прекращает локальную обработку, а не автоматически отправляется повторно; это не означает, что первоначальный запрос не был оплачен.
+- Для интеграции новых поставщиков требуются соответствующие учетные данные API и конфигурация службы. Конечные точки iFlytek Spark с оплатой по мере использования и Token Plan используют разные учетные данные; выберите конечную точку, соответствующую вашей учетной записи.
+— Существующая точка входа создания WebUI остается неизменной. При необходимости можно использовать новые параметры параллелизма, элементы управления эталонным звуком и локальный проект CLI.
+## Что изменилось
+- Отчеты о ходе создания и журналы фоновых задач — @Amitk2108 в [#1518](https://github.com/harry0703/MoneyPrinterTurbo/pull/1518).
+- Настраиваемый материал и параллелизм рендеринга clip — @keepliu28 в [#1407](https://github.com/harry0703/MoneyPrinterTurbo/pull/1407), за которым следуют [последовательные настройки по умолчанию и более понятные элементы управления веб-интерфейсом](https://github.com/harry0703/MoneyPrinterTurbo/commit/6099535def664ca0b46c82591b319afa4f5840ee).
+- Эталонное клонирование голоса VoxCPM и настройка доставки — @lottshin в [#1390](https://github.com/harry0703/MoneyPrinterTurbo/pull/1390).
+- Источник видеоматериала MuAPI — @Anil-matcha в [#1367](https://github.com/harry0703/MoneyPrinterTurbo/pull/1367).
+- Поставщик LLM Fluxion AI — [b66674b](https://github.com/harry0703/MoneyPrinterTurbo/commit/b66674be0fc3dc9159f1505d6ada56a1bd71d487).
+- Более дешевый провайдер Inference LLM — @aiapienthusiast в [#1401](https://github.com/harry0703/MoneyPrinterTurbo/pull/1401).
+- Запрашиваемый поставщик LLM — @Thibaultjaigu в [#1473](https://github.com/harry0703/MoneyPrinterTurbo/pull/1473).
+- Поставщик LLM FutureInfra — @uxidev в [#1524](https://github.com/harry0703/MoneyPrinterTurbo/pull/1524).
+- Поставщик LLM Y-API — @jiweiyeah в [#1530](https://github.com/harry0703/MoneyPrinterTurbo/pull/1530).
+- Поставщик LLM iFlytek Spark (Astron MaaS) — @FenjuFu в [#1531](https://github.com/harry0703/MoneyPrinterTurbo/pull/1531).
+- Каталонская локализация WebUI — [fdcf249](https://github.com/harry0703/MoneyPrinterTurbo/commit/fdcf249298dc9e40a10132e39052364f735506d2).
+- Кодирование видео BT.709 и метаданные цвета — @HEOJUNFO в [#1527](https://github.com/harry0703/MoneyPrinterTurbo/pull/1527).
+- Локальные видеопроекты с учетом изменений — @rudycelekli в [#1549](https://github.com/harry0703/MoneyPrinterTurbo/pull/1549).
+- Поддержка CLI для переходов масштабирования, параметров отображения субтитров и WaveSpeed ​​— @c020627 в [#1357](https://github.com/harry0703/MoneyPrinterTurbo/pull/1357), [#1362](https://github.com/harry0703/MoneyPrinterTurbo/pull/1362) и [#1368](https://github.com/harry0703/MoneyPrinterTurbo/pull/1368), а также дополнительные исправления CLI и помощника агента.
+— Декодирование вывода подпроцесса UTF-8 — @britorj в [#1365](https://github.com/harry0703/MoneyPrinterTurbo/pull/1365).
+— Сохранение временной метки внутри текста субтитров — @haimuhaimu в [#1391](https://github.com/harry0703/MoneyPrinterTurbo/pull/1391).
+- Статистика кеша WebUI, безопасная для Pickle — @thinkw в [#1397](https://github.com/harry0703/MoneyPrinterTurbo/pull/1397).
+- Обновлена ​​модель Groq по умолчанию — @RooMax в [26edbbd](https://github.com/harry0703/MoneyPrinterTurbo/commit/26edbbd9d9f213321ecf5459dcd22b74ac62444c).
+- Быстрая доставка кода Клода через стандартный ввод — @TanPham2808 в [#1435](https://github.com/harry0703/MoneyPrinterTurbo/pull/1435).
+- Атомарные обновления задач Redis и восстановление постоянной очереди — @rudycelekli в [#1409](https://github.com/harry0703/MoneyPrinterTurbo/pull/1409) и [#1414](https://github.com/harry0703/MoneyPrinterTurbo/pull/1414), а также обширные исправления надежности задач, мультимедиа и публикации.
+- Более безопасные повторные попытки платного аудио, сохранение конфиденциальности YouTube и прекращение перенаправления отправки изображений — @rudycelekli в [#1516](https://github.com/harry0703/MoneyPrinterTurbo/pull/1516), [#1550](https://github.com/harry0703/MoneyPrinterTurbo/pull/1550) и [#1551](https://github.com/harry0703/MoneyPrinterTurbo/pull/1551).
+Спасибо всем участникам и всем, кто сообщал о проблемах и помогал протестировать эти изменения!
+**Полный Changelog**: [v1.3.7...v1.3.8](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.7...v1.3.8)
+---
+<h2 id="cn-v1.3.8">重点更新</h2>
+- Добавлена ​​непрерывная обратная связь для загрузки материала, обработки фрагментов и окончательного рендеринга. WebUI также поддерживает отображение журналов задач, созданных фоновыми вспомогательными потоками, что позволяет легко понять, выполняется ли еще процесс генерации.
+- Добавлены настройки параллельного параллелизма инвентарных материалов и рендеринга фрагментов. Параллелизм инвентаризации доступен на Pexels, Pixabay и Coverr, оба по умолчанию имеют значение **1 (последовательная обработка)**.
+- Добавлен справочник по воспроизведению и интерпретации тембра эталонного аудио VoxCPM, который поддерживает сохранение ритма и настроения и может использовать локальный Whisper для создания дословных расшифровок редактируемого демонстрационного аудио.
+- Добавлены сервисы крупных моделей Fluxion AI, Cheaper Inference, Requesty, FutureInfra, Y-API и iFlytek MaaS.
+- Добавлен источник видеоматериала MuAPI, поддерживающий интерфейс модели конфигурации и асинхронную генерацию видео.
+- Недавно добавлен каталанский перевод веб-интерфейса.
+- В основном процессе рендеринга видео единообразно используется преобразование и маркировка цветов BT.709 для улучшения согласованности цвета в разных проигрывателях.
+- Добавлен **локальный видеопроект CLI**, включаемый по требованию, который поддерживает запись версий, сравнение изменений и повторное использование результатов рендеринга; при замене сцен, дубляже или фоновой музыки можно уменьшить повторный рендеринг неизмененных частей.
+## Исправления и улучшения
+- Улучшено обновление статуса задачи Redis, прием очереди и восстановление при запуске для уменьшения потерь полей, конкуренции при планировании и стагнации очередей; запросы в очереди, которые не могут быть выполнены, больше не блокируют последующие доступные задачи.
+- Добавлен тайм-аут для операций FFmpeg с длительным зависанием и улучшена очистка временных файлов; успешно сгенерированные видео больше не будут перезаписываться неполными файлами в случае сбоя кодирования.
+- Изолируйте одновременные задачи, списки соединения и промежуточные клипы из различных комбинаций видео, чтобы уменьшить конфликты файлов во время рендеринга.
+- Загрузка материалов изменена на потоковую запись в кэш, добавлены ограничения размера и проверки достоверности, а логика идентификации и очистки кэша улучшена, чтобы избежать неправильного использования материалов или удаления недавно обновленных кэшей.
+- Улучшить локальную обработку материалов, включая формат загрузки, декодирование изображений, ориентацию фотографий мобильного телефона и цвет CMYK; больше не следует ошибочно интерпретировать обложку аудиофайла как видеоматериал.
+- Исправлена ​​проблема, из-за которой текст времени в теле субтитров, знаки препинания и ручные разрывы строк в пословных результатах Whisper обрабатывались неправильно; старые файлы субтитров больше не используются при закрытии субтитров.
+- Улучшен откат временной шкалы субтитров и одновременная инициализация Whisper; пустые результаты субтитров явно сообщат об ошибке, чтобы избежать создания файлов без содержания субтитров.
+- Улучшите проверку звука и замену файлов для нескольких служб дублирования: сохраните существующее дублирование в случае сбоя экспорта и прекратите небезопасные повторные попытки после принятия запроса на синтез.
+— Улучшена проверка целостности и преобразование времени Azure для приостановленного сегментированного дублирования, а также исправлена ​​проблема, из-за которой настройки громкости не вступали в силу при экспорте только дублирования.
+- Улучшить копирайтинг и проверку ключевых слов, чтобы избежать использования сообщений об ошибках поставщика услуг в качестве генерируемого контента; обновите отключенную модель Groq по умолчанию и измените слово подсказки Claude Code, которое будет передаваться через стандартный ввод.
+- WebUI проверяет локальные материалы и пользовательское дублирование перед отправкой задач, а также улучшает сериализацию кэша настроек, обновление задач, обработку исторических данных, проверку версий и очистку ошибок при загрузке аудио.
+- Усилить проверку имен загружаемых файлов, путей к шрифтам субтитров, размеров мультимедиа и параметров рендеринга; расширить охват тестирования Windows и равномерно использовать выходные данные подпроцесса декодирования UTF-8.
+- Запретите множественные запросы, которые содержат учетные данные или могут быть автоматически выставлены счета за перенаправления, чтобы снизить риск утечки учетных данных и повторных отправок.
+- Улучшите оценку результатов публикации и отслеживание запросов при загрузке и публикации: выбранная учетная запись сохраняется для задач в очереди, а настройки конфиденциальности YouTube сохраняются, когда сгенерированные метаданные отсутствуют.
+— Улучшены ссылки для загрузки API, кодировка специальных символов, типы мультимедиа, запросы диапазона, логический анализ, нормализация происхождения CORS и ответы об ошибках параметров.
+— Обновлена ​​документация поставщика, примеры конфигураций и вспомогательные сценарии агента, чтобы они соответствовали поддерживаемым функциям CLI и исходным материалам.
+## Инструкции по использованию и обновлению
+- **Оба параллелизма по умолчанию равны 1. ** Увеличение параллелизма материалов инвентаризации может вызвать ограничение тока платформы, а увеличение параллелизма рендеринга фрагментов будет занимать больше процессора и памяти. Пожалуйста, отрегулируйте в соответствии с реальной средой.
+- При компоновке с использованием VoxCPM эталонный звук и дословное воспроизведение отправляются в ModelBest. Пожалуйста, используйте только свой голос или авторизованные записи; вам может потребоваться загрузить настроенную модель при первом использовании локального распознавания Whisper.
+- Локальным видеопроектом на данный момент является функция **CLI, которая изначально поддерживает подготовленные локальные материалы и дубляж**. Это не видеоредактор WebUI, и он не будет автоматически генерировать копирайтинг, дубляж, субтитры или переходы. Сохранение снимков видеоматериалов и исторических версий занимает дополнительное место на диске.
+- Пользовательские шрифты субтитров должны находиться в каталоге проекта **`resource/fonts`**. Пути за пределами каталога и символические ссылки, указывающие за пределы каталога, будут отклонены.
+- Если поставщик услуг или шлюз перенаправит сгенерированный запрос, ему необходимо напрямую настроить конечный адрес API. Если результат запроса платежа неясен, программа прекратит локальную обработку и не будет автоматически отправлять его повторно; это не означает, что первый запрос не будет взиматься.
+- Для добавления новых служб требуется настроить соответствующие учетные данные API. Плата по мере использования и план токенов iFlytek MaaS используют разные адреса и ключи, пожалуйста, настройте их в соответствии с типом учетной записи.
+- Существующий вход для генерации видео WebUI остается без изменений; новые функции параллелизма, эталонного аудио и локального проекта можно использовать по требованию.
+## Основные изменения
+- [#1518](https://github.com/harry0703/MoneyPrinterTurbo/pull/1518): создание журналов прогресса и фоновых задач благодаря @Amitk2108.
+- [#1407](https://github.com/harry0703/MoneyPrinterTurbo/pull/1407): параллелизм при рендеринге материалов и фрагментов, спасибо @keepliu28; последующие корректировки [сериализации по умолчанию и оптимизированных подсказок веб-интерфейса] (https://github.com/harry0703/MoneyPrinterTurbo/commit/6099535def664ca0b46c82591b319afa4f5840ee).
+- [#1390](https://github.com/harry0703/MoneyPrinterTurbo/pull/1390): Справочник по воспроизведению и интерпретации звука VoxCPM, спасибо @lottshin.
+- [#1367](https://github.com/harry0703/MoneyPrinterTurbo/pull/1367): Источник видео MuAPI, спасибо @Anil-matcha.
+- [b66674b](https://github.com/harry0703/MoneyPrinterTurbo/commit/b66674be0fc3dc9159f1505d6ada56a1bd71d487): Сервис больших моделей Fluxion AI.
+- [#1401](https://github.com/harry0703/MoneyPrinterTurbo/pull/1401): Более дешевый сервис больших моделей Inference, спасибо @aiapienthusiast.
+- [#1473](https://github.com/harry0703/MoneyPrinterTurbo/pull/1473): Требуемый сервис для крупных моделей, спасибо @Thibaultjaigu.
+- [#1524](https://github.com/harry0703/MoneyPrinterTurbo/pull/1524): Сервис больших моделей FutureInfra, спасибо @uxidev.
+- [#1530](https://github.com/harry0703/MoneyPrinterTurbo/pull/1530): Y-API сервис крупных моделей, спасибо @jiweiyeah.
+- [#1531](https://github.com/harry0703/MoneyPrinterTurbo/pull/1531): сервис крупных моделей iFlytek MaaS, спасибо @FenjuFu.
+- [fdcf249](https://github.com/harry0703/MoneyPrinterTurbo/commit/fdcf249298dc9e40a10132e39052364f735506d2): перевод веб-интерфейса на каталанский язык.
+- [#1527](https://github.com/harry0703/MoneyPrinterTurbo/pull/1527): кодирование видео BT.709 и цветовая маркировка, спасибо @HEOJUNFO.
+- [#1549](https://github.com/harry0703/MoneyPrinterTurbo/pull/1549): поддержка повторного использования редакций и результатов рендеринга локальных видеопроектов благодаря @rudycelekli.
+- [#1357](https://github.com/harry0703/MoneyPrinterTurbo/pull/1357), [#1362](https://github.com/harry0703/MoneyPrinterTurbo/pull/1362), [#1368](https://github.com/harry0703/MoneyPrinterTurbo/pull/1368): завершены переходы масштабирования CLI, параметры отображения субтитров и поддержка WaveSpeed, а также другие улучшения CLI, вспомогательных сценариев агента, спасибо @c020627.
+- [#1365](https://github.com/harry0703/MoneyPrinterTurbo/pull/1365): выходные данные подпроцесса декодируются с использованием UTF-8, благодаря @britorj.
+- [#1391](https://github.com/harry0703/MoneyPrinterTurbo/pull/1391): Сохраните текст времени в теле субтитров благодаря @haimuhaimu.
+- [#1397](https://github.com/harry0703/MoneyPrinterTurbo/pull/1397): исправлена ​​проблема с сериализацией статистики кэша WebUI, спасибо @thinkw.
+- [26edbbd](https://github.com/harry0703/MoneyPrinterTurbo/commit/26edbbd9d9f213321ecf5459dcd22b74ac62444c): обновите модель Groq по умолчанию благодаря @RooMax.
+- [#1435](https://github.com/harry0703/MoneyPrinterTurbo/pull/1435): слова подсказки Claude Code передаются через стандартный ввод, благодаря @TanPham2808.
+- [#1409](https://github.com/harry0703/MoneyPrinterTurbo/pull/1409), [#1414](https://github.com/harry0703/MoneyPrinterTurbo/pull/1414): атомарное обновление задачи Redis и восстановление запуска очереди, а также исправления многозадачности, обработки мультимедиа и публикации, спасибо @rudycelekli.
+- [#1516](https://github.com/harry0703/MoneyPrinterTurbo/pull/1516), [#1550](https://github.com/harry0703/MoneyPrinterTurbo/pull/1550), [#1551](https://github.com/harry0703/MoneyPrinterTurbo/pull/1551): сократите дублирование отправки платного аудио, сохраните настройки конфиденциальности YouTube, отключите отправку необработанных изображений от автоматического отслеживания перенаправлений, спасибо @rudycelekli.
+Спасибо всем членам сообщества, которые предоставили код, сообщили о проблемах и приняли участие в тестировании.
+**Полная запись изменений**: [v1.3.7...v1.3.8](https://github.com/harry0703/MoneyPrinterTurbo/compare/v1.3.7...v1.3.8)
+---
+> **Источник** [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · `v1.3.8` · 03.10.2026 · [выпуск исходной версии](https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.8)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.8" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.8" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/moneyprinterturbo/1.3.9/"> <span class="k">← Следующий</span> <span class="t">v1.3.9</span> </a> <a href="/releases/moneyprinterturbo/1.3.7/"> <span class="k">Предыдущий →</span> <span class="t">v1.3.7</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.8" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener"> <span>harry0703/MoneyPrinterTurbo</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/MoneyPrinterTurbo/moneyprinterturbo_1.3.8/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/moneyprinterturbo/1.3.10/"> <span class="v">v1.3.10</span> <span class="d">26-11-07</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.9/"> <span class="v">v1.3.9</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.8/" aria-current="true"> <span class="v">v1.3.8</span> <span class="d">26-10-03</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.7/"> <span class="v">v1.3.7</span> <span class="d">26-09-13</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.6/"> <span class="v">v1.3.6</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.5/"> <span class="v">v1.3.5</span> <span class="d">26-08-22</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.4/"> <span class="v">v1.3.4</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/moneyprinterturbo/1.3.3/"> <span class="v">v1.3.3</span> <span class="d">26-07-24</span> </a> </li> </ul> <a href="/ru/releases/moneyprinterturbo/" class="mono rail-all"> Показать все (15) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

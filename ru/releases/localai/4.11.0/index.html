@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.11.0 Release review — STAGS NextStack</title><meta name="description" content="This release makes LocalAI more useful for audio understanding, resilient model serving, structured decisions, and day-to-day operation."><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/localai/4.11.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.11.0 Release review — STAGS NextStack"><meta property="og:description" content="This release makes LocalAI more useful for audio understanding, resilient model serving, structured decisions, and day-to-day operation."><meta property="og:url" content="https://www.stags.cn/ru/releases/localai/4.11.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/localai/4.11.0/#article","headline":"LocalAI v4.11.0 Release review","datePublished":"2026-10-02","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/localai/4.11.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/localai_4.11.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/localai/">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.11.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/localai/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>5696 слова · 26 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>2 окт. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/localai/4.11.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：LocalAI v4.11.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">LocalAI v4.11.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Studio pages</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Studio di</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No diarization</text>
+<text x="270.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Studio can dia</text>
+<text x="270.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12335</text>
+<rect x="298.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="312.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Operate →</text>
+<text x="312.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Operators depe</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Single-host vi</text>
+<text x="387.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12189</text>
+<rect x="415.5" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="502.2" cy="70" r="5" fill="var(--accent)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">POST /v1/</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Endpoint witho</text>
+<text x="504.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Supports inclu</text>
+<text x="504.2" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12382</text>
+<rect x="532.2" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="546.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">POST /v1/</text>
+<text x="546.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Served by gene</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Requires known</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12247</text>
+<rect x="649.0" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">POST /3d/</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No text-to-ani</text>
+<text x="737.8" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Generates 60–1</text>
+<text x="737.8" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12095</text>
+<rect x="765.8" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="779.8" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">oci:// ga</text>
+<text x="779.8" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Galleries not </text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Galleries via </text>
+<text x="854.5" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12167</text>
+<rect x="882.5" y="54" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="969.2" cy="70" r="5" fill="var(--accent)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Docs</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Previous docum</text>
+<text x="971.2" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Updated docs (</text>
+<rect x="999.2" y="54" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="1013.2" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gallery e</text>
+<text x="1013.2" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">1,847 entries</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="1013.2" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">1,926 entries </text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="285.4" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model fai</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single backend</text>
+<text x="287.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Ordered failov</text>
+<text x="287.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12285</text>
+<rect x="315.4" y="186" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="418.9" cy="202" r="5" fill="var(--accent)"/>
+<text x="329.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Realtime </text>
+<text x="329.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No transcripti</text>
+<text x="420.9" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="329.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Realtime sessi</text>
+<text x="420.9" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12414</text>
+<rect x="448.9" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="552.3" cy="202" r="5" fill="var(--live)"/>
+<text x="462.9" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Speaker r</text>
+<text x="462.9" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No speaker pro</text>
+<text x="554.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="462.9" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Process-local </text>
+<text x="554.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12382</text>
+<rect x="582.3" y="186" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="685.7" cy="202" r="5" fill="var(--accent)"/>
+<text x="596.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gallery i</text>
+<text x="596.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Less reliable </text>
+<text x="687.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="596.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">OCI digest res</text>
+<text x="687.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12235</text>
+<rect x="715.7" y="186" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="819.1" cy="202" r="5" fill="var(--live)"/>
+<text x="729.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Chat PDF </text>
+<text x="729.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No PDF attachm</text>
+<text x="821.1" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PDF attachment</text>
+<rect x="849.1" y="186" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="863.1" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distribut</text>
+<text x="863.1" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="982.6" y="186" width="121.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="996.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model lif</text>
+<text x="996.6" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="255.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">parakeet-</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ASR only</text>
+<text x="257.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Combines ASR, </text>
+<text x="257.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12335</text>
+<rect x="285.8" y="318" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="359.6" cy="334" r="5" fill="var(--accent)"/>
+<text x="299.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Decision </text>
+<text x="299.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Capability inf</text>
+<text x="361.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="299.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Models must ex</text>
+<text x="361.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12373</text>
+<rect x="389.6" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="403.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Kimodo te</text>
+<text x="403.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No animation g</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="403.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">CPU and Vulkan</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12095</text>
+<rect x="493.3" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="567.1" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Sigstore </text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No OCI signatu</text>
+<text x="569.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Sigstore polic</text>
+<text x="569.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12138</text>
+<rect x="597.1" y="318" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="670.9" cy="334" r="5" fill="var(--accent)"/>
+<text x="611.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hugging F</text>
+<text x="611.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Shallow reposi</text>
+<text x="672.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="611.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Deeper Hugging</text>
+<rect x="700.9" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="714.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hardware </text>
+<text x="714.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Previous detec</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Improved hardw</text>
+<rect x="804.7" y="318" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="878.4" cy="334" r="5" fill="var(--accent)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Backend s</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Older backend </text>
+<text x="880.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Broad backend-</text>
+<rect x="908.4" y="318" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="922.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenAI-co</text>
+<text x="922.4" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1012.2" y="318" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1026.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP tools</text>
+<text x="1026.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, cac</text>
+<rect x="182.0" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="268.8" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gallery O</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No OCI artifac</text>
+<text x="270.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Digest-bound l</text>
+<text x="270.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12239</text>
+<rect x="298.8" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="312.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">failover.</text>
+<text x="312.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No failover co</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Ordered failov</text>
+<text x="387.5" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12285</text>
+<rect x="415.5" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="466" r="5" fill="var(--live)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Speaker p</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No speaker pro</text>
+<text x="504.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Versioned spea</text>
+<text x="504.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12382</text>
+<rect x="532.2" y="450" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="546.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gallery d</text>
+<text x="546.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">1,847 entries</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="546.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">1,926 entries </text>
+<rect x="649.0" y="450" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="735.8" cy="466" r="5" fill="var(--live)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model con</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No usecase dec</text>
+<text x="737.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Models declare</text>
+<text x="737.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12247</text>
+<rect x="765.8" y="450" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="779.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Swagger/O</text>
+<text x="779.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Previous spec</text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="779.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Updated spec (</text>
+<rect x="882.5" y="450" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local mod</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="999.2" y="450" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Credentia</text>
+<text x="1013.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A feature-rich minor release (4.11.0) adding audio scenes, failover chains, decision models, signed OCI galleries, and text-to-animation with no breaking changes, though adoption requires explicit capability declarations and stricter validation.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>LocalAI v4.11.0</h1>
+<h1>🎉 Релиз LocalAI 4.11.0! 🚀</h1>
+<h1 align="center">
+  <br>
+  <img height="300" src="https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png">
+  <br>
+  <br>
+</h1>
+LocalAI 4.11.0 вышел!
+Этот выпуск делает LocalAI более полезным для понимания звука, гибкого обслуживания моделей, структурированных решений и повседневной работы. Аудиосцены теперь могут сочетать в себе транскрипцию, диаризацию, обнаружение звука и запоминание имен говорящих. Упорядоченные цепочки отработки отказа обеспечивают доступность общедоступной модели для локальных и удаленных целей, а новые страницы Studio и операций предоставляют эти возможности, не требуя распределенного режима.
+В выпуске также добавлены первоклассные модели принятия решений через `/v1/systemone`, подписанные галереи моделей OCI и преобразование текста в анимацию Kimodo. Он включает в себя 243 объединенных запроса на вытягивание, 353 коммита, 79 новых записей в галерее, целевые исправления для API и серверных частей, а также обширные обновления исходных кодов серверной части.
+**Основные моменты:**
+- 🎙️ **Аудиосцены и запомненные говорящие** — сочетайте преобразование речи в текст, дневникирование говорящего, обнаружение звуковых событий и идентификацию говорящего. Studio может вести дневник записи, предварительно просматривать чистые интервалы и регистрировать выбранных докладчиков по имени.
+- 🔀 **Цепочки аварийного переключения моделей** — размещайте локальные и удаленные целевые объекты за одним именем модели, повторяйте попытку перед принятием ответа, наблюдайте за переключением работоспособности и целевых объектов, а также закрепляйте целевые объекты с помощью API, инструментов MCP или пользовательского интерфейса React.
+- 🧭 **Модели принятия решений** — рекламируйте вариант использования `decisions` и отвечайте на структурированный выбор, оценку и вопросы `noul` через `/v1/systemone`, с проверкой и специальными моделями галереи.
+- 📦 **Подписанные галереи OCI** — распространяйте полные галереи моделей как артефакты OCI, проверяйте их с помощью политик Sigstore и используйте кэши последнего известного удачного хранения с привязкой к дайджесту.
+- 🕺 **Kimodo text-to-animation** — генерируйте скелетное движение из текста с помощью `POST /3d/animate`, предварительно просматривайте его в Studio и экспортируйте двоичную glTF-анимацию.
+- 🖥️ **Управляйте этой машиной** — проверяйте ресурсы и локально загруженные модели, просматривайте журналы и останавливайте модели на одном хосте LocalAI без включения распределенного режима.
+- 🛡️ **Более безопасная галерея и поведение API** — исправлены ограничения пути, более строгие проверки учетных данных, исправлены ошибки перед потоковой передачей, сохранены элементы потоковых ответов и более надежная установка модели.
+Плюс извлечение вложений PDF в чате, более глубокое обнаружение репозитория Hugging Face, улучшенное обнаружение оборудования, новые голоса итальянского Piper, диаризация NeMo и модели ASR, а также большие пакеты галерей моделей.
+<p выравнивание="центр">
+<img width="2880" height="1800" alt="ui-diarization-speakers" src="https://github.com/user-attachments/assets/912d5bc5-a0bb-4254-8bb8-fd520a108924" />
+  <em>📸 [скриншот: вести дневник записи и запоминать выступающих по имени]</em>
+  <br><em>Studio превращает сегменты анонимных докладчиков в многоразовые профили именных докладчиков.</em>
+</p>
+---
+## 📊 Этот релиз в цифрах
+| | |
+|---|---|
+| Запросы на включение объединены | **243** |
+| фиксирует | 353 |
+| Файлы изменены | 623 (**+51 035** / -2 625) |
+| Окно разработки | 15 дней (с 18 сентября 2026 г. по 02 октября 2026 г.) |
+| Человеческие участники | 12, из них **4 впервые** |
+| Записи в галерее | с 1847 до **1926** (+79) |
+Куда попала работа:
+| Площадь | Изменить |
+|---|---|
+| `core/` | +23 883 / -807 по 350 файлам |
+| `backend/` | +12 437 / -186 по 119 файлам |
+| `gallery/` | +4998 / -110 |
+| `pkg/` | +3310 / -170 в 61 файле |
+| `docs/` | +2142 / -1115 в 50 файлах |
+| `swagger/` | +2254 / -100 |
+---
+## 📌 TL;DR
+| Площадь | Резюме |
+|------|---------|
+| 🎙️ **Аудиосцены** | parakeet-cpp может сочетать ASR, диаризацию и обнаружение звука в одной модели. `POST /v1/audio/diarization` может дополнительно включать в себя текстовые и версионные профили динамиков. Сегменты транскрипции и слова могут содержать метки говорящего, а сеансы в реальном времени порождают события сегмента транскрипции и обнаружения звука. |
+| 🗣️ **Запомнившиеся спикеры** | Настройте совместимый `speaker_model` для идентификации голосов из общего реестра голосов. На странице «Диаризация» Studio просматриваются чистые интервалы выступающего и регистрируется выбранный выступающий только после явного действия **Назовите и запомните**. Профили докладчиков представляют собой биометрические данные, остаются открытыми и не являются подтверждением личности или согласия. |
+| 🔀 **Аварийное переключение** | Конфигурация модели может определять упорядоченную цепочку `failover.targets`, содержащую локальные или удаленные модели. LocalAI повторяет допустимые сбои перед фиксацией ответа, отслеживает работоспособность и восстановление, предоставляет `GET /api/failover` плюс поток событий SSE, добавляет элементы управления для закрепления и открепления администратора и сообщает о выбранной модели в заголовках ответа. Бэкэнд `localai-proxy` соединяет цепочки с другой конечной точкой LocalAI. |
+| 🧭 **Решения** | Модели могут явно объявлять `known_usecases: [decisions]` и обслуживать структурированные запросы через `POST /v1/systemone`. LocalAI проверяет размер запроса, количество вопросов, состояние, идентификаторы, параметры, уровни и критерии `noul` перед вызовом серверной части. Пользовательский интерфейс React предоставляет чип возможностей принятия решений и руководство по установке. |
+| 📦 **Галереи OCI** | Источник галереи может использовать `oci://host/repository:tag` или ссылку, закрепленную в дайджесте. LocalAI разрешает и проверяет дайджест, обеспечивает соблюдение ограничений уровней и путей, поэтапное извлечение и связывает кеши с активной политикой проверки. `source_repository` добавляет точное ограничение источника Sigstore. |
+| 🕺 **Кимодо** | `POST /3d/animate` принимает одно приглашение UTF-8 и генерирует скелетную анимацию длиной от 60 до 150 кадров со скоростью 30 кадров в секунду. Studio предоставляет элементы управления анимацией, предварительный просмотр и локальную историю. На выходе получается двоичный glTF `.glb`, а не гуманоидная сетка. |
+| 🖥️ **Операции с одним хостом** | **Работа → Эта машина** показывает VRAM, RAM, CPU, использование модели диска и запущенные процессы модели. Операторы могут искать и сортировать модели, проверять журналы и останавливать модель. Существующая рабочая среда Nodes остается доступной, если включен распределенный режим. |
+| 🧠 **Модели** | В галерее было 1926 записей. Дополнения включают большие пакеты моделей Qwen3.8 и сообщества, модели речи и диаризации NeMo, четыре голоса Italian Piper, модели структурированного извлечения vllm-cpp и модели принятия решений, включая kev, Nimble и CLM. |
+---
+## 🚀 Новые функции и значительные улучшения
+### 🎙️ Аудиосцены: речь, динамики и звуки
+parakeet-cpp теперь может рассматривать аудио как сцену, а не только как расшифровку. Одна модель может выполнять распознавание речи, диаризацию говорящего и классификацию звуковых событий, а затем возвращать согласованную информацию о говорящем и звуке для регулярных запросов и запросов в реальном времени.
+- `POST /v1/audio/diarization` возвращает сегменты диаризации и резюме докладчиков.
+- `include_text=true` сочетает в себе диаризацию с ASR.
+- `include_speaker_profiles=true` явно запрашивает версии профилей динамиков.
+- Сегменты транскрипции приобретают `speaker_name`; слова расшифровки могут иметь метку `speaker`.
+- Сеансы в реальном времени генерируют события `conversation.item.input_audio_transcription.segment` и `conversation.item.sound_detection`.
+- Модели сцен могут обслуживать как `transcription`, так и `sound_detection`, с включенной диаризацией в конвейере реального времени.
+- Новые записи в галерее охватывают диаризацию Nemotron 3, диаризацию плюс ASR, звуковые модели CED и варианты сцен в реальном времени.
+Профили говорящих — это конфиденциальные биометрические данные. Экспорт профиля осуществляется по желанию, требует разрешения на распознавание голоса и сам по себе не регистрирует человека.
+> 🔗 ПР: #12335, #12382
+### 🗣️ Назовите и запомните спикеров
+LocalAI может сопоставлять сегменты, записанные в дневнике, с голосами, зарегистрированными в его общем голосовом реестре. Совместимая конфигурация parakeet-cpp использует `speaker_model`, `speaker_threshold` и `speaker_margin`; известные голоса заменяют анонимные метки именами, а неизвестные голоса остаются `SPEAKER_NN`.
+Студия добавляет страницу «Диаризация» для записи из обычных записей. Он находит чистые интервалы для каждого динамика, обеспечивает предварительный просмотр звука и регистрирует профиль только тогда, когда пользователь выбирает **Назовите и запомните**. Профили и записи не сохраняются в хранилище браузера, а соответствующие тела запросов исключаются из записи трассировки API.
+Реестр в настоящее время является локальным для процесса и эфемерным. Имена исчезают после перезапуска и не синхронизируются между независимыми интерфейсами. Идентификация кодировщика должна точно совпадать между регистрацией и распознаванием.
+<p выравнивание="центр">
+<img width="2880" height="1800" alt="ui-diarization-speakers" src="https://github.com/user-attachments/assets/85c2ee58-a9ff-43ac-b0bd-2e8b44c957ee" />
+  <em>📸 [скриншот: запись докладчика в Студию]</em>
+  <br><em>Просматривайте чистые интервалы, выбирайте говорящего и регистрируйте голос явным действием.</em>
+</p>
+> 🔗 ПР: #12414
+### 🔀 Модели цепочек аварийного переключения и `localai-proxy`
+Одно общедоступное имя модели теперь может представлять упорядоченную цепочку локальных и удаленных целей:
+```yaml
+name: assistant-llm
+failover:
+  targets:
+    - model: preferred-local
+    - model: remote-localai
+      warm: true
+```
+LocalAI повторяет попытку достижения следующей цели только в том случае, если сбой происходит до принятия ответа. Ошибки транспорта, ошибки сервера, OOM и ограничение скорости могут привести к сбою цели; ошибки проверки, обычные ошибки client и отмена client — нет. Зонды восстановления и минимальный период резервного пребывания предотвращают колебание цели rapid.
+В релизе добавлено:
+- `GET /api/failover`, `GET /api/failover/{chain}` и `GET /api/failover/events`.
+- Операции администрирования по закреплению и откреплению также доступны в инструментах MCP `list_failover_chains`, `pin_failover_target` и `unpin_failover_target`.
+- Заголовки ответа `X-LocalAI-Served-Model` и `X-LocalAI-Failover`.
+- События `localai.model.failover` для сеансов в реальном времени.
+- Шаблон модели **Failover Chain**, полоса работоспособности в реальном времени, элементы управления контактами, значок установленных моделей и страница **Operate → Runtime → Failover**.
+- Серверная часть OCI `localai-proxy` для маршрутизации возможностей LocalAI REST к другой конечной точке LocalAI.
+<p выравнивание="центр">
+<img width="2880" height="1800" alt="ui-failover" src="https://github.com/user-attachments/assets/2d9ef5d3-601a-4742-bd61-c9181d3f2c40" />
+  <em>📸 [скриншот: действующие цепочки аварийного переключения и целевое состояние здоровья]</em>
+  <br><em>Проверьте активную цель, состояние работоспособности и административные контакты на странице среды выполнения.</em>
+</p>
+> 🔗 ПР: #12285
+### 🧭 Структурированные решения и извлечение с нуля
+Модели принятия решений теперь являются первоклассной возможностью LocalAI. Модель имеет обозначение `known_usecases: [decisions]`, появляется с чипом Decisions и обслуживает существующий контракт SystemOne через `POST /v1/systemone`. LocalAI не делает вывод об этом варианте использования, что отличает модели принятия решений от моделей чата и классификации токенов.
+Путь запроса теперь устанавливает ограничение на размер тела в 64 КиБ, максимум 64 вопроса и проверку состояния, идентификаторов, количества опций, уровней и критериев `noul`. vllm-cpp передает структурированный результат через свой унифицированный ABI принятия решений, а `hf_overrides` может объединять требуемую конфигурацию модели верхнего уровня без изменения загруженного моментального снимка.
+В галереях добавлены модели принятия решений Laya, GLiNER2.5-Decide, Qwen3-VL, Tev1, kev, Nimble и CLM. Существующие конечные точки `/permute` и `/separate` остаются для NER и классификации токенов.
+> 🔗 ПР: №12247, №12373, №12379, №12391, №12397
+### 📦 Галереи подписанных моделей OCI
+Галереи моделей теперь можно поставлять как автономные артефакты OCI. Артефакт содержит файлы конфигурации `index.yaml` и соответствующей модели, поэтому реестр может распространять полную галерею без отдельного веб-индекса.
+LocalAI преобразует теги в дайджесты, сверяет подписи с этим дайджестом, извлекает тот же дайджест, проверяет тип артефакта и метаданные слоя, обеспечивает соблюдение ограничений количества и размера слоев, ограничивает извлеченные пути и продвигает кеш галереи только после полного извлечения и анализа. Политики проверки могут требовать точный URL-адрес `source_repository`, а идентификатор кэша включает активную политику проверки.
+Режим строгой целостности запрещает галереи OCI без блока проверки. Ошибка подписи или политики не приводит к возврату к более старому кэшу; временные сбои сети могут использовать контент, ранее проверенный в соответствии с той же политикой.
+> 🔗 ПР: №12167, №12138, №12235, №12238, №12239, №12243
+### 🕺 Кимодо преобразование текста в анимацию
+LocalAI добавляет встроенный бэкэнд `kimodocpp` и рабочий процесс Studio для генерации скелетных движений. `POST /3d/animate` принимает только один UTF-8 `prompt`, а также `frames`, `steps`, `seed` и `text_guidance`. Он создает двоичную glTF-анимацию со скоростью 30 кадров в секунду и сообщает об использовании через `metadata.usage`.
+Бэкэнд имеет сборки CPU и Vulkan, несколько записей в галерее моделей и квантования, трассировку и учет использования. Studio предоставляет элементы управления созданием, предварительный просмотр анимации и локальную историю. API генерирует скелетную анимацию, а не гуманоидную сетку, а количество кадров ограничено от 60 до 150.
+> 🔗 ПР: №12095, №12162, №12184
+### 🖥️ Управляйте этой машиной
+При установке с одним узлом теперь есть страница операций для локального хоста. **Работа → Эта машина** отображает показатели ресурсов видеопамяти, ОЗУ, ЦП и диска модели, а затем перечисляет каждую работающую модель с указанием ее серверной части, резидентной памяти, доли ЦП, времени безотказной работы и PID.
+Операторы могут искать и сортировать таблицу, просматривать серверные журналы и останавливать модель после подтверждения. **Обзор работы → Работает сейчас** показывает пять самых тяжелых моделей, а навигация во время выполнения включает количество работающих моделей. В распределенном режиме маршрут продолжает отображать рабочую среду узлов кластера.
+<p выравнивание="центр">
+<img width="2880" height="1800" alt="ui-this-machine" src="https://github.com/user-attachments/assets/c8872882-f87c-40d9-ab41-eecac763b6e6" />
+  <em>📸 [скриншот: Управление → Эта машина]</em>
+  <br><em>Проверяйте мощность хоста и управляйте каждой локально загруженной моделью с одной страницы.</em>
+</p>
+> 🔗 ПР: #12189
+### 🧰 Мелкие функции, о которых стоит знать
+- Чат и Главная страница извлекают текст из вложений PDF перед отправкой запроса (#12374).
+- Обнаружение Hugging Face перечисляет репозитории, вложенные более чем в один каталог (# 12355).
+- Возможности модели сообщают о цели псевдонима и возвращаются к размеру контекста приложения по умолчанию (#12183, #12216).
+- Обнаружение AMD APU включает память GTT, а проверка графического процессора Intel позволяет избежать зависаний при запуске (#12094, #12206).
+— Изменения в галерее OCI немедленно делают недействительным кэш списка моделей React UI (#12235).
+- В галерею добавлены четыре голоса Piper итальянского сообщества (#12121).
+---
+## 🐛 Исправления ошибок (краткое описание)
+- `fix(functions)` — учитывайте `function_arguments_key` при создании грамматики инструмента (#11677).
+- `fix(responses)` — дождаться полного вызова инструмента JSON и сохранить элементы потокового вывода (#12001, #12048).
+- `fix(api)` - возвращает правильные коды состояния насыщения и отсутствия узлов, выставляет цели псевдонимов и сообщает контекст для каждого слота (#12113, #12183, #12204).
+- `fix(gallery)` - нормализовать ссылки OCI, привязать кеши к политике проверки, уменьшить количество повторных чтений каталога и сохранить удаление внутри каталога моделей (#12138, #12238, #12239, #12243, #12283, #12324, #12326).
+- `fix(modelartifacts)` — повторное использование зафиксированных одноуровневых файлов, когда `allow_patterns` сужает артефакт (#11484).
+- `fix(huggingface)` - обнаружение репозиториев, вложенных за пределами одного уровня каталога (# 12355).
+- `fix(backend)` — повторное зондирование маркеров носителя после загрузки модели холодного видения (#12254).
+- `fix(llama-cpp)` - сохранить кэш ОЗУ по умолчанию, возвращать ошибки перед потоком как ошибки и позволить модели `parallel:1` переопределить среду (#12297, #12425, #12426).
+- `fix(whisperx)` - сохранить стенограмму в случае сбоя диаризации и сообщить о настоящей ошибке (#12427).
+- `fix(distributed)` - предварительно объявляет файлы модели перед загрузкой (#12309).
+- `fix(watchdog)` — игнорировать устаревшие вытеснения из серверной части (#12333).
+- `fix(quantization)` - закрепить импортированные квантованные модели на серверной части, которая их создала (#11879).
+- `fix(auth)` — требуются проверенные учетные данные заголовка для исключения CSRF (#12185).
+- `fix(cosignverify)` - находить пакеты, даже если в индексной записи они описаны неправильно (#12165).
+- `fix(react-ui)` — извлечение текста из вложений PDF и улучшение контрастности выделения текста (#12374, #12123).
+- `fix(cloud-proxy)` - поверхностные антропные отказы вместо пустых ответов (#12424).
+- `fix(ollama)` - сообщить размер на диске от `/api/tags` и `/api/ps` (#11989).
+- `fix(xsysinfo)` - включите память AMD GTT и избегайте зависаний проверки графического процессора Intel (#12094, #12206).
+---
+## 🧠 Модели
+- Галерея выросла с 1847 до 1926 записей.
+— В объединенный пакет галереи добавлено 293 записи-кандидата перед дедупликацией и очисткой (#12124).
+- Во вторую партию добавлены варианты NeoHorse, Qwen3.8 Distill и Cyber, ByteShape, Flash Next GSQ-RCO, Occamy, Hy-MT2, Maple Preview и другие (#12221).
+- Речевые дополнения NeMo включают автономную диаризацию, ASR и комбинированную диаризацию плюс ASR (#12265).
+- Теперь доступны четыре голоса Piper итальянского сообщества (# 12121).
+- Записи галереи vllm-cpp добавляют модели решений Laya, CUA-S1, GLiNER2.5, kev, Nimble и CLM (#12240, #12391, #12397).
+- Дальнейшие дополнения включают Hemmingway, MiMo Distill Qwen 9B, Sharp-Spark, Swift 1.5 GSQ-RCO, ThinkingCap, Agention, Qwopus Flash V2, Cyber-Tiel-Coder и Cyber-Ornith (#12278, #12282, #12287, #12293, #12295, #12296, №12298, №12300, №12383).
+---
+## 👒 Зависимости
+Бэкэнд-исходники и закрепленные репозитории регулярно обновлялись:
+- `ikawrakow/ik_llama.cpp`: 15 обновлений.
+- `0xShug0/audio.cpp`: 14 обновлений.
+- `CrispStrobe/CrispASR`: 14 обновлений.
+- `ggml-org/llama.cpp`: 12 обновлений.
+- `leejet/stable-diffusion.cpp`: 7 обновлений.
+- `ServeurpersoCom/omnivoice.cpp`: 7 обновлений.
+- `ggml-org/whisper.cpp`: 6 обновлений.
+- `mudler/vllm.cpp`: 6 обновлений.
+- `PrismML-Eng/llama.cpp`: 6 обновлений.
+- `NVIDIA/NeMo-Speech.cpp`: 5 обновлений.
+- `mudler/parakeet.cpp`: 4 обновления.
+- `TheTom/llama-cpp-turboquant`: 3 обновления.
+- `LocalAGI` и `localai-org/ced.cpp`: по 2 обновления.
+- `antirez/ds4`, `localai-org/voice-detect.cpp`, `PABannier/sam3.cpp`, тема документации, перо, vllm-metal и колесо vLLM CUDA: по 1 обновлению для каждого.
+---
+## 📖 Документация
+- Объясните смешанный вывод процессора и графического процессора (# 12143).
+— Удалите устаревшие разделы документации для каждой модели из документации галереи (#12222).
+— Уточните, что восходящие ключи API не являются обязательными для прокси-целей (#12286).
+- Представляем модели принятия решений и SystemOne API (#12428).
+— Исправлена ​​неработающая документация и ссылки на примеры сообщества (#11546, #12320, #12392).
+— Исправлено руководство по переменной среды gfx1151 (#12109).
+---
+## 🙌 Новые участники
+Благодарим тех, кто впервые внес свой вклад в этот выпуск:
+- @H-XX-D (#12135)
+- @lqp (#12031)
+- @PINYOPATTANAWASANPORN (#12216)
+- @pratikgx (#12320, #12392)
+**Полный Changelog**: https://github.com/mudler/LocalAI/compare/v4.10.0...v4.11.0
+---
+<!-- Release note, созданные с использованием конфигурации в .github/release.yml по адресу 58830f7ac508845a6f4efa32cfca06af422d4d82 -->
+## Что изменилось
+### Исправления ошибок :bug:
+* исправление(модели): скрытие файлов .tar.bz2 и .sha256 из списка моделей, созданное @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12122.
+* исправление (xsysinfo): включить AMD GTT в обнаружение VRAM APU @leilei3167 в https://github.com/mudler/LocalAI/pull/12094
+* fix(ui): сделать выделение текста заметно контрастирующим с фоном @blackd в https://github.com/mudler/LocalAI/pull/12123
+* исправлено(галерея): удалить oci:// перед обновлением и проверкой дайджеста, выполненного @mudler-agent в https://github.com/mudler/LocalAI/pull/12138
+* исправлено: импорт vllm-omni сохранялся после перемещения серверной части с помощью @mudler-agent в https://github.com/mudler/LocalAI/pull/12137.
+* исправлено: исправлены устаревшие имена символов в комментариях к документу от @mudler-agent в https://github.com/mudler/LocalAI/pull/12139.
+* fix(cosignverify): найти пакет, который плохо описывает запись индекса @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12165
+* исправлено (api): сообщить о цели псевдонима в /v1/models/capabilities @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12183
+* fix(make): не удалось загрузить протокол из-за ошибки HTTP, вызванной ботом @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12187.
+* fix(auth): требовать проверенные учетные данные заголовка для исключения CSRF от @richiejp в https://github.com/mudler/LocalAI/pull/12185
+* fix(openai): возвращать ошибки HTTP при сбоях перед потоком и сообщать о контексте каждого слота с помощью @mudler-agent в https://github.com/mudler/LocalAI/pull/12204
+* исправление (xsysinfo): предотвращение зависания при запуске intel_gpu_top от @leilei3167 в https://github.com/mudler/LocalAI/pull/12206
+* исправлено (сгланг): поддержка ServerArgs на основе msgspec (сгланг >= 0.5.20) от @pos-ei-don в https://github.com/mudler/LocalAI/pull/12155
+* fix(vllm-omni): удалить неверный синтаксис в test.py, созданный @H-XX-D в https://github.com/mudler/LocalAI/pull/12135.
+* исправление (турбоквант): расширение патча D512 flash-attn для всех типов Turbo V от @mudler-agent в https://github.com/mudler/LocalAI/pull/12234
+* fix(gallery): удалять схему oci:// перед каждым поиском в реестре @mudler-agent в https://github.com/mudler/LocalAI/pull/12238
+* fix(gallery): привязать кэш галереи oci:// к политике проверки @mudler-agent в https://github.com/mudler/LocalAI/pull/12239
+* fix(gallery): последующие действия по проверке галерей oci:// от @mudler-agent в https://github.com/mudler/LocalAI/pull/12243
+* исправлено (серверная часть): повторное тестирование MediaMarker после загрузки модели холодного видения @leilei3167 в https://github.com/mudler/LocalAI/pull/12254
+* исправление(галерея): читайте каталог моделей один раз для каждой галереи, созданный @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12283
+* исправлено (чванство): описание серверных метаданных как объекта, созданного @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12178.
+* исправление (составление): запросить вычислительные возможности NVIDIA у @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/11990.
+* исправление (modelartifacts): повторное использование зафиксированных одноуровневых файлов для суженных разрешенных шаблонов от @SuperMarioYL в https://github.com/mudler/LocalAI/pull/11484
+* исправление (ответы): дождитесь полного вызова инструмента JSON от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12001.
+* исправление (ответы): сохранение элементов потокового вывода @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12048
+* fix(kokoros): добавлена отсутствующая заглушка animate3_d в свойство Backend, реализованное @mudler-agent в https://github.com/mudler/LocalAI/pull/12301.
+* исправлено (ollama): сообщать о размере диска для тегов /api/ и /api/ps от @leilei3167 в https://github.com/mudler/LocalAI/pull/11989.
+* исправление (квантование): закрепите серверную часть производства на импортированных квантованных моделях (#11875), автор @Anai-Guo в https://github.com/mudler/LocalAI/pull/11879
+* исправлено: @localai-org-maint-bot возвращает правильные коды состояния HTTP для насыщения и отсутствия доступных узлов в https://github.com/mudler/LocalAI/pull/12113.
+* исправление [маршрутизатора]: повторное заполнение индекса корпуса knn, когда хранилище векторов возвращается пустым @walcz-de в https://github.com/mudler/LocalAI/pull/12267
+* исправление(функции): учитывайте function_arguments_key при построении грамматики инструмента @Anai-Guo в https://github.com/mudler/LocalAI/pull/11677
+* исправление (модели): возврат к размеру контекста по умолчанию в конфигурации приложения в /v1/models/capabilities (#12202), автор @PINYOPATTANAWASANPORN в https://github.com/mudler/LocalAI/pull/12216
+* исправлено: укажите docker-compose default в галерее phi-2-chat пользователя @leilei3167 в https://github.com/mudler/LocalAI/pull/11987
+* исправлено (распространено): размещение файлов, объявленных при установке модели @mudler-agent в https://github.com/mudler/LocalAI/pull/12309.
+* исправление (галерея): удаление моделей остается внутри каталога моделей @mudler-agent в https://github.com/mudler/LocalAI/pull/12324
+* исправление: сделать оставшиеся проверки VerifyPath эффективными с помощью @mudler-agent в https://github.com/mudler/LocalAI/pull/12326.
+* исправление(llama-cpp): сохранить значение кэша_ram по умолчанию для llama.cpp вместо ограничения @walcz-de в https://github.com/mudler/LocalAI/pull/12297
+* исправлено (huggingface): список репозиториев, вложенных более чем в один каталог @mudler-agent в https://github.com/mudler/LocalAI/pull/12355
+* исправлено (реагировать-ui): извлечение текста из вложений PDF в чате и дома от @mudler-agent в https://github.com/mudler/LocalAI/pull/12374
+* fix(vllm-cpp): добавьте аннотацию к файлу hf_overrides config.json, прочитанному для gosec @mudler-agent в https://github.com/mudler/LocalAI/pull/12380.
+* исправлено (сторожевой таймер): игнорировать устаревшие выселения из серверной части @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12333
+* fix(funasr): выберите токенизаторы Python 3.12 от @mudler-agent в https://github.com/mudler/LocalAI/pull/12402
+* fix(llama-cpp): пусть в параметрах модели Parallel:1 побеждает LLAMACPP_PARALLEL от @walcz-de в https://github.com/mudler/LocalAI/pull/12426
+* fix(whisperx): сохраняйте стенограмму в случае сбоя диаризации, сообщайте о реальных ошибках @walcz-de в https://github.com/mudler/LocalAI/pull/12427
+* fix(cloud-proxy): появляются антропные отказы вместо пустых ответов от @walcz-de в https://github.com/mudler/LocalAI/pull/12424
+* fix(llama-cpp): не передавать текст ошибки как контент при сбоях перед потоковой передачей от @walcz-de в https://github.com/mudler/LocalAI/pull/12425
+### Потрясающие новые функции 🎉
+* подвиг: добавление kimodo.cpp и 3D-анимации API/UI от @richiejp в https://github.com/mudler/LocalAI/pull/12095.
+* feat(vllm-cpp): добавьте опцию video_lora_dir для LoRA, активируемого во время выполнения с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12119
+* feat(openai): добавить поле negegative_prompt в запрос на создание изображения от @lqp в https://github.com/mudler/LocalAI/pull/12031
+* feat(swagger): обновление Swagger от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12000
+* feat(swagger): обновление Swagger от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12148
+* feat(kimodocpp): отслеживайте использование с помощью общих метаданных серверной части, созданных @richiejp в https://github.com/mudler/LocalAI/pull/12162.
+* feat(ui): показывать работающие модели и датчики хоста при установке с одним узлом с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12189.
+* feat(stablediffusion-ggml): поддержка Qwen-Image 2.1 + галерея GGUF от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12190
+* feat(kimodo): Добавлены хуки наблюдаемости от @richiejp в https://github.com/mudler/LocalAI/pull/12184.
+* feat(audio-cpp): запасной вариант AUDIOCPP_DEFAULT_BACKEND для моделей без опции серверной части от @blackd в https://github.com/mudler/LocalAI/pull/12133
+* feat(vllm-cpp): добавьте GLiNER2.5 NER через TokenClassify от @mudler-agent в https://github.com/mudler/LocalAI/pull/12140
+* feat(vllm-cpp): унификация конвейера принятия решений через Score RPC с vllm_decide ABI v29 от @mudler-agent в https://github.com/mudler/LocalAI/pull/12247
+* feat(system): отчет о VRAM DRM для каждой модели от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12026
+* серверная часть sglang: пройти think_budget + require_reasoning от @pos-ei-don в https://github.com/mudler/LocalAI/pull/12193
+* feat(swagger): обновление Swagger от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12308
+* feat(distributed): сообщать о рабочей версии и показывать модели в инспекторе узлов @mudler-agent в https://github.com/mudler/LocalAI/pull/12328
+* feat(failover): обслуживать имя модели из цепочки локальных и удаленных целей с помощью @mudler-agent в https://github.com/mudler/LocalAI/pull/12285.
+* feat(parakeet-cpp): диаризация говорящего, обнаружение звука и события в реальном времени от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12335
+* подвиг: вариант использования решений для моделей принятия решений, с галереей тегов @mudler-agent в https://github.com/mudler/LocalAI/pull/12373
+* feat(parakeet-cpp): имена говорящих из общего голосового реестра @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12382
+* feat(аудио): помните докладчиков из дневника @mudler-agent в https://github.com/mudler/LocalAI/pull/12414
+### 🧠 Модели
+* feat(галерея): добавьте четыре голоса Пайпер из итальянского сообщества от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12121
+* feat(gallery): объедините 25 ожидающих PR галерей от @mudler-agent в https://github.com/mudler/LocalAI/pull/12124
+* feat(gallery): галереи, опубликованные как артефакты OCI @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12167.
+* пакет(галерея): объединить 14 PR-запросов на добавление моделей в галерею от @mudler-agent в https://github.com/mudler/LocalAI/pull/12221
+* feat(gallery): при необходимости прикрепите исходный репозиторий сертификата подписи от @mudler-agent в https://github.com/mudler/LocalAI/pull/12235.
+* feat(gallery): добавьте записи vllm-cpp для Laya, cua-s1-forms и gliner2.5 от @mudler-agent в https://github.com/mudler/LocalAI/pull/12240
+* feat(галерея): добавьте диаризацию nemo-speech-cpp и модели ASR от @mudler-agent в https://github.com/mudler/LocalAI/pull/12265
+* feat(gallery): чтение метаданных для серверных частей системного пути, включение вариантов псевдонимов @blackd в https://github.com/mudler/LocalAI/pull/12141
+* работа(галерея): добавьте Хемингуэя и удалите неверную запись в чате от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12278.
+* работа (галерея): добавить варианты MiMo дистилляции Qwen 9B от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12282
+* feat(gallery): опубликовать подписанные резервные копии OCI от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12182
+* работа (галерея): добавить варианты Sharp-Spark 4B от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12287
+* работа (галерея): добавьте варианты Swift 1.5 GSQ-RCO от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12293
+* работа(галерея): добавьте варианты ThinkingCap Qwen3.8 от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12295
+* работа(галерея): добавить варианты Agention Qwen3.8 от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12296
+* работа (галерея): добавить варианты Qwopus Flash V2 от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12298
+* работа(галерея): добавить варианты Cyber-Tiel-Coder от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12300
+* feat(галерея): добавьте kev-0.8b на vllm-cpp в качестве модели принятия решений от @mudler-agent в https://github.com/mudler/LocalAI/pull/12391
+* работа(галерея): добавить варианты Cyber-Ornith 1.5 от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12383
+* feat(галерея): добавить модели принятия решений Nimble 9B и CLM, увеличить vllm.cpp до a19294a9 от @mudler-agent в https://github.com/mudler/LocalAI/pull/12397
+### 📖 Документация и примеры
+* документы: :arrow_up: обновить версию документации madler/LocalAI от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12111
+* документация: объяснение смешанного вывода CPU/GPU, выполненного @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12143.
+* docs(gpu): удалить ложное утверждение автоустановки для переменных окружения gfx1151 от @leilei3167 в https://github.com/mudler/LocalAI/pull/12109
+* docs(gallery): удалить разделы документации для каждой модели от @mudler-agent в https://github.com/mudler/LocalAI/pull/12222.
+* docs(proxy): уточнить дополнительные ключи восходящего потока API от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12286.
+* документация: замените неработающую ссылку примера чат-бота на корень репозитория от @yzxcj797 в https://github.com/mudler/LocalAI/pull/11546.
+* документация: исправлено 11 неработающих ссылок в документации @pratikgx в https://github.com/mudler/LocalAI/pull/12320.
+* документация: исправлены ссылки на примеры Discord, Slack и Telegram от @pratikgx в https://github.com/mudler/LocalAI/pull/12392.
+* документация: ознакомьтесь с моделями принятия решений в блоге @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12428.
+### 👒 Зависимости
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `c2257c833333f222d64dc9d437afdcece33ceb0b` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12116
+* рутина: :arrow_up: Обновите NVIDIA/NeMo-Speech.cpp до `07003daa7eefea542076310722ccaa89709ee3c3` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12115
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `972d2313bc0bf0a45f634f77d95c9fb03aeab12c` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12090.
+* рутинная работа: :arrow_up: Обновите PABannier/sam3.cpp до `416186c501d060df7ca02989d49b38080f5f81f3` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12091.
+* рутина: :arrow_up: Обновите madler/vllm.cpp до `e27e6d1c8f9ccd2803d37030f8a677507fe6e314` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12089.
+* рутина: :arrow_up: Обновите leejet/stable-diffusion.cpp до `cc515a01f9d0e3f6b975234cc934b807f55bcd35` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12087
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `dc31024448b8f18eac0cd5c2e200b6c7e015ef7a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12088
+* рутина: :arrow_up: обновите 0xShug0/audio.cpp до `f2b4937306daa25f5c78520f3c626ed31495a37a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12086
+* рутинная работа (deps): перенести документы/темы/hugo-theme-relearn с `8bb66fa` на `aa16cb1` с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12096
+* рутинная работа (deps): повышение количества действий/оформлений с 6 до 7 с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12108
+* рутинная работа (deps): перенести protobuf из 7.35.0 в 7.36.1 в /backend/python/transformers с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12098
+* работа (deps): переместите grpcio с 1.83.1 на 1.84.0 в /backend/python/vllm с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12099.
+* рутина (deps): переместите grpcio с 1.83.1 на 1.84.0 в /backend/python/common/template с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12101
+* рутинная работа (deps): поднять grpcio с 1.83.1 на 1.84.0 в /backend/python/rerankers от @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12104
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `cd6922ac3cb465f1c0a22465e77db21d367204fe` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12126
+* рутинная работа: :arrow_up: обновить madler/vllm.cpp до `f3cd97e379fbeca4e50415edbdd52d2517b98ef8` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12132
+* рутинная работа: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `2ae132fa601ea06818ed3584f50f7eb4f72d4967` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12131.
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `5670d5c0bbcb148feabef84400a07cfca9aa3b30` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12130.
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `50631b3d2c569ad8e5c112090cd28570b1268ee0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12129.
+* рутина: :arrow_up: Обновите leejet/stable-diffusion.cpp до `2ea8aff7ef603977dc2ece7856bf9736dba96652` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12127
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `a074d6b8cdb16b89cd028876e83629a538d49b9a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12125
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `647db2c7abed1fc82a69767f6e8b3993b94b8417` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12112
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `7bd1d6062eb3d96dfb68fb240f8736399ba490c3` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12153
+* рутина: :arrow_up: Обновите leejet/stable-diffusion.cpp до `1330cebae8f2ba99249df846cc0c9444fcbd4308` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12152
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `401a09d2f534d2eeabb0a37919ebc5a2cbc56ac6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12151.
+* рутинная работа: :arrow_up: Обновите madler/vllm.cpp до `ea8c83d75f461a520e41328c44bde6c949453fa6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12149.
+* рутинная работа: :arrow_up: обновите 0xShug0/audio.cpp до `a7b58a6d3d6ae4143c485266b1c6c09898ad8c72` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12150
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `9a9394a895b96003ca842a6041cb28ac49a108f7` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12114
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `e613ef2c81bae98d59850d061ac29e6e3e88cb00` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12157.
+* рутина: :arrow_up: Обновите antirez/ds4 до `0aaea5a238fb41a35106a551e73c8409dfb751ac` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12168
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `9cba2e3874df6f598fd339c4c6c7d5fc2b44645b` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12174
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `46612927d8ed7a98e88fb9f411768a2ccbbe1170` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12171
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `ae9dd24b6a5ff72bf50519490092ad14c64627a8` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12169
+* рутина: :arrow_up: обновите 0xShug0/audio.cpp до `e3de8e3f3cbfac55ffa58df71426c41550a8598b` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12176
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `ce8caa6e60a03093351d6016a818720e0d46f0fb` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12177.
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `17cc8980e9c8f8073796aead8a91c809511cbab1` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12199
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `5cfdc754c04d7bb3f0ab637f0e09502eda22d1ae` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12198
+* рутина: :arrow_up: Обновите NVIDIA/NeMo-Speech.cpp до `302ebc93f096d03395e5d86c643897b8bf0fd9a8` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12196
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `01ae597e3f7d4742909e1e831abb12fe3d24b2cf` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12195
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `baac291dc9d531927760b48451d8dfcb63b6adec` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12192
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `58367713a6935c0810103378144008df32e3d5db` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12197.
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `307869af285d7f6f689ba100b3515e2d1b3feb05` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12200.
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `709fe755dfa810d77e2ac386292b29648b536864` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12208.
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `c5b5773bed338c5f3b985d277764a4d780b83d42` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12210
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `bdc23b56b4458b9f1655aec5287f3ab56ee8daaa` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12207
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `a44e07845931421bb6f3447ce0010ed9dc76a118` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12209.
+* рутина: :arrow_up: обновите 0xShug0/audio.cpp до `1ee4ce8275997a7dcf0e2a5dc3410e509b898d6d` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12211
+* рутина: :arrow_up: Обновите leejet/stable-diffusion.cpp до `c92d73c408515c94beef32161bb5960764fde7a0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12212
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `18d74132d22fa7c967181720310d4ba1df9b7bf0` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12213
+* рутина: :arrow_up: обновить madler/vllm.cpp до `d4738d241271b4d10134a6499f97337f20fcf8ce` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12175
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `3ac485d0688fc684f5dcf2c95283b745220f9dcc` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12191
+* рутина: :arrow_up: Обновите TheTom/llama-cpp-turboquant до `4deec5587b2963af00bdf80884f3337e02eb7d64` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12154
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `f3d6e6e3020ddfebad60113845bf521620766da5` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12233
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `97a35a6e519fda1835f3c8353516384aa8710b8c` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12230
+* рутина: :arrow_up: обновить madler/vllm.cpp до `b24f8094cba9b4f02df71bcff8d41ddc7e88b4ef` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12229
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `9bdd1d908bbd128e9eb405f5a8e38d0defb84c72` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12224
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `d2e54583c7452353eb35d40431281f6ee984332f` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12228.
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `a664346ea5c6dddff3e61a2b7b32dd4514613f50` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12227.
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `0324c66521960d67aa7da8687fb1453a79a6565c` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12226
+* рутина: :arrow_up: Обновите vllm-metal (darwin) до `v0.30.0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12225.
+* рутина: :arrow_up: Обновление колеса vllm-project/vllm cu130 до `0.30.0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12214
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `acc08e3bd3e5c17a3852115f3efa0e1ab30bc47a` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12259
+* рутина: :arrow_up: Обновите NVIDIA/NeMo-Speech.cpp до `97a15afa5caa9bce5baaa86c1184103877af4101` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12257
+* рутинная работа: :arrow_up: Обновите leejet/stable-diffusion.cpp до `b167b942f77ecb17e7f78e163a8c32ff7ac95c10` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12255.
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `d09f61a708f3487afa956ff578e60eae5e7a233c` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12253.
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `20f7a72edd7049fe5a87eef2b5e9a50ae109ca4b` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12251.
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `857de2366ed74bdb2c37f85259089e3a0a6b8cb0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12248
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `8ab42195a05a9d48a3942b17568c1f3a876e133a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12249
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `842b1880415d6f508f03b789e5ce70194def7bfd` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12250
+* рутинная работа: :arrow_up: Обновите ggml-org/llama.cpp до `84e76d8a23162eca70490da131945ebec1f09bf4` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12258.
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `e79205f3e0083d04e812e1a4a376f71be97e9a22` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12269
+* рутинная работа: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `1aaf7105be6e55a97fa4a9fd6f5bd362b08436dc` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12270.
+* рутина: :arrow_up: Обновите PrismML-Eng/llama.cpp до `adfffbe41b2cabcd51fff326ab045662265062bb` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12271
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `6b78932d09765406ba0e0154d95bc6289246ceee` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12273
+* рутинная работа: :arrow_up: Обновите leejet/stable-diffusion.cpp до `2f886889e6e8b78738d6b87f7191f6018557c551` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12274.
+* ci: переместил Хьюго с 0.146.3 на 0.166.0 с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12281
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `cdf232cc17e410e60c1bc3b85516c4a41199b662` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12288
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `013ae1624dc40ecf059065d577180722439f804e` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12292
+* рутина: :arrow_up: Обновите madler/parakeet.cpp до `2bf88954dc628b32835734e2e9159550a75a1dc6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12291.
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `94bd4656399180befc141b17bd6696bf84df0a9f` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12289
+* рутинная работа (deps): поднимите LocalAGI на 8253de9 (повторный набор прерванных сеансов MCP) @walcz-de в https://github.com/mudler/LocalAI/pull/12299
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `95887577ab5fead779581a7030a83c7752ff3234` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12272.
+* рутинная работа: :arrow_up: обновить madler/vllm.cpp до `c3bebc357385990f721af66a3a6c69328dd4fc6c` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12252
+* рутина: :arrow_up: Обновите TheTom/llama-cpp-turboquant до `a3d5603d110bda29222d2011596cdc84d7fa532d` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12232
+* рутина(deps): увеличить преобразователи предложений с 5.7.0 на 6.1.0 в /backend/python/transformers от @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12245
+* рутина (deps): обновить требование numpy с >=2.5.2 до >=2.5.3 в /backend/python/transformers с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12244
+* рутина (deps): обновление требований к трансформаторам с >=5.15.1 до >=5.17.0 в /backend/python/transformers с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12105
+* рутина (deps): переместите grpcio из 1.83.0 в 1.84.0 в /backend/python/transformers с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12102
+* работа (deps): переместите grpcio с 1.83.1 на 1.84.0 в /backend/python/coqui с помощью @dependentabot[bot] в https://github.com/mudler/LocalAI/pull/12106
+* рутинная работа (deps): поднять LocalAGI до 7e0947d (исправление сбоя без RAG-DB, фильтры инструментов, модели для каждой коллекции) от @mudler-agent в https://github.com/mudler/LocalAI/pull/12302
+* рутинная работа: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `ed27bf7ed25e637692e89cd341d802522a2cee8a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12313.
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `ec98831d0776ec8a16ccaf93955693eb7ecfbec3` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12314
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `77491a33c589c53ff18add050095cf35647c8213` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12315
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `ead199a2bc4c53a57cac90095ae049a111d9e98d` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12316
+* рутина: :arrow_up: Обновите leejet/stable-diffusion.cpp до `3f8527a46c54ecf4cb4ed6003da8e8982283c73c` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12317.
+* рутинная работа: :arrow_up: Обновите ggml-org/llama.cpp до `4da6337767f973e2b4d0797e5b323d77d8565e4a` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12318.
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `f825d1d1b92af309585aeb656b2a59c44fc603eb` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12343
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `d741de5074cd424dd3ba7cfc4d9b7649f1eb0463` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12351
+* рутина: :arrow_up: Обновите ServeurpersoCom/omnivoice.cpp до `53e6c2066150802ad3cd4b655b31c696e78e0019` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12350
+* рутина: :arrow_up: Обновите ggml-org/whisper.cpp до `6e4ab854f67f743900934a703d5603419384c961` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12349.
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `2cd383a926e3c37334e75eb5d8b8a85bd82ed22d` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12348
+* рутина: :arrow_up: Обновите localai-org/ced.cpp до `b10237678d1c3b30c77d19f2e63f6c198c7f8d09` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12346.
+* рутина: :arrow_up: Обновите NVIDIA/NeMo-Speech.cpp до `0f706e43cf1fbc031bad1423e05460d3acaeaa1c` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12361
+* рутинная работа (deps): подтолкнуть перо к v0.12.1 от @mudler-agent в https://github.com/mudler/LocalAI/pull/12372
+* рутина: :arrow_up: Обновите localai-org/ced.cpp до `61dec2ab0106f2047ee40062a7075dbf08c523d0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12365.
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `0821d62a8b356bd1db3c6765551a30bfcc44a6de` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12364.
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `be202c472503a5c7f1d3e568c420865cad02f1c3` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12363
+* рутинная работа: :arrow_up: обновите 0xShug0/audio.cpp до `ed96b7307c8daba2ebcf7912af928825f6b14cb9` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12362
+* рутинная работа: :arrow_up: Обновите madler/parakeet.cpp до `623a968bccbd2214588df398fcce687cd4218dea` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12347.
+* рутина: :arrow_up: Обновите TheTom/llama-cpp-turboquant до `bcb85fc3ae85efa0f5f392c6c880dfc524923860` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12344
+* chore(vllm-cpp): перейти к 967883486 (ABI v30), добавить записи hf_overrides и Tev1, исправить установку галереи vllm-cpp с помощью @mudler-agent в https://github.com/mudler/LocalAI/pull/12379
+* рутина: :arrow_up: Обновите 0xShug0/audio.cpp до `9a02e61326aaaf9d462b584ca5e0daba22c0abfc` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12389.
+* рутина: :arrow_up: Обновите NVIDIA/NeMo-Speech.cpp до `4c101bc7113f49101a3e11d2c994c519f41939f6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12388
+* рутина: :arrow_up: Обновите madler/parakeet.cpp до `8c8cec0c4564610a0a4b30a8a6f2ead15d1a76fb` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12387.
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `ba8c1ea667f30b1c0e32ef8574cee68d9f30bcf3` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12386
+* рутина: :arrow_up: Обновите localai-org/voice-detect.cpp до `b74a896f47c6d04fcca0a962ff317528fd0b0019` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12384.
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `32cddbfcefed93896a39c64e7c38c119de8682e6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12385
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `a4d880fd5c7f88713ded6db9f0111893bd78afa6` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12345.
+* рутина: :arrow_up: Обновите CrispStrobe/CrispASR до `fdc3a0007d68f8d3905f20e9cd4d18b5f193e096` от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12413
+* рутина: :arrow_up: Обновите madler/parakeet.cpp до `bee7c14dfcc23613df58176c59a40459e7b47095` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12420.
+* рутина: :arrow_up: Обновите ikawrakow/ik_llama.cpp до `d9e286846d6f8232db48ec5c111a4ea3aea675ef` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12418.
+* рутина: :arrow_up: Обновите ggml-org/llama.cpp до `a868c3e3c56657f7e8a6231190dbbe90e7dd86c0` с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12419.
+### Другие изменения
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12015
+* рутина (галерея моделей): :robot: добавьте 1 новую модель через агент галереи от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12080
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12128
+* рутина (модель-галерея): :arrow_up: обновление контрольной суммы от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12156
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12172
+* fix(ci): подписывать бэкэнды в формате, который мы проверяем @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12166
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12194
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12215
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12231
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12256
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12275
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12290
+* fix(ci): используйте Go 1.27 для бэкэндов Darwin от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12284.
+* fix(ci): сохранять серверные дайджесты для повторных попыток выпуска @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12160
+* рутина (веб-сайт): обновите счетчики с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12039.
+* рутина (галерея моделей): :robot: добавьте 1 новую модель через агент галереи от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12223
+* работа(модель-галерея): предложить группы вариантов для рассмотрения @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12180
+* рутина (галерея моделей): :robot: добавьте 1 новую модель через агент галереи от @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12237
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12310
+* рутина (веб-сайт): обновите счетчики с помощью @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12329.
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12342
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12366
+* test(agentpool): закрепите контракт автономного агента от @mudler-agent в https://github.com/mudler/LocalAI/pull/12378.
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12390
+* работа(модель-галерея): :arrow_up: обновить контрольную сумму @localai-org-maint-bot в https://github.com/mudler/LocalAI/pull/12415
+## Новые участники
+* @mudler-agent внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/12124
+* @lqp внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/12031
+* @H-XX-D внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/12135.
+* @yzxcj797 внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/11546.
+* @PINYOPATTANAWASANPORN внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/12216.
+* @pratikgx внесли свой первый вклад в https://github.com/mudler/LocalAI/pull/12320
+**Полный Changelog**: https://github.com/mudler/LocalAI/compare/v4.10.0...v4.11.0
+---
+> **Источник** [madler/LocalAI](https://github.com/mudler/LocalAI) · `v4.11.0` · 02.10.2026 · [выпуск исходной версии](https://github.com/mudler/LocalAI/releases/tag/v4.11.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.11.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/mudler/LocalAI/releases/tag/v4.11.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.12.0/"> <span class="k">← Следующий</span> <span class="t">v4.12.0</span> </a> <a href="/releases/localai/4.10.0/"> <span class="k">Предыдущий →</span> <span class="t">v4.10.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.11.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/LocalAI/localai_4.11.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1/"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0/"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0/" aria-current="true"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0/"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0/"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2/"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1/"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0/"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/ru/releases/localai/" class="mono rail-all"> Показать все (19) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

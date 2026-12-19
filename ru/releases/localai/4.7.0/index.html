@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LocalAI v4.7.0 Upgrade planning — STAGS NextStack</title><meta name="description" content="This release widens what LocalAI can generate and how you drive it: a UI-managed voice cloning library, local video and audio-driven avatar generation, and"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/localai/4.7.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="LocalAI v4.7.0 Upgrade planning — STAGS NextStack"><meta property="og:description" content="This release widens what LocalAI can generate and how you drive it: a UI-managed voice cloning library, local video and audio-driven avatar generation, and"><meta property="og:url" content="https://www.stags.cn/ru/releases/localai/4.7.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/localai/4.7.0/#article","headline":"LocalAI v4.7.0 Upgrade planning","datePublished":"2026-07-14","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/mudler/LocalAI"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/localai/4.7.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/LocalAI/LocalAI_v4.7.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/localai/">LocalAI</a> </nav> <h1 class="detail-title"> <span class="p">LocalAI</span> v4.7.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/localai/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2301 слова · 11 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>14 июл. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/localai/4.7.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">АНАЛИЗ STAGS</p> <div class="verdict-hd"> <h2 id="verdict-h">Вердикт по обновлению</h2> <span class="verdict-level level-schedule">Запланируйте, когда удобно</span> </div>      </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：LocalAI v4.7.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">LocalAI v4.7.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New UI surfa</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="285.4" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Studio UI</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Hand-edited YA</text>
+<text x="287.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Record/upload </text>
+<text x="287.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="315.4" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="418.9" cy="70" r="5" fill="var(--live)"/>
+<text x="329.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/api/voic</text>
+<text x="329.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="420.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">GET/POST/DELET</text>
+<text x="420.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="448.9" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="552.3" cy="70" r="5" fill="var(--live)"/>
+<text x="462.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MCP voice</text>
+<text x="462.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="554.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="462.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">list/create/de</text>
+<text x="554.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="582.3" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="685.7" cy="70" r="5" fill="var(--live)"/>
+<text x="596.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Studio vi</text>
+<text x="596.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No video gener</text>
+<text x="687.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="596.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Wired longcat-</text>
+<text x="687.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10792</text>
+<rect x="715.7" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="819.1" cy="70" r="5" fill="var(--accent)"/>
+<text x="729.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">context_s</text>
+<text x="729.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Positive value</text>
+<text x="821.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="729.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">context_size: </text>
+<text x="821.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10752</text>
+<rect x="849.1" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="952.6" cy="70" r="5" fill="var(--live)"/>
+<text x="863.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">llama.cpp</text>
+<text x="863.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No per-device </text>
+<text x="954.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="863.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">devices: optio</text>
+<text x="954.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10724</text>
+<rect x="982.6" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="996.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Transcrip</text>
+<text x="996.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Settings did n</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="996.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Language/trans</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Business flo</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="268.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Assistant</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Reasoning not </text>
+<text x="270.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Assistant turn</text>
+<text x="270.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10744</text>
+<rect x="298.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="312.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Anthropic</text>
+<text x="312.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No thinking bl</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="312.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Anthropic thin</text>
+<text x="387.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10744</text>
+<rect x="415.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="502.2" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model loa</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Deterministica</text>
+<text x="504.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Failed loads e</text>
+<text x="504.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10728</text>
+<rect x="532.2" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="546.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">/video en</text>
+<text x="546.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No video/avata</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="546.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Extended with </text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10792</text>
+<rect x="649.0" y="186" width="104.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="735.8" cy="202" r="5" fill="var(--accent)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">TTS reque</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unclear preced</text>
+<text x="737.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">voice → tts.vo</text>
+<text x="737.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="765.8" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="779.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Container</text>
+<text x="779.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No CUDA 13 ARM</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="779.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">CUDA 12/13 x86</text>
+<text x="854.5" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10792</text>
+<rect x="882.5" y="186" width="104.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="969.2" cy="202" r="5" fill="var(--live)"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Gallery m</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None for new e</text>
+<text x="971.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">longcat-video,</text>
+<rect x="999.2" y="186" width="104.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1013.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">API backw</text>
+<text x="1013.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core engines</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="255.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">longcat-v</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="257.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New Python bac</text>
+<text x="257.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10792</text>
+<rect x="285.8" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="359.6" cy="334" r="5" fill="var(--live)"/>
+<text x="299.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">moss-tran</text>
+<text x="299.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="361.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="299.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New Go backend</text>
+<text x="361.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10756</text>
+<rect x="389.6" y="318" width="91.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--accent)"/>
+<text x="403.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vibevoice</text>
+<text x="403.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Batch TTS, TTF</text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="403.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Incremental st</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10764</text>
+<rect x="493.3" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="567.1" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CrispASR </text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No F5-TTS supp</text>
+<text x="569.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">F5-TTS linked </text>
+<text x="569.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10753</text>
+<rect x="597.1" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="670.9" cy="334" r="5" fill="var(--live)"/>
+<text x="611.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Voice clo</text>
+<text x="611.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No typed cloni</text>
+<text x="672.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="611.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">tts.voice_clon</text>
+<text x="672.9" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="700.9" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--live)"/>
+<text x="714.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OIDC toke</text>
+<text x="714.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">EC/PS/EdDSA-si</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="714.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">OIDC fix for E</text>
+<rect x="804.7" y="318" width="91.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="878.4" cy="334" r="5" fill="var(--live)"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Declarati</text>
+<text x="818.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No generic mod</text>
+<text x="880.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="818.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">known_input_mo</text>
+<text x="880.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10792</text>
+<rect x="908.4" y="318" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="922.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">llama.cpp</text>
+<text x="922.4" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1012.2" y="318" width="91.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1026.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenAI-co</text>
+<text x="1026.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, mod</text>
+<rect x="182.0" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Voice pro</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Audio copied i</text>
+<text x="309.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Admin-managed </text>
+<text x="309.7" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="337.7" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="351.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GGUF meta</text>
+<text x="351.7" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">n_ctx_train no</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">context_size: </text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10752</text>
+<rect x="493.3" y="450" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Typed tts</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No cloning con</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Typed tts.voic</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#10799</text>
+<rect x="649.0" y="450" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Dependenc</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Older dependen</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Usual set of d</text>
+<rect x="804.7" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model gal</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="450" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Existing </text>
+<text x="974.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich, backward-compatible 4.7.0 upgrade adding managed voice cloning, local video/avatars, interleaved reasoning, and faster audio engines with improved load reliability — safe to adopt.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>LocalAI v4.7.0</h1>
+<h1>🎉 Релиз LocalAI 4.7.0! 🚀</h1>
+<h1 align="center">
+  <br>
+  <img height="300" src="https://raw.githubusercontent.com/mudler/LocalAI/refs/heads/master/core/http/static/logo.png">
+  <br>
+  <br>
+</h1>
+LocalAI 4.7.0 вышел!
+В этом выпуске расширяется то, что может генерировать LocalAI, и то, как вы этим управляете: библиотека клонирования голоса, управляемая пользовательским интерфейсом, локальная генерация аватаров на основе видео и аудио, а также чередующиеся рассуждения, которые передаются вместе с вызовами инструментов. Он также содержит новые звуковые механизмы (однопроходная дневниковая транскрипция, F5-TTS, настоящий потоковый TTS) и пакет исправлений надежности при аутентификации, транскрипции и галерее моделей.
+**Основные моменты:**
+- 🎙️ **Управляемое голосовое клонирование** — запишите или загрузите согласованную ссылку в пользовательский интерфейс, сохраните ее как профиль многократного использования и ссылайтесь на нее из любого бэкэнда TTS с возможностью клонирования со стабильным URI `localai://voice-profiles/<id>`. Больше не нужно редактировать YAML вручную или копировать аудио в папки модели.
+- 🎬 **Локальное видео и аватары** — новый бэкэнд `longcat-video` обеспечивает преобразование текста в видео, изображение в видео, а также создание говорящих аватаров на основе звука, подключенных к пользовательскому интерфейсу Studio с элементами управления звуком и эталонным изображением.
+- 🧠 **Перемежающееся мышление с вызовами инструментов** — помощник по очереди теперь может объединять `reasoning` и `tool_calls` и сохранять рассуждения в цикле «инструмент-результат» благодаря входящему псевдониму `reasoning_content` и поддержке блоков Anthropic `thinking`.
+- 🗣️ **Новые аудиодвижки** — однопроходная дневниковая транскрипция (`moss-transcribe-cpp`), клонирование голоса F5-TTS в CrispASR и настоящий потоковый TTS в vibevoice-cpp (время до первого звука 2,38 с против 39,96 с на ЦП).
+- 🎚️ **Автоматический полный контекст** — `context_size: -1` запускает модель в полностью обученном контекстном окне, считываемом из метаданных GGUF для каждой модели, с предупреждением о нехватке VRAM.
+- 🖥️ **Более четкое управление** — выберите, какие графические процессоры llama.cpp будет разгружать в (`devices:`), и новое время восстановления загрузки модели не позволит модели с детерминированным сбоем повторно создавать свой бэкэнд при каждом опросе и утечке VRAM.
+Плюс модели галереи спекулятивного декодирования DFlash, исправление OIDC для токенов, подписанных EC/PS/EdDSA, настройки языка транскрипции/перевода, которые достигают серверной части, и обычный набор обновлений зависимостей.
+<p выравнивание="центр">
+  <em><img width="2880" height="1800" alt="ui-home" src="https://github.com/user-attachments/assets/7a114654-5729-45b9-8437-22af7ab76e4f" /></em>
+</p>
+---
+## 📌 TL;DR
+| Площадь | Резюме |
+|------|---------|
+| 🎙️ **Голосовая библиотека** | Профили клонирования голоса, управляемые администратором: запись/загрузка разрешенного эталонного аудио в пользовательском интерфейсе, предварительный просмотр и ссылка через `localai://voice-profiles/<id>`. Новый `GET/POST/DELETE /api/voice-profiles`, инструменты MCP (`list/create/delete_voice_profile`) и типизированная конфигурация `tts.voice_cloning`. Клонирование объявлено как возможность для более чем 12 серверных частей TTS (обнаруживается самостоятельно, без жестко запрограммированных имен серверных частей). |
+| 🎬 **Видео и аватары LongCat** | Новый бэкэнд `longcat-video` Python: преобразование текста в видео, изображение в видео и аудио-аватары LongCat-Video-Avatar 1.5. Записи галереи `longcat-video` и `longcat-video-avatar-1.5`; новые поля конфигурации `known_input_modalities`/`known_output_modalities`; Конечная точка `/video` дополнена постановочным звуком. Образы CUDA 12/13 x86_64 + CUDA 13 ARM64. |
+| 🧠 **Перемежающееся мышление** | Повороты помощника объединяют `reasoning` + `tool_calls` вместе и сохраняют рассуждения в цикле инструмента. `reasoning_content` принимается как входящий псевдоним; Блоки `thinking` локального пути Anthropic Messages туда и обратно (с воротами на `thinking: {type: "enabled"}`). |
+| 🗣️ **moss-transcribe-cpp** | Новый бэкэнд Go через порт C++/ggml MOSS-Transcribe-Diarize: совместная транскрипция несколькими динамиками + диаризация + временные метки за один проход. Галерейная модель `moss-transcribe-cpp-0.9b`. Офлайн; 1.6-2.2x быстрее, чем эталонный процессор, с побитовой точностью на CUDA. |
+| ⚡ **потоковое воспроизведение голоса vibevoice** | Реальная инкрементальная потоковая передача через `vv_capi_tts_stream`: TTFA 2,38 с против пакетной передачи 39,96 с (~ 17x) на ЦП для `VibeVoice-Realtime-0.5B`. |
+| 🎨 **F5-ТТС** | F5-TTS связан с моделью галереи CrispASR + `f5-tts-crispasr` (24 кГц, клонирование голоса с помощью опций `voice:`/`voice_text:`). |
+| 🎚️ **context_size: -1** | Отрицательный `context_size` (или `LOCALAI_CONTEXT_SIZE=-1`) преобразуется в `n_ctx_train` модели из метаданных GGUF с предупреждением о нехватке VRAM только для графического процессора и безопасным ограничением, поэтому ни один серверный компонент никогда не увидит отрицательное окно. |
+| 🖥️ **выбор устройства llama.cpp** | `options: [devices:CUDA1,CUDA2]` ограничивает разгрузку именованными графическими процессорами (из `--list-devices`). |
+| 🛡️ **Время восстановления загрузки модели** | При неудачной загрузке начинается период восстановления (по умолчанию `10s`, геометрический рост ограничен 5 м), поэтому опрос clients получает `503 + Retry-After` вместо повторного появления сбоя серверной части и утечки памяти графического процессора. |
+| 🧠 **Спекулятивные модели декодирования** | Четыре записи галереи Qwen DFlash (4B / 9B / 27B / 35B-A3B), каждая из которых объединяет цель + чертежник, `spec_type:draft-dflash`. |
+---
+## 🚀 Новые функции и значительные улучшения
+### 🎙️ Управляемые профили клонирования голоса (Голосовая библиотека)
+<p выравнивание="центр">
+  <em><img width="2880" height="1800" alt="ui-voice-library" src="https://github.com/user-attachments/assets/ea99bb2d-42b5-42b8-8c33-761090290e3f" /></em>
+  <br><em>Запишите или загрузите согласованную ссылку, сохраните ее как профиль многократного использования и ссылайтесь на нее из любого бэкэнда TTS с возможностью клонирования.</em>
+</p>
+Клонирование голоса становится первоклассным рабочим процессом, управляемым пользовательским интерфейсом. Запишите или загрузите согласованный эталонный звук в пользовательский интерфейс React, нормализуйте его в WAV, просмотрите его и сохраните как именованный профиль. Ссылайтесь на профиль из пользовательского интерфейса TTS или `/v1/audio/speech` со стабильным URI `localai://voice-profiles/<id>`, без редактирования YAML и без копирования аудио в каталоги модели.
+— Новая поверхность REST: `GET /api/voice-profiles`, `GET /api/voice-profiles/:id/audio`, `POST /api/voice-profiles` (администратор), `DELETE /api/voice-profiles/:id` (администратор), появилась в Swagger, `/api/instructions` и реестре возможностей аутентификации. Инструменты администрирования MCP `list_voice_profiles`, `create_voice_profile`, `delete_voice_profile`.
+- Новая типизированная конфигурация `tts.voice_cloning` (bool) включает или исключает совместимость пользовательских названий моделей с голосовой библиотекой; `false` также отклоняет сохраненные ссылки на профили с помощью HTTP 400. Приоритет запроса: `voice` -> `tts.voice` -> `tts.audio_path`; существующие варианты по-прежнему работают без каких-либо критических изменений.
+- Совместимость определяется сервером по возможностям серверной части (в интерфейсе жестко запрограммированы имена серверных частей) и предлагается установка моделей галереи, когда их нет. Клонирование объявлено в реестре возможностей для `vllm-omni`, `vibevoice-cpp`, `coqui`, `pocket-tts`, `qwen-tts`, `qwen3-tts-cpp`, `faster-qwen3-tts`, `fish-speech`, `neutts`, `chatterbox`, `voxcpm`, `omnivoice-cpp` и зависящего от модели `crispasr`.
+- Межсерверный контракт: ссылка WAV + точная расшифровка через `params.ref_text`. E2E проверен на qwen3-tts-cpp (ссылка 4,47 с воспроизводит бесшумный WAV 3,44 с с частотой 24 кГц).
+> 🔗 ПР: #10799
+### 🎬 Создание видео и аватара LongCat
+Новый бэкэнд `longcat-video` Python обеспечивает локальную генерацию видео в LocalAI: преобразование текста в видео, изображение в видео и LongCat-Video-Avatar 1.5 для говорящих аватаров, управляемых звуком. Он подключен к пользовательскому интерфейсу React Studio с элементами управления звуком и эталонным изображением.
+- Записи галереи `longcat-video` (текст+изображение, видеовыход) и `longcat-video-avatar-1.5` (текст+изображение+аудиовход, видеовыход). Серверные образы: CUDA 12 и CUDA 13 x86_64, а также CUDA 13 ARM64 (включая руководство DGX Spark / NVIDIA ARM64).
+- Введены метаданные декларативных возможностей: новые поля конфигурации `known_input_modalities`/`known_output_modalities`, благодаря которым общий код обнаруживает, что принимает контрольная точка, вместо ветвления по именам серверной части или контрольной точки. Импортер HF выдает соответствующие метаданные рецепта с самоописанием.
+- Конечная точка `/video` получает параметры поэтапной генерации звука и видео с распределенной промежуточной передачей звука (входной объем ограничен 128 МБ). Режим аватара поддерживает генерацию нескольких сегментов, квантование BF16 или опциональное INT8, а также настройки дистилляции, описанные на новой странице `features/longcat-video.md`.
+> 🔗 ПР: #10792
+### 🧠 Чередование мышления с помощью вызовов инструментов
+Помощник по повороту теперь может объединять `reasoning` и `tool_calls` вместе, и рассуждения сохраняются в цикле результатов инструмента между поворотами. Это единообразное, проверенное и задокументированное поведение, а не авария на уровне серверной части.
+- Сообщения чата OpenAI принимают `reasoning_content` в качестве входящего псевдонима для канонического поля `reasoning` (его излучают vLLM/DeepSeek/cogito-style clients); излучение остается неизменным, и каноническое поле побеждает, когда присутствуют оба.
+- Блоки `thinking` локального пути Anthropic Messages: входящие блоки `thinking` анализируют обоснование сообщения, а блок `thinking` генерируется перед `tool_use` как для непотоковых, так и для потоковых ответов, контролируемых по параметру запроса `thinking: {type: "enabled"}`. Путь передачи облачного прокси-сервера остается нетронутым.
+- Проверено в реальном времени: `lfm2.5-8b-a1b` и `gemma-4-e2b` возвращают `reasoning` плюс структурированный `tool_calls` за один ход. Новый документ `features/interleaved-thinking.md` содержит перекрестные ссылки на руководства по настройке модели, созданию текста и функциям.
+> 🔗 ПР: #10744
+### 🗣️ Новые аудиодвижки: дневниковая транскрипция, F5-TTS и потоковая TTS.
+Три дополнения расширяют возможности аудио:
+- **moss-transcribe-cpp** (#10756): новый бэкэнд Go, который открывает порт C++/ggml MOSS-Transcribe-Diarize для совместной транскрипции, диаризации и временных меток с несколькими динамиками за один автономный проход. Галерея модели `moss-transcribe-cpp-0.9b` (по умолчанию `q5_k` GGUF). Порт ggml с точностью до байта соответствует эталонному PyTorch и 1.6-2.2x быстрее на ЦП, с точностью до бита на CUDA (проверено на Blackwell/Jetson Thor). Создается на основе всей матрицы Linux плюс Darwin/Metal.
+- **F5-TTS в CrispASR** (#10753): связывает статическую среду выполнения F5-TTS со сборкой CrispASR (Swivid, MIT; 22-слойная модель согласования потоков DiT со встроенным вокодером Vocos) и поставляет модель галереи `f5-tts-crispasr`. Производит монофонический звук с частотой 24 кГц и автоматически определяет как `f5-tts` (без селектора `backend:`). Клонирование голоса через `options: [voice:/path/ref.wav, voice_text:Transcript...]`; Примечание. F5-TTS запускает 32-шаговый решатель ОДУ, поэтому синтез ЦП требует больших вычислительных ресурсов.
+- **настоящая потоковая передача vibevoice-cpp** (#10764): заменяет синтез всего clip-then-chunk на реальную инкрементную потоковую передачу через новый обратный вызов ABI `vv_capi_tts_stream`. Время до первого звука снижается с 39,96 с (пакетный режим) до 2,38 с (потоковая передача), что примерно в 17 раз, на коробке только с ЦП для `VibeVoice-Realtime-0.5B`. Область применения — модель реального времени-0,5B; непотоковый путь не изменяется.
+> 🔗 ПР: #10756, #10753, #10764
+### 🎚️ Автоматический полный контекст с помощью `context_size: -1`
+Дозорный элемент `context_size: -1` (любое отрицательное значение) теперь запускает модель в полном обученном контексте, определяемом для каждой модели из метаданных GGUF `n_ctx_train` при загрузке. Это позволяет вам выбрать для модели истинное максимальное окно, даже если галерея YAML уже закрепила значение, без жесткого кодирования числа. Глобальные эквиваленты `LOCALAI_CONTEXT_SIZE=-1`/`--context-size -1` заставляют каждую модель разрешать свой собственный обученный максимум, в то время как явное значение для каждой модели по-прежнему выигрывает.
+Три уровня защиты обеспечивают его безопасность: разрешение GGUF снижается до значения по умолчанию с предупреждением, если метаданным не хватает полезного максимума; помощник `warnIfContextExceedsVRAM` только для графического процессора регистрирует (никогда не блокирует), когда окно, вероятно, не помещается; а уровень параметров серверной части фиксирует все остаточные отрицательные значения по умолчанию, поэтому ни одна серверная часть не получает отрицательный `n_ctx`. Ранее единственный путь (не установленный `context_size`) не изменился.
+> 🔗 ПР: #10752
+### 🖥️ Выбор устройства графического процессора и время восстановления загрузки модели
+- **Выбор устройства llama.cpp** (#10724): новая опция `device`/`devices` в массиве llama.cpp `options:` сопоставляется с восходящим `--device`, поэтому вы можете ограничить разгрузку конкретными графическими процессорами (например, исключить графический процессор дисплея или отладочный графический процессор). Пример: `options: [devices:CUDA1,CUDA2,CUDA3]`. Имена устройств происходят от `llama-server --list-devices`.
+- **Время восстановления при сбое загрузки модели** (#10728): после сбоя загрузки новые независимые триггеры загрузки отклоняются во время периода восстановления, возвращая типизированную ошибку, сопоставленную с `503 + Retry-After`, вместо повторного запуска серверной части при каждом опросе. Это предотвращает утечку состояния GPU/CUDA в детерминированной модели (репортер видел утечку контекстов climb до ~58 ГБ) и, в случае `LOCALAI_SINGLE_ACTIVE_BACKEND`, кражу активного слота у исправных моделей. Настраивается через `--model-load-failure-cooldown`/`LOCALAI_MODEL_LOAD_FAILURE_COOLDOWN` (по умолчанию `10s`, `0` отключены); время восстановления удваивается за каждый последовательный провал, ограничивается 5 м и сбрасывается при успешной загрузке. Объединенные последователи настоящего одновременного пакета по-прежнему получают одну повторную попытку.
+> 🔗 ПР: #10724, #10728
+---
+## 🧠 Модели
+- **Модели спекулятивного декодирования Qwen DFlash** (#10791): четыре записи галереи для бэкэнда `llama-cpp`, каждая из которых включает в себя полную целевую модель и небольшой модуль блочной диффузии (проектировщики не являются автономными моделями чата): `qwen3-4b-dflash`, `qwen3.5-9b-dflash`, `qwen3.6-27b-dflash`, `qwen3.6-35b-a3b-dflash`. Конфигурация для каждой записи: `flash_attention: on`, `draft_model:`, `use_jinja:true`, `spec_type:draft-dflash`, `spec_n_max:15`. Требуется закрепленный файл llama.cpp с поддержкой DFlash исходного кода; каждый пакетный редактор проверен `general.architecture = dflash` (GGUF только для вилки `dflash-draft` намеренно исключен, поскольку они не загружаются). Рекомендуется графический процессор.
+- **Параметры вывода по умолчанию** (#10741): добавляются рекомендуемые параметры выборки по умолчанию для `deepseek-v4` (автоматически сгенерированные из unsloth), поэтому LocalAI автоматически применяет правильные параметры генерации для семейства.
+- Плюс новые модели галереи, добавленные через агент галереи (#10743, #10755).
+---
+## 🐛 Исправления ошибок (краткое описание)
+- `fix(auth)`: принимать токены идентификатора OIDC, подписанные EC/PS/EdDSA, а не только RS256 (вход OIDC был 500 при обратном вызове с токенами, подписанными EC, например Authentik) - #10736
+- `fix(transcription)`: учитываются настройки модели `parameters.language`/`parameters.translate` и поле формы OpenAI `language`, которые молча игнорировались при многочастной загрузке - #10731.
+- `fix(backends)`: `opus` и `local-store` теперь отказываются от загрузки сторонних моделей, поэтому LLM без явного бэкэнда не может автоматически привязываться к аудиокодеку или хранилищу векторов во время внутреннего зондирования - #10769
+- `fix(gallery)`: внутренняя (повторная) установка теперь представляет собой чистую атомарную замену (этап, проверка, замена, откат) вместо наложения, поэтому устаревшие файлы из предыдущей версии больше не затеняют новую - # 10726
+- `fix(vram)`: сообщать о самом большом отдельном кванте GGUF вместо суммирования каждого кванта в репозитории HF, поэтому модель 9B больше не отображается как 71 ГБ/"Может не подойти" - #10707
+- `fix(logs)`: захват серверных stdout/stderr в хранилище журналов по умолчанию в одиночном режиме, поэтому страница внутренних журналов заполняется автоматически - #10742
+- `fix(vllm)`: прикрепите серверную часть L4T Arm64 к `vllm==0.24.0` для стабильности GB10 / DGX Spark (0.23 детерминированно аварийно завершает работу при холодных нагрузках и закрепляет память графического процессора) - #10725
+- `fix(ds4)`: объедините полное транзитивное закрытие зависимостей во время выполнения, чтобы образ DS4 с нуля больше не выходил из 127 в отсутствующей библиотеке gRPC - #10783
+— `fix(diffusers,vllm-omni,tinygrad)`: явное сохранение сгенерированных изображений в формате PNG, исправление сбоя `unknown file extension: .tmp` сразу после успешного вывода — #10729
+- `fix(react-ui)`: сохранять загруженное содержимое файла при повторной генерации не последнего ответа (вложения автоматически удалялись после разветвления и повторной генерации файла) - #10819
+— `fix(ui)`: не позволяет большой таблице данных нарушать макет флексбокса и вызывать горизонтальную полосу прокрутки на всю страницу — #10754.
+---
+## 👒 Зависимости
+Подмодуль и бэкэнд нарушают этот цикл:
+- `ggml-org/llama.cpp` x7
+- `CrispStrobe/CrispASR` x7
+- `vllm-metal` (Дарвин) x6
+- ЗЗПХ150ЗЗ х4
+- ЗЗПХ151ЗЗ х4
+- ЗЗПХ152ЗЗ х3
+- ЗЗПХ153ЗЗ х3
+- `ggml-org/whisper.cpp` x2
+- `mudler/moss-transcribe.cpp` x1
+- `mudler/locate-anything.cpp` x1
+- `vllm-project/vllm` 0.24.0 -> 0.25.0 (бэкэнд Python) и колесо cu130 для `0.25.0`
+Плюс `grpcio` 1.81.1 -> 1.82.1, `charset-normalizer` >= 3.4.9 и GitHub Действия (`actions/cache` 4 -> 6, `actions/stale` 10.3.0 -> 10.4.0).
+---
+## 📖 Документация
+- Обновлена домашняя страница LocalAI, чтобы представить проект как модульную мультимодальную среду выполнения ИИ: широкие возможности (рассуждать, слушать и говорить, создавать, видеть, действовать), архитектуру с малым ядром и бэкэндами по требованию, собственные механизмы, созданные командой LocalAI, и путь масштабирования от ноутбука до командного сервера и кластера — # 10780.
+- Обновление версии сайта документации - #10709
+---
+## 🙌 Новые участники
+- @rvmz внесли свой первый вклад в #10724.
+- @hogeheer499-commits внесли свой первый вклад в #10783.
+- @auijas внесли свой первый вклад в #10819.
+---
+**Полный Changelog**: https://github.com/mudler/LocalAI/compare/v4.6.2...v4.7.0
+---
+> **Источник** [madler/LocalAI](https://github.com/mudler/LocalAI) · `v4.7.0` · 14 июля 2026 г. · [вышестоящая версия](https://github.com/mudler/LocalAI/releases/tag/v4.7.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.7.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener">mudler/LocalAI<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/mudler/LocalAI/releases/tag/v4.7.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/localai/4.7.1/"> <span class="k">← Следующий</span> <span class="t">v4.7.1</span> </a> <a href="/releases/localai/4.6.2/"> <span class="k">Предыдущий →</span> <span class="t">v4.6.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/mudler/LocalAI/releases/tag/v4.7.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/mudler/LocalAI" target="_blank" rel="noopener"> <span>mudler/LocalAI</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/LocalAI/LocalAI_v4.7.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/localai/4.12.1/"> <span class="v">v4.12.1</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/localai/4.12.0/"> <span class="v">v4.12.0</span> <span class="d">26-10-22</span> </a> </li><li> <a href="/releases/localai/4.11.0/"> <span class="v">v4.11.0</span> <span class="d">26-10-02</span> </a> </li><li> <a href="/releases/localai/4.10.0/"> <span class="v">v4.10.0</span> <span class="d">26-09-17</span> </a> </li><li> <a href="/releases/localai/4.9.0/"> <span class="v">v4.9.0</span> <span class="d">26-08-20</span> </a> </li><li> <a href="/releases/localai/4.8.2/"> <span class="v">v4.8.2</span> <span class="d">26-08-07</span> </a> </li><li> <a href="/releases/localai/4.8.1/"> <span class="v">v4.8.1</span> <span class="d">26-08-06</span> </a> </li><li> <a href="/releases/localai/4.8.0/"> <span class="v">v4.8.0</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/ru/releases/localai/" class="mono rail-all"> Показать все (19) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>pytorch v2.6.0 Release review — STAGS NextStack</title><meta name="description" content="pytorch v2.6.0 Release review: from machine-translated upstream notes"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/pytorch/2.6.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="pytorch v2.6.0 Release review — STAGS NextStack"><meta property="og:description" content="pytorch v2.6.0 Release review: from machine-translated upstream notes"><meta property="og:url" content="https://www.stags.cn/ru/releases/pytorch/2.6.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/pytorch/2.6.0/#article","headline":"pytorch v2.6.0 Release review","datePublished":"2025-01-29","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/pytorch/pytorch"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/pytorch/2.6.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/pytorch/pytorch_v2.6.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/pytorch/">pytorch</a> </nav> <h1 class="detail-title"> <span class="p">pytorch</span> v2.6.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/pytorch/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">pytorch/pytorch<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2972 слова · 14 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>29 янв. 2025 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/pytorch/2.6.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：pytorch v2.6.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">pytorch v2.6.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-facing </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--amber)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Conda distri</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Official PyTor</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Conda channel </text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.load()</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">weights_only d</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">weights_only d</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PyPI pip ins</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Build, packa</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Linux wheel </text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Linux wheels b</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Selected Linux</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AOTInductor </text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No built-in mi</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">AOTInductor mi</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Standard mod</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core compile</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.com</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">torch.compile </text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">torch.compile </text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">torch.com</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No user-facing</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">set_stance API</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">X86 CPU F</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">FP16 on X86 CP</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">FP16 support e</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CUDA exec</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Binary artif</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AOTInductor </text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No unified mul</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">PT2 archive pa</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--accent)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Linux wheel </text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Linux wheels t</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Selected Linux</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Model checkp</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Upgrade to PyTorch 2.6 for Python 3.13 compile support and AOTInductor/X86 FP16 gains, but plan for the torch.load weights_only default flip, Conda channel removal, and Linux ABI/build-platform changes.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>pytorch v2.6.0</h1>
+<ul>
+<li>Основные моменты</li>
+<li>Отслеживаемые регрессии</li>
+<li>Изменение обратной совместимости</li>
+<li>Устаревшие версии</li>
+<li>Новые возможности</li>
+<li>Улучшения</li>
+<li>Исправлены ошибки</li>
+<li>Производительность</li>
+<li>Документация</li>
+<li>Разработчики</li>
+</ul>
+<h2><strong>Основные моменты</strong></h2>
+<p>Мы рады объявить о выпуске PyTorch® 2.6 (<a href="https://github.com/pytorch/pytorch/releases/tag/v2.6.0">release notes</a>)! В этом выпуске реализовано несколько улучшений для PT2: <code>torch.compile</code> теперь можно использовать с Python 3.13; новая ручка <code>torch.compiler.set_stance</code>, связанная с производительностью; несколько улучшений AOTInductor. Помимо улучшений PT2, еще одним важным моментом является поддержка FP16 на процессорах X86.
+ПРИМЕЧАНИЕ. Начиная с этого выпуска, мы не собираемся публиковать информацию на Conda. Подробности см. в [[Объявление] Прекращение поддержки официального канала PyTorch Anaconda] (https://github.com/pytorch/pytorch/issues/138506).
+В этом выпуске экспериментальные двоичные файлы Linux, поставляемые с CUDA 12.6.3 (а также двоичные файлы Linux Aarch64, Linux ROCm 6.2.4 и Linux XPU), собраны с использованием CXX11_ABI=1 и [с использованием платформы сборки Manylinux 2.28] (https://dev-discuss.pytorch.org/t/pytorch-linux-wheels-switching-to-new-wheel-build-platform-manylinux-2-28-on-november-12-2024/2581). Если вы создаете расширения PyTorch с использованием пользовательских расширений C++ или CUDA, обновите эти сборки, чтобы они также использовали CXX_ABI=1, и сообщайте о любых проблемах, которые вы видите. В следующем выпуске PyTorch 2.7 мы планируем переключить все сборки Linux на Manylinux 2.28 и CXX11_ABI=1, подробности и обсуждение см. в <a href="https://github.com/pytorch/pytorch/issues/123649">[RFC] Платформа сборки следующего колеса PyTorch: Manylinux-2.28</a>.
+Также в этом выпуске в качестве важной меры повышения безопасности мы изменили значение по умолчанию для параметра <code>weights_only</code> на <code>torch.load</code>. Это изменение, нарушающее обратную совместимость. Подробности см. в <a href="https://dev-discuss.pytorch.org/t/bc-breaking-change-torch-load-is-being-flipped-to-use-weights-only-true-by-default-in-the-nightlies-after-137602/2573">сообщении на форуме</a>.
+Этот выпуск состоит из 3892 коммитов от 520 участников, начиная с PyTorch 2.5. Мы хотим искренне поблагодарить наше преданное сообщество за ваш вклад. Как всегда, мы рекомендуем вам опробовать их и сообщать о любых проблемах по мере улучшения PyTorch. Дополнительную информацию о том, как начать работу с PyTorch 2-й серии, можно найти на нашей странице <a href="https://pytorch.org/get-started/pytorch-2.0/">Начало работы</a>.
+&lt;таблица&gt;
+&lt;тр&gt;</p>
+   <td>Бета
+   </td>
+   <td>Прототип
+   </td>
+  </tr>
+  <тр>
+   <td>torch.compiler.set_stance
+   </td>
+   <td>Улучшено взаимодействие с пользователем PyTorch на графических процессорах Intel.
+   </td>
+  </tr>
+  <тр>
+   <td>torch.library.triton_op
+   </td>
+   <td>Поддержка FlexAttention на процессоре X86 для LLM
+   </td>
+  </tr>
+  <тр>
+   <td>Поддержка torch.compile для Python 3.13
+   </td>
+   <td>Разм.АВТО
+   </td>
+  </tr>
+  <тр>
+   <td>Новая упаковка API для AOTInductor
+   </td>
+   <td>Бэкэнды CUTLASS и CK GEMM/CONV для AOTInductor
+   </td>
+  </tr>
+  <тр>
+   <td>AOTInductor: минификатор
+   </td>
+   <тд>
+   </td>
+  </tr>
+  <тр>
+   <td>AOTInductor: генерация кода режима, совместимого с ABI
+   </td>
+   <тд>
+   </td>
+  </tr>
+  <тр>
+   <td>Поддержка FP16 для процессоров X86
+   </td>
+   <тд>
+   </td>
+  </tr>
+</таблица>
+*Полный список отправленных общедоступных функций click можно посмотреть [здесь](https://docs.google.com/spreadsheets/d/1TzGkWuUMF1yTe88adz1dt2mzbIsZLd3PBasy588VWgk/edit?usp=sharing).
+### БЕТА-ФУНКЦИИ
+#### **[Бета] torch.compiler.set_stance**
+Эта функция позволяет пользователю указывать различное поведение («позиции»), которое `torch.compile` может выполнять между различными вызовами скомпилированных функций. Одна из позиций, например, 
+«eager_on_recompile», который предписывает PyTorch быстро кодировать, когда необходима перекомпиляция, повторно используя кэшированный скомпилированный код, когда это возможно.
+Для получения дополнительной информации обратитесь к [документации set_stance](https://pytorch.org/docs/2.6/generated/torch.compiler.set_stance.html#torch.compiler.set_stance) и учебнику [Динамическое управление компиляцией с помощью torch.compiler.set_stance](https://pytorch.org/tutorials/recipes/torch_compiler_set_stance_tutorial.html).
+**[Бета] torch.library.triton_op**
+`torch.library.triton_op` предлагает стандартный способ создания пользовательских операторов, поддерживаемых определяемыми пользователем ядрами Triton. 
+Когда пользователи превращают определяемые пользователем ядра тритона в собственные операторы, `torch.library.triton_op` позволяет `torch.compile` заглянуть в реализацию, позволяя `torch.compile` оптимизировать ядро ​​тритона внутри него.
+Для получения дополнительной информации обратитесь к [документации triton_op](https://pytorch.org/docs/2.6/library.html#torch.library.triton_op) и учебнику [Использование пользовательских ядер Triton с torch.compile](https://pytorch.org/tutorials/recipes/torch_compile_user_defined_triton_kernel_tutorial.html).
+**[Бета] поддержка torch.compile для Python 3.13**
+`torch.compile` ранее поддерживал только Python до версии 3.12. Теперь пользователи могут оптимизировать модели с помощью `torch.compile` в Python 3.13. 
+**[Бета] Новая упаковка API для AOTInductor**
+Представлен новый формат пакета «[Архив PT2](https://docs.google.com/document/d/1RQ4cmywilnFUT1VE-4oTGxwXdc8vowCSZsrRgo3wFA8/edit?usp=sharing)». По сути, он содержит zip-файл со всеми файлами, которые необходимо использовать AOTInductor, и позволяет пользователям отправлять все необходимое в другие среды. Существует также возможность упаковки нескольких моделей в один артефакт и хранения дополнительных метаданных внутри пакета.
+Более подробную информацию см. в обновленном [torch.export AOTInductor Tutorial для среды выполнения Python] (https://pytorch.org/tutorials/recipes/torch_export_aoti_python.html).
+**[Бета] AOTInductor: минификатор**
+Если пользователь сталкивается с ошибкой при использовании AOTInductor API, AOTInductor Minifier позволяет создать минимальный nn.Module, воспроизводящий ошибку.
+Для получения дополнительной информации см. [документацию AOTInductor Minifier] (https://pytorch.org/docs/2.6/torch.compiler_aot_inductor_minifier.html).
+**[Бета] AOTInductor: генерация кода режима, совместимого с ABI**
+Код модели, созданный AOTInductor, зависит от библиотек Pytorch cpp. Поскольку Pytorch быстро развивается, важно убедиться, что ранее скомпилированные модели AOTInductor могут продолжать работать в более новых версиях Pytorch, т. е. AOTInductor обратно совместим. 
+Чтобы гарантировать обратную совместимость двоичного интерфейса приложения (ABI), мы тщательно определили набор стабильных интерфейсов C в libtorch и уверены, что AOTInductor генерирует код, который относится только к конкретному набору API и больше ни к чему в libtorch. Мы сохраним стабильность набора C API во всех версиях Pytorch и, таким образом, обеспечим гарантии обратной совместимости для моделей, скомпилированных с помощью AOTInductor.
+**[Бета] Поддержка FP16 для процессоров X86 (как в активном режиме, так и в режиме индуктора)**
+Тип данных Float16 обычно используется для уменьшения использования памяти и ускорения вычислений при выводе и обучении ИИ. Такие процессоры, как недавно выпущенный [Intel® Xeon® 6 с P-Cores] (https://www.intel.com/content/www/us/en/products/details/processors/xeon/xeon6-p-cores.html), поддерживают тип данных Float16 со встроенным ускорителем [AMX] (https://www.intel.com/content/www/us/en/products/docs/accelerator-engines/advanced-matrix-extensions/overview.html). Поддержка Float16 на процессорах X86 была представлена ​​в PyTorch 2.5 в качестве функции прототипа, и теперь она была дополнительно улучшена как для режима нетерпеливости, так и для режима Torch.compile + Inductor, что сделало ее функцией бета-уровня с функциональностью и производительностью, проверенной с широким спектром рабочих нагрузок.
+### ОСОБЕННОСТИ ПРОТОТИПА
+**[Прототип] Улучшено взаимодействие с пользователем PyTorch на графических процессорах Intel**
+Пользовательский опыт PyTorch на графических процессорах Intel еще больше улучшен за счет упрощенных шагов установки, выпуска двоичного дистрибутива Windows и расширенного охвата поддерживаемых моделей графических процессоров, включая новейшую дискретную графику Intel® Arc™ B-серии. Разработчики приложений и исследователи, желающие точно настраивать, делать выводы и разрабатывать модели PyTorch на [ПК Intel® Core™ Ultra AI] (https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra/ai-pc.html) и [дискретной графике Intel® Arc™] (https://www.intel.com/content/www/us/en/products/details/discrete-gpus/arc.html), теперь смогут напрямую устанавливать PyTorch с двоичными выпусками для Windows, Linux и подсистемы Windows для Linux 2.
+* Упрощенная настройка программного стека графического процессора Intel, позволяющая установить колеса PIP torch-xpu одним click для выполнения рабочих нагрузок глубокого обучения готовым способом, что устраняет сложность установки и активации пакетов программного обеспечения для разработки графических процессоров Intel.
+* Двоичные версии Windows для torch core, torchvision и torchaudio стали доступны для графических процессоров Intel, а поддерживаемые модели графических процессоров были расширены: от процессоров Intel® Core™ Ultra с графикой Intel® Arc™, [Intel® Core™ Ultra Series 2 с графикой Intel® Arc™] (https://www.intel.com/content/www/us/en/products/details/processors/core-ultra.html) и [Intel® Arc™ A-Series Graphics] (https://www.intel.com/content/www/us/en/products/docs/discrete-gpus/arc/desktop/a-series/overview.html) до новейшего оборудования графического процессора [Intel® Arc™ Графика серии B](https://www.intel.com/content/www/us/en/products/docs/discrete-gpus/arc/desktop/b-series/overview.html).
+* Дальнейшее расширение охвата операторов Aten на графических процессорах Intel с ядрами SYCL* для плавного выполнения режима ожидания, а также исправления ошибок и оптимизация производительности torch.compile на графических процессорах Intel.
+Дополнительную информацию о поддержке графических процессоров Intel см. в [Руководстве по началу работы] (https://pytorch.org/docs/main/notes/get_start_xpu.html).
+**[Прототип] Поддержка FlexAttention на процессоре X86 для LLM**
+FlexAttention изначально был представлен в PyTorch 2.5 для обеспечения оптимизированной реализации вариантов Attention с гибким API. В PyTorch 2.6 поддержка процессора X86 для FlexAttention была добавлена ​​через серверную часть TorchInductor CPP. Эта новая функция использует и расширяет возможности текущего шаблона CPP для поддержки вариантов широкого внимания (например, PageAttention, который имеет решающее значение для вывода LLM) на основе существующего FlexAttention API, а также обеспечивает оптимизированную производительность на процессорах x86. Благодаря этой функции FlexAttention API можно легко использовать для создания решений Attention на платформах ЦП и достижения хорошей производительности.
+**[Прототип] Дим.АВТО**
+`Dim.AUTO` позволяет использовать автоматические динамические формы с `torch.export`. Пользователи могут экспортировать с помощью `Dim.AUTO ` и «обнаруживать» динамическое поведение своих моделей с автоматическим определением минимальных/максимальных диапазонов, отношений между размерами и статического/динамического поведения.
+Это более удобный для пользователя подход по сравнению с существующим подходом с использованием именованных размеров для указания динамических фигур, который требует от пользователя полного понимания динамического поведения своих моделей во время экспорта. `Dim.AUTO` позволяет пользователям писать общий код, не зависящий от модели, что упрощает использование экспорта с динамическими фигурами.
+Дополнительную информацию см. в [учебнике torch.export](https://pytorch.org/tutorials/intermediate/torch_export_tutorial.html#constraints-dynamic-shapes).
+**[Прототип] Серверные элементы CUTLASS и CK GEMM/CONV для AOTInductor**
+Бэкэнд CUTLASS и CK добавляет варианты ядра для автонастройки GEMM в Inductor. Теперь это также доступно в AOTInductor, который может работать в средах выполнения C++. Основным улучшением двух серверных частей является повышение скорости компиляции за счет устранения избыточных двоичных компиляций ядра и поддержки динамических форм.
+## **Отслеживаемые регрессии**
+### torch.device(0) приводит к сбою инициализации CUDA в подпроцессе
+Существует известная регрессия (# 144152), из-за которой `torch.device(0)` приводит к сбою инициализации CUDA в подпроцессе, начиная с PyTorch 2.5.0.
+Была попытка исправить регрессии, но она вызвала некоторые осложнения и была отменена.
+Простой обходной путь — вместо этого использовать `torch.device('cuda')` или `torch.device('cuda:0')`.
+### Регрессия при компиляции операции torch.all с вариантом out=
+Сообщалось о регрессиях (https://github.com/pytorch/pytorch/issues/145220) для PyTorch 2.6.0 с 
+компиляция варианта `out=` оператора `torch.all`. Это должен быть редкий случай использования, обходной путь может быть
+переписав код модели, чтобы избежать варианта `out=`.
+## **Изменения, несовместимые с обратной совместимостью**
+### Переверните файл torch.load по умолчанию на Weights_only ([#137602](https://github.com/pytorch/pytorch/pull/137602), [#138225](https://github.com/pytorch/pytorch/pull/138225), [#138866](https://github.com/pytorch/pytorch/pull/138866), [#139221](https://github.com/pytorch/pytorch/pull/139221), [#140304](https://github.com/pytorch/pytorch/pull/140304), [#138936](https://github.com/pytorch/pytorch/pull/138936), [#139541](https://github.com/pytorch/pytorch/pull/139541), [#140738](https://github.com/pytorch/pytorch/pull/140738), [#142153](https://github.com/pytorch/pytorch/pull/142153), [#139433](https://github.com/pytorch/pytorch/pull/139433))
+Мы завершаем цикл прекращения поддержки, начавшийся в 2.4, и перевели `torch.load` на использование `weights_only=True` по умолчанию.
+Когда этот флаг установлен, вместо использования обычного модуля Pickle `torch.load` использует собственный распаковщик, ограниченный вызовом только функций и классов, необходимых для загрузки словарей состояний и базовых типов.
+Хотя это изменение является разрушительным для пользователей, сериализующих больше, чем базовые типы, мы ожидаем, что повышенная безопасность по умолчанию — это компромисс, который того стоит. Обратите внимание: несмотря на то, что этот вариант по умолчанию более безопасен, мы по-прежнему рекомендуем загружать только контрольные точки trusted и полагаться на более ограниченные (и даже более безопасные) форматы, такие как [safetensors](https://github.com/huggingface/safetensors) для контрольных точек без trusted.
+Для получения полной информации, пожалуйста, обратитесь к [этому сообщению для обсуждения разработчиков] (https://dev-discuss.pytorch.org/t/bc-breaking-change-torch-load-is-being-flipped-to-use-weights-only-true-by-default-in-the-nightlies-after-137602/2573).
+### Прекращение поддержки Anaconda на компакт-диске. Удалить зависимость анаконды в сборках Magma ([#141024](https://github.com/pytorch/pytorch/pull/141024)) ([#141281](https://github.com/pytorch/pytorch/pull/141281)) ([#140157](https://github.com/pytorch/pytorch/pull/140157)) ([#139888](https://github.com/pytorch/pytorch/pull/139888)) ([#140141](https://github.com/pytorch/pytorch/pull/140141)) ([#139924](https://github.com/pytorch/pytorch/pull/139924)) ([#140158](https://github.com/pytorch/pytorch/pull/140158)) ([#142019](https://github.com/pytorch/pytorch/pull/142019)) ([#142276](https://github.com/pytorch/pytorch/pull/142276)) ([#142277](https://github.com/pytorch/pytorch/pull/142277)) ([#142282](https://github.com/pytorch/pytorch/pull/142282))
+PyTorch прекратит публикацию пакетов Anaconda, которые зависят от пакетов Anaconda по умолчанию. Мы советуем пользователям использовать наши официальные пакеты Wheel с сайта download.pytorch.org или PyPI или перейти на использование пакетов conda-forge (pytorch), если они хотят продолжать использовать conda. Более подробную информацию можно найти в [данном объявлении](https://github.com/pytorch/pytorch/issues/138506).
+### Добавлена поддержка прототипа Manylinux 2.28 и CXX11_ABI=1 для следующих двоичных файлов: Linux CUDA 12.6, Linux aarch64 CPU, Linux aarch64 GPU CUDA 12.6, ROCm 6.2.4, Linux XPU ([#139894](https://github.com/pytorch/pytorch/pull/139894)) ([#139631](https://github.com/pytorch/pytorch/pull/139631)) ([#139636](https://github.com/pytorch/pytorch/pull/139636)) ([#140743](https://github.com/pytorch/pytorch/pull/140743)) ([#137696](https://github.com/pytorch/pytorch/pull/137696)) ([#141565](https://github.com/pytorch/pytorch/pull/141565)) ([#140681](https://github.com/pytorch/pytorch/pull/140681)) ([#141609](https://github.com/pytorch/pytorch/pull/141609)) ([#141704](https://github.com/pytorch/pytorch/pull/141704)) ([#141423](https://github.com/pytorch/pytorch/pull/141423)) ([#141609](https://github.com/pytorch/pytorch/pull/141609))
+Двоичные файлы PyTorch, поставляемые с CUDA 12.6.3, созданы с использованием CXX11_ABI=1 и используют платформу сборки Manylinux 2.28. Если вы создаете расширения PyTorch с использованием пользовательских расширений C++ или CUDA, обновите эти сборки, чтобы они также использовали CXX_ABI=1, и сообщайте о любых проблемах, которые вы видите. В следующем выпуске PyTorch 2.7 мы планируем переключить все сборки Linux на Manylinux 2.28 и CXX11_ABI=1. Подробности и обсуждение см. в [[RFC] Платформа сборки следующего колеса PyTorch: Manylinux-2.28](https://github.com/pytorch/pytorch/issues/123649).
+###ОННКС
+#### `torch.onnx.export(..., dynamo=True)` теперь создает модели ONNX с использованием IR версии 10 ([#141207](https://github.com/pytorch/pytorch/pull/141207))
+ONNX ir_version=10 используется для добавления поддержки типов данных UINT4, INT4 и включения метаданных в GraphProto и NodeProto. Убедитесь, что потребители моделей могут принимать модели ONNX IR версии 10. Вы можете прочитать больше об IRv10 на https://github.com/onnx/onnx/releases/tag/v1.16.0..
+#### Удалены несколько устаревших API ([#133825, #136279, #137789, #137790](https://github.com/pytorch/pytorch/pull/133825)) 
+Некоторые журналы API, `torch.onnx.ExportTypes`, `torch.onnx.export_to_pretty_string` удалены. Пользователям следует прекратить использование указанных выше API. 
+#### `torch.onnx.ONNXProgram` был переработан и улучшен ([#136281](https://github.com/pytorch/pytorch/pull/136281)) 
+Все «динамо» ONNX API вернут новый класс `ONNXProgram`. Некоторые известные доступные методы: `save()`, `optimize()`. Его также можно напрямую применить к тензорам PyTorch, чтобы использовать среду выполнения ONNX для проверки графа ONNX. Некоторые устаревшие методы больше недоступны.
+## **Устаревшие**
+### Реленг
+### Удалена поддержка CUDA 12.1 в CI/CD ([#141271](https://github.com/pytorch/pytorch/pull/141271)) ([#142177](https://github.com/pytorch/pytorch/pull/142177))
+Полную матрицу совместимости выпусков можно найти в [release.md](https://github.com/pytorch/pytorch/blob/main/RELEASE.md#release-compatibility-matrix).
+### Устаревший `c10d::onCompletionHook` ([#142390](https://github.com/pytorch/pytorch/pull/142390))
+* В версии PT 2.5 и более ранних версиях пользователи могут:
+  ```py
+  pg = dist.init_process_group()
+  def hook(work_info: torch._C._distributed_c10d.WorkInfo):
+    # do something
+  pg._register_on_completion_hook(hook)
+<h1>The hook will be triggered after the collective complete</h1>
+<p>pg.broadcast([tensor]).wait()</p>
+<pre><code>* Начиная с PT 2.6, когда пользователи пишут приведенный выше код, они получают предупреждающее сообщение: «Хук ProcessGroupNCCL OnCompletion будет устаревшим в пользу Flight Recorder».
+### Индуктор
+### Устаревший TORCHINDUCTOR_STACK_ALLOCATION ([#139147](https://github.com/pytorch/pytorch/pull/139147))
+Вместо установки TORCHINDUCTOR_STACK_ALLOCATION обновите вызов torch.compile: `torch.compile(options={&quot;aot_inductor.allow_stack_allocation&quot;: True})(foo)`.
+## **Новые функции**
+### Python Интерфейс
+* Представлена независимая от устройства конструкция исполнения API ([#132204](https://github.com/pytorch/pytorch/pull/132204))
+* Добавлена проверка неоднозначного поведения в `Tensor.dim_order()` ([#141632](https://github.com/pytorch/pytorch/pull/141632))
+* Добавлена проверка типа аргумента `ord` для `torch.linalg.{vector,matrix}_norm()` ([#137463](https://github.com/pytorch/pytorch/pull/137463))
+* Поддержка FlexAttention для NJT ([#136792](https://github.com/pytorch/pytorch/pull/136792), [#140723](https://github.com/pytorch/pytorch/pull/140723))
+### Разное
+* Включите пересылку AD в `functional.affine_grid` ([#135494](https://github.com/pytorch/pytorch/pull/135494))
+* Добавлена поддержка SVE для процессоров ARM ([#119571](https://github.com/pytorch/pytorch/pull/119571))
+* Регистрация пользовательского буфера через MemPool API ([#133603](https://github.com/pytorch/pytorch/pull/133603))
+* Добавлен флаг in_order для загрузчика данных, позволяющий загружать данные вне порядка ([#141833](https://github.com/pytorch/pytorch/pull/141833))
+### Оптим
+* Добавлена поддержка имен параметров отслеживания (named_parameters) в Dict состояния оптимизатора ([#134107](https://github.com/pytorch/pytorch/pull/134107))
+* Поддержка тензорных бета-версий в Adam и AdamW ([#134171](https://github.com/pytorch/pytorch/pull/134171))
+### Распространено
+* c10d
+  * Сделана инициализация ProcessGroup неблокирующей при задании `device_id` [#138527](https://github.com/pytorch/pytorch/pull/138527))
+  * Разрешено активное создание подгруппы, даже если это не так по умолчанию ([#138665](https://github.com/pytorch/pytorch/pull/138665))
+  * Поддерживаются `group_dst`/`group_src` в коллективах c10d ([#140460](https://github.com/pytorch/pytorch/pull/140460), [#139677](https://github.com/pytorch/pytorch/pull/139677), [#140827](https://github.com/pytorch/pytorch/pull/140827), [#140843](https://github.com/pytorch/pytorch/pull/140843), [#140847](https://github.com/pytorch/pytorch/pull/140847))
+  * Включен буфер Flight Recorder для всех пользователей ([#142260](https://github.com/pytorch/pytorch/pull/142260))
+  * Зарегистрирован распределенный бэкэнд Intel (`XCCL`) в распределенном пакете PyTorch ([#141856](https://github.com/pytorch/pytorch/pull/141856))
+* Трубопровод
+  * Вычисление формы во время выполнения с использованием предоставленных пользователем реальных тензоров ([#136912](https://github.com/pytorch/pytorch/pull/136912))
+  * Добавлен график ZBV ([#142084](https://github.com/pytorch/pytorch/pull/142084))
+* ФСДП2
+  * FSDP2 перенесен в публичный доступ ([#141868](https://github.com/pytorch/pytorch/pull/141868))
+### Динамо
+* Добавьте `torch.compiler.set_stance` для динамического изменения поведения `torch.compile` без необходимости повторного применения `torch.compile`. ([#137504](https://github.com/pytorch/pytorch/pull/137504))
+* Оптимизация на основе профиля для `automatic_dynamic` — автоматическое сохранение и загрузка автоматических динамических решений для повторного использования при будущих запусках ([#139001](https://github.com/pytorch/pytorch/pull/139001))
+* Опция позиции компилятора `skip_guard_eval_unsafe` для опытных пользователей — пропускать проверки защиты, если известно, что это безопасно ([#140251](https://github.com/pytorch/pytorch/pull/140251))
+### Реленг
+* Добавлена поддержка CUDA 12.6 в CI/CD. ([#138562](https://github.com/pytorch/pytorch/pull/138562)) ([#139909](https://github.com/pytorch/pytorch/pull/139909)) ([#138899](https://github.com/pytorch/pytorch/pull/138899)) ([#141365](https://github.com/pytorch/pytorch/pull/141365)) ([#141433](https://github.com/pytorch/pytorch/pull/141433)) ([#141805](https://github.com/pytorch/pytorch/pull/141805)) ([#141976](https://github.com/pytorch/pytorch/pull/141976)) ([#139988](https://github.com/pytorch/pytorch/pull/139988)) ([#140143](https://github.com/pytorch/pytorch/pull/140143)) ([#141377](https://github.com/pytorch/pytorch/pull/141377)) ([#142064](https://github.com/pytorch/pytorch/pull/142064))
+* Включение графического процессора Intel в CI/CD. Обновите пакеты поддержки XPU до Intel® Deep Learning Essentials 2025.0. Добавьте прототипы двоичных сборок Linux и Windows с зависимостями пакетов pypi среды выполнения XPU. ([#138189](https://github.com/pytorch/pytorch/pull/138189)) ([#139050](https://github.com/pytorch/pytorch/pull/139050)) ([#139604](https://github.com/pytorch/pytorch/pull/139604)) ([#139775](https://github.com/pytorch/pytorch/pull/139775)) ([#140373](https://github.com/pytorch/pytorch/pull/140373)) ([#141546](https://github.com/pytorch/pytorch/pull/141546)) ([#141775](https://github.com/pytorch/pytorch/pull/141775)) ([#141135](https://github.com/pytorch/pytorch/pull/141135)) ([#142210](https://github.com/pytorch/pytorch/pull/142210)) ([#135638](https://github.com/pytorch/pytorch/pull/135638)) ([#142298](https://github.com/pytorch/pytorch/pull/142298))
+* Добавлена поддержка Python 3.13 в CI/CD и поддержка прототипа Python 3.13t на компакт-диске (только двоичные файлы Linux и Linux aarch64 torch) ([#136001](https://github.com/pytorch/pytorch/pull/136001)) ([#137396](https://github.com/pytorch/pytorch/pull/137396)) ([#138037](https://github.com/pytorch/pytorch/pull/138037)) ([#138629](https://github.com/pytorch/pytorch/pull/138629)) ([#140137](https://github.com/pytorch/pytorch/pull/140137)) ([#138095](https://github.com/pytorch/pytorch/pull/138095)) ([#141572](https://github.com/pytorch/pytorch/pull/141572)) ([#140733](https://github.com/pytorch/pytorch/pull/140733)) ([#141264](https://github.com/pytorch/pytorch/pull/141264)) ([#142294](https://github.com/pytorch/pytorch/pull/142294)) ([#137142](https://github.com/pytorch/pytorch/pull/137142)) ([#137127](https://github.com/pytorch/pytorch/pull/137127)) ([#139533](https://github.com/pytorch/pytorch/pull/139533)) ([#140733](https://github.com/pytorch/pytorch/pull/140733))
+### РОКМ
+* Добавлена поддержка AMDSMI для ввода UUID ([#129741](https://github.com/pytorch/pytorch/pull/129741))
+* Добавлена более быстрая аппаратная поддержка упакованных bfloat16 и fp16 для MI300 ([#135770](https://github.com/pytorch/pytorch/pull/135770))
+* Улучшена производительность сокращений 1D и 2D тензоров. ([#137737](https://github.com/pytorch/pytorch/pull/137737))
+### процессор
+* Добавлен `torch.xpu.mem_get_info` API: представлен новый API для получения информации о памяти для устройств XPU. ([#141230](https://github.com/pytorch/pytorch/pull/141230))
+* Добавить свойство архитектуры к устройству XPU: добавляет новые свойства к устройствам XPU для запроса деталей архитектуры. ([#138186](https://github.com/pytorch/pytorch/pull/138186))
+* Добавлен метод `elapsed_time` для событий XPU: представлен метод измерения времени, прошедшего между событиями XPU. ([#140865](https://github.com/pytorch/pytorch/pull/140865))
+* Добавлены `torch.xpu.get_arch_list` и `torch.xpu.get_gencode_flags`: представлены новые API для получения списков архитектур и флагов генерации кода для XPU. ([#137773](https://github.com/pytorch/pytorch/pull/137773))
+* Добавлена поддержка квантованной свертки для серверной части XPU ([#133080](https://github.com/pytorch/pytorch/pull/133080))
+* Включить поддержку устройств XPU для операторов LSTMCell ([#140246](https://github.com/pytorch/pytorch/pull/140246))
+### Профайлер
+* Скрыть выравнивание шагов Profiler за экспериментальной конфигурацией ([#137668](https://github.com/pytorch/pytorch/pull/137668))
+* Добавлена функция вызова функции дампа плагина профилировщика NCCL ([#137523](https://github.com/pytorch/pytorch/pull/137523))
+### Экспорт
+* Добавьте `torch.export.export_for_training()` API для выполнения экспорта, позволяющего запустить обучение. Обратите внимание, что это заменяет недокументированную функцию `capture_pre_autograd_graph` ([#135374](https://github.com/pytorch/pytorch/pull/135374), [#135918](https://github.com/pytorch/pytorch/pull/135918), [#135549](https://github.com/pytorch/pytorch/pull/135549), [#143224](https://github.com/pytorch/pytorch/pull/143224))
+* Новая упаковка API для AOTInductor `torch._inductor.aoti_compile_and_package`.
+* Раньше AOTInductor (через `torch._export.aot_compile`) возвращал путь к .so. Однако это не очень удобно для пользователя, поскольку на самом деле существуют и другие файлы, которые используются вместе с .so, например файлы .cubin и сериализованные внешние ядра. Итак, мы представляем новый формат пакета «[Архив PT2](https://docs.google.com/document/d/1RQ4cmywilnFUT1VE-4oTGxwXdc8vowCSZsrRgo3wFA8/edit#heading=h.v2y2jgnwc56a)», который мы хотим вернуть AOTInductor. По сути, он содержит zip-файл со всеми файлами, которые необходимо использовать AOTInductor, и позволяет пользователям отправлять его в другие среды. Существует также возможность упаковки нескольких моделей в один артефакт и хранения дополнительных метаданных внутри пакета.
+* [Минификатор AOTInductor](https://pytorch.org/docs/main/torch.compiler_aot_inductor_minifier.html). Если вы столкнулись с ошибкой при использовании AOT Inductor API, таких как `torch._inductor.aoti_compile_and_package`, `torch._indcutor.aoti_load_package`, или при запуске загруженной модели aoti_load_package на некоторых входах, вы можете использовать AOTInductor Minifier для создания минимального nn.Module, воспроизводящего ошибку. ([#139351](https://github.com/pytorch/pytorch/pull/139351), [#140999](https://github.com/pytorch/pytorch/pull/140999), [#141159](https://github.com/pytorch/pytorch/pull/141159), [#141156](https://github.com/pytorch/pytorch/pull/141156))
+* AOTInductor: генерация кода режима, совместимого с ABI. Чтобы гарантировать обратную совместимость ABI, мы тщательно определили набор стабильных интерфейсов C в libtorch и уверены, что AOTInductor генерирует код, который ссылается только на определенный набор API и больше ни на что в libtorch. Мы сохраним стабильность набора C API во всех версиях Pytorch и, таким образом, предоставим гарантии BC для моделей, скомпилированных AOTInductor.
+* `export.export_for_inference` и `export.exported_program.core_aten_decompositions` API. `export_for_inference` возвращает функциональный ATen IR после отправки. ([#135912](https://github.com/pytorch/pytorch/pull/135912)).
+### Индуктор
+* Переместите конфигурации, связанные с распределением стека, в AOTI ([#139093](https://github.com/pytorch/pytorch/pull/139093)). Все конфигурации, связанные с распределением стека, теперь имеют префикс aot_inductor, поэтому `torch.compile(options={&quot;use_minimal_arrayref_interface&quot;: True})(foo)` теперь называется `torch.compile(options={&quot;aot_inductor.use_minimal_arrayref_interface&quot;: True})(foo)`, а `torch.compile(options={&quot;allow_stack_allocation&quot;: True})(foo)` — теперь `torch.compile(options={&quot;aot_inductor.allow_stack_allocation&quot;: True})(foo)`.
+* Переместите `torch._utils.is_compiling` в `torch.compiler.is_compiling` ([#127690](https://github.com/pytorch/pytorch/pull/127690)) Перепишите `torch._utils.is_compiling()` в `torch.compiler.is_compiling()`.
+* Добавлен параметр `​​autotune_num_choices_displayed` для управления количеством отображаемых параметров ядра ([#138788](https://github.com/pytorch/pytorch/pull/138788))
+* Добавлена поддержка конката опции `force_pointwise_cat` через индуктор с использованием поточечных ядер ([#141966](https://github.com/pytorch/pytorch/pull/141966)). Это заставляет concat генерироваться как точечная операция с замаскированной загрузкой.
+* Новая опция конфигурации `annotate_training`, которая добавляет аннотации индуктора в NVTX.  ([#130429](https://github.com/pytorch/pytorch/pull/130429))
+* Введена опция `triton_kernel_default_layout_constraint` для настройки параметров шага для пользовательских ядер Triton, улучшающая настройку и гибкость ([#135530](https://github.com/pytorch/pytorch/pull/135530)).
+* Пользователь может исправить конфигурацию индуктора, чтобы включить строгие ограничения на компоновку ядра, изменив `torch.compile(options={&quot;triton_kernel_default_layout_constraint&quot;: &quot;needs_fixed_stride_order&quot;})(foo)` ([#135581](https://github.com/pytorch/pytorch/pull/135581)). 
+* Внешняя регистрация вызова API `register_external_matmul` для кандидатов на настройку Matmul в Inductor ([#130774](https://github.com/pytorch/pytorch/pull/130774)).
+* Добавлена ​​поддержка Windows Arm64 для улучшения совместимости платформ ([#133088](https://github.com/pytorch/pytorch/pull/133088)).
+* Интегрирует поддержку потокового конвейера AMD triton в ROCm для повышения производительности ([#139881](https://github.com/pytorch/pytorch/pull/139881)).
+* Добавляет поддержку TRITON_INTERPRET в Inductor ([#140841](https://github.com/pytorch/pytorch/pull/140841)).
+* Добавляет поддержку pybind update_constant_buffer в AOTInductor ([#140755](https://github.com/pytorch/pytorch/pull/140755)).
+* Предоставляет опцию `package_constants_in_so` для исключения весов из файлов .so в AOTInductor ([#141997](https://github.com/pytorch/pytorch/pull/141997)).
+* Добавляет `load_constants` в пакет API ([#142246](https://github.com/pytorch/pytorch/pull/142246)).
+* По умолчанию включает автоматическую функционализацию v2 ([#136685](https://github.com/pytorch/pytorch/pull/136685)).
+* Добавляет raise_error_on_ignored_optimization в конфигурацию aoti ([#138035](https://github.com/pytorch/pytorch/pull/138035)).
+* Добавляет сводку статистики (среднее/мин/макс и т. д.) для печати значений тензора индуктора jit ([#135887](https://github.com/pytorch/pytorch/pull/135887)).
+###ОННКС
+* Поддерживаются модели, использующие `torch.cond` ([#137428](https://github.com/pytorch/pytorch/pull/137428))
+`torch.cond` — рекомендуемый способ представления потоков управления, которые можно преобразовать в модель ONNX.
+* Пользователи могут предоставить `custom_translation_table` для реализации пользовательских реализаций преобразования операторов в ONNX ([#135403](https://github.com/pytorch/pytorch/pull/135403))
+Это полезно, когда вам нужно переопределить реализацию или предоставить ту, которая в данный момент не реализована. Более полное описание механизма регистрации оператора можно найти в обучающих материалах. 
+```py 
+# Define the translation using ONNX Script 
+from onnxscript import opset18 as op 
+
+def sym_not_onnx(input): 
+ return op.Not(input) 
+torch.onnx.export(... 
+dynamo=True,  
+ custom_translation_table = { # Then provide it here 
+    torch.sym_not: sym_not_onnx,  
+}) 
+</code></pre>
+<ul>
+<li><code>ONNXProgram</code> имеет новый метод <code>optimize()</code> (<a href="https://github.com/pytorch/pytorch/pull/137667">#137667</a>)
+Пользователи могут запустить <code>optimize()</code>, чтобы сгладить вложенные структуры в графе ONNX, выполнить постоянное свертывание и удалить избыточность в модели ONNX. Рекомендуется вызвать <code>optimize()</code> после экспорта в ONNX.</li>
+</ul>
+<pre><code class="language-py">onnx_program = torch.onnx.export(..., dynamo=True) 
+onnx_program.optimize()  # Optimize the graph before saving is recommended 
+onnx_program.save(...) 
+</code></pre>
+<ul>
+<li>Пользователи теперь могут использовать сложные константы в своих моделях и экспортировать их в ONNX (<a href="https://github.com/pytorch/pytorch/pull/138279">#138279</a>)</li>
+</ul>
+<h2><strong>Улучшения</strong></h2></section>  <p class="upstream-link"> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.6.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener">pytorch/pytorch<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/pytorch/pytorch/releases/tag/v2.6.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/pytorch/2.7.0/"> <span class="k">← Следующий</span> <span class="t">v2.7.0</span> </a> <a href="/releases/pytorch/2.5.1/"> <span class="k">Предыдущий →</span> <span class="t">v2.5.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/pytorch/pytorch/releases/tag/v2.6.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/pytorch/pytorch" target="_blank" rel="noopener"> <span>pytorch/pytorch</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/pytorch/pytorch_v2.6.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/pytorch/2.15.0/"> <span class="v">v2.15.0</span> <span class="d">26-10-28</span> </a> </li><li> <a href="/releases/pytorch/2.14.1/"> <span class="v">v2.14.1</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/pytorch/2.14.0/"> <span class="v">v2.14.0</span> <span class="d">26-09-02</span> </a> </li><li> <a href="/releases/pytorch/2.13.0/"> <span class="v">v2.13.0</span> <span class="d">26-07-08</span> </a> </li><li> <a href="/releases/pytorch/2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-06-18</span> </a> </li><li> <a href="/releases/pytorch/2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-05-13</span> </a> </li><li> <a href="/releases/pytorch/2.11.0/"> <span class="v">v2.11.0</span> <span class="d">26-03-23</span> </a> </li><li> <a href="/releases/pytorch/2.10.0/"> <span class="v">v2.10.0</span> <span class="d">26-01-21</span> </a> </li> </ul> <a href="/ru/releases/pytorch/" class="mono rail-all"> Показать все (20) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

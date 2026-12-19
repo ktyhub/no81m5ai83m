@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>whisper.cpp v1.9.5 Release review — STAGS NextStack</title><meta name="description" content="Maintenance release. Updates to ggml v0.26.0."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/whisper.cpp/1.9.5/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="whisper.cpp v1.9.5 Release review — STAGS NextStack"><meta property="og:description" content="Maintenance release. Updates to ggml v0.26.0."><meta property="og:url" content="https://www.stags.cn/fi/releases/whisper.cpp/1.9.5/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/whisper.cpp/1.9.5/#article","headline":"whisper.cpp v1.9.5 Release review","datePublished":"2026-10-06","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/ggml-org/whisper.cpp"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/whisper.cpp/1.9.5/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/whisper.cpp/whisper.cpp_1.9.5/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/whisper.cpp/">whisper.cpp</a> </nav> <h1 class="detail-title"> <span class="p">whisper.cpp</span> v1.9.5 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/whisper.cpp/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">ggml-org/whisper.cpp<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2765 se · 13 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">laastari</span> <span><span class="k">Julkaistu</span>2026年10月6日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/whisper.cpp/1.9.5/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：whisper.cpp v1.9.5" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">whisper.cpp v1.9.5 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-facing </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">whisper v</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">1.9.4</text>
+<text x="309.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">1.9.5</text>
+<text x="309.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#4102</text>
+<rect x="337.7" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="351.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">talk-llam</text>
+<text x="351.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">previous llama</text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="351.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">v0.6.0</text>
+<rect x="493.3" y="54" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">segment d</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no doc pointer</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">llama refers t</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29074</text>
+<rect x="649.0" y="54" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AOCL-BLAS</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">undocumented</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">documented bui</text>
+<text x="776.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29640</text>
+<rect x="804.7" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI examp</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="54" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">models co</text>
+<text x="974.3" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Release/depl</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="307.7" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ggml sync</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">ggml pre-0.26.</text>
+<text x="309.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">ggml v0.26.0</text>
+<text x="309.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#1652</text>
+<rect x="337.7" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="351.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CI zdnn b</text>
+<text x="351.7" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no zdnn CI bui</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">zdnn backend b</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29541</text>
+<rect x="493.3" y="186" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CUDA CI C</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">non-configurab</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">CCCL configura</text>
+<text x="621.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29792</text>
+<rect x="649.0" y="186" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">hexagon H</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">rebuilt skels </text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">rebuilt HTP sk</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29828</text>
+<rect x="804.7" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">nightly b</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="186" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">whisper d</text>
+<text x="974.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Backend engi</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="223.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CUDA kern</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">various ineffi</text>
+<text x="225.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">MMVF thin mul_</text>
+<text x="225.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29633</text>
+<rect x="253.8" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="295.7" cy="334" r="5" fill="var(--live)"/>
+<text x="267.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Vulkan ba</text>
+<text x="267.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">FA shmem OOB, </text>
+<text x="297.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="267.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">sparse FA for </text>
+<text x="297.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29988</text>
+<rect x="325.7" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="367.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="339.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Metal bac</text>
+<text x="339.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no few-row MMA</text>
+<text x="369.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="339.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">few-row MMA ma</text>
+<text x="369.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29869</text>
+<rect x="397.5" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="439.4" cy="334" r="5" fill="var(--accent)"/>
+<text x="411.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">WebGPU ba</text>
+<text x="411.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited type s</text>
+<text x="441.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="411.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">MMVQ for Q1_0/</text>
+<text x="441.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29483</text>
+<rect x="469.4" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="511.2" cy="334" r="5" fill="var(--accent)"/>
+<text x="483.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SYCL back</text>
+<text x="483.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">slow oneDNN re</text>
+<text x="513.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="483.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Q8_0 DMMV ESIM</text>
+<text x="513.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29186</text>
+<rect x="541.2" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="583.1" cy="334" r="5" fill="var(--live)"/>
+<text x="555.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenCL ba</text>
+<text x="555.2" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">alloca usage, </text>
+<text x="585.1" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="555.2" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">sigmoid f16 fo</text>
+<text x="585.1" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29787</text>
+<rect x="613.1" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="654.9" cy="334" r="5" fill="var(--accent)"/>
+<text x="627.1" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hexagon b</text>
+<text x="627.1" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">limited quant </text>
+<text x="656.9" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="627.1" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">q2_k/q3_k supp</text>
+<text x="656.9" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29717</text>
+<rect x="684.9" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="726.8" cy="334" r="5" fill="var(--accent)"/>
+<text x="698.9" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OpenVINO </text>
+<text x="698.9" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">2026.4.0-era</text>
+<text x="728.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="698.9" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">2026.4.1 with </text>
+<text x="728.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29852</text>
+<rect x="756.8" y="318" width="59.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="798.6" cy="334" r="5" fill="var(--accent)"/>
+<text x="770.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ggml-cpu</text>
+<text x="770.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">x86 tinyBLAS t</text>
+<text x="800.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="770.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">BF16/FP16/FP32</text>
+<text x="800.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29806</text>
+<rect x="828.6" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="870.5" cy="334" r="5" fill="var(--live)"/>
+<text x="842.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MUSA back</text>
+<text x="842.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no vector ligh</text>
+<text x="872.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="842.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">vector lightni</text>
+<text x="872.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29990</text>
+<rect x="900.5" y="318" width="59.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="942.3" cy="334" r="5" fill="var(--live)"/>
+<text x="914.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HIP backe</text>
+<text x="914.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">CDNA misclassi</text>
+<text x="944.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="914.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">CDNA gqa_ratio</text>
+<text x="944.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29572</text>
+<rect x="972.3" y="318" width="59.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="986.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BLAS back</text>
+<text x="986.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1044.2" y="318" width="59.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1058.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ggml-zdnn</text>
+<text x="1058.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core data st</text>
+<rect x="182.0" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="245.4" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">buffer ty</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no alloc_buffe</text>
+<text x="247.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">alloc_buffer_n</text>
+<text x="247.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#23671</text>
+<rect x="275.4" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"/>
+<text x="289.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GGUF cont</text>
+<text x="289.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">integer overfl</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="289.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">integer overfl</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29384</text>
+<rect x="368.8" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="432.2" cy="466" r="5" fill="var(--live)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">quantizat</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">invalid roundi</text>
+<text x="434.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">invalid roundi</text>
+<text x="434.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29817</text>
+<rect x="462.2" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"/>
+<text x="476.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BF16 ops</text>
+<text x="476.2" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no BF16 unary/</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="476.2" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">BF16 unary, GL</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29675</text>
+<rect x="555.6" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--live)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">memory al</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">batch-dependen</text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">alloc_deps che</text>
+<text x="621.0" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29986</text>
+<rect x="649.0" y="450" width="81.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">qwen4exp </text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">full indexer s</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">indexer score </text>
+<text x="714.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29825</text>
+<rect x="742.4" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="805.8" cy="466" r="5" fill="var(--live)"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">get_rows </text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no row bounds </text>
+<text x="807.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">row bounds che</text>
+<text x="807.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29575</text>
+<rect x="835.8" y="450" width="81.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="466" r="5" fill="var(--live)"/>
+<text x="849.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">llama gra</text>
+<text x="849.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">unexpected gra</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="849.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">graph realloca</text>
+<text x="901.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#29958</text>
+<rect x="929.2" y="450" width="81.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ggml tens</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="1022.6" y="450" width="81.4" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="1036.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">KV cache</text>
+<text x="1036.6" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Safe maintenance upgrade to ggml v0.26.0: broad backend performance work and many correctness fixes across CUDA/Vulkan/Metal/SYCL/WebGPU/Hexagon with no breaking user-facing changes.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>whisper.cpp v1.9.5</h1>
+<h2>Yleiskatsaus</h2>
+<p>Huoltojulkaisu. Päivityksiä <a href="https://github.com/ggml-org/ggml/releases/tag/v0.26.0">ggml v0.26.0</a>.
+<strong>Yökäyttöinen rakennus:</strong> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/b5454">b5454</a>
+<strong>Lisätietoja:</strong> <a href="https://github.com/ggml-org/ggml/discussions/1579">dist : ggml-org-projektien julkaisut ja versiot</a></p>
+<h2>Changelog alkaen v1.9.4</h2>
+<h2>d1be6fde whisper : bump-versio malliin 1.9.5 (#4102)
+4afec37b talk-llama : päivitä llama.cpp muotoon v0.6.0
+3d451abe synkronointi: ggml
+47f1c7dc ggml : bump-versio malliin 0.26.0 (ggml/1652)
+e71b7844 CUDA: tee alloc_deps-tarkistuserästä riippumaton (llama/29986)
+cdc87302 vulkan: korjaa Flash Attention shmem -kirjoitus rajojen ulkopuolella (llama/29988)
+563a9f7a vulkan: palauta mul_mat_id-ruudun valinta PR #29182 (llama/29936)
+ebb8a170 cuda: käytä vector lightning indexer -ydintä MUSAssa (llama/29990)
+8c6ca4ab CUDA: Optimoi kertymä millimetreinä NVFP4-tyypille (llama/29857)
+82fa9df7 vulkan: korjaa vanhentunut prealloc_y-uudelleenkäyttö flash-huomiossa ja soft_maxissa (llama/29591)
+f6915422 vulkan: niukka flash-huomio kvantisoidulle K/V:lle (llama/29639)
+d477de3c llama : korjaa odottamaton graafin uudelleenkohdistaminen k-pool-malleissa (llama/29958)
+95283ca7 ggml-cpu : lisää Q8_0 IME1 -matriisiydin SpacemiT X60:lle (llama/28479)
+155c5c28 vulkan : Korjaa ilmoittamattomat tunnisteet, kun -DGGML_VULKAN_RUN_TESTS=ON (llama/29912)
+7091d4a2 webgpu: lisää MMVQ-tuki kohteille Q1_0/Q5_0/Q5_1/Q3_K/Q5_K/Q6_K/MXFP4 (llama/29483)
+4cc62b81 cuda: laatoi salamaindeksi avainten ja 4 pään rahakkeiden päälle (laama/29901)
+7e576cbd metalli : muutaman rivin MMA mat-mul (llama/29869)
+91da4702 CUDA: käytä MMVF:ää ohuelle f16/bf16 mul_matille pienessä eräkoossa (llama/29633)
+8bb85d96 CUDA: suosi koko ruudun FlashAttention-aikataulua tehokkaille kaksivaiheisille ytimille (llama/29435)
+ce6552ef CUDA: refactor-swizzling-koodi (llama/29612)
+bfe3dc63 ggml-cpu: tukee BF16/FP16/FP32 K-pyrstöjä tinyBLASissa x86:lla (llama/29806)
+25453c0a cuda : siirrä neu_padded sinne, missä sitä käytetään (llama/29940)
+7914776a cuda : siirrä blocks_per_col mihin sitä käytetään (llama/29939)
+6421d2c1 CUDA: korjaa MMQ-muistivika, jos n_expert &gt;&gt; n_ubatch (llama/29941)
+05d4d89a vulkan: korjaa rdna4 mat_vec viritys (llama/29934)
+51bfbd61 webgpu: lisää f16-tuki kohtaan fill/set_rows (llama/29897)
+f2aa80ad ggml-openvino: päivitä 2026.4.1:hen, optimoi suorituskyky, laajenna toimintoja, paranna laiteluetteloa. (laama/29852)
+7f4a67a5 qwen4exp : puolita indeksointilaitteen tulosmuisti (lama/29825)
+cf5d9e30 CUDA: yhdistä jaetut asiantuntijat MMVQ:hen (llama/29184)
+d7682b58 ggml-cuda : korjaa cpy-transponoitu polku, joka korruptoi ei-viereisen dst:n (llama/27663)
+6b704713 ggml-quants : Vältä virheellistä pyöristystä qkx3-mittakaavahaussa (llama/29817)
+0b35d1f3 ggml-cpu : korjaa soft_max_back väärän lähdön, kun dst-aliakset src1 (llama/27096)
+d0dc4363 metalli: lisää tensori API flash-tähystysydin F16 KV:lle (llama/29570)
+cca8f72b opencl: käytä sigmoid f16:ta bf16:lle (llama/29787)
+cd1bee52 SYCL: Q8_0 DMMV ESIMD ja MMVQ laaja kuorma (llama/29186)
+95a05ed4 vulkan: poista suuri matmul-laatta käytöstä Samsungin GPU:ssa, jossa on 32 kt jaettu muisti (llama/28531)
+c4051a33 sycl: suuri rekisteritiedosto D=512 FA vec -ytimille (llama/29062)
+ae92605f sycl : älä käytä hidasta oneDNN-viittausta matmul ja fattn (llama/28985)
+9c968f7e qwen4exp : optimoi maskin rakenteet (lama/29824)
+4435763c ggml : lisää <code>alloc_buffer_n</code> puskurityyppiseen liitäntään (llama/23671)
+8291ab84 vulkan: lisää lokikirjaus liukuhihnan käännösongelmiin (llama/29794)
+eaadab3d kuusikulmio: asenna uudelleen rakennetut HTP-skelit (llama/29828)
+0295ef68 kuusikulmio: lisää q2_k- ja q3_k-quant-tyypin tuki (llama/29717)
+396f68d3 CUDA: korjaa 2 rikkinäistä Volta FA -koteloa (lama/29803)
+3a3598cc laama: katso segmentin dokumentaatio [no ci] (llama/29074)
+15229ac9 kuusikulmio: jaettu raidallinen DMA-kopio CPY:lle ja CONCAT:lle, mikä tahansa himmeä CONCAT DMA:n kautta (llama/29685)
+aa538005 cuda : reitti sm70 Turing MMVQ nwarps -taulukkoon (llama/29753)
+81ca4f81 metal : vapauta väliaikaiset yksityiset siirtopuskurit (llama/29777)
+88948bdb webgpu: lisää bfloat16-tuki MUL_MAT/MUL_MAT_ID/GET_ROWS- #29358 (llama/29358)
+10872be7 CUDA: Käsittele NVFP4:n laskentatyyppiä cublass-polulla (llama/29173)
+3b68f901 CUDA: Tee CCCL:stä konfiguroitava + kiinnitä se kohtaan 3.4.3 CI-töitä varten (llama/29792)
+56500f4f meta: tyhjennä ei-aktiivinen KaikkiVähennä sirpaleita TÄYTÄ-toiminnolla, ei SKAALAA (llama/29793)
+817294a9 HIP: Vältä käsittelemästä CDNA:ta dgx-kipinänä gqa_ratio 20:lle fattn_mma dqk 576:ssa (llama/29572)
+b4a085a0 hex-workqueue: korjaa kilpailutilanne sekvenssissä, joka ei ole synkronoitu idx_read/write-toiminnon kanssa (llama/29785)
+0ecc317e BLAS : Asiakirja AOCL-BLAS rakentaa ja merkitse laite AOCL-BLAS (llama/29640)
+67ad86d0 opencl: merkitse vec-alaryhmä bcast tuetuksi Adreno E17 -kääntäjälle (llama/29698)
+61ea5027 metalli : käytä bf16 mathia mxfp4 mul-matille (llama/29770)
+d371e376 webgpu: korjaa SSM_SCAN-sidosalias (llama/29750)
+c1c13908 ggml-opencl : korvaa alloca() std::vektorilla (llama/29765)
+bffb6e4b cuda: suojaa iq4_nl:n dequantize riviydintä lyhyiltä riveiltä (llama/29683)
+6773ef87 Hexagon: optimoi ALLREDUCE turvallisen hajontatilan tuella (llama/29757)
+02ea0c2e ggml/gguf : korjaa kokonaislukujen ylivuoto (llama/29384)
+067bb06b ggml-et : poista turha alloca() (llama/29663)
+fd66b6ec ggml : lisää BF16 unary, GLU, binääri ja skaalaustoiminto (CPU, CUDA) (llama/29675)
+c1b3fb10-suoritin: hyväksy BF16 mul_matin src1:ssä (llama/28937)
+d0af734d openvino: tarjoile GET_ROWS painonäkymässä perusvakiosta (lama/28381)
+1cbf7e79 musa : määritä <strong>CUDA_ARCH</strong> laitepasseille (llama/29508)
+d03bfd7f SYCL: vähennä tensoria, vähennä synkronointia kiinnitetyillä isäntäpuskurilla (llama/29604)
+66e8b957 ggml-zdnn: impl-puskurin nollaus, muistivuotojen korjaaminen (llama/29637)
+b8051db8 Hexagon f16 aktivointitoiminnot (llama/29209)
+6e48a365 gguf : hylkää tensorikoko, joka kietoutuu pehmusteen jälkeen (llama/26979)
+14423995 ggml : tarkista rivien rajat get_rows_backissa (llama/29575)
+8d2a2cb4 kuusikulmio: optimoi concat op (llama/29673)
+45093fc8 CUDA: bitonic argsort käsittelee yhtä lohkoa leveämpiä rivejä (llama/28957)
+482baacd ggml-cuda: HIP: optimoi pakatun tavuvähennys (<code>__vsubss4</code> -&gt; <code>__vsub4</code>) (llama/29478)
+3b86cabd ci: lisää zdnn-taustaversio, mutta älä testaa (llama/29541)
+9f12c9fe opencl: korjaus get_tensor for q5_K adreno gemm_nonshuffle ydin (llama/29555)
+5439f3d9 vulkan: Viritä GDN-ydin, korjaa Intelin suorituskyky (llama/29476)
+6c07d821 vulkan : Lataa F32 A matriisi 2 samaan aikaan kun sen 2 on kohdistettu (llama/29254)
+8cc3ca48 vulkan: MOE-tietoinen mat_mul_id-ruutujen valinta (llama/29182)
+deae6f34 ggml : korjaa c++ odr oikein käyttämällä GGML_COMMON_DECL_CPP:tä (llama/29504)
+b97d4193 ggml : kerää f16 pisteen tuotteita f32:een AVX512-FP16:ssa (llama/29545)
+4d4817ed ggml : vaadi, että syöttötensorit ovat GGML_OP_NONE (llama/29647)
+5e1914a7 kuusikulmio: lisää FP32 GELU_ERF- ja GEGLU_ERF -tuki (llama/29631)
+763b67fd ggml : kerää kaikki syötetensorit graph_inputs -tiedostoon (llama/29634)
+84781290 ggml-zdnn: korjaa 0-rivin tensorin kaatuminen (llama/29636)
+f449de94 ggml : nopeuttaa mallin lataamista (llama/29598)
+b30ef05f metalli: FWHT-perf-optimoinnit (llama/29602)
+eecee67b vulkan : käytä uudelleen kuvaajajoukkoja, kun sidokset ovat vakioita (llama/29280)
+97690105 vulkan: sisällytä toimiva otsikko (lama/29597)
+830dc664 ggml-openvino: merkitse tasaamattomat eränäkymät ei-tuetuiksi (llama/29603)
+81b951e0 webgpu: Käsittele kohdistamattomia kirjoituksia tiedostossa ggml_backend_webgpu_buffer_set_tensor (llama/29471)
+ee86a150-testit : refactor-testi-recurrent-state-rollback (llama/29426)
+83fd1554 ggml-cpu: ota käyttöön kaakeloitu flash-tarkistus ei-vektori-useita pään himmentymistä varten x86:lla (llama/29423)
+65449dbc vulkan: sulake qwen4exp's SCALE -&gt; SIGMOID -&gt; SCALE -&gt; hc_post chain (llama/29520)
+0c17f7d6 HIP: korjaa mallin ohitus DKQ:lle &gt; 256 mfma-ytimille (llama/29559)
+0e537510 metalli: tuki vasenta ja pyöreää pehmustetta GGML_OP_PAD:ssa (llama/29561)
+b7b84950 Ottaa käyttöön Windows ARM64:n rakentamisen MSVC cl.exe -sovelluksella (llama/28362)
+85f69261 vulkan: korjaa väärät tulokset, kun mul_mat lukee osan suuremmasta välimuistista (llama/28956)
+51db4755 opencl: tarkenna bin ytimen lataustilaa (llama/29503)
+55a695da sycl: FWHT-ytimet yli 512 lohkoleveyksille (llama/29243)
+846af526 CUDA: viritä fp16-laatta FlashAttention-konfiguraatiot pääkokoille 40-112 (llama/26289)
+743f1ad2 HIP: Ota fattn-mma-ydin käyttöön cdna:ssa dkq:lle &gt; 256 suurille eräkokoille (llama/28907)
+14d1aa70 vulkan: korjaa argsort-ytimen valinta Adrenolle (llama/29469)
+24cf265b RPC: käytä RDMA-täyttökanavaa, jotta et pyöri (llama/29440)
+7eea5188 kuusikulmio: tuki laatoitettuna Q4_0 ja Q8_0 GET_ROWS (llama/29511)
+fe06027d hexagon: tuki backend samplerille (llama/29502)
+fc1ebfab cuda: tuki Nemotron 3:n Puzzle-tilan koko 96 ssm-skannausta varten (llama/28717)
+dfe8fbd7 cuda: lisää F16-tulo FWHT:hen (llama/29096)
+447a7751 ggml-cpu: kaakeloitu mul_mat k-quanteille (llama/27851)
+bf1d787a opencl: lisää A8 Q8_0 ei-MoE dp4a -binääriydin (llama/29439)
+9731f6fd hexagon: etsi ohjelmisto jakaa puhelut binääritarkistustyökalulla (llama/29449)
+2d91497a opencl: lisää bin ydin <code>kernel_gemm_noshuffle_q5_k_f32_32b_trans_ila_a8_bin</code>, <code>kernel_gemm_noshuffle_q5_k_q8_1_dp4a_ila_a8_bin</code> (llama/29401)
+669188ef Korjaa vulkan-koontiongelman vanhassa GLSLC-versiossa, jossa ei ole CooperativeMatrix API -tukea (https://github.com/ggml-org/llama.cpp/issues/29373) (llama/29409)
+9a919424 metalli: FWHT-ytimet yli 512 leveyksille (llama/29095)
+331d3c8a synkronointi: ggml
+4b0998ad metal : jakaa fa-ytimet d-tyyppikohtaisiin kirjastoihin (llama/29329)
+bad9b546 synkronointi: ggml
+afc10c26 laama : lisää <code>llama_prec_policy</code> + mallipohjainen W4A4-polku (llama/24364)
+d7e83b18 HIP: HIP_VERSION vaaditaan fp8:lle, jotta __hip_fp8_e4m3-tuki puuttuisi 6.2:ssä (llama/29231)
+26bfdc66 rpc: sisällytä nb get_alloc_size-välimuistiavaimeen ja laske tulos kohtaan ggml_nbytes (llama/29283)
+93c4308a tukee harvaa FA:ta (llama/28796)
+f7d5bf38 musa: korjaa PH1 (MTT S5000) -operaattorivirheet ja koontiongelmat (llama/29193)
+40c872b2 CUDA: sulake RMS_NORM + SCALE yhdeksi ytimeksi (llama/29393)
+0458c9eb kuusikulmio: lisää q5_k quant -tyyppinen tuki (llama/29123)
+eea9aa63 kuusikulmio: käytä DMA:ta vierekkäiseen dim1 CONCAT:iin (llama/29404)
+4550b9db metalli : korjaa graafin sieppaus ja käsittele tyhjiä kuvaajia (llama/29390)
+e1b93a51 metalli : optimoi harva FA + puhdistus (lama/29377)
+61032a2b kuusikulmio: käsittele monisekvenssiä concat_2d:ssä (llama/29344)
+845d1c02 kuusikulmio: dynaamisen kvantisoijan parannuksia (lama/29395)
+e5a88776 kuusikulmio: tuki I32 CPY:lle ja CONT:lle (llama/29379)
+5a9a3c06 cuda : lisää F16-ytimen tuki CONV_2D_DW:lle (llama/29064)
+cf0852d2 vulkan: int8 coopmat1 matmul -toteutus AMD RDNA3:lle ja RDNA4:lle (llama/27952)
+6d0197cc ggml : bump-versio malliin 0.25.3 (ggml/1645)
+a2b9a22e ggml : korjaa ubsan-virhe tiedostossa <code>ggml_graph_nbytes</code> (ggml/1644)
+7ab1529b ggml : bump-versio malliin 0.25.2 (ggml/1642)
+f938f319 vulkan: käsittelee kohdistusvirheitä konv_2d:ssä ja conv_3d:ssä (llama/29365)
+bf8128ec vulkan: viritä KHR-yhteistyömatriisituki Adreno-grafiikkasuorittimille (llama/29328)
+3ef6a832 cuda : lisää conv3d implisiittisen GEMM:n kanssa (llama/29137)
+6f2a84af kuusikulmio: hylkää MUL_MAT_ID, kun src1:n tarkkuus on F32 (llama/29348)
+0adffd58 opencl: lisää A8 Q6_K ei-MoE dp4a binääriydin (llama/29057)
+60c0be6a kuiskaus : lisää kuiskaus ja papukaija t-kirjoitus (#4091)
+6e4ab854 cli : korjaa virheellinen virhekoodi tiedostojen epäonnistuessa (#4080)
+d09f61a7 ci : kansi GGML_BACKEND_DL ubuntu-22-clang-arm64:ssä (#4047)
+a664346e synkronointi: ggml
+84f080e9 ggml : bump-versio malliin 0.25.1 (ggml/1637)
+8f5ac2a6 CUDA: lisää varaus, jotta vältytään virheellisiltä varoituksilta vanhemmissa GCC-versioissa (llama/29317)
+8917ea04 metalli: lisää puuttuvat f32 x bf16 mul_mv variantit (llama/28741)
+f48aebe2 CUDA: ota sparse-fa käyttöön dsv4-esitäytössä (uudelleen) (llama/29298)
+6bc51cc7 metalli : näppäile fa-vec-viritetty taulukko perheittain SKU:n sijaan (llama/29075)
+18521323 vulkan: lisää IQ4_XS MMQ/MMV matmul-ytimet (llama/28415)
+ed1339a5 synkronointi: ggml
+3e7723fe ggml : bump-versio malliin 0.25.0 (ggml/1635)
+711ef844 common : korjaus kahdelle funktiolle, kun top_k ylittää sanaston koon. (ggml/1633)
+f6b039ff sycl: korjaa kääntämisen varoitukset
+431ecf57 ggml-meta: ratkaise usean puskurin näkymät (llama/29266)
+e0ca36d0 cuda: top-k MoE:n tulee aina laukaista (llama/28432)
+d6075ffc sycl : tukee uutta UT-koteloa mul_mat_hadamard fp16:lle (llama/29218)
+6570b79e sycl: laajenna MMVQ GLU -fuusiota, lisää rms_norm+scale- ja ssm_conv+silu -fuusiot (llama/28931)
+a1c7f973 sycl : tuki op get_rows_back, tuki vain fp32/fp16 (llama/25266)
+fbcb94d0 vulkan: piilota sisäiset symbolit estääksesi päällekkäisen tilan tuhoutumisen (llama/29139)
+b18bad0d hex-dma: ota käyttöön suoraan kartoitettu DMA-välimuisti, joka sopii paremmin HVX FA -maskin käsittelyyn (llama/29282)
+e59366ba HIP : optimoi IQ2/IQ3 (<code>__vsub4</code> <code>__vcmpne4</code>) käyttämällä SWAR:ia (llama/27962)
+736efcf9 opencl: lisää bin ydin <code>kernel_gemm_noshuffle_q4_k_q8_1_dp4a_ila_a8_bin</code> (llama/29056)
+e900c888 vulkan: lisää Intel Xe -flash-optimointiytimiä (2/3, Xe-LPG Plus/Xe2/Xe3) (llama/24406)
+ad0058be metal : gate mul_mm_id src1 skaalaa uudelleen ggml_precin takana (llama/29029)
+ff565cf3 ggml : IQ1_M koontietuliitesummat kerran lohkoa kohden (llama/28706)
+0409ed26 Suorituskykysävelmä gemma4-26b-a4b-flash-muistimuodolle. (laama/28450)
+dd67678e opencl: lisää A8 Q4_0 ei-MoE dp4a binääriydin (llama/29055)
+898392b7 kuusikulmio: uusi HMX-optimoitu GATED_DELTA_NET (llama/29199)
+63412d34 metalli : korjaa maskin rajat flash-tarkistuslohkon esikierroksessa (llama/29220)
+0e640a18 cuda: korjaa sm_70-laattojen käännösvirhe (llama/29224)
+9a7d43df ggml-cuda : muunna vierekkäiset tensorit neljä elementtiä kerrallaan (llama/29155)
+86ef1b15 cuda : nopeuttaa conv2d:tä implisiittisen GEMM:n avulla (llama/29135)
+d18a4222 ggml : korjaa mitat ja askeleen katkaisu parametrissa ggml_permute (llama/29227)
+eb279cf6 sycl: tuki portitettua DSV4_HC_PRE:tä ja valinnaista HC_POST-kampamatriisia (llama/29132)
+0ecf57d7 sycl : kiinnitetty muisti käyttää oikeaa laitekontekstia 0:n sijaan (llama/28895)
+34a4c124 CUDA: #25635:n seuranta, FA:n jaetun smem-swizzle:n uudelleenmuodostus (lama/28536)
+b7b1fe47 ggml-metal : yksinkertaista fuusiokuvion op-luettelon ilmoitus (llama/29206)
+42c873a2 sycl : yhdistä MKL-FA softmax -kuormat yhden työkappaleen sijaan riviä kohden (llama/28918)
+b0c51495 ggml-cpu: ARM Repack -ytimet Q1_0:lle (llama/23492)
+b50d5c31 kuusikulmio: puskurin ja DMA-käsittelyn uusiminen 64-bittisten kartoitusten tukemiseksi + parannukset (llama/29197)
+76d02a12 cuda : viritä MMVQ-MMQ-crossover SM70:lle (Volta) (llama/28912)
+87b6876b metalli : korjaa vanhenemisvaroitukset macOS 27 SDK (llama/29136)
+29e710c4 webgpu : lisää fused gdn + cpy (llama/28976)
+4ef9fd70 CUDA: viritä FA Gemma 4:lle Amperella tai uudemmalla (llama/29152)
+984e400c metalli : tue mielivaltaista hc:tä dsv4_hc_pre:ssä (llama/29169)
+3d949a36 CUDA: ota käyttöön harva fa qwen4:lle (llama/28770)
+c77f6bbe metalli: lisää F16-tulo FWHT:hen (llama/29094)
+7f5ac73e kuusikulmio: ota I32 GET_ROWS käyttöön (llama/29116)
+232d7189 kuusikulmio: lisää tuki GEGLU_QUICK:lle (llama/29114)
+099090cf hexagon: ota käyttöön TOP_K op:n tuki (llama/29113)
+a00fa32e metalli : lisää MoE- ja SSM_CONV-fuusiooptimoinnit (llama/28948)
+47456f6f metalli : korjaa FA-tukitarkistukset (llama/29122)
+4f1cce14 metalli: tuki qwen4exp hc ops (llama/29000)
+58844b02 cuda : korjaa paikallaan olevien avainten aiheuttama CUB argsort -korruptio (llama/28389)
+97dc0171 opencl: lisää tuki bin-ytimelle <code>flash_attn_f32_f16_bin</code> (llama/29046)
+b29b4398 kuusikulmio: lisää ROLL op -tuki (llama/29105)
+e2358dff kuusikulmio: im2col-päivitys (llama/29103)
+c01abcec kuusikulmio: HMX flash-attention head_dim pehmuste (tuki DK=DV=72) (llama/26539)
+1b6c6a95 opencl: lisää bin ydin <code>kernel_gemm_noshuffle_q6_k_f32_32b_trans_ila_a8_bin</code> (llama/28678)
+8f386039 ggml-cpu: lisää F16-tulo FWHT:hen (llama/27779)
+bdf289e0 ggml-webgpu: korjaa supports_op-ehto GET_ROWS:lle (llama/28978)
+26d6dcfc ggml : Käsittele kuvaajapuskurin varausvirhe (llama/26070)
+8e336cd0 vulkan: lisää IQ3_S MMQ matmul -ytimet (llama/28822)
+6b752e5e vulkan: nosta mul_mat_id:n rivitunnusten ylärajaa 256:sta 512 asiantuntijaan (llama/28501)
+f455712a openvino : Päivitä OpenVINO muotoon 2026.4;korjaa clangd,MSVC-varoitukset; (laama/29009)
+fbdbbc78 vulkan: jaa puskurit ja virheenkorjauskoodi erillisiin tiedostoihin, lisää jaetut otsikot (llama/28732)
+78264220 gguf : kohdista dataosio suhteessa GGUF-alkuun, ei tiedostoon (llama/28993)
+b9e5f3ac sycl: korjaa B70-muistin varausvirhe, kun yli 19,3 Gt (llama/28953)
+84a020e3 vulkan: ohita tarpeettomat MoE-työt mul_mm coopmat1 -polussa (llama/25483)
+cb44896d sycl: ssm_conv: yhdistä SiLU-epilogi ssm_conv-ytimeen (llama/28929)
+d4b9101e opencl: korjaa erilaisia varoituksia (llama/28984)
+d375e3c1 vulkan: korjaa puskurin_viittauksen kohdistus im2col-varjostimissa (llama/28996)
+31c972a9 vulkan: tuki qwen4exp hc ops (llama/28988)
+d673fbac Fix-funktion allekirjoitus <code>ggml_backend_sycl_split_buffer_type</code>:lle (llama/28981)
+67cf515a vulkan: kiertää NV-virhe tiedostolla argsort_large.comp (llama/28975)
+6e220ab6 kuusikulmio: Tuki K-Quantsille Q4_K ja Q6_K (llama/28994)
+6ca20bb3 kuusikulmio: hyväksy nollattu köysi anturi tiedostossa supports_op (llama/28995)
+94d6e24e CUDA/HIP: paranna im2colin käyttötapoja (llama/28013)
+af5153ce spacemit : korjaa väärä transponointitoiminto int16-datalle (llama/25161)
+dce52b19 rpc : mitätöi välimuistissa oleva laskentakaavio, kun viitattu puskuri vapautetaan (llama/24292)
+fa2c801c qwen4exp: lisää hc ops (llama/28901)
+f9ad9868 HIP: Laajenna MoE ncols_opt -laattojen heuristiikkaa RDNA3.5-arkkitehtuurissa (llama/28935)
+0b9fb0f2 vulkan: tee MUL_MAT_ID BN/2 tail ehdoton (laama/28923)
+edbb13e4 metal: korjaa NaN kohdassa mul_mm_id, kun aktivaatiot ylittävät f16-alueen (llama/26223)
+7dd0ce90 kuusikulmio: lisää puuttuvat vierekkäiset pikapolut ja hvx_copy_uu jokaiselle ajolle (llama/28886)
+9e6e308e hex-cpy: käytä dma:ta, jos src ja dst ovat vierekkäisiä (llama/28906)
+43f7501f HIP: Ota AllReduce käyttöön ROCm:ssä (llama/27825)
+bae0f977 opencl: valitse MoE Expert Matmul eräkoon mukaan spekulatiivista dekoodausta/MTP:tä varten (llama/27637)
+1fc756a2 rpc : vain hash-välimuistin painot (llama/28789)
+6189e6fc cuda: tuki rivien vierekkäin SUM_ROWS (llama/26308)
+f69f5904 vulkan: tukee harvaa Flash Attention -toimintoa (llama/28105)
+4c341e28 OpenVINO: optimoi tilallinen dekoodaus ja GPU:n MoE-päätelmä (llama/28638)
+67630d00 opencl: lisää yleinen ssm_scan (llama/28881)
+4be99fe7 metalli : lisää FA-ytimet HSK=96, HSV=64 (MiniCPM3) (llama/28599)
+b1fd0cab cuda: ota i16 ja i32 käyttöön DUP:lle (llama/28897)
+50e4eedd HIP: fattn-mma: käytä fp32-keräystä MFMA-laitteissa (llama/28576)
+398997ed whisper : lisää abort_callback kielen tunnistukseen (#4077)
+a44e0784 vad : hylkää muut n_encoder_layers kuin 4 mallilatauksessa (#4064)
+307869af devops : pienennä Vulkan Docker -kuvaa 39.4 prosenttiin alkuperäisestä koostaan (nyt 692 Mt) (#4038)
+5670d5c0 fix(yt-wsp): Ratkaise komentosarjapolku ilman GNU realpath -polkua (#4072)
+b27fbff4 cli : lataa taustaohjelmat syöttötiedostojen vahvistamisen jälkeen (#4069)
+fd7d8abb ci : päivitä android-actions muotoon v4.0.4 (#4074)
+d5d6e59b-dokumentit : Selvitä VAD-tilan aikaleimat ja CWD-mallin polkuvirheet (#4019)
+7a2ceef9 readme : dokumentoi ANEForge-enkooderin taustaohjelma (#4073)
+4afa0094 whisper : valinnainen ANEForge-enkooderin taustaohjelma (Apple Neural Engine) (#3905)
+da545722 whisper : korjaa int overflow whisper_full_parallel kappalepoikkeamissa (#4044)
+1d549b3c synkronointi: ggml
+ce5c557b ggml : bump-versio malliin 0.24.0 (ggml/1627)
+950a4a42-testit(s390x): lisää ei-vxe-koonti testeihin (llama/28776)
+0a866737 sycl: rfc: Käytä kantaluvun valintaa top_k:lle (llama/28670)
+a3d26001 ggml-cpu : poista PCH käytöstä ja korjaa CACHE_LINE_SIZE epäselvyys korjataksesi kasan korruption (llama/28882)
+0bea2893 sycl : korjaa yksi DNN-raaputuslappu, joka rikkoo poolin vapaan tilauksen (llama/28704)
+ac78ae98 ggml-cuda: palautus F32:een laitteessa ilman BF16-laitteistokiihdytystä (llama/28846)
+8f4cd19c ggml-cpu(s390x): vain VXE:n uudelleenpakkausapuohjelmat (llama/28775)
+51ee9279 sycl : Korjaa get mem -virhe (llama/28227)
+f59047cf vulkan: NV-jonon kiertotapa ohjainvirheen lähettämiseen (llama/28830)
+17e63925 opencl: käytä noshuffle-rivien tasaussääntöä q4_K, q5_K ja q8_0, ei vain q6_K (llama/28575)
+8751eaeb ggml-cuda: hip lisää erityinen määritystaulukko AMD GCN:lle (llama/27841)
+24035835 syscl : Käsittele (epäonnistuu sulavasti) ei-tuettu tq1_0 quants (llama/28681)
+df31856c rpc : korjaa linkitys käännettäessä BUILD_SHARED_LIBS=OFF (llama/28492)
+07825dc1 opencl: korjaa useita bugeja, joissa taustaohjelma keskeytyy (llama/27630)
+ec82a96f opencl: lisää bin ydin <code>kernel_gemm_noshuffle_q4_k_f32_32b_trans_ila_a8_bin</code> (llama/28677)
+b0e076d6 webgpu: kohdista tensorisidokset tyyppilohkon kokoon (llama/28382)
+ea3ef8f5 kuusikulmio: tuki usean laitteen mallin splitille (alias rivijako) (llama/28589)
+b1779413 ggml-webgpu: Päivitys Dawnin uusimpaan versioon (llama/28683)
+2c1b5257 ggml: ohita 0-kokoinen ids-tensori, kun lataat valittuja asiantuntijoita (llama/28739)
+5f310fa1 metal : ohita tyhjä puolisko mul_mm_id-merkkiruudusta (llama/28301)
+76da3529 cmake : lisää PCH ja unity build parantaaksesi rakennusaikaa (llama/28091)
+9d70ac2f metalli : yhden lähteen fuusiopöytä + fuusiovirheenkorjaus (llama/28164)
+59cca2c7 metalli: korjaa vapaat kierteet jäljellä oleviin iq mul_mv -ytimiin ne00 &lt; 1024 (llama/28692)
+61b318f4 CUDA/HIP: Flash Attention tuning (gfx1201) (llama/28102)
+468710cc vulkan: korjaa datakilpailu ja OOB-käyttö argsort(large) -sovelluksessa (llama/28705)
+e5369a69 opencl: lisää A8 Q4_0 mm binääriytimen tuki (llama/28268)
+14e868eb vulkan: käytä CPU-kirjoituksia tiedostossa ggml_backend_vk_cpy_tensor_async, jos konteksti on käyttämätön (llama/28618)
+fb8f4274 vulkan: ota käyttöön topk_moe-fuusio esitäytössä käyttämällä add_alloc_dep-toimintoa (llama/28422)
+e955658b vulkan: pieni M-matriisioptimointi qwenille (llama/28457)
+d374147d vulkan: palaa jaetun muistin vähentämiseen PowerVR:n dmmv:ssä (llama/28341)
+a6e85dd5 vulkan : lisää komentopuskurin virheenkorjaustunnisteet GPU-profiloijille (llama/28101)
+9f7331f7 ggml-cpu(s390x): lisää uudelleenpakkaustuki q4_0:lle (llama/28667)
+d3945bf9 ggml-cpu(s390x): lisää Q1_0-vektorin sisäinen tuki (llama/28606)
+3a54d53e vulkan: käytä specvakiota matriisimatriisin kertomiseen A-tyyppi (llama/25773)
+bafeaca8 hexagon: köysipäivitykset (llama/28628)
+84b8db90 vulkan: Muunna FILL jakaa työryhmät 2D-muodossa, jotta maxComputeWorkGroupCount ei ylity (llama/28592)
+f55b67f0 CUDA: reititetyt MoE MMQ N-laatat tyypillisestä asiantuntijaleveydestä RDNA3:ssa (llama/28552)
+4d506f58 CUDA: korvaa GGML_FA_ALL_QUANTS GGML_FA_QUANTS:lla, hallitsee paremmin, mitä käännetään (llama/28079)
+dca2df42 vulkan: lisää erillinen iq4_xs mat-vec shader (llama/28426)
+355d90b4 vulkan: lisää f16 B-tyypin matmul-putkistot ja loimilaattojen koon viritys Intel coopmat1:lle (llama/27471)
+facf4b50 Lisää IQ-tyypin käsittely MoE:lle (llama/28476)
+32a749dc ggml : korjaa msvc+clang ggml_vld1q_u32 (llama/28284)
+006e53e4 Palauta &quot;ggml-cuda : palauta prop.integrated HIP-koontiversioihin (llama/24233)&quot; (llama/28604)
+5b984949 metalli : korjaa joutokäynnit kierteet mul_mv_iq3_xxs:lle, ne00 &lt; 1024 (llama/28086)
+8bae0820 llama : lisää puuttuvat otsikot (llama/28566)
+b1275431 vulkan : sulake UNARY(GELU|SIGMOID|SILU|SOFTPLUS) + MUL (laama/27220)
+69fcec3b Korjaa Vulkan-Hpp-kahvan käyttö 32-bittisissä kohteissa. (laama/22892)
+37b210d8 opencl: käsittele oikein conv2d:n ei-peräkkäisiä syötteitä (llama/28503)
+33cadde1 ggml : päivitä ggml_prec-määritys (llama/26675)
+707c3ee1 kuusikulmio: lisää RELU- ja LEAKY_RELU-toiminnot (llama/28585)
+34f53363 Palauta &quot;CUDA: koko reititetty MoE MMQ N-laatat tyypillisestä asiantuntijaleveydestä RDNA3:ssa (#24546)&quot; (llama/28551)
+0f9591a1 webgpu: muotoile GET_ROWS-tapauslohko (llama/28542)
+b61186de sycl: lisää erä L2_NORM-ydin (llama/28222)
+8ce432f1 vulkan: lisää DeepSeek-V4-hyperyhteyden sulatetut toiminnot (DSV4_HC_COMB/PRE/POST) (llama/26578)
+4c5a9a02 CUDA: reitin kokoiset MoE MMQ N-laatat tyypillisestä asiantuntijaleveydestä RDNA3:ssa (llama/24546)
+f15e1a67 ggml: lisää gfx90c HIP-tuki (llama/26454)
+a11d16a8 CUDA: haaraton Q4_K/Q5_K purkaminen nopeuttaaksesi mmvq:tä, L2 esihaku DGX Sparkissa (llama/26705)
+60e475f2 vulkan: tuki tyyppikohtaisesti kohdistettuna GET_ROWS (llama/28253)
+c6135ac2 ggml-cuda: korjaa eroava este f16-flash-huomiossa (llama/27870)
+1da558c5 ggml: salli taustatulojen olla luomatta toista jakoa (llama/28387)
+8d3ed200 vulkan: rms_norm-fuusiomahdollisuudet (llama/28024)
+088b3b4a vulkan: lisää TQ1_0-tuki (mm, mat-vec, mat-vec-id, dequant, get_rows) (llama/27765)
+ad344d16 opencl: valitse painopaketti oikein malleihin q4_K, q5_K mul_mat (llama/28402)
+a0e75c84 cuda: korjaa kilpailut mmidissä ja mmf:ssä (llama/28475)
+1299eb6c metalli: lisää jäljellä olevat fa-vec-viritykset M2 Maxille (llama/28458)
+614c74ab metalli : korjaa muistivuoto varhaisessa palautuksessa (llama/28399)
+0006e3e2 sycl : korjaa test-backend-ops CI:n katkaisu ja palauta Kronecker-tuotteen FWHT-tuki (#28016) (llama/28254)
+07796107 sycl: attribuuttien laitevaraukset sivuston mukaan (GGML_SYCL_MEMTRACE) (llama/27631)
+ad218df4 metal: lisää jäljellä olevat fa-vec-viritykset M3:lle (llama/28396)
+25c6ab5d opencl: laajenna elementtikohtaista ja datan liikkeen kattavuutta (#27633)
+7fb2dafc opencl: lisää Adreno xmem SDPA-polku (llama/26331)
+70598eee komentosarjat : korjaa synkronointi (#0)
+f133970b ci : käytä devlab-dispatchia npu-amd-windowsissa (#4060)
+1da4dc82 ci : nimeä cublas uudelleen muotoon cuda osoitteessa release.yml (#4057)
+02612981 ci : käytä devlab-dispatchia npu-amd-linuxille (#4056)</h2></section>  <p class="upstream-link"> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">ggml-org/whisper.cpp<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <span></span> <a href="/releases/whisper.cpp/1.9.4/"> <span class="k">Edellinen →</span> <span class="t">v1.9.4</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.5" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener"> <span>ggml-org/whisper.cpp</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/whisper.cpp/whisper.cpp_1.9.5/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/whisper.cpp/1.9.5/" aria-current="true"> <span class="v">v1.9.5</span> <span class="d">26-10-06</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.4/"> <span class="v">v1.9.4</span> <span class="d">26-09-11</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.2/"> <span class="v">v1.9.2</span> <span class="d">26-08-04</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.1/"> <span class="v">v1.9.1</span> <span class="d">26-06-19</span> </a> </li><li> <a href="/releases/whisper.cpp/1.9.0/"> <span class="v">v1.9.0</span> <span class="d">26-06-17</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.7/"> <span class="v">v1.8.7</span> <span class="d">26-06-16</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.6/"> <span class="v">v1.8.6</span> <span class="d">26-06-02</span> </a> </li><li> <a href="/releases/whisper.cpp/1.8.5/"> <span class="v">v1.8.5</span> <span class="d">26-05-29</span> </a> </li> </ul> <a href="/fi/releases/whisper.cpp/" class="mono rail-all"> Näytä kaikki 15 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

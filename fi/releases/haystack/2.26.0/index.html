@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>haystack v2.26.0 Release review — STAGS NextStack</title><meta name="description" content="Agent now supports Jinja2 templating in system_prompt, enabling runtime parameter injection and conditional logic directly in system messages."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/haystack/2.26.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="haystack v2.26.0 Release review — STAGS NextStack"><meta property="og:description" content="Agent now supports Jinja2 templating in system_prompt, enabling runtime parameter injection and conditional logic directly in system messages."><meta property="og:url" content="https://www.stags.cn/fi/releases/haystack/2.26.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/haystack/2.26.0/#article","headline":"haystack v2.26.0 Release review","datePublished":"2026-03-18","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/deepset-ai/haystack"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/haystack/2.26.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/haystack/">haystack</a> </nav> <h1 class="detail-title"> <span class="p">haystack</span> v2.26.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/haystack/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener">deepset-ai/haystack<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>1655 se · 8 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年3月18日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/haystack/2.26.0/">Kopioi linkki</button> </div> </header> <div class="article-body">      <section data-strength="strong" class="prose analysis-body"><h1>heinäsuovasta v2.26.0</h1>
+<h2>Kohokohdat</h2>
+<ul>
+<li>
+<p><strong>Dynaamiset järjestelmäkehotteet kohdassa <code>Agent</code></strong> — <code>Agent.system_prompt</code> hyväksyy nyt Jinja2-sanomamallin syntaksin (<code>{% message role='system' %}</code>) <code>required_variables</code>:n kanssa, jolloin voit syöttää ajonaikaisia arvoja (kieli, nykyinen aika) tai ehdollisia ohjeita <code>run()</code>-ajalla sen sijaan, että luot erillisen agentin kontekstia kohden. Tämä on additiivinen, mutta kaikki kehotteet, jotka sisältävät kirjaimellisia <code>{{</code>/<code>{%</code>-sekvenssejä, voidaan nyt tulkita malliksi – kannattaa tarkistaa nopeasti, kun päivität olemassa olevia agentteja.</p>
+</li>
+<li>
+<p><strong>Uusi <code>LLMRanker</code> uudelleensijoitusta varten</strong> — luokittelee uudelleen <code>ChatGenerator</code> + <code>PromptBuilder</code>:n kautta käyttämällä JSON-muotoiltua LLM-lähtöä, käsitteleen relevanssia semanttisena päättelynä samankaltaisuuden pisteytyksen sijaan ja voi hylätä epäolennaiset tai päällekkäiset asiakirjat kokonaan. Tukee konfiguroitavia kehotteita, mukautettuja generaattoreita, ajonaikaisia ​​<code>top_k</code>-ohituksia ja sarjoitusta – kannattaa arvioida monimutkaisissa tai monivaiheisissa RAG-kyselyissä, joissa ristiinkooderit eivät toimi. ei sinänsä ole syytä päivittää, jos olet tyytyväinen nykyiseen sijoitustasi.</p>
+</li>
+<li>
+<p><strong>Myrkytys: kaksi liukuhihnan kuvauksen apuohjelmaa poistettu</strong> — <code>describe_pipeline_inputs</code> ja <code>describe_pipeline_inputs_as_string</code> poistettiin tiedostosta <code>haystack/core/pipeline/descriptions.py</code>; siirtää kaikki suorat tuonnit <code>Pipeline.inputs()</code>:hen. Niitä ei viitattu asiakirjoissa, joten räjähdyssäde on pieni, mutta tämä on suora API-poisto – tarkista tuonti ennen päivitystä. Aiheeseen liittyvä: <code>Pipeline.inputs()</code> raportoi nyt vaihtelevat tulot ei-pakollisiksi, kun ne on jo kytketty, ja tulot, jotka on kirjoitettu luetteloiden liitoksi (esim. <code>list[str] | list[ChatMessage]</code>, kuten <code>AnswerBuilder.replies</code>), voivat nyt hyväksyä useita yhteyksiä.</p>
+</li>
+<li>
+<p><strong>Todennettavia muutoksia suorituskykyyn ja käyttäytymiseen</strong> — ylimääräiset <code>deepcopy</code>-kutsut poistettiin <code>Pipeline</code>/<code>AsyncPipeline</code>-tulosten keräämisestä ja jäljitysjaksoista sekä <code>Agent</code>-tilan käsittelystä (suuri voitto suurille <code>Document</code>-luetteloille ja <code>include_outputs_from</code>:lle, mutta älä luota siihen, että tulos on syvä). <code>dataclasses.replace()</code> välttää nyt paikan päällä tapahtuvan mutaation jaettujen rankerien/upotuskomponenttien välillä, <code>ConditionalRouter</code> hylkää nyt <code>str</code>/<code>bytes</code>, jossa <code>list[str]</code> on odotettavissa (aiemmin hyväksytty, koska <code>str</code> on <code>Sequence</code>), ja liukuhihnat varoittavat nyt virheellisestä &quot;avaintulostuksesta&quot; virheellisen &quot;P:n&quot; sijaan. Estetty.&quot; Uutta myös: <code>SUPPORTED_MODELS</code> malleissa <code>OpenAIChatGenerator</code>, <code>OpenAIResponsesChatGenerator</code> ja <code>AzureOpenAIResponsesChatGenerator</code> (julkaistiin numerossa 10627), <code>gpt-5.4</code> lisätty, asynkroninen upotustuki mallille <code>HuggingFaceAPIDocumentEmbedder.run_async</code> (<code>concurrency_limit</code>) ja <code>EmbeddingBasedDocumentSplitter.run_async</code>, valinnainen ``` python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+from haystack.tools import tool</p>
+<p>@tool
+def weather(location: str) -&gt; str:
+return f&quot;The weather in {location} is sunny.&quot;</p>
+<p>agent = Agent(
+chat_generator=OpenAIChatGenerator(),
+tools=[weather],
+system_prompt=&quot;&quot;&quot;{% message role='system' %}
+You always respond in {{language}}.
+{% endmessage %}&quot;&quot;&quot;,
+required_variables=[&quot;language&quot;],
+)</p>
+<p>messages = [ChatMessage.from_user(&quot;What is the weather in London?&quot;)]</p>
+<p>result = agent.run(messages=messages, language=&quot;Italian&quot;)
+print(result[&quot;last_message&quot;].text)</p>
+<h1>&gt;&gt; Il tempo a Londra è soleggiato.</h1>
+<p><code>Z1, ZPHZZZZ1, </code> python
+from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+from haystack.tools import tool</p>
+<p>@tool
+def weather(location: str) -&gt; str:
+return f&quot;The weather in {location} is sunny.&quot;</p>
+<p>agent = Agent(
+chat_generator=OpenAIChatGenerator(),
+tools=[weather],
+system_prompt=&quot;&quot;&quot;{% message role='system' %}
+You always respond in {{language}}.
+{% endmessage %}&quot;&quot;&quot;,
+required_variables=[&quot;language&quot;],
+)</p>
+<p>messages = [ChatMessage.from_user(&quot;What is the weather in London?&quot;)]</p>
+<p>result = agent.run(messages=messages, language=&quot;Italian&quot;)
+print(result[&quot;last_message&quot;].text)</p>
+<h1>&gt;&gt; Il tempo a Londra è soleggiato.</h1>
+<pre><code class="language-Z1"></code></pre>
+</li>
+<li>
+<p><strong>Tuomio</strong> — kannattaa päivittää RAG/agent-käyttäjille, jotka haluavat dynaamisia kehotteita, <code>LLMRanker</code>:n tai putkilinjan suorituskyvyn parannuksia, ja kaikille Python 3.14:n käyttäjille. Tärkeimmät lentoa edeltävät tarkistukset ovat poistetut kuvausapuohjelmat, syväkopiointipohjaiseen tulosten eristämiseen tai paikan päällä tapahtuvaan dataluokkamutaatioon luottaminen ja <code>ConditionalRouter</code>-tulot, jotka ovat pelkkiä merkkijonoja. Tiimit, joilla on vakaat putkilinjat ja joilla ei ole tarvetta näihin ominaisuuksiin, voivat turvallisesti ohittaa; tämä on olennainen ominaisuusjulkaisu, ei no-op tai vain metadataa sisältävä uudelleentagi.</p>
+</li>
+</ul>
+<h2>⭐ Kohokohdat</h2>
+<h3>🧠 Lisää joustavia agentteja dynaamisilla järjestelmäkehotteilla</h3>
+<p><code>Agent</code> tukee nyt Jinja2-mallinnusta <code>system_prompt</code>:ssä, mikä mahdollistaa ajonaikaisen parametrien lisäyksen ja ehdollisen logiikan suoraan järjestelmäviesteissä. Tämä helpottaa agenttien toiminnan mukauttamista dynaamisesti (esim. kieli, ääni, aikatietoiset vastaukset) ja agenttien uudelleenkäyttöä eri konteksteissa ilman kehotteiden uudelleenmäärittämistä</p>
+<pre><code class="language-python">from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+
+agent = Agent(
+    chat_generator=OpenAIChatGenerator(),
+    tools=[weather_tool],
+    system_prompt=&quot;&quot;&quot;{% message role='system' %}
+    You always respond in {{language}}.
+    {% endmessage %}&quot;&quot;&quot;,
+    required_variables=[&quot;language&quot;],
+)
+
+result = agent.run(
+    messages=[ChatMessage.from_user(&quot;What is the weather in London?&quot;)], 
+    language=&quot;Italian&quot; # required variable for the system prompt
+)
+print(result[&quot;last_message&quot;].text)
+# &gt;&gt; Il tempo a Londra è soleggiato.
+</code></pre>
+<h3>🔍 <code>LLMRanker</code> LLM-pohjaiseen uudelleensijoitukseen</h3>
+<p><a href="https://docs.haystack.deepset.ai/docs/llmranker"><code>LLMRanker</code></a> ottaa käyttöön LLM-pohjaisen uudelleensijoittamisen, jossa relevanssia käsitellään semanttisena päättelytehtävänä samankaltaisuuspisteytyksen sijaan. Tämä voi tuottaa parempia tuloksia monimutkaisille tai monivaiheisille kyselyille verrattuna ristiinkooderiin. Komponentti voi myös suodattaa kokonaan pois epäolennaiset tai päällekkäiset asiakirjat, mikä auttaa tarjoamaan laadukkaamman kontekstin RAG-putkistoissa ja agenttien työnkulkuissa pitäen samalla kontekstiikkunat kevyenä.</p>
+<pre><code class="language-python">from haystack import Document
+from haystack.components.rankers import LLMRanker
+
+ranker = LLMRanker()
+
+documents = [
+    Document(id=&quot;paris&quot;, content=&quot;Paris is the capital of France.&quot;),
+    Document(id=&quot;berlin&quot;, content=&quot;Berlin is the capital of Germany.&quot;),
+]
+
+result = ranker.run(query=&quot;capital of Germany&quot;, documents=documents)
+print(result[&quot;documents&quot;][0].id)  # &quot;berlin&quot;
+</code></pre>
+<h3>📦 Löydä tuetut mallit ohjelmallisesti</h3>
+<p><code>OpenAIChatGenerator</code>, <code>OpenAIResponsesChatGenerator</code> ja <code>AzureOpenAIResponsesChatGenerator</code> paljastavat nyt <code>SUPPORTED_MODELS</code>-luokan muuttujan, joka antaa sinulle luettelon kunkin komponentin tukemista malleista.</p>
+<pre><code class="language-python">from haystack.components.generators.chat import OpenAIChatGenerator
+print(OpenAIChatGenerator.SUPPORTED_MODELS)
+</code></pre>
+<p>Huomautus: Otamme tämän mallin käyttöön muille ChatGenerator-komponenteille vaihe vaiheelta. Katso <a href="https://github.com/deepset-ai/haystack/issues/10627">issue #10627</a> edistymisestä.</p>
+<h2>🚀 Uusia ominaisuuksia</h2>
+<ul>
+<li>Lisätty <code>LLMRanker</code>, uusi ranking-komponentti, joka käyttää <code>ChatGenerator</code>- ja <code>PromptBuilder</code>-tiedostoja asiakirjojen uudelleensijoittamiseen JSON-muotoillun LLM-tulosteen perusteella. <code>LLMRanker</code> tukee konfiguroitavia kehotteita, valinnaisia ​​mukautettuja chat-generaattoreita, ajonaikaisia ​​<code>top_k</code>-ohituksia ja sarjoitusta.</li>
+<li><code>AzureOpenAIResponsesChatGenerator</code> paljastaa <code>SUPPORTED_MODELS</code>-luokan muuttujan, joka sisältää tuetut mallitunnukset, esimerkiksi <code>gpt-5-mini</code> ja <code>gpt-4o</code>. Voit tarkastella kaikkia tuettuja malleja siirtymällä kohtaan [API-viite](<a href="https://docs.haystack.deepset.ai/reference/generators-api#azureopenairesponseschatgenerator">https://docs.haystack.deepset.ai/reference/generators-api#azureopenairesponseschatgenerator</a>) tai suorittamalla:
+<pre><code class="language-python">from haystack.components.generators.chat import AzureOpenAIResponsesChatGeneratorprint(AzureOpenAIResponsesChatGenerator.SUPPORTED_MODELS)
+</code></pre></li>
+<li>Sallimme nyt komponentin, jonka tulotyyppi on kirjoitettu luetteloiden liitoksi (esim. <code>list[str] | list[ChatMessage]</code>), salliaksemme useiden tuloliitäntöjen. Aiemmin tuimme vain paljaita luetteloita (esim. <code>list[str]</code>) tai valinnaisia ​​luetteloita (esim. <code>list[str] | None</code>), jotta sallitaan useita tuloliitäntöjä. Yleinen käyttötapa tähän on käyttää <code>AnswerBuilder</code>-komponenttia, jonka <code>replies</code>-tulo on kirjoitettu <code>list[str] | list[ChatMessage]</code>.</li>
+<li><code>Agent</code>-komponentin <code>system_prompt</code>-alustusparametri tukee nyt Jinja2-viestimallin syntaksia. Tämän avulla voit määrittää mallin alustushetkellä ja ohittaa ajonaikaiset muuttujat kutsuttaessa <code>run</code>-menetelmää. Tästä voi olla hyötyä dynaamisten arvojen (kuten nykyisen ajan) syöttämisessä tai ehdollisten ohjeiden lisäämisessä.
+Käyttöesimerkki:
+<pre><code class="language-python">from haystack.components.agents import Agentfrom haystack.components.generators.chat import OpenAIChatGeneratorfrom haystack.dataclasses import ChatMessagefrom haystack.tools import tool@tooldef weather(location: str) -&gt; str:    return f&quot;The weather in {location} is sunny.&quot;agent = Agent(    chat_generator=OpenAIChatGenerator(),    tools=[weather],    system_prompt=&quot;&quot;&quot;{% message role='system' %}    You always respond in {{language}}.    {% endmessage %}&quot;&quot;&quot;,    required_variables=[&quot;language&quot;],)messages = [ChatMessage.from_user(&quot;What is the weather in London?&quot;)]result = agent.run(messages=messages, language=&quot;Italian&quot;)print(result[&quot;last_message&quot;].text)# &gt;&gt; Il tempo a Londra è soleggiato.
+</code></pre></li>
+<li><code>OpenAIChatGenerator</code> paljastaa <code>SUPPORTED_MODELS</code>-luokan muuttujan, joka sisältää tuetut mallitunnukset, esimerkiksi <code>gpt-5-mini</code> ja <code>gpt-4o</code>. Voit tarkastella kaikkia tuettuja malleja siirtymällä kohtaan [API-viite](<a href="https://docs.haystack.deepset.ai/reference/generators-api#openaichatgenerator">https://docs.haystack.deepset.ai/reference/generators-api#openaichatgenerator</a>) tai suorittamalla:
+<pre><code class="language-python">from haystack.components.generators.chat import OpenAIChatGeneratorprint(OpenAIChatGenerator.SUPPORTED_MODELS)
+</code></pre></li>
+</ul>
+<h2>⚡️Parannukset</h2>
+<ul>
+<li><code>SearchableToolset</code> tukee nyt bootstrap-hakutyökalun nimen, kuvauksen ja parametrikuvausten mukauttamista kolmen uuden valinnaisen <code>__init__</code>-parametrin avulla: <code>search_tool_name</code>, <code>search_tool_description</code> ja <code>search_tool_parameters_description</code>. Tämän avulla käyttäjät voivat virittää LLM-suuntaiset metatiedot toimimaan paremmin eri mallien kanssa.
+Käyttöesimerkki:
+<pre><code class="language-python">from haystack.tools import SearchableToolsettoolset = SearchableToolset(    catalog=my_tools,    search_tool_name=&quot;find_tools&quot;,    search_tool_description=&quot;Find tools by keyword. Pass 1-3 words, not sentences.&quot;,    search_tool_parameters_description={        &quot;tool_keywords&quot;: &quot;Single words only, e.g. 'hotel booking'.&quot;,    },)
+</code></pre></li>
+<li>Lisää tuki mallille python 3.14 heinäsuovasta. Heinäsuovasta tuettiin jo suurimmaksi osaksi python 3.14. Vain vähäisiä muutoksia tarvittiin tyyppisarjoitukseen ja tyyppitarkistukseen käsiteltäessä paljaita Union-tyyppejä.</li>
+<li>Tee ajonaikainen parametri <code>messages</code>-<code>Agent</code>-sanomiin valinnaiseksi, koska on mahdollista suorittaa agentti antamalla vain <code>user_prompt</code>.</li>
+<li>Paranna <code>HuggingFaceAPIDocumentEmbedder.run_async</code>:n suorituskykyä pyytämällä upotuspäätelmiä samanaikaisesti. Tätä voidaan ohjata uudella <code>concurrency_limit</code>-parametrilla.</li>
+<li>Poistettu redundantti syväkopiointitoiminnot <code>Pipeline</code>- ja <code>AsyncPipeline</code>-suorituksista. Komponenttien lähtöjä ei enää syväkopioida liukuhihnan tuloksia kerättäessä, koska syötteet syväkopioituvat jo ennen kunkin komponentin suorittamista, mikä estää tahattomat mutaatiot. Komponenttituloja ja -lähtöjä ei myöskään enää syväkopioida ennen kuin ne tallennetaan jäljitysalueille. Nämä muutokset parantavat liukuhihnan suoritustehoa, varsinkin kun suuria objekteja (esim. asiakirjaluetteloita) virtaa komponenttien välillä ja kun käytetään <code>include_outputs_from</code>:tä.</li>
+<li>Vähemmän tarpeettomia syväkopioita Agentissa suorituskyvyn parantamiseksi. <code>state_schema</code>:n syväkopio korvattiin matalalla dict-kopiolla, koska vain ylätason avaimia muutetaan, ja <code>agent_inputs</code>:n syväkopio poistettiin span-tunnisteista, koska diktatuuri on juuri luotu ja sitä käytetään vain jäljittämiseen.</li>
+<li>Ota asynkroninen upotuspohjainen jakaminen käyttöön <code>EmbeddingBasedDocumentSplitter</code>:n uudella <code>run_async</code>-menetelmällä.</li>
+<li>Lisätty gpt-5.4 OpenAIChatGeneratorin tuettujen mallien luetteloon.</li>
+<li>Lisätty ajonaikainen validointi komponenttien lähtöavaimiin <code>Pipeline</code>:ssä ja <code>AsyncPipeline</code>:ssä. Kun komponentti palauttaa avaimia, joita ei ilmoitettu sen <code>@component.output_types</code>:ssä, liukuhihna kirjaa nyt lokiin varoituksen, joka tunnistaa väärin määritetyn komponentin. Tämä auttaa diagnosoimaan ongelmat, joissa komponentti palauttaa odottamattomia avaimia, jotka aiemmin aiheuttivat hämmentävän &quot;Pipeline Blocked&quot; -virheen, joka osoitti odottamattomaan (alavirran) komponenttiin.</li>
+</ul>
+<h2>🐛 Virheenkorjauksia</h2>
+<ul>
+<li>Korjattu <code>Agent.run_async</code> peiliin <code>Agent.run</code> törmäyskäsittely sisäisissä <code>chat_generator</code>- ja <code>tool_invoker</code>-vioissa. Async-ajot käärivät nyt sisäiset <code>PipelineRuntimeError</code>-poikkeukset agenttikontekstiin ja liittävät liukuhihnan tilannevedoksia, jotta itsenäiset asynkronointivirheet voidaan korjata ja jatkaa johdonmukaisesti.</li>
+<li>Korjattu ToolBreakpoint-tarkistus malleissa <code>Agent.run</code> ja <code>Agent.run_async</code> nykyiseen ajoon valittuihin työkaluihin nähden. Tämä mahdollistaa ajonaikaisten työkalujen ohitusten keskeytyspisteiden toimimisen oikein.</li>
+<li>Paikallinen dataluokka-attribuuttimutaatio on korvattu <code>dataclasses.replace()</code>:llä useissa komponenteissa tahattomien sivuvaikutusten estämiseksi, kun sama tietoluokka-ilmentymä jaetaan putkihaarojen kesken.
+Vaikuttavat komponentit ja tietoluokat:
+<ul>
+<li><code>ChatPromptBuilder</code> ja <code>DynamicChatPromptBuilder</code>: <code>ChatMessage._content</code></li>
+<li><code>HuggingFaceLocalChatGenerator</code>: <code>ChatMessage._content</code></li>
+<li><code>HuggingFaceTEIRanker</code>: <code>Document.score</code></li>
+<li><code>MetaFieldRanker</code>: <code>Document.score</code></li>
+<li><code>SentenceTransformersSimilarityRanker</code>: <code>Document.score</code></li>
+<li><code>TransformersSimilarityRanker</code>: <code>Document.score</code></li>
+<li><code>ExtractiveReader</code>: <code>ExtractedAnswer.query</code></li>
+<li><code>InMemoryDocumentStore</code>: <code>Document.embedding</code></li>
+</ul>
+</li>
+<li>Päivitä <code>Pipeline.inputs()</code> palauttaaksesi kaikki vaihtelevat tulot ei-pakollisina, jos niillä on jo yhteys. Aputoiminnot <code>describe_pipeline_inputs</code> ja <code>describe_pipeline_inputs_as_string</code> poistettiin <code>haystack/core/pipeline/descriptions.py</code>:stä, koska niitä ei käytetty eikä niihin viitattu dokumentaatiossa. Käytä <code>Pipeline.inputs()</code>-menetelmää putkilinjan tulojen tarkastamiseen.</li>
+<li>Korjattu virhe liukuhihnan ajoituslogiikassa, jossa komponentti, jossa on kaikki valinnaiset tulot (esim. <code>Agent</code> sen jälkeen, kun <code>messages</code> oli valinnainen), voitiin ajoittaa ennen vaihtelevaa liitintä (esim. <code>ListJoiner</code>), joka odotti edelleen tuloja. Korjaus päivittää <code>_tiebreak_waiting_components</code>:n tiebreaking-logiikkaa siten, että vaihtelevia liittimiä ja komponentteja, joissa on kaikki valinnaiset tulot, käsitellään samalla prioriteettitasolla topologisen järjestyksen kanssa, joka määrittää, mikä odotuskomponentti toimii ensin.</li>
+<li>Korjaa <code>ConditionalRouter</code>, joka vahvistaa tavallisen <code>str</code>:n virheellisesti nimellä <code>list[str]</code>. Koska <code>str</code> on <code>Sequence</code>, se läpäisi aiemmin sekvenssityypin tarkistuksen. Nyt <code>str</code>- ja <code>bytes</code>-arvot hylätään eksplisiittisesti, kun odotettu tyyppi on yleinen sekvenssi, kuten <code>list[str]</code>.</li>
+<li>Käytä <code>TypeVar</code> <code>type</code>:n sijaan <code>cls</code>:n tyyppivinkkinä mallissa <code>_warn_on_inplace_mutation</code>. <code>type</code>:n käyttäminen kirjoittaisi funktion muotoon <code>(type) -&gt; type</code>, jolloin menetetään tiedot siitä, mikä luokka on välitetty. <code>(cls: T) -&gt; T</code>:n avulla tyypintarkistaja ymmärtää, että tietty luokka palautetaan muuttumattomana, eikä anonyymi <code>type</code>.</li>
+<li>Parannettu varoitusviestiä, joka lähetetään, kun putki näyttää olevan tukossa. Viestissä luetellaan nyt kaikki mahdollisesti vaikuttaneet komponentit tyypeineen ja selvennetään, että jotkin komponentit voivat olla tarkoituksella passiivisia ehdollisen haarautumisen vuoksi. Aiemmin virhesanoma listasi vain yhden mahdollisesti estävän komponentin ja joskus tunnisti virheellisesti väärän osan estäjäksi.</li>
+</ul>
+<h2>💙 Iso kiitos kaikille tämän julkaisun tekemiseen osallistuneille!</h2>
+<h2>@Aftabbs, @agnieszka-m, @anakin87, @B-Step62, @bogdankostic, @Br1an67, @davidsbatista, @it-education-md, @jnMetaCode, @julian-risch, @kacperlukawski, @marc-mrt, @maxdsl, @maxds-9 @matkustavasotilas85, @Waqar53</h2></section>  <p class="upstream-link"> <a href="https://github.com/deepset-ai/haystack/releases/tag/v2.26.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener">deepset-ai/haystack<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/deepset-ai/haystack/releases/tag/v2.26.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/haystack/2.26.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v2.26.1</span> </a> <a href="/releases/haystack/2.25.2/"> <span class="k">Edellinen →</span> <span class="t">v2.25.2</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/deepset-ai/haystack/releases/tag/v2.26.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/deepset-ai/haystack" target="_blank" rel="noopener"> <span>deepset-ai/haystack</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/haystack/3.5.0/"> <span class="v">v3.5.0</span> <span class="d">26-11-10</span> </a> </li><li> <a href="/releases/haystack/2.31.1/"> <span class="v">v2.31.1</span> <span class="d">26-11-03</span> </a> </li><li> <a href="/releases/haystack/3.4.1/"> <span class="v">v3.4.1</span> <span class="d">26-10-21</span> </a> </li><li> <a href="/releases/haystack/3.4.0/"> <span class="v">v3.4.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/haystack/3.3.0/"> <span class="v">v3.3.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/haystack/3.2.0/"> <span class="v">v3.2.0</span> <span class="d">26-09-24</span> </a> </li><li> <a href="/releases/haystack/3.1.1/"> <span class="v">v3.1.1</span> <span class="d">26-09-03</span> </a> </li><li> <a href="/releases/haystack/3.1.0/"> <span class="v">v3.1.0</span> <span class="d">26-08-24</span> </a> </li> </ul> <a href="/fi/releases/haystack/" class="mono rail-all"> Näytä kaikki 23 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

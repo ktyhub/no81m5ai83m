@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>peft v0.21.0 Release review — STAGS NextStack</title><meta name="description" content="Riemannian-preconditioned LoRA optimizer (#3382), contributed, is a new LoRA-specific optimizer similar to LoRA-FA or LoRA+ that applies a Riemannian pre-c"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/peft/0.21.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="peft v0.21.0 Release review — STAGS NextStack"><meta property="og:description" content="Riemannian-preconditioned LoRA optimizer (#3382), contributed, is a new LoRA-specific optimizer similar to LoRA-FA or LoRA+ that applies a Riemannian pre-c"><meta property="og:url" content="https://www.stags.cn/ru/releases/peft/0.21.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/peft/0.21.0/#article","headline":"peft v0.21.0 Release review","datePublished":"2026-09-15","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/peft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/peft/0.21.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/peft/peft_0.21.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/peft/">peft</a> </nav> <h1 class="detail-title"> <span class="p">peft</span> v0.21.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/peft/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">huggingface/peft<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2267 слова · 11 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>15 сент. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/peft/0.21.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：peft v0.21.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">peft v0.21.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-facing </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="455.0" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">API &amp; in</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">VeRA documenta</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Expanded VeRA </text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3476, #3494</text>
+<rect x="649.0" y="54" width="455.0" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">CLI &amp; tr</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Adapter life</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Adapter life</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Adding/loading</text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Preserves exis</text>
+<text x="465.3" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3495, #3504, #3639</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="202" r="5" fill="var(--live)"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Adapter comb</text>
+<text x="507.3" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LoRA SVD-weigh</text>
+<text x="776.7" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Fixes SVD scal</text>
+<text x="776.7" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3111, #3534, #3667</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Training ses</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core PEFT me</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoRA opti</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">LoRA training </text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Adds Riemannia</text>
+<text x="387.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3382, #3446, #3518</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--accent)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Adaptatio</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No ShadowPEFT </text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Adds ShadowPEF</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3354, #3524, #3355</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">MoE LoRA </text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">MoE target par</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Folds weight a</text>
+<text x="854.5" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3577</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Base mode</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Model state </text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">State dict s</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">State dict loa</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Refactored sta</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3490</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="774.7" cy="466" r="5" fill="var(--live)"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Quantization</text>
+<text x="507.3" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">TorchAO integr</text>
+<text x="776.7" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Supports torch</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Adapter chec</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">PEFT v0.21.0 expands adaptation options with new LoRA/PEFT methods while tightening adapter lifecycle safety and improving performance/compatibility.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><p>#пефт v0.21.0</p>
+<h1>Основные моменты</h1>
+<img width="1248" height="560" alt="peft-v0 21 0" src="https://github.com/user-attachments/assets/c2b8b162-6564-4c7f-b5b6-130b8808ea18" />
+## Новые методы
+### Риманово-предусловный оптимизатор LoRA
+Оптимизатор LoRA с предварительной римановой обработкой (#3382), предоставленный @smellslikeml, представляет собой новый оптимизатор, специфичный для LoRA, аналогичный [LoRA-FA](https://huggingface.co/docs/peft/main/en/package_reference/lora#lora-fa-optimizer) или [LoRA+](https://huggingface.co/docs/peft/main/en/package_reference/lora#lora-optimized-lora), который применяет риманову предварительную обработку градиентов для улучшения обучения функций и предотвращения раздельной настройки скорости обучения для матриц A и B LoRA.
+### Вариант LoRA: адаптация сингулярных значений с учетом знаний (KaSA)
+[KaSA](https://huggingface.co/docs/peft/main/en/package_reference/lora_variant_kasa) направлен на выявление сингулярных значений с учетом знаний на основе базового веса. Затем он удаляет из этих весов зашумленные знания и специально обучает сингулярные значения, наиболее соответствующие задаче. Реализовано в #3446 @robbiebusinessacc и @iambogeumkim.
+### Супер-тюнинг (#3518)
+[Супернастройка] (https://huggingface.co/docs/peft/main/en/package_reference/supertuning) использует оценку величины без калибровки для распределения небольшого бюджета настройки. При выборе `BottomK` Super адаптирует веса с низкой величиной, руководствуясь идеей, что они обеспечивают степени свободы для изучения новой задачи, оставляя нетронутыми предварительно обученные веса с большей величиной. Supra добавляет LoRA поверх этого редкого обновления. Он хорошо подходит для изучения разреженности наряду с адаптацией более высокого ранга, особенно для задач точной настройки, требующих большого количества рассуждений. Спасибо @smellslikeml.
+### ТеньПЕФТ (#3354)
+[ShadowPEFT](https://huggingface.co/docs/peft/main/en/package_reference/shadow) управляет небольшой теневой сетью рядом с замороженной базовой моделью.  Это теневое состояние обновляется на каждом уровне декодера, поэтому адаптация распределяется по всему стеку вместо отдельного обновления низкого ранга на каждом целевом линейном уровне (например, LoRA). Это хороший выбор, если вы заботитесь о производительности нисходящего потока или OOD и хотите оставаться в том же диапазоне обучаемых параметров, что и LoRA, или когда вам нужна небольшая тень на краю и замороженная база в облаке. Лучше всего это работает, если теневая модель начинается с небольшой предварительно обученной модели. Предоставлено @SeanLee97.
+## Улучшения
+* Ускорить вычисление целевых параметров MoE (#3577). В обычном случае использования одного активного адаптера вычисление веса и дельты MoE LoRA сводится к одной операции `baddbmm`. В этом случае ожидайте небольших численных различий.
+* Поддержка torchao v0.18.0 путем поддержки новых подклассов тензоров Int8Tensor, Float8Tensor и т. д.
+* [Точная настройка ортогонального подпространства] (https://huggingface.co/docs/peft/main/en/package_reference/osf) получила значительное обновление в # 3524, сокращающее объем памяти на 22% и время обучения на 46% согласно тесту MetaMathQA, сохраняя при этом точность задач и стабильность забывания. Ожидайте небольшие численные различия, особенно в fp16, bf16.
+* https://github.com/huggingface/peft/pull/3639: Благодаря @amogh-nagri-11 методы быстрого обучения теперь позволяют удалять адаптер. Что касается подсказки об адаптации, добавление или загрузка второго адаптера больше не активирует его автоматически, как это делают другие методы PEFT.
+## Изменения
+### Переработана обработка состояний (#3490).
+Внутреннее изменение переместило пути кода, специфичные для метода загрузки/сохранения состояния, в соответствующие тюнеры. Это должно быть прозрачно для конечного пользователя, прошло тщательное тестирование и должно работать точно так же, как и раньше, но если вы подозреваете, что модель ведет себя по-другому, сообщите нам об этом.
+### Сохранена обучаемость адаптера во время инъекции (#3495)
+Раньше при загрузке или добавлении второго, третьего и т. д. адаптера это могло повлиять на `requires_grad` существующего адаптера (или базовой модели), в зависимости от значения `is_trainable`. Такого больше не должно быть благодаря @DaoyuanLi2816.
+### Исправлены ошибки при объединении адаптеров LoRA (#3111).
+При объединении адаптеров LoRA с использованием `add_weighted_adapter` в пути `SVD` была ошибка, из-за которой масштабирование LoRA применялось дважды. Теперь это исправлено.
+### OFT использует общий механизм квантования (#3355)
+Мы перенесли OFT из механизма квантования, специфичного для конкретного метода, в общий механизм квантования. Это влияет на биты и байты, GPT-Q и т. д. Это не должно повлиять на существующие контрольные точки, но, пожалуйста, сообщите нам, если у вас возникнут проблемы.
+### Более строгие проверки при работе с адаптерами
+* #3667: `inject_adapter_in_model` теперь отклоняет методы PEFT, имеющие общее состояние, которое могло бы находиться в родительской модели (например, VeRA), поскольку такой родительской модели не существует. Предоставлено @CoralGarden52.
+* #3534: Благодаря @LK-maker-007 PEFT теперь выдает ошибку при добавлении второго адаптера в модель PEFT с использованием `add_adapter`, нацеленного на несуществующие слои. Раньше адаптер просто ничего не адаптировал и молчал об этом.  `peft_model.targeted_module_names` и `peft_model.targeted_parameter_names` больше не содержат дубликатов. Они по-прежнему сортируются по порядку вставки (не по наборам). Чтобы подавить потенциальные ошибки, перехватите `peft.PeftError`.
+* #3504: При удалении адаптера теперь происходит проверка, объединен ли адаптер. Если он объединен, возникает ошибка, поскольку его удаление не устранит его эффекта. Это предоставил @ DaoyuanLi2816.
+## Все изменения
+* Исправлены инварианты последовательного слияния для FRoD, HiRA и PEANuT, автор @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3482.
+* документация: улучшение документации VeRA от @Ashmitharaja в https://github.com/huggingface/peft/pull/3476.
+* Увеличьте версию до 0.20.1.dev0 от @BenjaminBossan в https://github.com/huggingface/peft/pull/3484.
+* Исправлен путь к сценарию примера руководства DeepSpeed от @latent-9 в https://github.com/huggingface/peft/pull/3494.
+* CI: Улучшите группу ci-actions двумя обновлениями от @dependentabot[bot] в https://github.com/huggingface/peft/pull/3496.
+* рутина: обновить torch_compile_tests.yml с помощью @hf-security-analysis[bot] в https://github.com/huggingface/peft/pull/3501
+* Добавлен оптимизатор LoRA с предварительной обработкой риманом от @smellslikeml в https://github.com/huggingface/peft/pull/3382.
+* документация: инструмент покрытия API + исправления @githubnemo в https://github.com/huggingface/peft/pull/3465.
+* ENH Добавьте KaSA (адаптация сингулярных значений с учетом знаний) в качестве варианта LoRA от @robbiebusinessacc в https://github.com/huggingface/peft/pull/3446.
+* ИСПРАВЛЕНИЕ Сбой при выгрузке модели, активный адаптер которой не использует модули_to_save от @javierdejesusda в https://github.com/huggingface/peft/pull/3455.
+* TST Добавлены регрессионные тесты для загрузки контрольной точки PEFT от @BenjaminBossan в https://github.com/huggingface/peft/pull/3489.
+* Отклонить удаление объединенных адаптеров пользователем @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3504.
+* TST Добавьте RandLoRA в тесты извлечения, декодера, кодирования-декодера и последовательного классификатора от @ishan-1010 в https://github.com/huggingface/peft/pull/3513.
+* Проверьте объединенные адаптеры при объединении обучаемых токенов по одному, автор @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3514.
+* CHORE Улучшение аннотаций типов PeftModel и get_peft_model от @BenjaminBossan в https://github.com/huggingface/peft/pull/3493.
+* ИСПРАВЛЕНИЕ Встраивание параметров LoRA в группу встраивания LoRA+ от @Kaif10 в https://github.com/huggingface/peft/pull/3503.
+* MetaMathQA: согласованное поведение заполнения токенизатора от @githubnemo в https://github.com/huggingface/peft/pull/3526.
+* документация: добавьте инструкции по установке для устройств NVIDIA Spark (ARM64) от @mfuntowicz в https://github.com/huggingface/peft/pull/3536.
+* Добавлены подсказки типов в helpers.py, hotswap.py, Constants.py, Integrations.py (объединяет #3448, #3452) от @RudrenduPaul в https://github.com/huggingface/peft/pull/3529.
+* Рефакторинг обработки состояний, выполненный @BenjaminBossan в https://github.com/huggingface/peft/pull/3490.
+* TST Исправлены некоторые тесты с несколькими графическими процессорами, выполненные @BenjaminBossan в https://github.com/huggingface/peft/pull/3458.
+* Сравнение методов: небольшие оптимизации генерации изображений, выполненные @BenjaminBossan в https://github.com/huggingface/peft/pull/3523.
+* ИСПРАВЛЕНИЕ TST. Используйте распределенный_config kwarg для тестов TP с трансформаторами >= 5.13 от @peft-jambot в https://github.com/huggingface/peft/pull/3502.
+* ИСПРАВЛЕНИЕ Проблемы с сопоставлением ключей при разгрузке диска @BenjaminBossan в https://github.com/huggingface/peft/pull/3468.
+* FEAT Добавление флага gitгрязный в результаты теста метода_сравнения от @peft-jambot в https://github.com/huggingface/peft/pull/3385
+* Сравнение методов: Уменьшите пиковое использование памяти для задачи создания изображений, выполненной @BenjaminBossan в https://github.com/huggingface/peft/pull/3395.
+* CHORE Обновите ерш до 0.16.2 от @BenjaminBossan в https://github.com/huggingface/peft/pull/3545
+* ИСПРАВЛЕНИЕ: Примите Layers_to_transform=0 вместе со Layers_pattern от @winklemad в https://github.com/huggingface/peft/pull/3425.
+* Документация: руководство по установке обновления cuda Windows Arm64 от @mfuntowicz в https://github.com/huggingface/peft/pull/3550.
+* MetaMathQA: добавьте конфигурацию Bank-1024 VBLoRA от @szzhoujiarui в https://github.com/huggingface/peft/pull/3546.
+* сделайте независимость от устройства в документации и примерах. README от @kaixuanliu в https://github.com/huggingface/peft/pull/3551
+* Method_comparison/LoKr: новые гиперпараметры от @githubnemo в https://github.com/huggingface/peft/pull/3535.
+* ИСПРАВЛЕНО разъединение DoRA на слоях fan_in_fan_out, выполненное @LK-maker-007 в https://github.com/huggingface/peft/pull/3532.
+* Предупреждать, когда kwargs поля конфигурации from_pretrained игнорируются @akshansh47 в https://github.com/huggingface/peft/pull/3516.
+* FIX inject_adapter поднимается, когда непервый адаптер не соответствует ничему из @LK-maker-007 в https://github.com/huggingface/peft/pull/3534.
+* DOC Исправлены неправильные ссылки на бумаги для LoHa и LoKr от @BenjaminBossan в https://github.com/huggingface/peft/pull/3547.
+* CI: переместите группу сторонних действий в 1 каталог с 7 обновлениями от @dependentabot[bot] в https://github.com/huggingface/peft/pull/3497.
+* Исправлено сообщение об ошибке слоя IA3 Conv3d для ссылки на Conv3d от @uttam12331 в https://github.com/huggingface/peft/pull/3505.
+* ИСПРАВЛЕНИЕ Предупреждения Transformers используют возвращаемый dict, отсутствует аргумент inputs_embeds, исправлен вызов causal_mask_creation_function от @BenjaminBossan в https://github.com/huggingface/peft/pull/3558.
+* CHORE Dockerfile устанавливает mslk по-другому от @BenjaminBossan в https://github.com/huggingface/peft/pull/3557.
+* удалить конфигурацию ipex, так как @sywangyi удалил ее из ускорения в https://github.com/huggingface/peft/pull/3564
+* STY Удалите неиспользуемые локальные переменные в src/peft, созданные @rajarshidattapy в https://github.com/huggingface/peft/pull/3567.
+* ИСПРАВЛЕНИЕ PVeRA для каждого модуля sample_at_inference и устройства-генератора от @rajarshidattapy в https://github.com/huggingface/peft/pull/3563.
+* DOC Исправлены оставшиеся кавычки в документации GraLoRA target_modules от @rajarshidattapy в https://github.com/huggingface/peft/pull/3568.
+* ИСПРАВЛЕНИЕ: Отклонять повторяющиеся имена адаптеров @tandere в https://github.com/huggingface/peft/pull/3559.
+* Добавьте Super-Tuning в качестве нового метода PEFT от @smellslikeml в https://github.com/huggingface/peft/pull/3518.
+* Разрешение разделенных фигур ZeRO-3 в lora.ParamWrapper от @qgallouedec в https://github.com/huggingface/peft/pull/3576.
+* исправление(peft): сделать повторным входом контекстного менеджера Disable_adapter (#3555) от @lllakshit в https://github.com/huggingface/peft/pull/3565
+* ИСПРАВЛЕНИЕ Сохранение состояния ввода во время загрузки адаптера пользователем @aswanth-07 в https://github.com/huggingface/peft/pull/3596.
+* Сложите дельту LoRA MoE в один `baddbmm` от @qgallouedec в https://github.com/huggingface/peft/pull/3577.
+* ИСПРАВЛЕНО слияние с упреждением групповой свертки IA3, выполненное @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3575.
+* Исправлена ошибка, из-за которой LoRA target_parameters вызывала ошибку dtype при автокасте @albertvillanova в https://github.com/huggingface/peft/pull/3602.
+* ИСПРАВЛЕНИЕ AdaMSS, PSOFT: форк RNG реального устройства от @jiqing-feng в https://github.com/huggingface/peft/pull/3598.
+* DOC Добавьте раздел устранения неполадок для гибридной архитектуры target_modules от @davidnichols-ops в https://github.com/huggingface/peft/pull/3603.
+* Добавьте эксперимент и результаты BEFT в тест генерации изображений @Sergasgr в https://github.com/huggingface/peft/pull/3607.
+* Исправление LoRA на моделях с сегментированием FSDP2: вывод формы и перехваты модулей от @qgallouedec в https://github.com/huggingface/peft/pull/3578.
+* Подвиг: поддержка ShadowPEFT от @SeanLee97 в https://github.com/huggingface/peft/pull/3354.
+* CI Fix версия Ruff для 0.16.4 от @BenjaminBossan в https://github.com/huggingface/peft/pull/3613.
+* Сохранение обучаемости адаптера во время инъекции @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3495.
+* TST Игнорировать шум с плавающей запятой в тесте контрольных точек градиента, выполненном @jiqing-feng в https://github.com/huggingface/peft/pull/3599.
+* Сохраняются адаптеры LN Tuning при добавлении адаптеров от @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3616.
+* CI: пополните группу сторонних действий 6 обновлениями от @dependentabot[bot] в https://github.com/huggingface/peft/pull/3634.
+* исправлено: поддержка torchao v0.18.0, который удалил AffineQuantizedTensor от @peft-jambot в https://github.com/huggingface/peft/pull/3571.
+* ИСПРАВЛЕНО сбой BOFT и HRA на сгруппированных слоях Conv2d, созданный @AshNicolus в https://github.com/huggingface/peft/pull/3527.
+* Изменение логики Layers_pattern от @BenjaminBossan в https://github.com/huggingface/peft/pull/2158.
+* ИСПРАВЛЕНИЕ слияния DoRA с несколькими адаптерами на одном уровне, выполненное @LK-maker-007 в https://github.com/huggingface/peft/pull/3609.
+* Отказ от адаптеров с возможностью горячей замены, пока они объединены с базовыми весами @Sravanjangam в https://github.com/huggingface/peft/pull/3590.
+* Добавьте эксперимент и результаты HiRA в тест генерации изображений от @Sergasgr в https://github.com/huggingface/peft/pull/3640.
+* Добавить эксперимент и результаты AdaMSS в тест генерации изображений; подключить обратный звонок для обучения ASA от @Sergasgr в https://github.com/huggingface/peft/pull/3641
+* Расширение регрессии утечки памяти `prepare_model_for_kbit_training` t… автор @sywangyi в https://github.com/huggingface/peft/pull/3627
+* Исправлены вложенные подконфигурации LoRA, которые молча оставались неизменными после сохранения/загрузки туда и обратно от @Sravanjangam в https://github.com/huggingface/peft/pull/3587.
+* Сделать слияние и разъединение LoHa/LoKr детерминированным в режиме поезда, автор @Sravanjangam в https://github.com/huggingface/peft/pull/3589.
+* CI Не устанавливайте EETQ в файле Docker, поскольку он конфликтует с факелом 2.14 от @BenjaminBossan в https://github.com/huggingface/peft/pull/3652.
+* TST Исправлен ночной CI относительно версии ядра, ошибка Torchao от @BenjaminBossan в https://github.com/huggingface/peft/pull/3653
+* AI Добавлен навык внесения изменений в методы PEFT от @BenjaminBossan в https://github.com/huggingface/peft/pull/3544.
+* Считать пустое имя_базовой_модели_или_путь отсутствующим при сохранении адаптеров пользователем @victorzhong0110 в https://github.com/huggingface/peft/pull/3647.
+* Обновлен эксперимент HiRA с настроенной скоростью обучения от @Sergasgr в https://github.com/huggingface/peft/pull/3661.
+* Обновлен эксперимент BEFT с расширенными target_modules от @Sergasgr в https://github.com/huggingface/peft/pull/3663.
+* Тесты по адаптации обновления TST, проведенные @BenjaminBossan в https://github.com/huggingface/peft/pull/3573.
+* рефакторинг: переместите OFT в общую структуру квантования, созданную @peft-jambot в https://github.com/huggingface/peft/pull/3355.
+* Обеспечьте безопасность неудачных слияний LoRA от изменения базовых весов @Robertboy18 в https://github.com/huggingface/peft/pull/3611.
+* DOC Исправлены примеры неработающих строк документации в моделях peft_model и Tuner от @blipbyte в https://github.com/huggingface/peft/pull/3657.
+* ИСПРАВЛЕНО объединение последних токенов ShadowPEFT с заполнением слева от @aswanth-07 в https://github.com/huggingface/peft/pull/3629.
+* Исправлено разъединение случайной инициализации обучаемых токенов @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3656.
+* Проверка сохранения индекса Super-Tuning между адаптерами с помощью @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3665.
+* ИСПРАВЛЕНИЕ жизненного цикла адаптера X-LoRA: отключенный_адаптер, режим обучения и замороженный классификатор, автор @amogh-nagri-11 в https://github.com/huggingface/peft/pull/3636.
+* Отказ от прямого внедрения для тюнеров с общим состоянием адаптера @CoralGarden52 в https://github.com/huggingface/peft/pull/3667.
+* документы: исправлены повторяющиеся записи оглавления @githubnemo в https://github.com/huggingface/peft/pull/3696.
+* CHORE Добавьте бота для сортировки сообщений GitHub от @BenjaminBossan в https://github.com/huggingface/peft/pull/3680.
+* подвиг: прямой проход на основе дельты для OSF для сокращения памяти и вычислений с помощью @peft-jambot в https://github.com/huggingface/peft/pull/3524
+* ИСПРАВЛЕНИЕ Управление адаптером для быстрого обучения и адаптации от @amogh-nagri-11 в https://github.com/huggingface/peft/pull/3639.
+* Проверьте предвзятость IA3 перед безопасным слиянием @Robertboy18 в https://github.com/huggingface/peft/pull/3694.
+* Тестирование смешанных партий адаптеров TST Accelerate, проведенное @BenjaminBossan в https://github.com/huggingface/peft/pull/3630.
+* TST Добавьте руководство по тестированию PEFT от @BenjaminBossan в https://github.com/huggingface/peft/pull/3648.
+* ИСПРАВЛЕНО несколько ошибок при добавлении объединенных весов LoRA от @BenjaminBossan в https://github.com/huggingface/peft/pull/3111.
+* Громкий сбой в save_pretrained() для неосколочных тензоров LoRA от @akshansh47 в https://github.com/huggingface/peft/pull/3251.
+* Обновление конфигураций тестов UniLoRA MetaMathQA с настроенными гиперпараметрами от @peft-jambot в https://github.com/huggingface/peft/pull/3552.
+* ИСПРАВЛЕНИЕ Отклонение MiSS и PSOFT ранжирует слой, который не может поддерживаться @behroozazarkhalili в https://github.com/huggingface/peft/pull/3708.
+* ИСПРАВЛЕНИЕ add_adapter типа задачи: вперед autocast_adapter_dtype, прекратите изменять модули_to_save с помощью @Vedant-Agarwal в https://github.com/huggingface/peft/pull/3668
+* Удалите все вспомогательные адаптеры и разрешите оставшиеся активные на разных слоях, автор @DaoyuanLi2816 в https://github.com/huggingface/peft/pull/3515.
+* Добавьте эксперимент UniLoRA от @Sergasgr в https://github.com/huggingface/peft/pull/3740.
+* документация: объедините четыре небольших исправления документации в один PR от @simpleqt в https://github.com/huggingface/peft/pull/3687.
+* Предупреждает, когда ключи Rank_pattern/alpha_pattern не соответствуют ни одному целевому модулю от @Sravanjangam в https://github.com/huggingface/peft/pull/3588.
+* исправлено: обработка записей о состоянии скалярного адаптера, сделанных @aswanth-07 в https://github.com/huggingface/peft/pull/3699.
+* Релиз: 0.21.0 от @githubnemo в https://github.com/huggingface/peft/pull/3748.
+## Новые участники
+* @Ashmitharaja внесли свой первый вклад в https://github.com/huggingface/peft/pull/3476.
+* @latent-9 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3494.
+* @smellslikeml внесли свой первый вклад в https://github.com/huggingface/peft/pull/3382
+* @robbiebusinessacc внесли свой первый вклад в https://github.com/huggingface/peft/pull/3446.
+* @ishan-1010 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3513.
+* @Kaif10 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3503.
+* @mfuntowicz внесли свой первый вклад в https://github.com/huggingface/peft/pull/3536
+* @winklemad внесли свой первый вклад в https://github.com/huggingface/peft/pull/3425
+* @szzhoujiarui внесли свой первый вклад в https://github.com/huggingface/peft/pull/3546
+* @LK-maker-007 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3532.
+* @akshansh47 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3516
+* @uttam12331 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3505.
+* @rajarshidattapy внесли свой первый вклад в https://github.com/huggingface/peft/pull/3567
+* @tandere внесли свой первый вклад в https://github.com/huggingface/peft/pull/3559
+* @lllakshit внесли свой первый вклад в https://github.com/huggingface/peft/pull/3565
+* @aswanth-07 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3596.
+* @albertvillanova внесли свой первый вклад в https://github.com/huggingface/peft/pull/3602
+* @davidnichols-ops внесли свой первый вклад в https://github.com/huggingface/peft/pull/3603.
+* @Sergasgr внесли свой первый вклад в https://github.com/huggingface/peft/pull/3607.
+* @SeanLee97 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3354.
+* @Sravanjangam внесли свой первый вклад в https://github.com/huggingface/peft/pull/3590.
+* @victorzhong0110 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3647
+* @Robertboy18 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3611.
+* @amogh-nagri-11 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3636.
+* @CoralGarden52 внесли свой первый вклад в https://github.com/huggingface/peft/pull/3667.
+* @behroozazarkhalili внесли свой первый вклад в https://github.com/huggingface/peft/pull/3708
+* @Vedant-Agarwal внесли свой первый вклад в https://github.com/huggingface/peft/pull/3668.
+* @simpleqt внесли свой первый вклад в https://github.com/huggingface/peft/pull/3687.
+**Полный Changelog**: https://github.com/huggingface/peft/compare/v0.20.0...v0.21.0
+---
+> **Источник** [huggingface/peft](https://github.com/huggingface/peft) · `v0.21.0` · 15 сентября 2026 г. · [выпуск исходной версии](https://github.com/huggingface/peft/releases/tag/v0.21.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/huggingface/peft/releases/tag/v0.21.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">huggingface/peft<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/huggingface/peft/releases/tag/v0.21.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/peft/0.21.1/"> <span class="k">← Следующий</span> <span class="t">v0.21.1</span> </a> <a href="/releases/peft/0.20.0/"> <span class="k">Предыдущий →</span> <span class="t">v0.20.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/peft/releases/tag/v0.21.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener"> <span>huggingface/peft</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/peft/peft_0.21.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/peft/0.21.3/"> <span class="v">v0.21.3</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/peft/0.21.2/"> <span class="v">v0.21.2</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/peft/0.21.1/"> <span class="v">v0.21.1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/peft/0.21.0/" aria-current="true"> <span class="v">v0.21.0</span> <span class="d">26-09-15</span> </a> </li><li> <a href="/releases/peft/0.20.0/"> <span class="v">v0.20.0</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/peft/0.19.1/"> <span class="v">v0.19.1</span> <span class="d">26-04-16</span> </a> </li><li> <a href="/releases/peft/0.19.0/"> <span class="v">v0.19.0</span> <span class="d">26-04-14</span> </a> </li><li> <a href="/releases/peft/0.18.1/"> <span class="v">v0.18.1</span> <span class="d">26-01-09</span> </a> </li> </ul> <a href="/ru/releases/peft/" class="mono rail-all"> Показать все (11) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

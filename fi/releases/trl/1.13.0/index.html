@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>trl v1.13.0 Release review — STAGS NextStack</title><meta name="description" content="A new long-context guide plus a runnable example that trains a book-length sequence per step on a single 8×H100 node."><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/trl/1.13.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="trl v1.13.0 Release review — STAGS NextStack"><meta property="og:description" content="A new long-context guide plus a runnable example that trains a book-length sequence per step on a single 8×H100 node."><meta property="og:url" content="https://www.stags.cn/fi/releases/trl/1.13.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/trl/1.13.0/#article","headline":"trl v1.13.0 Release review","datePublished":"2026-09-10","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/trl"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/trl/1.13.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/trl/trl_v1.13.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/trl/">trl</a> </nav> <h1 class="detail-title"> <span class="p">trl</span> v1.13.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/trl/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">huggingface/trl<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>746 se · 4 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年9月10日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/trl/1.13.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：trl v1.13.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">trl v1.13.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Docs, guides</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="285.4" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Long-cont</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No dedicated l</text>
+<text x="287.4" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New long_conte</text>
+<text x="287.4" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6846, #7003</text>
+<rect x="315.4" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="418.9" cy="70" r="5" fill="var(--live)"/>
+<text x="329.4" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Context-p</text>
+<text x="329.4" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="420.9" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="329.4" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Runnable 1M-to</text>
+<text x="420.9" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6846</text>
+<rect x="448.9" y="54" width="121.4" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="552.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="462.9" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Docs taxo</text>
+<text x="462.9" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single trainer</text>
+<text x="554.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="462.9" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Split into sta</text>
+<text x="554.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7022</text>
+<rect x="582.3" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="685.7" cy="70" r="5" fill="var(--live)"/>
+<text x="596.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Objective</text>
+<text x="596.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not documented</text>
+<text x="687.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="596.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Guide on chang</text>
+<text x="687.7" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6918</text>
+<rect x="715.7" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="819.1" cy="70" r="5" fill="var(--live)"/>
+<text x="729.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Hub kerne</text>
+<text x="729.7" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not documented</text>
+<text x="821.1" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="729.7" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Docs on choosi</text>
+<text x="821.1" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6998</text>
+<rect x="849.1" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="952.6" cy="70" r="5" fill="var(--live)"/>
+<text x="863.1" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Docs land</text>
+<text x="863.1" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Missing TRL bl</text>
+<text x="954.6" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="863.1" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Blog posts add</text>
+<text x="954.6" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7023</text>
+<rect x="982.6" y="54" width="121.4" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--live)"/>
+<text x="996.6" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Contribut</text>
+<text x="996.6" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">None</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="996.6" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Agent skills s</text>
+<text x="1088.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6901</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Trainer flow</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--amber-wash)" stroke="var(--amber)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--amber)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Included fused</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--amber)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--amber)">Fused JSD drop</text>
+<text x="340.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7064</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--accent)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">QLoRA tes</text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Legacy QLoRA u</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Migrated to qu</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6909, #6910, #6927</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Liger par</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Not run / part</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">GRPO liger vs </text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6814, #7067</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SFT train</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">fp32 SIMT GEMM</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">bf16 tensor-co</text>
+<text x="901.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6863</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--live)"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Distillat</text>
+<text x="943.2" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Paid fp32 upca</text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="943.2" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Same tensor-co</text>
+<text x="1088.0" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#6863</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core loss en</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="307.7" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">trl.losse</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Imported liger</text>
+<text x="309.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Vendored Fused</text>
+<text x="309.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7059</text>
+<rect x="337.7" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="334" r="5" fill="var(--live)"/>
+<text x="351.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">DPO/KTO L</text>
+<text x="351.7" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Gaps in fused </text>
+<text x="465.3" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="351.7" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Gaps fixed</text>
+<text x="465.3" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7062</text>
+<rect x="493.3" y="318" width="143.7" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="507.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Chunked l</text>
+<text x="507.3" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Less robust</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="507.3" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Hardened</text>
+<text x="621.0" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7065</text>
+<rect x="649.0" y="318" width="143.7" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">vLLM supp</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Supported up t</text>
+<text x="776.7" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Supports 0.28.</text>
+<text x="776.7" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7001, #7002</text>
+<rect x="804.7" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">use_liger</text>
+<text x="818.7" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="960.3" y="318" width="143.7" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="974.3" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GRPO/DPO </text>
+<text x="974.3" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Dependencies</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--accent)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">peft depe</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">peft with 0.12</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">peft&gt;=0.13.</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7102, #7119</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--accent)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">deepspeed</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">deepspeed with</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">deepspeed&gt;=</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#7118</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">transform</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Unspecified fo</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Needs transfor</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">liger-ker</text>
+<text x="756.4" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">quantizat</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A performance- and docs-focused release: tensor-core chunked-CE gains up to 1.69× throughput, Liger losses vendored in-repo, 1M-token long-context training documented, with raised dependency floors (peft, deepspeed) and vLLM 0.28 support.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>trl v1.13.0</h1>
+<h2>Ominaisuudet</h2>
+<h3>Koulutus yli 1 miljoonan tokenin</h3>
+<img width="1672" height="941" alt="kuva" src="https://github.com/user-attachments/assets/806f9153-d098-4a45-bef4-5d4119b7ef25" />
+Uusi [pitkä kontekstiopas](https://huggingface.co/docs/trl/long_context_training) sekä ajettava esimerkki, joka kouluttaa kirjan pituisen sekvenssin askelta kohti yhdellä 8×H100-solmulla.
+Mitattu: **Qwen3-8B, 1 048 576 merkkiä, 380 s/askel, 56.2 Gt per GPU** (bf16, `per_device_train_batch_size=1`, `loss_type="chunked_nll"`). Kulkee päästä päähän ja säästää. Opas dokumentoi vivut osumisjärjestyksessä (`chunked_nll`, gradientin tarkistus `offload`, YaRN RoPE) ja rajoitukset (vain täysi huomio, ei pakkaamista). Tarvitsee `transformers >= 5.16`-tarkistuspisteen `offload`.
+* Dokumentoi 1M-token-koulutus ja lisää kontekstin rinnakkaisuusesimerkki, jonka on kirjoittanut @qgallouedec, https://github.com/huggingface/trl/pull/6846
+* Kirjoita @qgallouedecin pitkä kontekstiopas uudelleen tekstissä https://github.com/huggingface/trl/pull/7003
+### Chunked-CE `lm_head` -projektio toimii nyt tensoriytimillä
+Oletusarvon `loss_type="chunked_nll"`:n sisäsilmukka teki `h.float() @ w.float().t()`:n. Molemmat operandit ovat jo bf16, joten upcast ei ostanut tietoa: se siirsi GEMM:n tensoriytimistä fp32 SIMT -polulle ja muodosti fp32 kopion koko `lm_head`-painosta (2.03 Gt 248k sanastolle), joka rakennettiin uudelleen jokaista palaa varten ja uudelleen joka gradientute-che. Qwen3.6-35B-A3B:n `trl sft`:n 8×H100-profiilissa nämä kaksi fp32 SIMT GEMM -moduulia olivat **21.6 % kaikesta GPU-ytimen ajasta**.
+Yksi pala, 256 merkkiä × sana 248 320 × piilotettu 2048, 1 × H100, bf16, fwd+bwd:
+| | fwd+bwd | huippumuisti |
+| --- | --- | --- |
+| ennen | 23.37 ms | 5.99 GB |
+| jälkeen | **3.86 ms (6.0×)** | **3.03 GB** |
+Päästä loppuun, 16 384 merkkiä askelta kohden, tokeneja/s/GPU:
+| malli | tila | ennen | jälkeen | |
+| --- | --- | --- | --- | --- |
+| gemma-3-270m (sana 262k) | täysi FT, 1×H100 | 24036 | **31609** | 1.32× |
+| Qwen3-0.6B (sana 152k) | täysi FT, 1×H100 | 21276 | **26641** | 1.25× |
+| Qwen3-8B | täysi FT, 2×H100 FSDP2 | 3554 | **6009** | **1.69×** |
+| Qwen3-8B | LoRA r16, 2×H100 FSDP2 | 4531 | **7125** | **1.57×** |
+| Qwen3-30B-A3B (MoE) | LoRA attn, 2×H100 FSDP2 | 4251 | **5101** | 1.20× |
+Sama korjaus koski tislauskouluttajia (jotka maksoivat sen kahdesti per pala, opiskelija ja opettaja). Kiihdytetyllä sekatarkkuudella numeeriset ovat bitti-identtisiä (autocast johti operandit takaisin alas); ilman automaattista lähetystä projektion yli GEMM siirtyy bf16-tensoriytimiin, mitä `loss_type="nll"` jo tekee.
+kirjoittanut @qgallouedec paikassa https://github.com/huggingface/trl/pull/6863
+### Sulatetut lineaarihäviöt toimitetaan `trl.losses`:lle
+TRL:n ainoa tuonti `liger-kernel`:stä oli `liger_kernel.chunked_loss` (sulatetut lineaariset DPO/KTO/GRPO/JSD-häviöt). Moduuli on puhdas PyTorch, ja suurin osa siinä olevista GRPO- ja DPO-varianteista on kirjoitettu TRL:lle. Ylävirran tarkistukset olivat pysähtyneet, joten koodi tulee kotiin muodossa `trl.losses`: `FusedLinearDPOLoss`, `FusedLinearKTOLoss`, `FusedLinearGRPOLoss`, `FusedLinearJSDLoss` (kopioitu Liger-Kernelista v0.8.2, BSD-2-ilmoitus säilytetty, bittikohtaisesti identtinen asennetun Ligerin kanssa satunnaisissa tuloissa).
+Ei uutta asetuslippua: `use_liger_kernel=True` valitsee sulakehäviön täsmälleen kuten ennenkin, ja `liger-kernel` on silti asennettava, koska muuntajien `Trainer` korjaa malliytimet sillä.
+* Myy Liger-Kernelin sulatetut lineaarihäviöt `trl.losses`:hen @qgallouedec:ssä https://github.com/huggingface/trl/pull/7059
+* Korjaa DPO:n ja KTO Ligerin häviöaukot @kashifin toimesta kohteessa https://github.com/huggingface/trl/pull/7062
+* Kovenna @kashifin lohkotut log-todennäköisyydet kohdassa https://github.com/huggingface/trl/pull/7065
+* Pudota sulatettu JSD tiedostosta `DistillationTrainer`, @kashif, https://github.com/huggingface/trl/pull/7064
+* Testaa liger vs ei-liger GRPO-häviöpariteetti @kashifin toimesta https://github.com/huggingface/trl/pull/6814:ssä
+* Suorita myyjän toimittamat häviöpariteettipaketit hitaina testeinä vain @qgallouedec sovelluksessa https://github.com/huggingface/trl/pull/7067
+### Avustajataidot yrityksessä `.agents/skills`
+Agenttitaidot TRL:ään osallistumiseen toimitetaan nyt repossa osoitteessa `.agents/skills`.
+kirjoittanut @qgallouedec paikassa https://github.com/huggingface/trl/pull/6901
+### Asiakirjat: vakaa vs. kokeellinen taksonomia ja tavoitteen muuttaminen
+* **Jaa dokumenttien taksonomia vakaisiin ja kokeellisiin kouluttajiin** @qgallouedec in https://github.com/huggingface/trl/pull/7022
+* **Dokomentoi harjoitustavoitteen muuttaminen luokittelemalla kouluttaja** @sergiopaniego, https://github.com/huggingface/trl/pull/6918
+* **Dokumentoi kuinka valita ja kiinnittää Hub-ydinversio**, kirjoittaja @albertvillanova paikassa https://github.com/huggingface/trl/pull/6998
+* Lisää puuttuvat TRL-blogiviestit asiakirjojen aloitussivulle kirjoittaja @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7023
+### QLoRA `quantization_config`-argumentilla
+QLoRA-testisarjat siirtyvät v1.8:hen lisättyyn `quantization_config`-kouluttaja-argumenttiin ja saavat peiton VLM-poluilla.
+* Lisää QLoRA-testi @albertvillanovan GRPO- ja RLOO VLM -testipaketteihin kohteessa https://github.com/huggingface/trl/pull/6909
+* Lisää QLoRA-testi kouluttajiin, jotka tukevat `quantization_config`:tä, kirjoittaja @albertvillanova in https://github.com/huggingface/trl/pull/6910
+* Muunna QLoRA-testit @albertvillanovan `quantization_config`-kouluttaja-argumentiksi kohteessa https://github.com/huggingface/trl/pull/6927
+### Riippuvuuskertoimet nostettu
+* Vaadi `peft>=0.13.0` ja pudota 0.12-version suojukset @qgallouedec julkaisuun https://github.com/huggingface/trl/pull/7102
+* Vaadi `deepspeed>=0.18.6` ja pudota @albertvillanova 0.16.4-suojus paikkaan https://github.com/huggingface/trl/pull/7118
+* @albertvillanova, https://github.com/huggingface/trl/pull/7119:n vartija `target_parameters`:lle `peft<0.17.0`
+* Lisää tuki vLLM 0.28.0:lle, kirjoittaja @qgallouedec, https://github.com/huggingface/trl/pull/7001
+* Pudota @qgallouedec vLLM 0.19.0 -tuki tiedostossa https://github.com/huggingface/trl/pull/7002
+### Muu
+* **Laske kukin merkki kerran kohdassa `num_tokens` tensorin rinnakkaisuuden alaisuudessa**, kirjoittaja @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7101
+* **XPO / NashMD perf**: Vältä `output_hidden_states`, kun @ciaoyizhen käyttää vain `last_hidden_state`:tä https://github.com/huggingface/trl/pull/4755:ssä
+* Synkronoi mallin konfigurointialustan tunnustunnus @albertvillanovan koulutuksissa olevan tokenisaattorin kanssa https://github.com/huggingface/trl/pull/7097:ssä ja (kokeellisessa) https://github.com/huggingface/trl/pull/7128:ssä
+* Lähetä malliversio @kashifin automaattisesti ladattavaan `processing_class`-versioon https://github.com/huggingface/trl/pull/6978:ssä
+* Lisää malliversio myös betonin konfiguraatiokuormiin @albertvillanova:ssa https://github.com/huggingface/trl/pull/7099
+* Yhdistä keskittimen ytimet repo-tunnuksella, kun tarkistat @albertvillanovan huomion toteutuksen kohteessa https://github.com/huggingface/trl/pull/6985
+* Tutustu `AsyncDistillationTrainer`:iin @kashifin viimeaikaisilla AsyncGRPO-muutoksilla https://github.com/huggingface/trl/pull/6823:ssä ja https://github.com/huggingface/trl/pull/6987:ssä
+* Poista jäljelle jäänyt `dataset_formatting`-moduuli @albertvillanova https://github.com/huggingface/trl/pull/7117:stä
+* Poista käyttämätön `FLASH_ATTENTION_VARIANTS`-vakio DPO-kouluttajasta @albertvillanova, https://github.com/huggingface/trl/pull/7013
+* @albertvillanova dokumentoi, että täytteetön ei ole tilapäisesti saatavilla DPO:ssa, https://github.com/huggingface/trl/pull/7014
+* Tasaa uudelleen päällekkäiset kommentit kouluttajien välillä, kirjoittaja @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7145
+## Rikki
+### ⚠️ PPO on poistettu
+`PPOTrainer`, `PPOConfig` ja `modeling_value_head.py` (`PreTrainedModelWrapper`, `AutoModelForCausalLMWithValueHead`, `AutoModelForSeq2SeqLMWithValueHead`) ovat poissa, sekä niiden testit, asiakirjasivu ja esimerkit.
+Pieni hetki TRL:lle: `PPOTrainer` on ennen jokaista PR:a tässä repossa. Se saapui `dfb6a580`:hen 2020-03-28, sitoumukseen, joka lisäsi kirjaston ensimmäisen kerran, kun paketti oli nimeltään `lm_ppo`. Se oli TRL:n vanhin asia ja viimeinen osa alkuperäisestä koodikannasta.
+Miksi nyt: huoltamaton (ei ominaisuus toiminut yli vuoteen, jokainen PPO-sitoumus numeron 4482 jälkeen on drive-by-korjaus), ainoa kouluttaja, joka ei koskaan ollut kohdistettu syöttömuotoon (sille kului silti tokenoitu `input_ids`), lähes nollan tallennus ja magneetti automaattisille bugimetsästäjille, jotka tekevät todellisia raportteja koodista, jota kukaan ei suorita. Kukaan ei menetä mitään: `from trl import PPOTrainer` on jo lakannut toimimasta v1.10:ssä, joten jokainen, joka todella käyttää PPO:ta, on kiinnitetty vanhempaan TRL:ään ja nämä asennukset ratkeavat täsmälleen samalla tavalla kuin nykyään.
+`create_reference_model` pysyy (BCO, A2PO ja Online DPO käyttävät sitä).
+kirjoittanut @qgallouedec paikassa https://github.com/huggingface/trl/pull/7020
+## Korjauksia
+* **Korjaa `_ChunkedLogProbFunction`:n puuttuva entropiagradientti taaksepäin** — `backward` hyväksyi `grad_entropy`:n, mutta ei koskaan käyttänyt sitä, joten kaikki `entropy`-lähdön kautta takaisin etenevät tappiot saivat hiljaa nollagradientin kyseisestä termistä ilman virhettä tai varoitusta. Vain `AsyncGRPOTrainer` luki `entropy`:n (`no_grad`:n alla, kirjaamista varten), joten ei käyttäjiä osoittavaa regressiota tänään, mutta tämä on viety ei-kokeellinen koodi ja entropia-bonuksen menetystermi olisi osunut siihen hiljaa. Kirjailija @verma8076 paikassa https://github.com/huggingface/trl/pull/6625
+* **vLLM-painon synkronointi epäonnistuu nyt roikkumisen sijaan**, @AmineDiro, https://github.com/huggingface/trl/pull/6913
+* **Epäonnistui nopeasti yhteensopimattomassa vLLM:ssä oletusasync-GRPO-painonsiirrossa** @DimensionSTP:llä https://github.com/huggingface/trl/pull/6830:ssä
+* **Korjaa VLM-tuki AsyncGRPO:ssa**, @AmineDiro, https://github.com/huggingface/trl/pull/6839
+* Korjaa muuttujaviittaus BCO-dokumenteissa, kirjoittaja @albertvillanova tiedostossa https://github.com/huggingface/trl/pull/7046
+* Korjaa IW-OPD itsetislaushäviön väite @albertvillanovan testeissä https://github.com/huggingface/trl/pull/7123
+* Korjaa kirjoitusvirheet ohjemerkkijonoissa ja virheilmoituksissa @qgallouedec dokumentissa https://github.com/huggingface/trl/pull/7146
+* Korjaa kaksi viestiä, jotka kuvaavat @qgallouedecin väärää käyttäytymistä kohteessa https://github.com/huggingface/trl/pull/7147
+* Korjaa kolme rikkinäistä dokumentin linkkiä, jonka tekijä on @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7155
+* Korjaa esimerkkikomennot komentosarjan dokumenttimerkkijonoissa, jonka tekijä on @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7156
+* Korjaa mitä TRL Docker -kuva tarjoaa @albertvillanovan työoppaassa https://github.com/huggingface/trl/pull/7054
+* Korjaa `paper_index`-polut ja lisää @YeonwooSungin GOLD-, IW-OPD- ja AsyncDistillation-telemetria kenttään https://github.com/huggingface/trl/pull/7051
+* Hyväksy doc-viittaukset kokeellisiin luokkiin @qgallouedec:ssä https://github.com/huggingface/trl/pull/7158
+## Dokumentaatio
+Dokumenttijonon ja asiakirjojen johdonmukaisuus kulkee repossa, kaikki @qgallouedec:
+* Korjaa dokumenttimerkkijonotyypin tiedot (#7148), alusta viisi dokumenttimerkkijonoa uudelleen repo-tyyliin (#7149), korjaa dokumenttimerkkijonon sisällön poikkeama (#7150), sovita konfigurointikenttien järjestys dokumenttimerkkijonojärjestykseen (#7151), sovita kaksi dokumenttimerkkijonoa uudelleen dokumentin rakennustyökalun leveyteen, (#715ZZ3Z3 signations) (#7152), docs-muotoilupassi (#7154), siisti pyproject / Makefile / .gitignore (#7157)
+* Dokumentoi @albertvillanova:n TRL Docker -kuvatunnisteet paikassa https://github.com/huggingface/trl/pull/7055
+## CI
+**Docker-kuvat** — julkaistut ja kehittäjät ovat nyt erillisiä työnkulkuja, kuvaversio tulee julkaisutunnisteesta ja asennettu TRL-versio on kiinnitetty:
+* Jaa julkaistut ja kehittäjän Docker-kuvat erillisiksi työnkuluiksi, jonka teki @albertvillanova kohteessa https://github.com/huggingface/trl/pull/6990
+* Lue Docker-kuvaversio @albertvillanovan julkaisutunnisteesta https://github.com/huggingface/trl/pull/6991:ssä
+* Kiinnitä @albertvillanova https://github.com/huggingface/trl/pull/6992:n Docker-kuvaan asentama TRL-versio
+* Lisää puuttuva rivin uusi rivi @albertvillanovan https://github.com/huggingface/trl/pull/7030:n kehittäjään Docker
+* urakka: päivitä `docker-build.yml` @hf-security-analysis[bot] -sovelluksella https://github.com/huggingface/trl/pull/6997:ssä
+**Pienen mallin konfiguraatioiden kohdistus** – pyyhkäisy, joka saattaa jokaisen pienen testimallin konfiguraation viitemallin mukaiseksi, kaikki @albertvillanova:
+* Qwen2.5 (#7098), Qwen3 tiny+small (#7106), Qwen3 Instruct-2507 (#7107), GptOss (#7108), GPTNeoX / pythia-14m (#7109), Llama 3.2 1 + 1 (1), Llama 3.2 + 1 (1) Laama 3.1 (#7113)
+* Pin `layer_types` niin pieni Gemma3 / Olmo3 peittää sekä huomiotyypit (#6962) että pienen Cohere2:n (#6963)
+* Näytä luettelon pituudet ja merkitse katkaisu pienessä mallin konfiguraatioerottimessa (#7105)
+**Muu CI**, enimmäkseen @albertvillanova:
+* Käytä doc-builderin pre-commit-koukkua (#6799), paina sen versiota (#6969, #7078)
+* Yritä uudelleen testit epäonnistuvat cuBLAS-allokointivirheissä, joissa uudelleenkäynnistyssuodatin ei onnistunut (#6916)
+* Käytä ruffia `select` `extend-select`:n sijasta pitääksesi sääntöjoukon eksplisiittisenä (#6964), estä dependabot avaamasta ruffin pre-commit -virheitä (#6965), alusta lambda-funktiot uudelleen koodin selkeyden vuoksi (#7092)
+* Poista flash-attn2 xfail -merkit nyt, kun pehmusteettomat testit ovat läpäisseet (#7057), korjaa muuttumattoman sarjan tallennusohjeet (#7058)
+* Kiinnitä invariantin sarjan FA2-keskittimen ydin v2-haaraan @qgallouedec:ssä https://github.com/huggingface/trl/pull/6979:ssä
+* Suodata hyvänlaatuinen taskulamppu DataParallel-skalar-keräysvaroitus (#7019)
+* Korjaa post-slack-yhdistelmätoiminnon (#7029) syötetyt metatiedot
+* Ryhmittele Dependabot GitHub -toiminnot ja esisitou päivitykset yhdessä PR:ssa (#7088), yhdistä kaksi Dependabot github-toimintomerkintää yhdeksi (#7091)
+* Dependabot törmää kohtiin #6958, #7000, #7079, #7089
+## Uusia avustajia
+* @ciaoyizhen teki ensimmäisen panoksensa https://github.com/huggingface/trl/pull/4755:ssä
+* @DimensionSTP teki ensimmäisen panoksensa https://github.com/huggingface/trl/pull/6830:ssä
+* @YeonwooSung teki ensimmäisen panoksensa https://github.com/huggingface/trl/pull/7051:ssä
+## Mikä on muuttunut
+* ⬆️ Korjaa @qgallouedecin kehittämä versio kohteessa https://github.com/huggingface/trl/pull/6939
+* ⬆️ Bump dev -versio, kirjoittaja @qgallouedec paikassa https://github.com/huggingface/trl/pull/6940
+* Lisää QLoRA-testi @albertvillanovan GRPO- ja RLOO VLM -testipaketteihin https://github.com/huggingface/trl/pull/6909:ssä
+* Lisää QLoRA-testi kouluttajiin, jotka tukevat @albertvillanova:n quantization_config-toimintoa https://github.com/huggingface/trl/pull/6910:ssä
+* Muunna QLoRA-testit @albertvillanovan quantization_config trainer -argumentiksi julkaisussa https://github.com/huggingface/trl/pull/6927
+* Korjaa puuttuva entropiagradientti _ChunkedLogProbFunctionissa taaksepäin @verma8076:lla https://github.com/huggingface/trl/pull/6625:ssä
+* Dokumentoi harjoitustavoitteen muuttaminen luokittelemalla valmentaja @sergiopaniego:ssa https://github.com/huggingface/trl/pull/6918
+* Käytä @albertvillanovan doc-builderin esivahvistuskoukkua https://github.com/huggingface/trl/pull/6799:ssä
+* Yritä uudelleen testit epäonnistuvat cuBLAS-allokointivirheissä @albertvillanova missasi uudelleenkäynnistyssuodattimen kohteessa https://github.com/huggingface/trl/pull/6916
+* Korjaus: vLLM-painon synkronointi epäonnistuu sen sijaan, että @AmineDiro roikkuisi https://github.com/huggingface/trl/pull/6913:ssä
+* Liitä toimintoryhmä yhteen hakemistoon 5 päivityksellä @dependabot[bot]:ssa https://github.com/huggingface/trl/pull/6958
+* https://github.com/huggingface/doc-builder:stä 0ab9ea03baf111ed8dd83e88233430b663127368 malliin 1b16dac5e33043af565fdf4c1b5b0fe81d0891c8, tekijä @Z8ZZ[4]dependabot
+* Kiinnitä layer_types, jotta pienet Gemma3- ja Olmo3-mallit kattavat molemmat huomiotyypit. @albertvillanova https://github.com/huggingface/trl/pull/6962:ssä
+* Kiinnitä layer_types, jotta pieni Cohere2-malli kattaa molemmat huomiotyypit. by @albertvillanova in https://github.com/huggingface/trl/pull/6963
+* Käytä ruffia `select` `extend-select`:n sijasta pitääksesi @albertvillanovan sääntöjoukon selkeänä https://github.com/huggingface/trl/pull/6964:ssä
+* korjaa @AmineDiron vlm-tuen asyncgrpo kohteessa https://github.com/huggingface/trl/pull/6839
+* Jaa julkaistut ja kehittäjän Docker-kuvat erillisiksi työnkuluiksi, jonka teki @albertvillanova kohteessa https://github.com/huggingface/trl/pull/6990
+* urakka: päivitä docker-build.yml @hf-security-analysis[bot] -sovelluksella https://github.com/huggingface/trl/pull/6997:ssä
+* Estä dependabotia avaamasta ruff pre-commit -kuppeja, kirjoittaja @albertvillanova paikassa https://github.com/huggingface/trl/pull/6965
+* Lue Docker-kuvaversio @albertvillanovan julkaisutunnisteesta https://github.com/huggingface/trl/pull/6991
+* Kiinnitä @albertvillanova https://github.com/huggingface/trl/pull/6992:n Docker-kuvaan asentama TRL-versio
+* Tyhjennä tryffeliturva/tryffelehog 3.97.0:stä 3.97.1:hen @dependabot[bot]:n toimintaryhmässä https://github.com/huggingface/trl/pull/7000:ssä
+* Yhdistä keskittimen ytimet repo-tunnuksella, kun tarkistat @albertvillanovan huomion toteutuksen kohteessa https://github.com/huggingface/trl/pull/6985
+* Poista käyttämätön FLASH_ATTENTION_VARIANTS vakio DPO-kouluttajasta @albertvillanova, https://github.com/huggingface/trl/pull/7013
+* @albertvillanova dokumentti, että täyttötön ei ole tilapäisesti saatavilla DPO:ssa paikassa https://github.com/huggingface/trl/pull/7014
+* Poista @qgallouedec vLLM 0.19.0 -tuki tiedostosta https://github.com/huggingface/trl/pull/7002
+* Kiinnitä invariantin sarjan FA2-keskittimen ydin v2-haaraan @qgallouedec:ssä https://github.com/huggingface/trl/pull/6979
+* Suodata hyvänlaatuinen taskulamppu DataParallel-skalar-keräysvaroitus CI:ssä @albertvillanova https://github.com/huggingface/trl/pull/7019:ssä
+* Testaa liger vs ei-liger GRPO-häviöpariteetti @kashifin toimesta https://github.com/huggingface/trl/pull/6814:ssä
+* Lisää puuttuva rivin uusi rivi @albertvillanovan https://github.com/huggingface/trl/pull/7030:n kehittäjään Docker
+* Korjaa @albertvillanovan post-slack-yhdistelmätoiminnon syötetyt metatiedot tiedostossa https://github.com/huggingface/trl/pull/7029
+* Tutustu AsyncDistillationTraineriin @kashifin viimeaikaisilla AsyncGRPO-muutoksilla https://github.com/huggingface/trl/pull/6823:ssä
+* Dokumentoi 1M-token-koulutus ja lisää kontekstin rinnakkaisesimerkki, jonka on kirjoittanut @qgallouedec, https://github.com/huggingface/trl/pull/6846
+* Kirjoita @qgallouedecin pitkä kontekstiopas uudelleen tekstissä https://github.com/huggingface/trl/pull/7003
+* @albertvillanova dokumentoi kuinka valita ja kiinnittää Hub-ytimen versio tiedostoon https://github.com/huggingface/trl/pull/6998
+* Korjaa muuttujaviittaus BCO-dokumenteissa, kirjoittaja @albertvillanova, https://github.com/huggingface/trl/pull/7046
+* Poista PPOTrainer by @qgallouedec https://github.com/huggingface/trl/pull/7020:stä
+* Korjaa mitä TRL Docker -kuva tarjoaa @albertvillanovan työoppaassa https://github.com/huggingface/trl/pull/7054
+* Dokumentoi @albertvillanova TRL Docker -kuvatunnisteet paikassa https://github.com/huggingface/trl/pull/7055
+* Tee paloiteltu CE `lm_head` -projektio tensoriytimille fp32:n sijaan, kirjoittaja @qgallouedec tiedostossa https://github.com/huggingface/trl/pull/6863
+* Lisää avustajataitoja osoitteessa `.agents/skills`, kirjoittaja @qgallouedec paikassa https://github.com/huggingface/trl/pull/6901
+* @qgallouedec jakaa dokumenttien taksonomia vakaisiin ja kokeellisiin kouluttajiin kohteessa https://github.com/huggingface/trl/pull/7022
+* Myy Liger-Kernelin sulatetut lineaarihäviöt `trl.losses`:hen @qgallouedec, https://github.com/huggingface/trl/pull/7059
+* Pudota sulatettu JSD DistillationTrainerista, by @kashif, https://github.com/huggingface/trl/pull/7064
+* Korjaa DPO:n ja KTO Ligerin häviöaukot @kashifin toimesta kohteessa https://github.com/huggingface/trl/pull/7062
+* Kovenna @kashifin lohkotut log-todennäköisyydet tiedostossa https://github.com/huggingface/trl/pull/7065
+* Suorita myyjän toimittamat häviöpariteettipaketit hitaina testeinä vain @qgallouedec sovelluksessa https://github.com/huggingface/trl/pull/7067
+* XPO/NashMD perf: vältä `output_hidden_states`:tä, kun @ciaoyizhen käyttää vain `last_hidden_state`:tä https://github.com/huggingface/trl/pull/4755:ssä
+* Yhdistä https://github.com/huggingface/doc-builder mallista 1b16dac5e33043af565fdf4c1b5b0fe81d0891c8 kohtaan c2d27f6f231df3d1b07f3a7ea54fe3d0f8bc3e27, tekijä @dependaZPH1
+* Viritä toimintaryhmä 5 päivityksellä @dependabot[bot]:sta https://github.com/huggingface/trl/pull/7079
+* Group Dependabot GitHub Toiminnot ja ennakkopäivitykset yhdessä PR:ssä, kirjoittaja @albertvillanova paikassa https://github.com/huggingface/trl/pull/7088
+* Korjaa invariantin sarjan tallennusohjeet, jonka on kirjoittanut @albertvillanova, https://github.com/huggingface/trl/pull/7058
+* Poista flash-attn2 xfail -merkit nyt, kun pehmusteettomat testit ovat läpäisseet @albertvillanova https://github.com/huggingface/trl/pull/7057:ssä
+* Täytä "github-actions-and-pre-commit" -ryhmä kahdella päivityksellä useissa ekosysteemeissä @dependabot[bot]:n https://github.com/huggingface/trl/pull/7089:ssä
+* Yhdistä kaksi Dependabot github-toimintomerkintää yhdeksi tekijäksi @albertvillanova kohteessa https://github.com/huggingface/trl/pull/7091
+* Alusta lambda-toiminnot uudelleen koodin selkeyden vuoksi. Tekijä @albertvillanova https://github.com/huggingface/trl/pull/7092:ssä
+* Epäonnistui nopeasti yhteensopimattomassa vLLM:ssä oletusasync GRPO -painonsiirrossa @DimensionSTP:llä https://github.com/huggingface/trl/pull/6830:ssä
+* Lisää malliversio myös betonin konfiguraatiokuormiin @albertvillanova:ssa https://github.com/huggingface/trl/pull/7099
+* Kohdista pieni/pieni Qwen2.5-konfiguraatio @albertvillanovan Qwen/Qwen2.5-32B-ohjeen kanssa https://github.com/huggingface/trl/pull/7098:ssä
+* Synkronoi asynk. kat. kouluttajat, joissa on viimeaikaisia AsyncGRPO-muutoksia, kirjoittaja @kashif kohteessa https://github.com/huggingface/trl/pull/6987
+* Kohdista pienet ja pienet Qwen3-konfiguraatiot referenssimalleihinsa kirjoittaja @albertvillanova kohteessa https://github.com/huggingface/trl/pull/7106
+* Kohdista pieni Qwen3 Instruct-2507 -konfiguraatio @albertvillanovan Qwen/Qwen3-4B-Instruct-2507:n kanssa https://github.com/huggingface/trl/pull/7107:ssä
+* Vaadi peft>=0.13.0 ja pudota 0.12-version suojukset, kirjoittaja @qgallouedec, https://github.com/huggingface/trl/pull/7102
+* Kohdista pieni GptOss-konfiguraatio @albertvillanova:n openai/gpt-oss-20b kanssa https://github.com/huggingface/trl/pull/7108:ssä
+* Vaadi deepspeed>=0.18.6 ja pudota @albertvillanova 0.16.4-suojus paikkaan https://github.com/huggingface/trl/pull/7118
+* Poista jäljelle jäänyt dataset_formatting-moduuli @albertvillanova:sta https://github.com/huggingface/trl/pull/7117
+* Kohdista pieni GPTNeoX-konfiguraatio @albertvillanovan EleutherAI/pythia-14m:n kanssa https://github.com/huggingface/trl/pull/7109:ssä
+* Kohdista pienet Llama 3.2 ja Remote konfiguraatiot meta-llama/Llama-3.2-1B-Instruct kanssa, kirjoittaja @albertvillanova kohteessa https://github.com/huggingface/trl/pull/7110
+* Kohdista pieni Llama 3 -konfiguraatio @albertvillanova:n meta-llama/Meta-Llama-3-8B-Instructin kanssa https://github.com/huggingface/trl/pull/7112:ssä
+* Kohdista pieni Llama 3.1 -konfiguraatio @albertvillanova:n meta-llama/Llama-3.1-8B-Instruct kanssa https://github.com/huggingface/trl/pull/7113:ssä
+* Näytä luettelon pituudet ja merkitse katkaisu @albertvillanovan https://github.com/huggingface/trl/pull/7105:n pienen mallin konfigurointidiffissa
+* Korjaa IW-OPD itsetislaushäviön väite @albertvillanovan testeissä https://github.com/huggingface/trl/pull/7123
+* Synkronoi mallin konfigurointialustan tunnus tunnuksen kanssa koulutuksissa, kirjoittaja @albertvillanova in https://github.com/huggingface/trl/pull/7097
+* Synkronoi mallin konfigurointialustan tunnus tunnus kokeellisten kouluttajien tokenisaattorin kanssa, kirjoittaja @albertvillanova paikassa https://github.com/huggingface/trl/pull/7128
+* @albertvillanova, https://github.com/huggingface/trl/pull/7119:n peft<0.17.0:n suojauksen kohdeparametrit
+* Lähetä malliversio @kashifin automaattisesti ladattavaan Processing_class -luokkaan https://github.com/huggingface/trl/pull/6978:ssä
+* Lisää puuttuvat TRL-blogiviestit asiakirjojen aloitussivulle kirjoittaja @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7023
+* Lisää tuki vLLM 0.28.0:lle, tekijä @qgallouedec, https://github.com/huggingface/trl/pull/7001
+* Laske kukin merkki kerran kentässä num_tokens tensorin rinnakkaisuuden alla, @qgallouedec https://github.com/huggingface/trl/pull/7101:ssä
+* Tasaa uudelleen päällekkäiset kommentit kouluttajien välillä, kirjoittaja @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7145
+* Korjaa kirjoitusvirheet ohjemerkkijonoissa ja virheilmoituksissa @qgallouedec dokumentissa https://github.com/huggingface/trl/pull/7146
+* Korjaa kaksi viestiä, jotka kuvaavat @qgallouedecin väärää käyttäytymistä kohteessa https://github.com/huggingface/trl/pull/7147
+* Korjaa docstring-tyyppiset tiedot @qgallouedeciltä https://github.com/huggingface/trl/pull/7148:ssä
+* Muotoile viisi dokumenttimerkkijonoa repo-tyyliin, tekijä @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7149
+* Korjaa @qgallouedecin tekemä dokumenttijonon sisällön poikkeama kohteessa https://github.com/huggingface/trl/pull/7150
+* Yhdistä määrityskenttien järjestys @qgallouedecin dokumenttimerkkijonojärjestykseen kohteessa https://github.com/huggingface/trl/pull/7151
+* Suuntaa kaksi dokumenttimerkkijonoa uudelleen dokumenttien rakennustyökalun leveyteen @qgallouedec:llä https://github.com/huggingface/trl/pull/7153:ssä
+* Korjaa @qgallouedecin DistillationTrainer-allekirjoitusmerkinnät tiedostossa https://github.com/huggingface/trl/pull/7152
+* Dokumenttien muotoilun suorittaa @qgallouedec https://github.com/huggingface/trl/pull/7154:ssä
+* Siisti pyproject, Makefile ja .gitignore, @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7157
+* Korjaa esimerkkikomennot komentosarjan dokumenttimerkkijonoissa, jonka tekijä on @qgallouedec kohteessa https://github.com/huggingface/trl/pull/7156
+* Korjaa @qgallouedec kolme rikkinäistä dokumenttilinkkiä tiedostossa https://github.com/huggingface/trl/pull/7155
+* Korjaa paper_index polut ja lisää @YeonwooSungin GOLD-, IW-OPD- ja AsyncDistillation-telemetria https://github.com/huggingface/trl/pull/7051:ssä
+* Hyväksy asiakirjojen viittaukset kokeellisiin luokkiin @qgallouedec:ssä https://github.com/huggingface/trl/pull/7158
+* Julkaisu: v1.13, kirjoittaja @qgallouedec julkaisussa https://github.com/huggingface/trl/pull/7159
+**Täysi Changelog**: https://github.com/huggingface/trl/compare/v1.12.0...v1.13.0
+---
+> **Lähde** [huggingface/trl](https://github.com/huggingface/trl) · `v1.13.0` · 2026-09-10 · [julkaisu alkupäässä](https://github.com/huggingface/trl/releases/tag/v1.13.0)
+*Pilattu sanatarkasti indeksointia varten. Kaikki oikeudet kuuluvat alkupään projektille.*</section>  <p class="upstream-link"> <a href="https://github.com/huggingface/trl/releases/tag/v1.13.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">huggingface/trl<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/huggingface/trl/releases/tag/v1.13.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/trl/1.14.0/"> <span class="k">← Seuraavaksi</span> <span class="t">v1.14.0</span> </a> <a href="/releases/trl/1.12.0/"> <span class="k">Edellinen →</span> <span class="t">v1.12.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/trl/releases/tag/v1.13.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/trl" target="_blank" rel="noopener"> <span>huggingface/trl</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/trl/trl_v1.13.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/trl/1.18.2/"> <span class="v">v1.18.2</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/trl/1.18.1/"> <span class="v">v1.18.1</span> <span class="d">26-11-17</span> </a> </li><li> <a href="/releases/trl/1.18.0/"> <span class="v">v1.18.0</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/trl/1.17.1/"> <span class="v">v1.17.1</span> <span class="d">26-10-30</span> </a> </li><li> <a href="/releases/trl/1.17.0/"> <span class="v">v1.17.0</span> <span class="d">26-10-29</span> </a> </li><li> <a href="/releases/trl/1.16.0/"> <span class="v">v1.16.0</span> <span class="d">26-10-15</span> </a> </li><li> <a href="/releases/trl/1.15.0/"> <span class="v">v1.15.0</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/trl/1.14.2/"> <span class="v">v1.14.2</span> <span class="d">26-10-06</span> </a> </li> </ul> <a href="/fi/releases/trl/" class="mono rail-all"> Näytä kaikki 20 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

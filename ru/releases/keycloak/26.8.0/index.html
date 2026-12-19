@@ -1,0 +1,891 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>keycloak 26.8.0 Upgrade call — STAGS NextStack</title><meta name="description" content="keycloak 26.8.0 Upgrade call: new capabilities for users and administrators of Keycloak. The highlights of this release are"><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/keycloak/26.8.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="keycloak 26.8.0 Upgrade call — STAGS NextStack"><meta property="og:description" content="keycloak 26.8.0 Upgrade call: new capabilities for users and administrators of Keycloak. The highlights of this release are"><meta property="og:url" content="https://www.stags.cn/ru/releases/keycloak/26.8.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/keycloak/26.8.0/#article","headline":"keycloak 26.8.0 Upgrade call","datePublished":"2026-10-01","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/keycloak/keycloak"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/keycloak/26.8.0/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a><a class="langmenu-item" href="/zh/release_note/keycloak/keycloak_26.8.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/keycloak/">keycloak</a> </nav> <h1 class="detail-title"> <span class="p">keycloak</span> 26.8.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/keycloak/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener">keycloak/keycloak<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>6988 слова · 32 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">незначительный</span> <span><span class="k">Опубликовано</span>1 окт. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/keycloak/26.8.0/">Скопировать ссылку</button> </div> </header> <div class="article-body">  <section aria-labelledby="verdict-h" data-strength="strong" class="verdict surface-raised"> <p class="verdict-eyebrow">АНАЛИЗ STAGS</p> <div class="verdict-hd"> <h2 id="verdict-h">Вердикт по обновлению</h2> <span class="verdict-level level-upgrade">Рекомендуемое обновление</span> </div>      </section>  <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：keycloak 26.8.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">keycloak 26.8.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Feature flag</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OID4VC fe</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">OID4VCI availa</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">OID4VCI promot</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Admin con</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No admin conso</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Configurable k</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Account c</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Admin CLI</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">End-user and</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Credentia</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No in-session </text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Application In</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Token exc</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Token exchange</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Delegation sco</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">SCIM user</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No built-in SC</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">SCIM API enabl</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Standard </text>
+<text x="896.5" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core protoco</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OID4VCI i</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Experimental O</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Preview OID4VC</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">OID4VP wa</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No built-in Op</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Experimental O</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--accent)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Client Ad</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Experimental C</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Preview Client</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Core OIDC</text>
+<text x="896.5" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Storage, cac</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Shared Si</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Shared Signals</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Unvalidated pa</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Multi-clu</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Multi-cluster </text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Stateless mode</text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="852.5" cy="466" r="5" fill="var(--accent)"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Client se</text>
+<text x="663.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Single active </text>
+<text x="854.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="663.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Client policy </text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Realm con</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Substantive feature release: upgrade for OID4VC wallet flows, AI-agent token delegation, declarative client management, zero-downtime secret rotation, or stateless multi-cluster; review delegation/impersonation token behavior changes before rollout.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>плащ-ключ 26.8.0</h1>
+<p>&lt;дел&gt;
+<h2>Основные моменты</h2></p>
+<div class="paragraph">
+<p>В этом выпуске представлены новые возможности для пользователей и администраторов Keycloak.
+Основные моменты этого выпуска:</p>
+</div>
+<div class="улист">
+<ул>
+<ли>
+<p>Выпуск и проверка учетных данных цифрового кошелька с помощью OID4VCI и OID4VP</p>
+</li>
+<ли>
+<p>Автоматизация регистрации пользователей в системах идентификации с помощью SCIM API</p>
+</li>
+<ли>
+<p>Запускайте многокластерные развертывания без внешнего кэша, используя режим без отслеживания состояния (теперь поддерживается)</p>
+</li>
+<ли>
+<p>Упрощенное администрирование за счет автоматического создания индексов, снижения использования памяти и повышения производительности HTTP</p>
+</li>
+<ли>
+<p>Делегирование обмена токенов для агентов ИИ и автоматизация с согласия и авторизации FGAP</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Читайте дальше, чтобы узнать больше о каждой новой функции.
+Если вы выполняете обновление с предыдущей версии, <a href="https://www.keycloak.org/docs/latest/upgrading/index.html">также просмотрите изменения, перечисленные в руководстве по обновлению</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="_security_and_standards">Безопасность и стандарты</h3>
+<div class="sect3">
+<h4 id="_verifying_credential_issuance_promoted_to_preview_with_credential_management_and_revocation">Проверяемая выдача учетных данных переведена в предварительную версию с управлением учетными данными и их отзывом</h4>
+<div class="paragraph">
+<p>Функция <a href="https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html">OpenID для проверяемой выдачи учетных данных (OID4VCI)</a> переведена из экспериментальной категории в предварительную.
+Теперь его можно включить с помощью <code>--features=preview</code> или <code>--features=oid4vc-vci</code>.</p>
+</div>
+<div class="paragraph">
+<p>Управление жизненным циклом учетных данных теперь включает отзыв при отзыве токенов обновления, а новое действие, инициируемое приложением (AIA), позволяет пользователям запрашивать выдачу учетных данных в рамках сеанса с аутентификацией.
+Аттестацию ключей можно настроить в консоли администратора с помощью усиленной проверки сертификата x5c в соответствии с профилем HAIP.
+В этом выпуске также добавлена ​​экспериментальная поддержка формата mdoc, предоставляемая новой экспериментальной функцией <code>oid4vc-mdoc</code>.
+Доступны руководства по интеграции для кошельков Lissi и Valera, а также документация по настройке ключа подписи SD-JWT, управлению учетными данными и отзыву.</p>
+</div>
+<div class="paragraph">
+<p>В этом выпуске представлены примеры приложений (для иллюстрации, официально не поддерживаются):</p>
+</div>
+<div class="улист">
+<ул>
+<ли>
+<p><a href="https://github.com/keycloak/keycloak-oauth-sig/tree/main/oid4vci-deployment">Быстрое развертывание OID4VCI</a> – площадка для создания прототипов rapid с использованием учетных данных mdoc и SD-JWT</p>
+</li>
+<ли>
+<p><a href="https://github.com/keycloak/keycloak-playground/tree/main/fapi-playground#oid4vci-demo">Демо-версия OID4VCI на игровой площадке Keycloak FAPI</a> — доступна для демонстрации подробностей сообщений протокола OID4VCI, которыми обмениваются кошелек и эмитент, а также для иллюстрации расширенных концепций, таких как доказательства, аттестация, обновление учетных данных и т. д.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Аутентификация client на основе аттестации (<code>client-auth-abca</code>), предварительное авторизованное предоставление кода (<code>oid4vc-vci-preauth-code</code>), конечная точка предложения учетных данных REST (<code>oid4vc-vci-rest-credential-offer</code>) и OpenID4VP (<code>oid4vc-vp</code>) остаются экспериментальными функциями.</p>
+</div>
+<div class="paragraph">
+<p>В разработке принимали участие многие члены сообщества.
+Большое спасибо <a href="https://github.com/Awambeng">Авамбенгу</a>,
+<a href="https://github.com/babisRoutis">Бабис Рутис</a>, <a href="https://github.com/CAOShurong">ШуронгКАО</a>,
+<a href="https://github.com/Captain-P-Goldfish">Паскаль Кнюппель</a>, <a href="https://github.com/thomasdarimont">Томас Даримон</a>,
+<a href="https://github.com/dominikschlosser">Доминик Шлоссер</a>, <a href="https://github.com/forkimenjeckayang">форкименеккаянг</a>,
+<a href="https://github.com/francis-pouatcha">Фрэнсис Пуатша</a>, <a href="https://github.com/hagerm98">Хагер Хамис</a>,
+<a href="https://github.com/IngridPuppet">Ингрид Камга</a>, <a href="https://github.com/namanONcode">Наман Джайн</a>,
+<a href="https://github.com/officialasishkumar">Асиш Кумар</a>, <a href="https://github.com/Ogenbertrand">Оген Бертран</a>,
+<a href="https://github.com/pulsastrix">Уго Хаким Дамер</a>, <a href="https://github.com/r0h1tb">Рохит Бехера</a>,
+<a href="https://github.com/rameshkumarkoyya">рамешкумаркойя</a>, <a href="https://github.com/shashankxrm">Шашанк Р.М.</a>,
+<a href="https://github.com/tdiesler">Томас Дайслер</a>, <a href="https://github.com/VinodAnandan">Винод Анандан</a>,
+<a href="https://github.com/Vitalisn4">Palpable</a> и <a href="https://github.com/wistefan">Штефану Видеманну</a> за вклад!</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_verify_credentials_with_oid4vp_experimental">Проверка учетных данных с помощью OID4VP (экспериментальная версия)</h4>
+<div class="paragraph">
+<p>Организациям, использующим поддающиеся проверке учетные данные, необходим способ принимать представления учетных данных из цифровых кошельков в рамках процесса входа в систему, не требуя традиционного пароля.</p>
+</div>
+<div class="paragraph">
+<p>Keycloak теперь может действовать как верификатор OID4VP, обеспечивая потоки аутентификации, когда пользователи предоставляют проверяемые учетные данные из своих кошельков.
+Верификатор поддерживает потоки представления между устройствами и режим зашифрованного ответа <code>direct_post.jwt</code>.
+Материал Trust для проверки учетных данных можно делегировать внешнему поставщику удостоверений по псевдониму, а средства сопоставления пользовательских атрибутов и сеансов SD-JWT доступны для извлечения утверждений из представленных учетных данных.</p>
+</div>
+<div class="paragraph">
+<p>Спасибо <a href="https://github.com/dominikschlosser">Доминику Шлоссеру</a> за этот вклад.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_react_to_account_status_changes_with_shared_signals_framework_experimental">Реагировать на изменения статуса аккаунта с помощью Shared Signals Framework (экспериментальная версия)</h4>
+<div class="paragraph">
+<p>Экспериментальная поддержка Shared Signals Framework (SSF) теперь генерирует типы событий RISC <code>account-disabled</code> и <code>account-enabled</code>, когда пользователь включен или отключен, расширяя охват за пределы сеанса CAEP и событий учетных данных, которые поставлялись в 26.7. Кроме того, структура событий была пересмотрена для лучшего соответствия спецификациям CAEP и RISC, а хранилище событий администратора больше не получает непроверенные полезные данные, чтобы предотвратить утечку личных данных.</p>
+</div>
+<div class="paragraph">
+<p>Подробнее см. в руководстве по <a href="https://www.keycloak.org/securing-apps/ssf-support">Shared Signals Framework</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_parameterized_formerly_dynamic_scopes_preview_support_preview">Поддержка предварительного просмотра параметризованных (ранее динамических) областей (предварительная версия)</h4>
+<div class="paragraph">
+<p>Параметризованные области (ранее известные как динамические области) позволяют clients передавать значение параметра вместе с именем области в запросе авторизации OAuth 2.0. Это особенно полезно, когда область представляет собой объект с большим или динамическим набором значений (например, имя проекта, например <code>project:12345</code>), что предотвращает необходимость предварительного определения бесчисленных отдельных областей client в Keycloak.</p>
+</div>
+<div class="paragraph">
+<p>Параметризованные области официально перешли из экспериментального статуса в предварительный.</p>
+</div>
+<div class="paragraph">
+<p>Подробнее об этой функции см. в <a href="https://www.keycloak.org/docs/26.8.0/server_admin/#_parameterized_client_scopes">Руководстве по администрированию сервера</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_token_exchange_delegation_with_consent_fgap_authorization_and_audit_trail_preview">Делегирование обмена токенами с согласия, авторизацией FGAP и контрольным журналом (предварительная версия)</h4>
+<div class="paragraph">
+<p>Приложениям, таким как агенты искусственного интеллекта и инструменты автоматизации, требуется ограниченный доступ на основе согласия, чтобы действовать от имени пользователя, не требуя привилегий администратора или раскрывая конфиденциальные учетные данные.</p>
+</div>
+<div class="paragraph">
+<p>Теперь пользователи могут делегировать доступ к приложению client посредством согласия OAuth, используя новую параметризованную область <code>delegation:client:<client-id></code>.
+Результирующий токен включает утверждение <code>act</code>, идентифицирующее client как актера.
+В отличие от делегирования администратора-пользователя, делегирование client не предоставляет доступ администратору API, даже если client содержит учетные данные учетной записи службы, гарантируя, что утечка токена делегирования не сможет повысить привилегии.
+Области <code>delegation:user</code> и <code>delegation:client</code> client теперь автоматически создаются как дополнительные области во всех областях, а авторизация делегирования контролируется исключительно с помощью расширенных разрешений администратора версии 2 с использованием областей <code>delegate</code> и <code>delegate-members</code>.
+События аудита делегирования теперь включают идентификатор client, ​​а стандартный обмен токенами отклоняет субъектные токены, содержащие утверждения делегирования, чтобы предотвратить обход.
+Новый исполнитель политики client позволяет администраторам ограничивать утверждение <code>may_act</code> в токенах доступа, предоставляя каждому client контроль над тем, какие client могут участвовать в делегировании.</p>
+</div>
+<div class="paragraph">
+<p>Статус поддержки делегирования обмена токенами теперь доступен для предварительного просмотра.</p>
+</div>
+<div class="paragraph">
+<p>Подробнее см. в разделе <a href="https://www.keycloak.org/securing-apps/token-exchange#_token-exchange-delegation">Делегирование обмена токенами</a>.</p>
+</div>
+<div class="sect4">
+<h5 id="_track_impersonation_across_token_lifecycle_and_downstream_services">Отслеживать выдачу себя за другое лицо на протяжении жизненного цикла токена и последующих сервисов</h5>
+<div class="paragraph">
+<p>Когда администратор выдает себя за пользователя, нижестоящие серверы ресурсов и системы аудита не имеют надежного способа определить, был ли токен выдан под другим лицом или кем был имитатор.</p>
+</div>
+<div class="paragraph">
+<p>События жизненного цикла токена (<code>CODE_TO_TOKEN</code>, <code>REFRESH_TOKEN</code> и другие) теперь дополнены подробностями <code>impersonator</code> и <code>impersonator_id</code>, обеспечивая полный контрольный журнал всех операций с токенами, выполняемых при олицетворении.
+Кроме того, токены, выданные в ходе сеансов олицетворения, теперь включают утверждение <code>act</code> (актёр) (<a href="https://datatracker.ietf.org/doc/html/rfc8693#section-4.1">RFC 8693, раздел 4.1</a>) как в токенах доступа, так и в токенах идентификатора, что позволяет нижестоящим серверам ресурсов идентифицировать имитатора.
+Утверждение всегда присутствует и не может быть отключено.</p>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_secure_client_cluster_node_registration">Безопасная регистрация узла кластера client</h4>
+<div class="paragraph">
+<p>Новый исполнитель политики client, <code>secure-client-node-hostname</code>, доступен для защиты от подделки запросов на стороне сервера (SSRF) через конечную точку регистрации узла кластера устаревшего адаптера (<code>/clients-managements/register-node</code>).
+Конфиденциальный client мог ранее зарегистрировать выбранное злоумышленником имя хоста, которое Keycloak позже будет использовать в качестве места назначения для обратных вызовов управления, таких как распространение выхода из системы и push-отзыв.</p>
+</div>
+<div class="paragraph">
+<p>Когда исполнитель подключен к политике client, имена хостов узлов проверяются на соответствие настроенному администратором списку шаблонов регулярных выражений перед сохранением. Регистрации, не соответствующие ни одному шаблону, отклоняются.</p>
+</div>
+<div class="paragraph">
+<p><strong>Эта защита является добровольной, и ее необходимо явно настроить, чтобы она вступила в силу.</strong></p>
+</div>
+<div class="paragraph">
+<p>Администраторам, управляющим развертываниями, использующими функцию регистрации узлов адаптера прежних версий, следует добавить исполнитель <code>secure-client-node-hostname</code> в политику client и настроить разрешенные шаблоны имен хостов.
+Шаблоны имен хостов совпадают с именами хостов DNS и адресами IPv4. Суффиксы портов всегда отклоняются. Шаблоны сопоставляются с простым именем хоста или IP-адресом.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_administration">Администрирование</h3>
+<div class="sect3">
+<h4 id="_declarative_client_management_with_admin_api_v2_preview">Декларативное управление client с администратором API v2 (предварительная версия)</h4>
+<div class="paragraph">
+<p>Client Admin API v2, представленный в качестве экспериментальной функции в Keycloak 26.7, переведен в предварительную версию.
+Теперь его можно включить с помощью <code>--features=preview</code> или <code>--features=client-admin-api:v2</code>.</p>
+</div>
+<div class="paragraph">
+<p>API обеспечивает строгую проверку, декларативную конфигурацию и точную спецификацию OpenAPI для управления OIDC и SAML clients.
+Его можно использовать через Java client, автоматически сгенерированный JavaScript client и CLI, а оператор Keycloak использует его для декларативного управления client через <code>KeycloakOIDCClient</code> и <code>KeycloakSAMLClient</code> пользовательские ресурсы.</p>
+</div>
+<div class="paragraph">
+<p>Пользовательские ресурсы <code>KeycloakOIDCClient</code> и <code>KeycloakSAMLClient</code> оператора также были переведены в предварительную версию.</p>
+</div>
+<div class="paragraph">
+<p>Дополнительную информацию см. в <a href="https://www.keycloak.org/admin-api/admin-api-v2">руководстве администратора API v2</a> и в <a href="https://www.keycloak.org/operator/managing-clients">руководстве оператора Keycloak Clients</a>. Обратная связь приветствуется!</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_client_secret_rotation_supported">Client Секретная ротация (поддерживается)</h4>
+<div class="paragraph">
+<p>Ротация секретов client в производстве без простоев требовала ручной координации и рисковала перебоями в обслуживании, если старый секрет становился недействительным до того, как все потребители перешли на новый.</p>
+</div>
+<div class="paragraph">
+<p>Ротация секретов Client позволяет конфиденциальным пользователям client ротировать свои секреты с помощью политик client, сохраняя до двух одновременно активных секретов для плавной ротации без простоев.
+Администраторы могут планировать график ротации и предвидеть, когда приложениям потребуется принять новый секрет, что снижает риск утечки секрета.</p>
+</div>
+<div class="paragraph">
+<p>В этом выпуске Client Secret Rotation переведен с предварительной версии на поддерживаемую.
+Дополнительную информацию см. в <a href="https://www.keycloak.org/docs/26.8.0/server_admin/#_secret_rotation">Руководстве по администрированию сервера</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_invite_users_automatically_with_workflows">Автоматически приглашать пользователей с помощью рабочих процессов</h4>
+<div class="paragraph">
+<p>Отправка электронных писем с приглашениями вновь созданным пользователям ранее требовала внешней автоматизации или вызова конечной точки <code>execute-actions-email</code> администратора REST API.</p>
+</div>
+<div class="paragraph">
+<p>Новый шаг рабочего процесса <code>invite-user</code> автоматически отправляет электронное письмо с токеном действия при создании пользователя, без необходимости использования внешних инструментов или специального поставщика шагов рабочего процесса.
+Администраторы могут настроить, какие обязательные действия должен выполнить пользователь (по умолчанию обновление пароля и проверка электронной почты), а также при необходимости указать client и URI перенаправления для потока после завершения.</p>
+</div>
+<div class="paragraph">
+<p>Подробную информацию см. в <a href="https://www.keycloak.org/docs/26.8.0/server_admin/#_workflow_steps_">руководстве по определению шагов</a>.</p>
+</div>
+<div class="paragraph">
+<p>Спасибо <a href="https://github.com/bilkoua">bilkoua</a> за этот вклад.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_protocol_mapper_allow_list_for_admin_rest_api">Разрешенный список сопоставителя протокола для администратора REST API</h4>
+<div class="paragraph">
+<p>Политики Client теперь предоставляют исполнителя <code>allowed-protocol-mappers</code> для ограничения типов преобразователей протоколов, которые можно создавать или обновлять через выделенные конечные точки преобразователя протоколов REST API администратора.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_scim_api_supported">SCIM API (поддерживается)</h4>
+<div class="paragraph">
+<p>SCIM (система управления междоменной идентификацией) API предоставляет стандартизированный интерфейс для управления пользователями и группами внутри области. Он обеспечивает плавную интеграцию с системами управления идентификацией и приложениями, поддерживающими протокол SCIM.</p>
+</div>
+<div class="paragraph">
+<p>В этом выпуске SCIM API переведен с предварительной версии на поддерживаемую. SCIM API получил значительные улучшения, включая поддержку многозначных атрибутов пользователя, разрешения профиля пользователя, детальные разрешения администратора в поисковых фильтрах и улучшенную производительность для больших баз пользователей.
+Дополнительную информацию см. в документации <a href="https://www.keycloak.org/docs/26.8.0/server_admin/#_managing_scim">Управление пользователями и группами с помощью SCIM</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_configuring_and_running">Настройка и запуск</h3>
+<div class="sect3">
+<h4 id="_multi_cluster_v2_supported">Мультикластер v2 (поддерживается)</h4>
+<div class="paragraph">
+<p>Мультикластер v2 позволяет подключать два или более кластеров Keycloak без внешнего кластера Infinispan с помощью функции <code>без сохранения состояния</code>.
+Данные сеанса хранятся в базе данных, что упрощает архитектуру развертывания по сравнению с мультикластерной версией 1.</p>
+</div>
+<div class="paragraph">
+<p>В этом выпуске мультикластерная версия 2 и функция <code>без сохранения состояния</code> переведены с предварительной версии на поддерживаемую.
+По умолчанию эта функция отключена, но ее можно включить с помощью <code>--features=stateless</code>.
+Новое руководство по развертыванию для сред без ОС и виртуальных машин теперь доступно наряду с существующим руководством Kubernetes.
+Более подробную информацию см. в разделе <@links.ha id="multi-cluster-v2-introduction" />.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_multi_cluster_v1_deprecated">Мультикластер v1 (устарело)</h4>
+<div class="paragraph">
+<p>Мультикластер v1 (функция <code>мультисайт</code>) устарела и будет удалена в будущем основном выпуске.
+Рекомендуемой заменой является мультикластер v2, в котором используется функция <code>stateless</code>.
+Это упрощает архитектуру развертывания за счет исключения внешнего кластера Infinispan и его межсайтовой репликации.</p>
+</div>
+<div class="paragraph">
+<p>Если вы используете <code>--features=multi-site</code>, перейдите на <code>--features=stateless</code>.
+Инструкции по миграции см. в разделе <a href="https://www.keycloak.org/high-availability/multi-cluster-v2/migrate-from-v1-to-v2">Миграция с мультикластерной версии 1 на версию 2</a> в Руководстве по высокой доступности.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_support_for_encrypted_pem_files_for_tls_certificate_and_private_key">Поддержка зашифрованных файлов PEM для сертификата TLS и закрытого ключа</h4>
+<div class="paragraph">
+<p>Раньше для развертывания Keycloak с зашифрованными закрытыми ключами требовалось преобразовать их в незашифрованный формат или использовать хранилище ключей, что усложняло работу.</p>
+</div>
+<div class="paragraph">
+<p>Keycloak теперь поддерживает зашифрованные закрытые ключи PKCS#8 в формате PEM для конфигурации HTTPS.
+Используйте новую опцию <code>--https-certificate-key-file-password</code>, чтобы указать пароль для расшифровки.
+Интерфейс управления также поддерживает это через <code>--https-management-certificate-key-file-password</code>.
+Подробную информацию см. в разделе <@links.server id="enabletls"/>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_login_failures_now_stored_in_the_database">Ошибки входа теперь сохраняются в базе данных</h4>
+<div class="paragraph">
+<p>Данные об обнаружении грубой силы теперь по умолчанию сохраняются в базе данных, поэтому временно заблокированные пользователи остаются заблокированными при перезапуске кластера.
+При развертывании с использованием функций <code>многосайтовый</code> или <code>бескластерный</code> ошибки входа продолжают сохраняться во внешнем кластере Infinispan.
+Предыдущее поведение в памяти доступно как <code>login-failures:v1</code>, но оно устарело.
+Подробную информацию см. в <a href="https://www.keycloak.org/docs/26.8.0/upgrading/">Руководстве по обновлению</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_first_class_cli_options_for_cluster_and_node_name">Первоклассные параметры CLI для имени кластера и узла</h4>
+<div class="paragraph">
+<p>Имя кластера встроенного кэша и имя узла теперь можно настроить с помощью новых параметров <code>--cache-embedded-cluster-name</code> и <code>--cache-embedded-node-name</code> CLI, заменяющих ранее требуемые низкоуровневые параметры SPI.</p>
+</div>
+<div class="paragraph">
+<p>По умолчанию имя узла представляет собой случайное значение, генерируемое при каждом запуске, что затрудняет сопоставление метрик, журналов и диагностики JGroups при перезапусках.
+Установка стабильного имени узла особенно полезна для инструментов наблюдения, таких как информационные панели Grafana и агрегирование журналов.</p>
+</div>
+<div class="paragraph">
+<p>При развертывании с помощью оператора Keycloak имя узла теперь автоматически задается как имя модуля Kubernetes (например, <code>keycloak-0</code>).
+Для автономных развертываний на Kubernetes установите <code>KC_CACHE_EMBEDDED_NODE_NAME</code>, используя нисходящий API, чтобы ввести имя модуля.
+Для развертываний, отличных от Kubernetes, передайте <code>--cache-embedded-node-name=<name></code> со значением, которое уникально идентифицирует каждый узел.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_automatic_non_blocking_index_creation_for_large_tables">Автоматическое создание неблокирующего индекса для больших таблиц</h4>
+<div class="paragraph">
+<p>При обновлении Keycloak с большими таблицами базы данных создание индекса ранее пропускалось во время миграции схемы, чтобы избежать блокировки запуска.
+Операторам приходилось создавать недостающие индексы вручную.</p>
+</div>
+<div class="paragraph">
+<p>Keycloak теперь автоматически создает пропущенные индексы в фоновом режиме после запуска, используя неблокирующее создание индексов в PostgreSQL, Oracle, MySQL/MariaDB и поддерживаемых выпусках Microsoft SQL Server.
+Недействительные индексы PostgreSQL, оставшиеся после неудачных предыдущих попыток, обнаруживаются и воссоздаются автоматически.
+В базах данных без поддержки неблокировки Keycloak продолжает регистрировать SQL для выполнения вручную.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_vert_x_based_outbound_http_client_experimental">Исходящий HTTP client на основе Vert.x (экспериментальный)</h4>
+<div class="paragraph">
+<p>Keycloak использует Apache HTTP Client для всех исходящих подключений к внешним службам, таким как поставщики удостоверений, ответчики OCSP и конечные точки выхода из обратного канала.
+Поскольку Keycloak уже работает на Vert.x/Netty для входящего трафика, использование отдельного стека HTTP для исходящих соединений добавляет ненужную сложность и накладные расходы на зависимости.</p>
+</div>
+<div class="paragraph">
+<p>Keycloak теперь предоставляет экспериментальный HTTP client на основе Vert.x, который заменяет Apache HTTP Client на Vert.x/Netty для всех исходящих соединений.
+Чтобы включить его, запустите Keycloak с помощью <code>--features=http-client:v2</code>.</p>
+</div>
+<div class="paragraph">
+<p>Если этот параметр включен, весь исходящий HTTP-трафик использует HTTP client Vert.x.
+Существующие параметры конфигурации работают таким же образом.</p>
+</div>
+<div class="paragraph">
+<p>Подробную информацию см. в <a href="https://www.keycloak.org/server/outgoinghttp">руководстве по настройке исходящих HTTP-запросов</a>.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_helm_chart_operator_install_experimental">Установка оператора Helm Chart (экспериментальная)</h4>
+<div class="paragraph">
+<p>Keycloak теперь выпускает экспериментальную диаграмму Helm для установки Оператора.</p>
+</div>
+<div class="paragraph">
+<p>Инструкции по установке см. в <a href="https://www.keycloak.org/guides#operator">Руководстве оператора</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_organizations">Организации</h3>
+<div class="sect3">
+<h4 id="_shared_identity_providers_across_organizations">Общие поставщики удостоверений в организациях</h4>
+<div class="paragraph">
+<p>Поставщики удостоверений теперь могут быть связаны с несколькими организациями, что позволяет использовать такие сценарии, как один поставщик корпоративных удостоверений, обслуживающий пользователей из разных бизнес-подразделений или дочерних компаний, каждое из которых представлено как отдельная организация. Каждая ссылка на поставщика удостоверений имеет собственную конфигурацию автоматического членства и типа членства, что позволяет детально контролировать процесс регистрации пользователей в каждой организации.</p>
+</div>
+<div class="paragraph">
+<p>Маршрутизация домена перенесена от поставщика удостоверений к сущности домена. Каждый домен может независимо указать, какой поставщик удостоверений будет обрабатывать аутентификацию и будут ли пользователи автоматически перенаправляться. Шлюз домена обеспечивает изоляцию между организациями: пользователь автоматически добавляется только в организацию, которая претендует на его домен электронной почты, даже если несколько организаций используют одного и того же поставщика удостоверений.</p>
+</div>
+<div class="paragraph">
+<p>Новые ссылки на поставщика удостоверений, созданные после обновления по умолчанию до неуправляемого типа членства. Существующие ссылки переносятся с типом «Управляемый», чтобы сохранить предыдущее поведение.</p>
+</div>
+<div class="paragraph">
+<p>Инструкции по установке и общие шаблоны настройки см. в разделе <a href="https://www.keycloak.org/docs/26.8.0/server_admin/#common-organization-setup-recipes_server_administration_guide">Общие рецепты настройки</a> в Руководстве по администрированию сервера. Подробности миграции см. в <a href="https://www.keycloak.org/docs/26.8.0/upgrading/">Руководстве по обновлению</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_themes">Темы</h3>
+<div class="sect3">
+<h4 id="_redesigned_identity_provider_buttons_on_the_login_page">Измененный дизайн кнопок поставщика удостоверений на странице входа</h4>
+<div class="paragraph">
+<p>Раздел поставщика социальных удостоверений на странице входа был обновлен: появились обновленные значки, новый макет разделителей и улучшенные надписи на кнопках.</p>
+</div>
+<div class="paragraph">
+<p>Если у вас есть собственная тема входа, подробности об изменениях см. в <a href="https://www.keycloak.org/docs/26.8.0/upgrading/">Руководстве по обновлению</a>.</p>
+</div>
+</div>
+</div>
+<h2>Обновление</h2>
+<p>Перед обновлением ознакомьтесь с <a href="https://www.keycloak.org/docs/latest/upgrading/#migration-changes">руководством по переходу</a>, чтобы ознакомиться с полным списком изменений.</p>
+<h2>Все решенные проблемы</h2>
+<h3>Исправления безопасности</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/50444">#50444</a> [CVE-2026-12388] Повышение роли администратора сопоставителя IdP <code>Идентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50618">#50618</a> [CVE-2026-14781] Брокер OIDC применяет id_token email_verified к электронной почте с информацией о пользователе, помечая непроверенные адреса как проверенные <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51865">#51865</a> [CVE-2026-19608] Утверждения групп только по имени позволяют группам с одинаковыми именами соответствовать групповым политикам для конкретного пути <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52168">#52168</a> CVE-2026-54515 CVE-2026-59889 com.fasterxml.jackson.core:jackson-databind 2.22.0 <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52169">#52169</a> CVE-2026-59903 io.netty:netty-codec-http:4.1.136.Final <code>dist/quarkus</code></li>
+</ul>
+<h3>Слабые стороны</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/47295">#47295</a> Учетные данные привязки LDAP отправляются на новый сервер при изменении URL-адреса подключения <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49022">#49022</a> Конечная точка SAML ECP возвращает противоречивый тип контента в ответах об ошибках <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49220">#49220</a> Конечные точки Client GET возвращают необработанные секреты client для просмотра - владельцы ролей clients <code>admin/rbac</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49239">#49239</a> Прекратить хранение закрытых ключей client в базе данных и прекратить поддержку создания конечных точек <code>admin/rbac</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49242">#49242</a> Замена учетных данных по маске SMTP не проверяет, не были ли изменены поля назначения <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49610">#49610</a> Задокументируйте границы trust для условий на основе атрибутов с включенной саморегистрацией <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49784">#49784</a> Конечная точка UserInfo: добавлена проверка нуля для SignatureProvider при проверке токенов носителя JWT <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49785">#49785</a> Конечная точка UserInfo: изящная обработка неправильного заголовка Content-Type <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50123">#50123</a> Client проверка схемы URI baseUrl отсутствует во время области и частичного импорта <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50124">#50124</a> OIDC: инвертированное возвращаемое значение в пути обратной совместимости `compareSessionIdWithSessionCookie()` <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50131">#50131</a> Client Policies: отсутствует принудительное применение `allowed-protocol-mappers` для операций сопоставителя протокола REST REST администратора API <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50135">#50135</a> OIDC: URI запроса PAR хранятся в одноразовом кэше без привязки области <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50368">#50368</a> OID4VCI: учетная запись API удаляет конечную точку для выданных проверяемых учетных данных, отсутствует проверка права собственности <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50468">#50468</a> Параметризованные области: перечисление имен пользователей перед аутентификацией с помощью типов области имени пользователя/делегирования </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50469">#50469</a> Параметризованные области: разрешение префикса по первому совпадению позволяет разрешающей области затенять более строгую область. </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50470">#50470</a> Параметризованные области: CustomRegexScopeType применяет регулярное выражение администратора к неограниченному вводу злоумышленника без ограничения длины </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50471">#50471</a> SCIM: отсутствует проверка нижней границы параметра count в операциях со списком <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50473">#50473</a> SCIM: операции с членами конечной точки групп не требуют принудительной проверки isAdminUser <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50475">#50475</a> SCIM: список операций PATCH не имеет ограничений по размеру — отсутствует применение maxOperations <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50489">#50489</a> Client API v2: временное создание client с помощью оболочки addClient() обходит авторизацию на уровне области <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50493">#50493</a> Client API v2: Оператор отключает проверку имени хоста TLS для подключения администратора <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50517">#50517</a> OID4VCI: key_attestations_required не применяется, когда заголовок key_attestation отсутствует в доказательстве JWT <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50518">#50518</a> OID4VCI: цепочка аттестации ключей x5c проверяется на соответствие системным сертификатам без EKU или отзыва <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50520">#50520</a> OID4VCI: параметр неограниченного срока действия в /create-credential-offer позволяет использовать неопределенные коды предварительной аутентификации <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50521">#50521</a> OID4VCI: getAttestationRequirements() жестко кодирует ключ проверки типа для игнорирования jwt других типов <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50523">#50523</a> OID4VCI: подписывающая сторона LD-VC извлекает удаленные URL-адреса @context через HTTP без списка разрешенных или кэша <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50524">#50524</a> OID4VCI: редактируемый пользователем атрибут Did, используемый в качестве субъекта учетных данных с уникальностью только для локальной области <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50533">#50533</a> Identity Broker v2: токен неправильного идентификатора удостоверения личности возвращается после привязки учетной записи из-за примечания к сеансу без пространства имен <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50602">#50602</a> Обработка проблем объединения соединений HTTP/2, возникающих из подстановочных сертификатов <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50749">#50749</a> OID4VC JWT-доказательство Путаница типов утверждений JWK приводит к сбою при проверке доказательства <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50934">#50934</a> При расшифровке запроса учетных данных принимается RSA1_5 для ключей шифрования RSA-OAEP-256 <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50965">#50965</a> URI client-policy исполнители опускают URI выхода из переднего канала OIDC <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50985">#50985</a> Пользователи SCIM фильтруют утечку информации о членстве в скрытых группах в рамках FGAP <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50986">#50986</a> Фильтр групп SCIM обнаруживает скрытое членство пользователей в рамках FGAP <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50987">#50987</a> SCIM читает и фильтрует в обход разрешений на просмотр профиля пользователя для сопоставленных атрибутов <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50988">#50988</a> События членства в группах рабочего процесса путают группы с косой чертой и вложенными путями <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50989">#50989</a> События предоставления ролей рабочего процесса соответствуют ролям client и области по простому имени <code>workflows</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50991">#50991</a> Пользователь SCIM записывает обход разрешений на редактирование профиля пользователя для пользовательских атрибутов <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50999">#50999</a> Вращение токена обновления за одну секунду позволяет воспроизвести устаревший токен <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51109">#51109</a> Проверка SD-JWT принимает подписи, алгоритм которых отличается от заголовка JWS <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51127">#51127</a> Постоянные пользовательские сеансы: кэш-промах безоговорочно восстанавливает кэш из БД, восстанавливая удаленные сеансы <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51139">#51139</a> Информация о сервере предоставляет сведения о работе базы данных администраторам области просмотра <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51158">#51158</a> Частичные фильтры пользователей игнорируют членство в группе-предке, запрещает <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51211">#51211</a> SAML: добавить проверку подписи для входящих сообщений LogoutResponse <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51212">#51212</a> ДЖОЗЕ: декодер Base64Url выдает непроверяемое исключение при вводе только для заполнения <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51241">#51241</a> Client события администрирования обновления сохраняют атрибуты закрытого ключа <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51242">#51242</a> При регенерации токена доступа к регистрации сохраняются токены живого носителя в событиях администратора <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51243">#51243</a> Выход из системы, инициированный RP, может подавить выход из системы вышестоящего брокера с помощью поддельного initiating_idp <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51276">#51276</a> Неограниченный Class.forName() для параметра запроса в ComponentResource.getSubcomComponentConfig <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51311">#51311</a> Неаутентифицированное исключение NullPointerException (HTTP 500) в OIDC Динамическая регистрация Client PUT через поле "область" (CWE-476) <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51328">#51328</a> Client только для чтения Свойства client можно обойти во время регистрации <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51535">#51535</a> Обновление Admin API v2 client не очищает устаревшие ротированные секретные атрибуты <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51699">#51699</a> Отсутствуют заголовки безопасности при перенаправлении корневого пути, когда настроен относительный путь http <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52013">#52013</a> [OID4VCI] неаутентифицированный оракул заполнения RSA1_5 в запросах учетных данных OID4VCI <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52058">#52058</a> Добавьте предупреждение о динамических URL-адресах, чтобы отразить опасность загрязнения имен хостов <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52105">#52105</a> OID4VC выдал удаление учетных данных, не ограниченное путем пользователя или областью <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52106">#52106</a> Кэш ключей метаданных SAML не становится недействительным в обновлениях client <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52398">#52398</a> Одновременное завершение одной церемонии регистрации WebAuthn сохраняет несколько учетных данных без пароля <code>authentication/webauthn</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52400">#52400</a> Дефекты синтаксического анализатора управления ответом на политику паролей LDAP — конфликт тегов предупреждений/ошибок (подделка и подавление принудительной смены пароля), а также неперехваченное исключение NumberFormatException при входе в систему <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52598">#52598</a> События PATCH членства в SCIM исключают измененную связь из журнала аудита <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52599">#52599</a> Устаревшие роли запросов SCIM определяют членство между ресурсами, когда FGAP отключен <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52640">#52640</a> Группа SCIM DELETE обходит защиту административных ресурсов через каскад </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52642">#52642</a> Удаление пользователя SCIM пропускает очистку состояния безопасности </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52644">#52644</a> Предикат завершения на основе отсутствия не может отличить использованные события от никогда не сохраняющихся </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52645">#52645</a> Массовое выполнение HQL-обновления обходит классификацию безопасности AsyncCommitIntegrator </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52646">#52646</a> Одновременные сбои на границе сброса методом перебора могут стереть вновь записанные попытки. </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52650">#52650</a> Классификация асинхронной фиксации LoginFailureEntity может сбрасывать счетчики ошибок после переключения на другой ресурс <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52651">#52651</a> Многокластерная версия 2 RPO «Без потери данных» конфликтует с асинхронной фиксацией по умолчанию эфемерных данных <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52664">#52664</a> Список запрещенных паролей можно обойти при использовании турецкой локали <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52665">#52665</a> Роль client с тем же именем разрешает предлагать учетные данные, ориентированные на жертву, из-за путаницы в пространстве имен ролей <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52666">#52666</a> Повторное использование повернутого токена обновления OID4VCI неоднократно перевыпускает полномочия учетных данных <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52667">#52667</a> Сопоставленный атрибут, редактируемый пользователем, может продлить срок действия учетных данных SD-JWT за пределы срока службы, настроенного эмитентом <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52668">#52668</a> При выдаче учетных данных игнорируется снимок утвержденного администратором атрибута <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52669">#52669</a> Неаутентифицированные запросы учетных данных запускают расшифровку JWE закрытого ключа перед аутентификацией носителя <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52670">#52670</a> Обновление украденного целевого предложения позволяет другому пользователю обойти обязательную для предложения выдачу <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52671">#52671</a> Выдача OID4VCI SD-JWT обеспечивает раскрытие утверждений массива по принципу «все или ничего» <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52681">#52681</a> kcadm сохраняет общедоступные разрешения для существующих файлов конфигурации <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52684">#52684</a> Поиск SCIM записывает необработанные значения фильтра в журналы отладки <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52691">#52691</a> Маршрутизация поставщика обмена токенами позволяет токенам делегирования обходить проверку субъекта через стандартный обмен <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52696">#52696</a> На восстановленных сайтах может применяться устаревшая конфигурация безопасности на срок до одного часа <code>хранения</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52732">#52732</a> [OID4VCI] Убедитесь, что токен доступа OID4VCI можно использовать только для конечной точки учетных данных <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52919">#52919</a> OID4VCI: предотвращение утечки памяти и добавление предела распаковки <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53166">#53166</a> При импорте области политика связи организации-IdP сбрасывается до разрешающих значений по умолчанию. <code>Идентификация-брокер</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53307">#53307</a> При чтении поставщика удостоверений раскрываются ссылки организации за пределами области действия вызывающего объекта <code>Идентификация</code></li>
+</ul>
+<h3>Устаревшие функции</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/44062">#44062</a> Следует ли признать делегирование учетных данных Kerberos устаревшим? </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51921">#51921</a> Устаревшие устаревшие переключатели OIDC client из «Режимов совместимости OpenID Connect» <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52121">#52121</a> Упразднить нестабильные сеансы и разрешить отказ от кэширования сеансов. </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52923">#52923</a> Устаревший параметр «Разрешена полная область» client переключатель <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53219">#53219</a> Упразднить других поставщиков регистрации client, кроме OIDC. </li>
+</ul>
+<h3>Удаленные функции</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/51897">#51897</a> Устаревший маршрут из файла cookie AUTH_SESSION_ID для закрепленных сеансов </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52130">#52130</a> Устарела бескластерная функция </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52480">#52480</a> Оператор области EOL Keycloak </li>
+</ul>
+<h3>Новые функции</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/16738">#16738</a> Поддерживается секретная ротация client </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48899">#48899</a> SSF: добавлена поддержка события RiscAccountPurged <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50644">#50644</a> [OID4VP] Поддержка режима ответа Direct_post.jwt (зашифрованного) <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50876">#50876</a> обновить тесты администратора client для использования сортировки и фильтрации </li>
+</ul>
+<h3>Улучшения</h3>
+<ул>
+<li><a href="ZZPH158Z">#16947</a> group.spec.ts не содержит примера добавления атрибутов при создании групп <code>admin/client-js</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/22524">#22524</a> Улучшение <code>переводов сообщений об ошибках WebAuthn</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/22962">#22962</a> Ответы SAML с недействительными подписями <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/27437">#27437</a> Принять зашифрованный ключ сертификата PEM TLS </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/32080">#32080</a> Infinispan: кэш LoginFailures не должен быть неограниченным </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/40211">#40211</a> Добавить ссылку на clients в подсказку UsedBy для списка потоков аутентификации в пользовательском интерфейсе администратора <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/40246">#40246</a> Выбор значения в поле со списком, которого нет в списке по умолчанию <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/43741">#43741</a> Параметризованный client_id в ссылке приглашения организации и токене приглашения <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/44605">#44605</a> Метрики Infinispan не должны содержать метку динамического узла </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/44963">#44963</a> Ошибки PassKey «Требование проверки пользователя» не переводятся <code>переводы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/46555">#46555</a> Параллельное создание индекса на PostgreSQL и других базах данных для миграции БД <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/47921">#47921</a> Консоль учетной записи: добавьте завершение сеанса для каждого приложения на странице приложений <code>account/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/47945">#47945</a> Хорошие инструкции по прокси-серверу для готовой к работе установки Keycloak </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48063">#48063</a>refresh_expires_in имеет значение 0 для автономных токенов, когда отключено максимальное ограничение автономной сессии, но сервер принудительно применяет режим ожидания автономной сессии <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48216">#48216</a> Администратор KeyCloak Client — поддержка Jackson 3 <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48349">#48349</a> Обновите FreeMarker до самой последней версии </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48448">#48448</a> Атаки с перепривязкой DNS для создания шикарных SSRF <code>документов</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48847">#48847</a> Обновить Vale </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49039">#49039</a> Подписанный JWT — федеративный: поддержка управляемого Kubernetes (EKS, GKE, AKS) посредством динамического обнаружения эмитента OIDC <code>идентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49044">#49044</a> Лучшее управление памятью с помощью argon2 <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49056">#49056</a> Сделайте поле «Роли» необязательным на вкладке «Оценка авторизации client» </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49297">#49297</a> Добавить шаг рабочего процесса `invite-user` <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49493">#49493</a> [SAST] Ограничить прямой доступ к переменной `issuedFor` </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49549">#49549</a> Обновление до Quarkus 3.40 LTS </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49767">#49767</a> Рефакторинг SSF для использования keycloak-admin-client и формы перехватчика реакции </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49874">#49874</a> Как создать запись JFR с помощью стандартных инструментов JDK <code>наблюдаемость</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49968">#49968</a> Переключить внутренний HTTP client с Apache на Vert.x/Netty </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50159">#50159</a> Сделайте UuidUnmodified более общим, чтобы мы могли использовать его в нескольких полях <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50221">#50221</a> Добавьте методы, не связанные с конечной точкой, по умолчанию в интерфейсы администратора api v2, необходимые для ввода текста. </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50695">#50695</a> [OID4VCI] Реализация отсутствующих тестов на соответствие HAIP <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50803">#50803</a> Задокументируйте SPI политики паролей в Руководстве разработчика сервера </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50911">#50911</a> Обеспечить последовательный откат транзакций по всем путям ответа на ошибку <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50948">#50948</a> Сортировка приложений в консоли учетной записи </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50970">#50970</a> Отсутствие индекса в WORKFLOW_STATE.SCHEDULED_STEP_TIMESTAMP приводит к полному сканированию фильтра в рабочих процессах getDueScheduledSteps <code>рабочих процессах</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50992">#50992</a> Изменить дизайн кнопок поставщика удостоверений на странице входа <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51214">#51214</a> Улучшите время выполнения при создании представлений пользователей через профиль пользователя <code>user-profile</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51263">#51263</a> Конечная точка группы организаций по пути возвращает краткое представление вместо полного представления <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51273">#51273</a> Обновите до Quarkus 3.37.4 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51305">#51305</a> Делегирование обмена токенами для Clients <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51310">#51310</a> Обновите до Quarkus 3.38 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51359">#51359</a> Полная поддержка поставщика удостоверений в DSL Test Framework Realm <code>test-framework</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51400">#51400</a> Сериализация пользователей SCIM создает примерно в 200 раз больше экземпляров UserProfile, чем необходимо </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51402">#51402</a> Поиск/список SCIM выполняет безусловный запрос COUNT(*) при каждом запросе </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51403">#51403</a> Строка фильтра SCIM анализируется дважды с помощью грамматики ANTLR4 для каждого запроса </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51413">#51413</a> [CIMD] Индикаторы ресурсов с CIMD </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51428">#51428</a> Обеспечить последовательный откат транзакций в путях ответа об ошибках SCIM <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51432">#51432</a> Обновление до Quarkus 3.38.1 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51450">#51450</a> Объедините компоненты QR-кода и разделителя в теме входа <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51451">#51451</a> [OID4VP] Улучшение макета страницы входа на нескольких устройствах <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51455">#51455</a> Объедините кнопки настройки OTP для использования общего макроса `buttons` <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51481">#51481</a> Представить специальное разрешение делегирования для делегирования обмена токенами <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51489">#51489</a> Добавить актера в токены олицетворения и детали в журналы событий <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51506">#51506</a> Пропустить ненужную инициализацию поставщика для несерверных команд <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51528">#51528</a> События аутентификации должны различать основной и ротируемый секрет client </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51537">#51537</a> Улучшен текст справки для полей разрешений администратора (FGAP) <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51676">#51676</a> Различайте тему входа и консоль учетной записи для уже существующей почты в Keycloak </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51685">#51685</a> SCIM также должен возвращать статус запрещенного ответа для схем и типов ресурсов, если запрос присутствует в запросе </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51687">#51687</a> Поиск с фильтром SCIM должен использовать кэш объектов Infinispan <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51701">#51701</a> Сохраните поставщик.jar mtime в секундах в keycloak-persisted.properties для повторного увеличения Quarkus </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51797">#51797</a> Keycloak со стеком jdbc-ping не удалось создать кластер после процедуры восстановления MariaDB <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51808">#51808</a> Перенацелить quarkus-рядом с веткой Quarkus 3.39 после удаления ветки 3.x </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51851">#51851</a> Избегайте конфликтов по индексам IDX_USER_SESSION_EXPIRATION_* в MS SQL/MySQL </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51854">#51854</a> Оптимизировать размеры индексов для хранения сеансов в базе данных </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51855">#51855</a> Изменения конфигурации Client не распространяются между сайтами <code>infinispan</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51900">#51900</a> Избегайте обновлений IDX_USER_SESSION_EXPIRATION_LAST_REFRESH при каждом обновлении токена </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51938">#51938</a> Обновление до Quarkus 3.39.0.CR1 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51968">#51968</a> Не переносите исключения при удаленном запуске тестов в новой среде тестирования </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52012">#52012</a> Распространить оптимизацию асинхронной фиксации на SQL Server и Oracle </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52126">#52126</a> Упразднить ошибки входа в память и сделать постоянные ошибки входа по умолчанию </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52127">#52127</a> Обновление до Quarkus 3.39.1 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52268">#52268</a> Аутентификатор организации удаляет введенное имя пользователя при переходе к перенаправителю поставщика удостоверений по умолчанию (без подсказки входа в систему) </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52356">#52356</a> Обновление до Quarkus 3.39.2 <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52722">#52722</a> Обновление до Infinispan 16.0.15 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52943">#52943</a> Обновление до Quarkus 3.40.0.CR1 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52988">#52988</a> Кэшируйте проанализированные объявления ресурсов темы, чтобы избежать их повторного анализа при каждом отображении страницы входа в <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52992">#52992</a> Кэшировать разрешенную конфигурацию максимальной длины для параметров запроса OIDC <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52994">#52994</a> Избегайте создания верификатора WebAuthn trust при каждом входе в систему <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53010">#53010</a> Документация MCP для 26.8 </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53211">#53211</a> Добавьте сегмент сеанса и расширенную метку времени в ROOT_AUTH_SESSION для уменьшения конфликтов индексов <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53242">#53242</a> SAML-брокер: выход из системы, инициированный IdP, завершается с ошибкой HTTP 500 и откатывается, если у IdP нет единого URL-адреса службы выхода из системы <code>identity-brokering</code></li>
+</ul>
+<h3>Ошибки</h3>
+<ул>
+<li><a href="https://github.com/keycloak/keycloak/issues/41394">#41394</a> Поток возвращается при изменении языкового стандарта или обновлении страницы (регрессия #30520/#30644) <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/41433">#41433</a> После обновления с 26.0 на 26.1 тема учетной записи экстента keycloak.v3 не работает для пользовательских компонентов <code>account/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/44832">#44832</a> Проблема создания пользователя с определенными группами по умолчанию, с поставщиком удостоверений и федеративным openldap <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/47482">#47482</a> [quarkus-next] ConcurrentModificationException в параллельных шагах сборки Quarkus <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48043">#48043</a> [OID4VCI] c_nonce Воспроизвести <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48188">#48188</a> [OID4VCI] Выдача с потоком кода авторизации предполагает тот же client_id для создания и использования предложений <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/48858">#48858</a> 'view-clients' обходит ограничение 'view-users' через конечные точки 'client-scoped' <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49077">#49077</a> NullPointerException в ResourceIndicatorsPostProcessor, когда аудитория токена доступа равна нулю <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49236">#49236</a> SSF: области Client ssf.read и ssf.manage не создаются, когда SSF включен для существующей области <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49731">#49731</a> Создание новой области из json с использованием kcadm приводит к нарушению PK для KEYCLOAK_ROLE, несмотря на то, что в JSON она определена только один раз. <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49891">#49891</a> [OID4VCI] CNF не включается в sd-jwt, если число_декоев явно не настроено <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/49964">#49964</a> Неверный заголовок Content-Type вызывает HTTP 500 на конечных точках токена вместо 400, соответствующего RFC 6749 §5.2 <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50110">#50110</a> Keycloak не учитывает `--https-trust-store-type` при автоматическом создании <code>ядра</code></li> магазина Trust.
+<li><a href="https://github.com/keycloak/keycloak/issues/50178">#50178</a> Разрешение на основе области допускает область, не связанную с выбранным ресурсом (Admin REST API) <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50190">#50190</a> Консоль администратора: сохранение атрибутов не выполняется, если ключ атрибута — «constructor», «toString» или другое имя Object.prototype <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50209">#50209</a> Вход в систему LifeSciences больше не работает в версии Keycloak 26.6.3 <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50228">#50228</a> Исключения SearchQuery.getFields() <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50362">#50362</a> [CIMD] Аутентификация Claude Desktop отклонена Keycloak: тип гранта jwt-bearer несовместим с общедоступным client <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50535">#50535</a> Пользовательский интерфейс администратора: поиск ресурсов не работает в селекторе оценки авторизации «Ресурсы и области — ключ» <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50590">#50590</a> ConcurrentModificationException в OrganizationAdapter.setAttributes в параллельных PUT /organizations/{id} <code>организациях</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50596">#50596</a> Синхронизация федерации пользователей всегда удаляет всех пользователей области из <code>хранилища кэша пользователей</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50629">#50629</a> REVOKE_GRANT_ERROR предотвращает выход из системы, за исключением случаев, когда консоль учетной записи открыта на другой вкладке <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50684">#50684</a> Привязка артефакта брокера SAML не позволяет проверить подписанный вложенный ответ внутри ArtifactResponse: невозможно разрешить элемент с идентификатором <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50687">#50687</a> Пользовательский интерфейс отображает унаследованную роль как ненаследованную, если та же роль также назначается вручную <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50691">#50691</a> Адрес электронной почты не отображается строчными буквами в делегате «Всегда читать значение из LDAP» (неполное исправление из #43254) <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50694">#50694</a> Ночные тесты на соответствие не проходят <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50700">#50700</a> При экспорте области с пользователями сообщается, что требуется параметр файла, который предоставляется <code>admin/cli</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50720">#50720</a> Trusted Выдача событий SSF сохраняет дословную полезную нагрузку события в событиях администратора <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50788">#50788</a> Ввод --optimized перед командой дает запутанное сообщение об ошибке <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50791">#50791</a> NPE выдается при нулевом секрете в AbstractOauth2IdentityProdivder <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50796">#50796</a> ClientManager.isInternalClient проверяет только «главную» область <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50800">#50800</a> SCIM: роль query-users возвращает пустой массив ресурсов, несмотря на правильные итоговые результаты <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50807">#50807</a> Динамическая регистрация client: элемент "scope" в запросе подавляет области области client по умолчанию в созданном client <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50812">#50812</a> Синтетический выпуск SSF принимает несовпадающие субъекты пользователя и клиента, когда подписан только клиент <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50813">#50813</a> Keycloak не применяет тайм-аут соединения, когда Oracle работает в режиме XA <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50845">#50845</a> Дубликат #46382, #46178, #46433 : сообщается, поскольку ни одна из них не была фактически исправлена ​​для этого случая. <code>admin/client-js</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50854">#50854</a> NPE при проверке конфигурации исполнителя </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50860">#50860</a> Пустое или нулевое описание приводит к дублированию «Разрешенного поля:» <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50877">#50877</a> [DOC] FGAPv2: уточнить, что управление областью действия пользователей и управление участниками группы включает создание пользователей с <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50907">#50907</a> [kcw] `kcw dev` находит неверную версию Keycloak </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50944">#50944</a> Тест E2E нестабильного пользовательского интерфейса администратора: `initial-access.spec.ts` <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50975">#50975</a> Сбои при тестировании E2E пользовательского интерфейса администратора — поток SSF <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/50994">#50994</a> Ненадежные тесты пользовательского интерфейса администратора <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51004">#51004</a> Устаревшая биржа токенов брокера OIDC принимает токены идентификатора, выданные другой аудитории. <code>Идентификация брокера</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51018">#51018</a> Опечатка в «Интеграции с протоколом контекста модели (MCP)» (mcp-authz-server.adoc) <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51064">#51064</a> Ненадежный тест: org.keycloak.testsuite.forms.BrowserFlowTest#testUserWithOneAdditionalFactorOtpSuccess <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51073">#51073</a> Ненадежный тест: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredAndRequiredAction <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51074">#51074</a> Ненадежный тест: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredInTheMiddle <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51075">#51075</a> Ненадежный тест: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTestWithAuthSessionExpiredAndRefreshInTab1 <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51076">#51076</a> Ненадежный тест: org.keycloak.testsuite.forms.MultipleTabsLoginTest#multipleTabsParallelLoginTest <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51100">#51100</a> Коды восстановления имеют числовое поле ввода, несмотря на то, что буквенно-цифровые коды генерируются <code>login/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51113">#51113</a> Использование конфигурации второго класса не может быть замаскировано в show-config <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51123">#51123</a> Не удается выйти из системы, если IdP отключен. <code>Идентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51128">#51128</a> ReadedStatement может иметь не более 65 535 параметров <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51137">#51137</a> Обмен токенами и гранты JWT игнорируют политику использования облегченного доступа к токенам <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51146">#51146</a> Тестовая аутентификация не удалась после исправления URL-адреса подключения LDAP, пока конфигурация не будет сохранена <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51153">#51153</a> Родительский путь фильтра SCIM не сохраняется/восстанавливается в visitValuePath, разрывает вложенный valuePath <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51155">#51155</a> SCIM PATCH не обеспечивает возможность изменения атрибутов <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51156">#51156</a> SCIM PATCH NPE, если тело запроса содержит "схемы": null <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51169">#51169</a> Ненадежный тест: org.keycloak.testsuite.forms.RecoveryAuthnCodesAuthenticatorTest#test09recoveryAuthnCodesWithThresholdConfigured <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51187">#51187</a> [OID4VCI] Обработка необязательных областей области client <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51191">#51191</a> Ошибка OID4VPVerifierTestBase в CI <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51201">#51201</a> Labeler не может установить версию в основной ветке <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51213">#51213</a> Администратор API v2: преобразователь строковых атрибутов SAML не удаляет атрибуты при явном значении NULL или пропуске <code>saml</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51253">#51253</a> Не передавайте параметризованный тип области действия client для делегирования <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51256">#51256</a> Ненадежный тест: org.keycloak.testsuite.webauthn.registration.passwordless.PwdLessOtherSettingsTest#apiInvalidStateErrorMessage <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51262">#51262</a> Невозможно выбрать области авторизации за пределами первых 100 в разрешениях на основе области <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51269">#51269</a> Переключатель «Включен LDAP» остается интерактивным для пользователей только с областью просмотра <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51330">#51330</a> Кнопка на странице «Учетная запись уже существует» не имеет пробелов и не имеет эффекта наведения <code>account/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51347">#51347</a> [OID4VCI] Неправильные метаданные для key_attestations_required <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51352">#51352</a> Улучшено сообщение об ошибке сервера и его обработка, если отправитель электронной почты отключен в конфигурации <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51361">#51361</a> Исключение InvalidPathException при запуске тестовых примеров во встроенном режиме в Windows <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51372">#51372</a> Консоль администратора: изменение условия поиска на более поздней странице сохраняет смещение старой страницы и не показывает результатов <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51396">#51396</a> Сертификаты `truststore-paths` игнорируются `FileTruststoreProviderFactory`: он автоматически возвращается к JDK `cacerts`, поскольку он инициализируется до `TruststoreBuilder` <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51398">#51398</a> Закрепите разрешенное удостоверение, чтобы предотвратить передачу согласия при воссоздании пользователя <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51401">#51401</a> Предикаты фильтра SCIM неправильно обрабатывают совпадения без учета регистра <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51415">#51415</a> Add-required-action рабочего процесса не разрешает все доступные обязательные действия <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51423">#51423</a> [UX] навигация консоли учетной записи на мобильном устройстве не закрывается после выбора страницы <code>account/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51437">#51437</a> Включение параметризованных областей нарушает встроенную организацию: <alias> область действия <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51496">#51496</a> При удалении атрибута пользователя удаляются все пользовательские локализации сообщений на языке по умолчанию в <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51498">#51498</a> При удалении настроек области в консоли администратора используется отображаемое имя вместо имени области (регрессия из #48084) <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51512">#51512</a> Ненадежный тест: org.keycloak.testsuite.webauthn.registration.AuthAttachmentRegisterTest#authenticatorAttachmentPlatform <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51525">#51525</a> Удаление PATCH с фильтром SCIM удаляет все значения для многозначных атрибутов расширения <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51527">#51527</a> PATCH для администратора v2 API обходит политику секретной ротации client <code>admin/api-v2</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51531">#51531</a> Конечная точка составных сопоставлений ролей области не масштабируется в зависимости от количества ролей области — исправление #47157 было применено только к варианту client <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51536">#51536</a> Ошибка TypeError на вкладке "Оценка" при выборе типа ресурса "Группа" <code>authorization-services</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51550">#51550</a> @InjectSysLogServer из test-framework больше не работает со значениями по умолчанию <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51552">#51552</a> Обновить самоанализ токена <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51559">#51559</a> Токен ответа взаимной аутентификации SPNEGO не возвращается после успешного входа в систему <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51571">#51571</a> SSF: отсутствие сведений о событии во время выхода пользователя из системы вызывает срабатывание NPE <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51590">#51590</a> SCIM: организационные группы, предоставляемые через атрибут groups в разделе "Пользователи" <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51600">#51600</a> Ненадежный тест: org.keycloak.testsuite.broker.KcOidcBrokerTest#loginWithExistingUserWithBruteForceEnabled <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51614">#51614</a> Фильтр групп пользователей SCIM не исключает организационные группы <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51620">#51620</a> Перенос остальных страниц входа не имеет переопределения в теме keycloak.v2 <code>account/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51674">#51674</a> Политика длины пароля Keycloak не срабатывает при смене пароля в режиме FIPS <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51682">#51682</a> Исключения в проверке подписи федеративной аутентификации Kubernetes client молча проглатываются без трассировки журнала уровня по умолчанию <code>идентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51690">#51690</a> [OID4VCI] Ярлыки для событий OID4VCI отсутствуют в консоли администратора <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51692">#51692</a> [OID4VCI] Некоторые события ошибок не сообщаются <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51757">#51757</a> Базовая реализация AbstractModelSchema.getAttributeMappers определяется именем атрибута модели <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51769">#51769</a> Голландский перевод linkExpirationFormatter создает повторяющееся значение ("12 12 uur") <code>переводы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51796">#51796</a> Атрибуты сложного типа scim должны быть без учета регистра <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51853">#51853</a> Администратор Keycloak Client не работает в JS CI <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51913">#51913</a> [quarkus-next] Задания CI диаграммы управления завершаются сбоем из-за отсутствия восстановления кэша моментальных снимков Quarkus <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51934">#51934</a> EXECUTE_ACTION_TOKEN: событие невозможно сохранить <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/51943">#51943</a> Дополнительный классHelmTemplateBuildItem иногда отсутствует из-за случайного порядка зависимостей Helm <code>operator</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52041">#52041</a> [OID4VCI] mdoc неправильно настраивается в консоли администратора. ZZPH664ZВкладка области Zent <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52087">#52087</a> Регрессия: утверждение resources_access становится пустым {} при заполнении через преобразователь пользовательских атрибутов значением JSON (начиная с 26.7.1) <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52103">#52103</a> Внедрение журнала через необработанный client_id в конечной точке выхода из OIDC <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52147">#52147</a> Фишинг идентификатора ресурса SCIM <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52157">#52157</a> Приглашение организации завершается с ошибкой valid_redirect_uri, если в организации не настроен URL-адрес перенаправления <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52166">#52166</a> ZZPH667ZПроверка политики паролей на стороне Zen не рассматривает подчеркивание _ как специальный символ <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52167">#52167</a> Защита регистрации узла кластера Client с помощью Client Policy Executor <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52181">#52181</a> Приглашение организации теряется, когда приглашенный регистрируется у поставщика удостоверений уровня области <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52186">#52186</a> Исправление отсутствующих аргументов в журнале предупреждений HardcodedLDAPRoleStorageMapper <code>ldap</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52188">#52188</a> Подробные разрешения администратора v2: невозможно просмотреть пользователя, принадлежащего к группе, без разрешения на просмотр в этой группе <code>admin/fine-grained-permissions</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52190">#52190</a> [OID4VCI] Невозможно отменить значения при настройке области учетных данных OID4VCI <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52197">#52197</a> Администратор API v2 возвращает открытый текст client для просмотра - владельцы ролей clients <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52206">#52206</a> Настройки профиля пользователя позволяют сопоставлять несколько атрибутов одному и тому же атрибуту SCIM <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52207">#52207</a> Создание пользователя с помощью SCIM API не требует обязательной проверки профиля пользователя для основных атрибутов схемы пользователя <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52208">#52208</a> Частичное обновление пользователя SCIM позволяет удалить необходимые атрибуты профиля пользователя <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52219">#52219</a> Дублирующийся текст на английском языке в ключе сообщенияgenerateKeysDescription <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52223">#52223</a> SCIM API позволяет обновлять имя пользователя, даже если параметр «Редактировать имя пользователя» отключен <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52224">#52224</a> SCIM API позволяет удалить имя пользователя, несмотря на то, что оно требуется <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52229">#52229</a> SCIM API не применяет валидаторы профилей пользователей <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52230">#52230</a> Отсутствует подробная информация аудита в операциях роли группы/релам <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52285">#52285</a> Небезопасный шаблон рабочего процесса в этикетировщике <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52287">#52287</a> Рабочие процессы: в шаблоне электронной почты notify-user жестко задан текст на английском языке, поэтому уведомления не могут быть полностью переведены <code>рабочие процессы</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52338">#52338</a> DatabaseIndexCheckerTest.testDetectsAndRecreatesInvalidIndexOnPostgresql не работает в Aurora <code>testsuite</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52378">#52378</a> Схема администратора REST OpenAPI вводит ответы групп в роли как представление пользователя <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52396">#52396</a> Организация отсутствует в модели формы входа на странице подтверждения приглашения <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52421">#52421</a> [OID4VCI] Проверка на стороне сервера «Поддерживаемых типов доказательств» и «Методов криптографической привязки» <code>oid4vc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52441">#52441</a> DPoPBindEnforcerExecutor требует DPoP для создания/обновления client, отменяя его собственную опцию привязки только для токена обновления <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52475">#52475</a> Консоль администратора аварийно завершает работу с необработанной ошибкой типа, когда групповой запрос возвращает 404 <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52491">#52491</a> Целочисленное переполнение при повторной аутентификации OIDC при сравнении максимального_возраста (OIDCLoginProtocol) <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52497">#52497</a> Ненадежный тест оператора: KeycloakDeploymentTest.testDeploymentDurability завершается сбоем с <code>operator</code></li> "уже существует"
+<li><a href="https://github.com/keycloak/keycloak/issues/52502">#52502</a> Ненадежный тест: org.keycloak.testsuite.forms.BruteForceTest#testExceedMaxTemporaryLockouts <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52506">#52506</a> В заданиях CI оператора отсутствует восстановление кэша Maven — сбои загрузки зависимостей <code>ci</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52568">#52568</a> Ошибка ResourceIndicatorsPostProcessor не регистрирует соответствующее событие ошибки <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52574">#52574</a> Регрессия в 26.7.0: DefaultClientSessionContext.getScopeString() больше не прикрепляет область "openid" при обновлении токена, когда client исключает ее из запроса <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52580">#52580</a> ClosingStream не закрывает базовый поток, когда операция терминала выдает исключение <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52583">#52583</a> HHH90010101 предупреждение, зарегистрированное во время одновременных запросов SCIM из-за потерянных обратных вызовов Hibernate перед завершением <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52586">#52586</a> HHH100503 INFO-сообщение, зарегистрированное во время одновременных запросов SCIM после нарушения ограничения <code>core</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52587">#52587</a> Организационная группа: команда RemoveMember должна завершиться ошибкой, если пользователь не является членом <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52610">#52610</a> Поставщики JPA без сохранения состояния: состояние гонки между INSERT ON CONFLICT DO NOTHING и одновременным DELETE <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52611">#52611</a> Опрос событий кластера: неперехваченное исключение ClassCastException для неверных данных событий <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52612">#52612</a> JpaRevokedTokenProvider использует устаревший Time.currentTime() (int) вместо Time.currentTimeSeconds() (long) <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52647">#52647</a> Первая проверка готовности кластера возвращает UP до завершения асинхронной проверки CP </li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52654">#52654</a> Невозможно повторно войти в систему после удаления конфигураций поставщика удостоверений <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52659">#52659</a> Тест BruteForceTest.testCacheExpiryForTemporaryLockout завершается сбоем после переключения на постоянные ошибки входа в систему <code>аутентификация</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52673">#52673</a> Группа SCIM PUT перезаписывает внешний идентификатор, несмотря на то, что схема объявляет его неизменяемым <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52675">#52675</a> Конечные точки групп SCIM предоставляют и изменяют членство в сервисных учетных записях <code>scim</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52676">#52676</a> CVE-2026-4633 Перечисление пользователей посредством входа в систему с приоритетом идентификации, когда включена функция "Организации" <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52706">#52706</a> Записи NO_PROXY с начальными точками или пробелами после запятых автоматически терпят неудачу <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52710">#52710</a> Платформа тестирования молча игнорирует повторное использование базы данных, если повторное использование тестовых контейнеров не включено <code>test-framework</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52714">#52714</a> Ненадежные тесты операторов: testDeploymentDurability и testDeploymentUpgrade завершаются с ошибкой 409 из-за оставшегося <code>operator StatefulSet</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52720">#52720</a> Предоставление авторизации JWT невозможно настроить с помощью IdP, связанных с организацией <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52761">#52761</a> Экран согласия возвращает HTTP 500 для пользователя в более чем одной организации (регрессия в 26.7.0) <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52767">#52767</a> Консоль администратора: области Client. Вкладка «Оценка» не обновляет сгенерированные токены, когда пользователь меняет <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52785">#52785</a> Поток устройства не выдает ошибку, если параметр области содержит область, не разрешенную для client <code>oidc</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52798">#52798</a> Исключение NullPointerException при отправке нулевых полезных данных в /admin/realms/{realm}/groups <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52804">#52804</a> Ненадежный тест: org.keycloak.tests.webauthn.registration.passwordless.PwdLessOtherSettingsTest#apiNotAllowedErrorMessage <code>authentication/webauthn</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52831">#52831</a> Отключенная организация устанавливается в контексте сеанса во время обратного вызова для входа в систему брокера <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52913">#52913</a> [quick-theme] В URL-адресе таблицы стилей предварительного просмотра страницы входа отсутствует префикс http-relative-path <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52915">#52915</a> #46367 регрессия в поведении синхронизации с поставщиком пользователей <code>хранилище</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/52938">#52938</a> Интерфейс администратора: переключатели входа в организацию IdP всегда сохранялись как ложные <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53002">#53002</a> Роли Client не отображаются в «Эффективных сопоставлениях областей ролей» в Client Scope Evaluate <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53013">#53013</a> FGAP v2: для создания пользователя в группе с помощью Manage-members + Manage-membership также требуется недокументированная область просмотра в этой группе <code>docs</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53034">#53034</a> GrantTypeCondition пропускает некоторые типы событий <code>аутентификацию</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53100">#53100</a> Организации: неверный формат домена в имени пользователя для входа (например, user@example;com) вызывает необработанное исключение ModelValidationException («Неверный формат домена») <code>organizations</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53106">#53106</a> ПРЕДУПРЕЖДЕНИЕ [io.quarkus.deployment.index.IndexWrapper] (build-44) Не удалось индексировать void: класс не существует в ClassLoader QuarkusClassLoader: Загрузчик классов развертывания: PROD для keycloak@66ce957f <code>dist/quarkus</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53107">#53107</a> В документе обнаружения SSF (.well-known/ssf-configuration) отсутствует путь /realms/{realm}, когда установлен frontendUrl области <code>ssf</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53117">#53117</a> SigningОбработка сертификата в версии 2 <code>admin/api</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53138">#53138</a> Исполнитель MayAct отклоняет допустимое делегирование, если параметр области не является точным сохраненным именем пользователя <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53140">#53140</a> Пропускает проверки привязки ClientID, если утверждение не является строкой <code>token-exchange</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53154">#53154</a> Prompt=none возвращает login_required для членов организации без локальных учетных данных, если у брокера есть функция «Перенаправление при совпадении домена электронной почты» <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53163">#53163</a> Миграция при обновлении может присоединить устаревший маршрут IdP к домену другой организации <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53176">#53176</a> Отсутствует проверка разрешений на управление организациями для сопоставителей организационных групп <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53188">#53188</a> Сопоставитель организации с одним значением выдает выбранную злоумышленником организацию, не являющуюся членом <code>identity-brokering</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53220">#53220</a> Средство выбора пользователя в консоли администратора (UserSelect) отправляет username= содержит поиск, создавая фильтры LDAP с ведущими подстановочными знаками, которые истекают по времени в больших каталогах <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53252">#53252</a> Тесты сопоставителя IdP пользовательского интерфейса администратора ненадежны: clickSaveMapper clicks Отмена до отправки запроса на сохранение <code>admin/ui</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53253">#53253</a> IdentityProviderModel удален метод getOrganizationId() <code>организации</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53290">#53290</a> Представления групп организаций передают метаданные роли client/realm неавторизованным администраторам <code>организаций</code></li>
+<li><a href="https://github.com/keycloak/keycloak/issues/53335">#53335</a> Пользователь SCIM PUT/PATCH обходит кэш пользователя: active=false через SCIM не отключает пользователя для входа в систему <code>scim</code></li>
+</ul>
+</div>
+---
+> **Источник** [keycloak/keycloak](https://github.com/keycloak/keycloak) · `26.8.0` · 01.10.2026 · [вышестоящая версия](https://github.com/keycloak/keycloak/releases/tag/26.8.0)
+*Отражено дословно для индексации. Все права принадлежат добывающему проекту.*</section>  <p class="upstream-link"> <a href="https://github.com/keycloak/keycloak/releases/tag/26.8.0" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener">keycloak/keycloak<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/keycloak/keycloak/releases/tag/26.8.0" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/keycloak/26.8.1/"> <span class="k">← Следующий</span> <span class="t">26.8.1</span> </a> <a href="/releases/keycloak/26.7.5/"> <span class="k">Предыдущий →</span> <span class="t">26.7.5</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/keycloak/keycloak/releases/tag/26.8.0" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/keycloak/keycloak" target="_blank" rel="noopener"> <span>keycloak/keycloak</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/keycloak/keycloak_26.8.0/" hreflang="zh-Hans"> <span>китайский перевод</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/keycloak/26.8.2/"> <span class="v">26.8.2</span> <span class="d">26-11-05</span> </a> </li><li> <a href="/releases/keycloak/26.8.1/"> <span class="v">26.8.1</span> <span class="d">26-10-13</span> </a> </li><li> <a href="/releases/keycloak/26.8.0/" aria-current="true"> <span class="v">26.8.0</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/keycloak/26.7.5/"> <span class="v">26.7.5</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/keycloak/26.7.4/"> <span class="v">26.7.4</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/keycloak/26.7.3/"> <span class="v">26.7.3</span> <span class="d">26-08-31</span> </a> </li><li> <a href="/releases/keycloak/26.7.2/"> <span class="v">26.7.2</span> <span class="d">26-08-19</span> </a> </li><li> <a href="/releases/keycloak/26.7.1/"> <span class="v">26.7.1</span> <span class="d">26-08-05</span> </a> </li> </ul> <a href="/ru/releases/keycloak/" class="mono rail-all"> Показать все (16) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

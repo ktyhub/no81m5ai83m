@@ -1,0 +1,975 @@
+<!DOCTYPE html><html lang="ru" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oh-my-openagent v5.1.73 Release review — STAGS NextStack</title><meta name="description" content="Remote session views stop receiving each streamed delta twice."><meta name="keywords" content="release note с открытым исходным кодом, трекер выпусков, агрегатор changelog, критические изменения, трекер устаревания, выпуски Kafka, выпуски Spring Boot, выпуски Kubernetes"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/ru/releases/oh-my-openagent/5.1.73/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/ru/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="oh-my-openagent v5.1.73 Release review — STAGS NextStack"><meta property="og:description" content="Remote session views stop receiving each streamed delta twice."><meta property="og:url" content="https://www.stags.cn/ru/releases/oh-my-openagent/5.1.73/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="ru_RU"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"ru","description":"STAGS индексирует release note из проектов инфраструктуры и искусственного интеллекта — критические изменения, устаревания и миграции — в одном канале на английском языке.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/ru/releases/oh-my-openagent/5.1.73/#article","headline":"oh-my-openagent v5.1.73 Release review","datePublished":"2026-11-16","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/code-yeongyu/oh-my-openagent"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Перейти к содержимому</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/ru/" class="brand" aria-label="STAGS NextStack — Информация о выпусках с открытым исходным кодом"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/ru/projects/">Проекты</a><a href="/ru/releases/">Релизы</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/ru/projects/" class="navmenu-item">Проекты</a><a href="/ru/releases/" class="navmenu-item">Релизы</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Поиск релизов"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Поиск</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Язык"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">RU</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Язык"> <p class="langmenu-head">Язык</p> <a class="langmenu-item" href="/ru/releases/oh-my-openagent/5.1.73/" hreflang="ru" lang="ru" aria-current="true" data-on="true"> <span class="langmenu-label">Русский</span> <span class="langmenu-code">RU</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/ru/">Дом</a> <span class="sep">/</span> <a href="/ru/projects/">Проекты</a> <span class="sep">/</span> <a href="/ru/releases/oh-my-openagent/">oh-my-openagent</a> </nav> <h1 class="detail-title"> <span class="p">oh-my-openagent</span> v5.1.73 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/ru/releases/oh-my-openagent/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Эта страница переведена автоматически. Достоверным является оригинальный английский текст.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Источник</span> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>12313 слова · 56 минута чтения</span>    </div> <div class="detail-meta"> <span class="chip chip--patch">пластырь</span> <span><span class="k">Опубликовано</span>16 нояб. 2026 г.</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/ru/releases/oh-my-openagent/5.1.73/">Скопировать ссылку</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Изменить архитектуру</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：oh-my-openagent v5.1.73" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">oh-my-openagent v5.1.73 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">CLI, termina</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="463.3" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">omo remote a</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Questions and </text>
+<text x="465.3" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">They reach eve</text>
+<text x="465.3" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12750</text>
+<rect x="493.3" y="54" width="299.3" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="774.7" cy="70" r="5" fill="var(--accent)"/>
+<text x="507.3" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ulw planning</text>
+<text x="507.3" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">The ulw-plan t</text>
+<text x="776.7" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="507.3" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">That wave-size</text>
+<rect x="804.7" y="54" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local termin</text>
+<text x="818.7" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Session orch</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Memory sy</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Sync started b</text>
+<text x="340.8" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Sync waits for</text>
+<text x="340.8" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13493</text>
+<rect x="368.8" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="202" r="5" fill="var(--live)"/>
+<text x="382.8" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Replaced </text>
+<text x="382.8" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">An unannounced</text>
+<text x="527.6" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">The old accoun</text>
+<text x="527.6" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13334</text>
+<rect x="555.6" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="202" r="5" fill="var(--live)"/>
+<text x="569.6" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Split-ses</text>
+<text x="569.6" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">The first-pain</text>
+<text x="714.4" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">The gate is de</text>
+<text x="714.4" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12329</text>
+<rect x="742.4" y="186" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="202" r="5" fill="var(--live)"/>
+<text x="756.4" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Computer-</text>
+<text x="756.4" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No scheduled c</text>
+<text x="901.2" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">A nightly and </text>
+<text x="901.2" y="256" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12876</text>
+<rect x="929.2" y="186" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local ses</text>
+<text x="943.2" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core connect</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Remote op</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Remote create,</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">open_session u</text>
+<text x="340.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13761</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Computer-</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">An ActionRepor</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Such receipts </text>
+<text x="527.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13137</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--accent)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Computer-</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Foreground con</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">On the tool si</text>
+<text x="714.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12328, #12332, #12339, #12450</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--live)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Computer-</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No executable </text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">A test proves </text>
+<text x="901.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12337</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Local com</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Persisted bi</text>
+<rect x="182.0" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Memory sp</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">The space bind</text>
+<text x="340.8" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">The binding is</text>
+<text x="340.8" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13493</text>
+<rect x="368.8" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="466" r="5" fill="var(--live)"/>
+<text x="382.8" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Device ex</text>
+<text x="382.8" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">The device exe</text>
+<text x="527.6" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Tool-side fore</text>
+<text x="527.6" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12332</text>
+<rect x="555.6" y="450" width="174.8" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="712.4" cy="466" r="5" fill="var(--accent)"/>
+<text x="569.6" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">ActionRep</text>
+<text x="569.6" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">The serialized</text>
+<text x="714.4" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="569.6" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Parsing reject</text>
+<text x="714.4" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#13137</text>
+<rect x="742.4" y="450" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="466" r="5" fill="var(--live)"/>
+<text x="756.4" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Computer-</text>
+<text x="756.4" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">No stored base</text>
+<text x="901.2" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Bench results </text>
+<text x="901.2" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#12876</text>
+<rect x="929.2" y="450" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Device OS</text>
+<text x="943.2" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Upgrade recommended: fixes duplicate remote streamed deltas and memory-sync startup/retirement, hardens split-session and computer-use paths, and leaves local sessions unchanged.</text>
+</svg></div> <figcaption>Автор: STAGS Research</figcaption> </figure>  <section data-strength="strong" class="prose analysis-body"><h1>о-мой-открытый агент v5.1.73</h1>
+<p><strong>Просмотры удаленных сеансов перестают получать каждую потоковую дельту дважды.</strong> <code>open_session</code> для удаленного создания, открытия или разветвления теперь включается в номеронабиратель конечной точки (новое соединение для каждого вызова, закрывающееся после установления), вместо совместного использования долгоживущего соединения, на котором работает более поздний <code>session.attach</code>; открытие общего соединения также присоединяло к сеансу соединение с делегированным механизмом хоста, поэтому механизм записывал каждую дельту дважды. Соединение, которое предоставляет вызывающий абонент, теперь называется заимствованным, поэтому одно общее соединение CLI остается открытым. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13761">#13761</a>, использование <a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13075">#13075</a> от @surlymochan)
+<strong>Теперь первый сеанс на вновь включенном устройстве запускает синхронизацию памяти.</strong> Раньше синхронизация начиналась до того, как существовал репозиторий памяти, не удалось записать привязку к пространству, записать в журнал «Синхронизация памяти не удалось запустить» и никогда не повторять попытку; теперь он ожидает репозитория и запускается самостоятельно, как только первая запись в память создаст его. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13493">#13493</a>, исправления №13486) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Синхронизация памяти полностью удаляет замененную учетную запись рабочего стола.</strong> Когда рабочий стол перешел на другую учетную запись без объявления об удалении, движок открыл новую учетную запись, но оставил половину старой: он продолжал прослушивать канал рабочего стола, и его сеансы открытой синхронизации не закончились. Старая учетная запись теперь закрывается, как только движок видит, что она больше не актуальна, что также завершает ее сеансы. В сеансовом работнике операция, начатая непосредственно перед тем, как рабочий стол удалил свою учетную запись, больше не может вернуть дескриптор старой учетной записи. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13334">#13334</a>, продолжение №13327 и №13329) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+OmO готов к загрузке на стороне инструмента в разделенном сеансе: его шлюз запуска первой отрисовки объявлен для стороны цикла агента, поэтому сторона инструмента никогда не регистрирует эти обработчики, а на стороне инструмента работа отложенного запуска запускается сразу, вместо ожидания отрисовки, которая никогда не происходит; локальные сеансы регистрируются точно так же, как и раньше. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12329">#12329</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Использование компьютера готово к инструментальной стороне разделенного сеанса: управление передним планом отменяется, а сеанс механизма завершается, когда выполнение сеанса, в котором он был завершен, или этот сеанс закрывается, через собственный жизненный цикл этого сеанса вместо событий цикла; локальные сеансы ведут себя точно так же, как и раньше. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12328">#12328</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Добавляет исполняемое доказательство того, что использование компьютера возвращает один снимок экрана при каждом вызове инструмента, с учетом сегодняшних ограничений захвата и без изменений на стороне инструмента в разделенном сеансе; никаких изменений в поведении. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12337">#12337</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Использование компьютера готово к использованию инструментальной части разделенного сеанса: здесь управление передним планом соответствует собственным настройкам выполнения устройства (отказано до тех пор, пока выполнение не будет включено на этом устройстве, а затем предоставляется любому сеансу без подтверждения для каждого сеанса); локальные сессии точно подтверждают сегодняшние данные. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12332">#12332</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Использование компьютера готово к инструментальной стороне разделенного сеанса: сеансы, совместно использующие одно устройство, по одному выходят на передний план, и только владелец может его освободить; локальные сеансы ведут себя точно так же, как и раньше. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12339">#12339</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+Использование компьютера готово к инструментальной стороне разделенного сеанса: об отсутствующем разрешении ОС (запись экрана, доступность), поднятом там, сообщается сеансу, которому принадлежит вызов, один раз для каждого разрешения, без маркера сеанса на этой стороне; локальные сеансы ведут себя точно так же, как и раньше. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12450">#12450</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+<strong>Использование компьютера v3: контракт на результат отклоняет получение при непроверенной доставке и указывает причины отказа.</strong> <code>ActionReport</code>, который содержит квитанцию о потреблении под номерами <code>not_delivered</code>, <code>delivered_unverified</code> или <code>unknown/unknown</code> (<a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13147">#13147</a>) теперь отклоняется, как при его построении, так и при его анализе из провода. Причиной отказа бэкэнда является закрытый тип <code>Reason</code>, поэтому причиной с ошибкой является ошибка компиляции. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13137">#13137</a>)</p>
+<ul>
+<li>CI: задание регрессионного стенда для использования на компьютере сравнивает настольный стенд с базовым и завершается неудачей при регрессии p50 выше 30%; он запускается каждую ночь с использованием новейшего тега выпуска и при отправке вручную, а не по запросам на включение. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12876">#12876</a>)
+<strong>Вопрос или одобрение, задаваемые удаленным сеансом, теперь достигают каждого <code>omo remote attach</code>, а не только того, который отправил приглашение.</strong> Пользовательский интерфейс терминала отображает запрос и отправляет ваш ответ обратно по его идентификатору запроса, как это уже было сделано для запросов, которые вы отправили самостоятельно, и отклоняет его, когда другое устройство отвечает на него первым. Секретный ввод или одобрение гранта по-прежнему отображаются только на том терминале, подсказка которого его вызвала. Запрос, уже ожидающий присоединения или отправленный во время нерабочего канала ретрансляции, также отображается, а запрос, который был обработан во время перерыва в ретрансляции, отклоняется после повторного подключения (# 13474). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12750">#12750</a>)</li>
+</ul>
+<h3>Изменено</h3>
+<ul>
+<li>Шаблон и ссылка на план ulw-plan, шаг декомпозиции ulw-execute, а также ссылка на ulw-loop и агент плана издания Кодекса больше не говорят «цель 5-8 на волну; меньше 3 означает недостаточное разделение». Волна рассчитана на задачи, независимые друг от друга. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13851">#13851</a>)</li>
+<li>В описании списка навыков массового использования теперь указано, что размер графика соответствует запросу с одним запуском на фазу, что соответствует переписанному телу навыка; здесь больше не говорится, что этапы каждой фазы определяются заранее за один прогон. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13848">#13848</a>)</li>
+<li>ulw-loop больше не указывает ТЯЖЕЛЫМ целям нацеливать 5-8 задач на волну или не считает менее 3 задач недостаточным разделением; волна рассчитана на задачи, независимые друг от друга. Массовое исследование предоставляет ведущим узлам тот же файл передачи и теги источника, что и узлам сбора, и обе редакции ulw-research делают редюсеры срезов условными, как это делает справочник по массовому планированию ulw. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13847">#13847</a>)</li>
+<li>Mass-ulw теперь изменяет размер графа рабочего процесса в соответствии с запросом: небольшой график по умолчанию, узел проверки только в том случае, если окончательная проверка слишком длинна для встроенного выполнения, цепочки по каждому элементу вместо узла обзора между волнами и массовое исследование, которое начинается с углов, которые имеет тема, вместо пола с 60 углами. Навык и справочник по его планированию были переписаны и стали примерно на четверть короче. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13834">#13834</a>)</li>
+<li>Внутреннее: поддельный движок и тестовый пакет службы рабочего стола теперь представляют собой экспортный пакет <code>./testing</code> <code>senpi-desktop-service</code>, а компьютерные тесты в <code>omo-senpi</code> и <code>senpi-desktop-tool</code> импортируют их оттуда вместо относительного пути в свое дерево тестов. Для пользователей ничего не изменится. (исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13614">#13614</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13712">#13712</a>)</li>
+<li>Синхронизация памяти: тест теперь охватывает удаленную головку, которая поступает в поток во время выполнения цикла синхронизации и не применяется ею, поэтому движку необходимо выполнить еще ровно один цикл, чтобы ее подхватить; потерянное пробуждение там теперь не выдерживает испытания. Никаких изменений в поведении. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13656">#13656</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11778">#11778</a>)</li>
+<li>Удаленные сеансы теперь включены по умолчанию. В момент завершения <code>omo login</code> он включает их для этого устройства и сообщает об этом в одной строке («Удаленное управление включено для этого устройства: другие устройства, вошедшие в систему, могут получить к нему доступ. Выключить: удаленное отключение omo»), и каждый запуск omo сохраняет настройку устройства. <code>omo remote disable</code> выключает их и запоминает это, поэтому ни более поздний <code>omo login</code>, ни запуск omo не включают их снова; <code>omo remote enable</code> снова включает их (#13594). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13602">#13602</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>тесты local-API устройства-service-core завершаются неудачно, когда omo начинает отправлять тип запроса, который не имеет строки ответа в тесте декодирования LA21 или который владелец теста на соответствие все еще указывает как необслуженный (# 13491). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13491">#13491</a>)</li>
+<li><code>omo remote</code>, инструменты потоков и синхронизация памяти используют собственный локальный API client службы устройства, побайтовый поставщик omo-relay-daemon (основной после #1115, плюс допуск на стороне чтения omo-relay-daemon#1130), а не отредактированную вручную копию; Защитный тест сохраняет client и фабрики соединений за уровнем обслуживания устройств (# 13475). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13475">#13475</a>)</li>
+</ul>
+<h3>Исправлено</h3>
+<ul>
+<li>Разветвление, которое завершается сбоем в целом (неизвестная или неоднозначная цель, недопустимые параметры, дублирующаяся цель под <code>dedup: &quot;reject&quot;</code>) и цель, которая проходит после <code>timeoutMs</code>, получают одну и ту же типизированную ошибку, а неудавшийся <code>resultOf</code> называет запрос вместо того, чтобы рассматривать его идентификатор операции как устройство. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Поставляемая учетная запись устройства, служба устройства, синхронизация памяти, пробуждение, поток client и пакеты Bunshin, а также модуль входа в программу запуска omo-ai (<code>omo login</code> / <code>logout</code> / <code>whoami</code>) пересобираются из текущих исходных кодов, поэтому выпущенный плагин и программа запуска больше не отстают от кода, объединенного в dev. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13810">#13810</a>)</li>
+<li>Поставляемые пакеты потоков client и потоков SDK теперь содержат изменение модели только для сеанса с # 13494, поэтому переключение модели удаленного сеанса больше не перезаписывает модель целевого устройства по умолчанию в выпущенной сборке. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13786">#13786</a>)</li>
+<li>Память: претендент, восстанавливающий блокировку у мертвого владельца, больше не терпит неудачу, если этот файл блокировки уже исчез к моменту его удаления (это можно увидеть в Windows, где супервизоры отражения памяти затем не смогли допустить). Любая другая ошибка удаления по-прежнему возникает. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13745">#13745</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/11644">#11644</a>)</li>
+<li>Операции с устройствами, выполняемые через объединенный парк SDK (<code>bunshin</code> в ячейках eval), теперь завершаются с ошибкой типа <code>{ code, message, next_action }</code>, как и в инструментах потока, вместо внутреннего транспортного предложения. В сообщении указывается операция и устройство, а код сообщает неправильный аргумент (<code>invalid_arguments</code>), кроме автономного устройства (<code>device_offline</code>), отказа политики (<code>scope_denied</code>) и потери соединения (<code>transport_closed</code>). Собственные коды результатов работы реле проходят без изменений и содержат <code>uncertain</code>, когда устройство могло выполнить операцию. Ошибка «нет транспорта» и неудачное соединение теперь говорят, что делать дальше. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13744">#13744</a>)</li>
+<li>При использовании компьютера на X11 больше не сообщается о фоновом click, прокрутке, перетаскивании, наборе текста или сочетании клавиш, как это происходит, когда целевое приложение отбрасывает синтетический ввод (приложения GTK 3/4, Qt, LibreOffice, Chromium, Electron и Firefox, имена классов окон которых не указаны в наборе инструментов, и xterm, чьи настройки <code>allowSendEvents</code> не могут быть прочитаны ни одним другим приложением). Фоновый ввод теперь доступен только тем приложениям, набор инструментов которого, как известно, принимает его (приложения Xt и Motif, кроме xterm, Tk); любое другое приложение отклоняется перед отправкой, а действие элемента и доставка на передний план предлагаются в качестве следующего шага. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13736">#13736</a>, адреса <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/9109">#9109</a>)</li>
+<li>В Windows ввод с клавиатуры в фоновом режиме, при котором удерживается Ctrl, Alt, Shift или Win, пока нажата другая клавиша, теперь отклоняется с помощью <code>BackgroundUnavailable</code> и ничего не отправляется, вместо того, чтобы сообщаться о доставке, пока приложение получило только пустую клавишу. Сюда входят аккорды клавиш, такие как <code>ctrl+k</code>, ограниченные клавиши и удержания мыши с такими клавишами, а также один символ, набираемый с помощью Shift или AltGr (например, <code>K</code> или <code>@</code> в немецкой раскладке). Отправьте его с помощью <code>delivery: &quot;foreground&quot;</code> или используйте действия специальных возможностей. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13734">#13734</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13297">#13297</a>)</li>
+<li>В Linux <code>desktop.elementAt(x, y)</code> компьютерного инструмента теперь возвращает элемент под точкой, например кнопку «Нажать» окна GTK, вместо безымянного корня <code>filler</code> окна в каждой точке. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13296">#13296</a>)</li>
+<li>При реальных ответах на проверку попадания проверка того, что элемент не покрыт перед действием доступности, теперь работает и в Linux: другой элемент того же окна в центре цели отказывается от действия с <code>occluded</code>, как в macOS. Собственные потомки цели, такие как строка списка, шире области просмотра списка, никогда не считаются покрывающими ее на любой платформе, где серверная часть может сравнивать элементы. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13732">#13732</a>)
+— Память, в которой два устройства уже хранили один и тот же текст, например файлы по умолчанию, с которых начинается каждая память, больше не отображается дважды после того, как устройства начинают синхронизировать один пробел. Устройство, присоединяющееся к пространству, теперь объединяет свою собственную копию файла с общей копией построчно, сохраняя каждую строку обоих, а также строки, которые они совместно используют. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13730">#13730</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13725">#13725</a>)</li>
+<li>Спецификация запуска, в которой не указаны расширения, теперь дает своему хосту тот же идентификатор сборки среды выполнения, что и прогнозирует <code>omo host ensure</code>. Скомпилированный двоичный файл по-прежнему добавлял свою собственную папку плагинов в командную строку этого хоста, поэтому два идентификатора не соответствовали такой спецификации. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13729">#13729</a>)</li>
+<li>Память в папке без удаленного git и память сеанса вне любого проекта теперь синхронизируется между вашими вошедшими в систему устройствами через одно пространство учетной записи по умолчанию, а не остается на устройстве, на котором она была записана. Репозиторий, у которого было собственное пространство для каждого устройства, один раз перемещается в пространство учетной записи и отправляет туда свою память. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13726">#13726</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13720">#13720</a>)
+— Хост, на котором запускается скомпилированный двоичный файл <code>omo</code>, теперь сообщает тот же идентификатор сборки среды выполнения, что и <code>omo host ensure</code>, который его запустил. Бинарный файл добавил свою собственную папку плагинов в командную строку хоста поверх спецификации запуска, поэтому без спецификации или с копией спецификации хост и CLI разошлись во мнениях: настольное приложение сочло свой собственный движок несоответствием сборки, и при каждом переключении замещающий хост завершал работу. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13700">#13700</a>)</li>
+<li>Собственные наборы тестов trust больше не завершаются сбоем, если <code>TMPDIR</code> средства запуска тестов доступен для групповой записи: каждый набор теперь запускается с частным временным каталогом, который принимает этап trust (#13697). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13698">#13698</a>)</li>
+<li><code>omo remote open --model</code> теперь устанавливает модель в только что созданном сеансе, даже если ее постоянный идентификатор отличается от ключа списка реле. Отправка, моделирование, прерывание, закрытие и присоединение принимают как постоянный идентификатор, возвращаемый <code>open --json</code>, так и <code>&lt;device&gt;/&lt;session&gt;</code>; надежный идентификатор — это документированная каноническая идентичность. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13666">#13666</a>)</li>
+<li><code>omo remote</code> теперь печатает собственное сообщение хранилища учетных данных, когда оно не может прочитать ваш вход в систему, например подсказку <code>omo account forget</code> о недействительном сохраненном входе в систему или примечание о том, что хранилище учетных данных ОС заблокировано или недоступно, а не только общее уведомление. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13644">#13644</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13638">#13638</a>)</li>
+<li><code>omo remote wake --help</code> теперь дает реальное значение переключателя по умолчанию: пробуждение включено, если вы его не выключите. Там было написано «выключено, если не включено», что никогда не соответствовало сервису устройства. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13637">#13637</a>)</li>
+<li>Запуск хоста сеанса больше не истекает по тайм-ауту, когда его супервизору или дочернему хосту приходится повторно запускать шаг механизма trust: при повторном запуске сохраняется канал запуска, который читает программа запуска, вместо того, чтобы терять его и сообщать о тайм-аутах <code>supervisor_bootstrap</code> / <code>host_bootstrap</code> для исправного хоста (# 13622). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13632">#13632</a>)</li>
+<li>Шлюз потоков: демон omo регистрирует каталог агента этого устройства при запуске, даже если senpi сообщает о своем реестре конечных точек как об относительном или ненормализованном пути. Он возвращается в каталог агента программы запуска с одним предупреждением вместо того, чтобы ничего не регистрировать (# 13604). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13609">#13609</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Память продолжает работать после горячей перезагрузки расширения, например, при изменении отслеживаемого <code>SKILL.md</code> (#13098). Перезагруженное расширение больше не может зарегистрировать память с помощью <code>session worker data &quot;omo.memory-sync.v1&quot; is already provided</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13101">#13101</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>omob dev снова собирает пакет с одним движком senpi: сборка связывала движок, созданный с исходным кодом, только в корне, в то время как omo-native, omo-senpi, senpi-task и omo-opencode сохраняли копию реестра, поэтому передача управления trust была потеряна, и каждый скоординированный запуск хоста сеанса истекал по тайм-ауту в <code>supervisor_bootstrap</code> (#13620). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13621">#13621</a>)</li>
+<li><code>thread_set_model</code>, <code>omo remote model</code> и <code>omo remote open --model</code> изменили модель целевого устройства по умолчанию вместе с моделью сеанса. Запись двигателя теперь содержит <code>scope: &quot;session&quot;</code>, поэтому модели переключаются только в адресном сеансе. <code>thread_set_reasoning</code> также больше не перезаписывает уровень, который устройство запоминает для модели; он меняет только уровень этого сеанса. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13494">#13494</a>)</li>
+<li>Ожидающий <code>omo remote send</code> больше не сообщает о своей очереди как о прерванной, поскольку предыдущий запуск в том же сеансе был прерван. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)
+— Ожидающий <code>omo remote send</code> больше не печатает ответ на ход дважды, если ответ одновременно передается в потоковом режиме и уже сохранен в расшифровке: прочитанная расшифровка не печатается после того, как поток напечатал текст этой очереди. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Ожидающий <code>omo remote send</code> больше не печатает ответ на более раннее идентичное сообщение как свой собственный, если предыдущий запуск завершился непосредственно перед тем, как был получен ответ на отправку: только завершение, следующее за собственным приглашением этой отправки, завершает ожидание. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Ожидающий <code>omo remote send</code> больше не печатает ответ на более раннее идентичное сообщение, если это более раннее сообщение не содержало идентификатора сообщения client (отправка без <code>--wait</code>, текст, набранный в TUI), а отправка, за прерванным ходом которой последовало более позднее сообщение, по-прежнему печатает свой частичный ответ после текста более позднего хода. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Ожидающий <code>omo remote send</code> для механизма, который не хранит идентификатор сообщения client, печатает ход, который завершился до того, как на отправку был получен ответ, и завершает работу вместо ожидания закрытия сеанса; прерванный ход, частичный ответ которого передается лишь частично, печатает остальную часть. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Первый ожидающий <code>omo remote send</code> в сеансе, ранее идентичное сообщение которого было набрано в TUI или отправлено без <code>--wait</code>, больше не печатает ответ на это более раннее сообщение, когда механизм не сохраняет идентификатор сообщения client: сообщение, уже находящееся в сеансе до отправки, никогда не воспринимается как собственное (идентичное сообщение, хранящееся между началом отправки и ее быстрым прибытием, по-прежнему неразличимо, о-мой-openagent#13580). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13481">#13481</a>)</li>
+<li>Пока аккаунты OmO закрыты, <code>omo logout --help</code> и <code>omo whoami --help</code> печатают собственную справку и выходят 0, как это делает <code>omo login --help</code>, вместо отказа во входе; любой другой аргумент по-прежнему отвергается. (#13466, исправления #13461) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13466">#13466</a>)</li>
+<li>В автономном двоичном файле omo проверка Kill Guard (<code>omo __kill-guard check ...</code>, выполняемая охранником перед <code>kill</code>, <code>pkill</code> или <code>killall</code>) теперь достигает судьи движка, а не читается как подсказка в чате, поэтому охранник разрешает или отклоняет сигнал, как это происходит при установке npm. (#13460, исправления #13449) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13460">#13460</a>)</li>
+<li><code>thread_list</code> и <code>omo thread list</code> теперь отображают потоки на всех устройствах учетной записи в каждом вызове, а не только с <code>all_scope</code>. Завершенный поток на другом устройстве отображается как возобновляемый, а не как активный. Результат включает в себя устройства учетной записи: имя, платформу, тип, состояние онлайн, время последнего посещения, количество потоков, а также то, достиг ли их этот список, поэтому устройство, которое не ответило, получает имя, а не молча пропадает. <code>omo thread list --json</code> теперь печатает весь результат как один объект (<code>threads</code>, <code>devices</code>, <code>remote_unavailable</code>) вместо простого массива потоков, а простой список называет устройство потока каждого другого устройства и печатает одну строку для каждого устройства. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13394">#13394</a>, исправления <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13392">#13392</a>)</li>
+<li>Использование компьютера v3 (поддельный бэкэнд): <code>inject()</code> теперь отклоняет сбой в сценарии, код и причина которого не имеют строки в таблице ошибок, та же проверка, которую применяет загрузчик сценария, вместо того, чтобы сбой позже. Захват, экстент которого меньше одного целого пикселя (пустой размер или область или любая длина, масштабируемая до менее 1 пикселя), или чей масштаб равен нулю или отрицателен, или чей размер или область имеет отрицательное значение, теперь отказывается от <code>CaptureFailed</code> перед выделением вместо возврата кадра 0x0 или, для отрицательного размера, умноженного на отрицательный масштаб, положительного. Защита источника подделки теперь также запрещает чтение среды, включая групповой импорт модуля <code>use std::{...}</code> (в одну строку или разделенный на несколько строк) и любой путь к нему. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13133">#13133</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>живые запуски cu-eval теперь восстанавливают и уничтожают каждую задачу на каждом пути выхода, закрывают приложения перед удалением их временных файлов и перечисляют все шаги восстановления, которые завершились неудачно, в строке <code>restoreErrors</code>. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+</ul>
+<h3>Добавлено</h3>
+<ul>
+<li>Обновленный транспорт реле в № 13744 также ввел новую общедоступную поверхность: <code>createRelayTransport</code> занимает <code>retryUnreachableMs</code> (как долго устройство, описание которого не удалось, находится в списке неподдерживаемых, прежде чем оно будет запрошено снова, по умолчанию 30 секунд), а возвращаемый транспорт имеет <code>uploadArtifact(bytes)</code> и <code>fetchArtifact</code>, которые переносят архивы <code>pushTree</code> / <code>pullTree</code> через реле. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13813">#13813</a>)</li>
+<li>Новую ветку можно создать за один шаг, указав ее модель, уровень мышления, режим одобрения и первое сообщение, на этом устройстве или на другом из ваших устройств: <code>thread_create</code> принимает <code>model</code>, <code>reasoning</code>, <code>permission_preset</code>, <code>prompt</code> и <code>delivery</code>, а <code>omo remote open</code> принимает <code>--model</code>, <code>--thinking</code>, <code>--worktree</code> (с <code>--branch</code> и <code>--base</code>) и <code>--prompt</code>. Модель, которую устройство не может запустить, теперь отказывается от создания и не оставляет сеанса вместо открытия его в модели по умолчанию; агент может сохранить или сузить свой режим одобрения для создаваемой им темы, но никогда не расширять его. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)
+— Идентификатор сеанса, который печатает <code>omo remote open</code>, теперь сразу работает со всеми остальными глаголами <code>omo remote</code>. <code>send</code>, <code>model</code>, <code>interrupt</code>, <code>close</code> и <code>attach</code> принимают устойчивый <code>thread_id</code> отдельно (его устройство находится в списке учетной записи) или как <code>&lt;device&gt;/&lt;session&gt;</code>, и на сеанс, открытый мгновение назад, больше не поступает ответ «нет сеанса». Поток, созданный с первым сообщением, получает это сообщение еще до того, как его устройство зарегистрирует новый сеанс. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13748">#13748</a>)</li>
+<li>Агент может быть разбужен сеансом на другом устройстве вашей учетной записи: <code>monitor({ type: &quot;rpc&quot;, target: &quot;&lt;device&gt;/&lt;session&gt;&quot; })</code> сообщает об изменениях своего статуса и завершении хода по мере их возникновения, а после отключения реле, перезапуска службы устройства или перезапуска двигателя он сообщает, что изменилось за это время, один раз. <code>&lt;session&gt;</code> может быть идентификатором потока, который показывает <code>thread_list</code>, псевдонимом или ключом сеанса; <code>&lt;device&gt;/*</code> отслеживает каждый сеанс на этом устройстве. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/12719">#12719</a>)</li>
+<li><code>thread_read</code> принимает <code>wait_ms</code>: для потока на другом устройстве он сначала ждет, вплоть до этой границы, пока не увидит конец хода потока (а не мгновенное ожидание), затем возвращает расшифровку с указанием того, как закончилось ожидание (<code>settled</code> с <code>turn_id</code>, который он увидел, <code>timeout</code>, <code>cancelled</code> или <code>ended</code>). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13743">#13743</a>, <a href="https://github.com/code-yeongyu/oh-my-openagent/issues/13417">#13417</a>)</li>
+<li><code>/remote</code> внутри TUI: перечислите устройства и сеансы этой учетной записи, откройте сеанс на другом устройстве, отправьте ему сообщение и посмотрите ответ, прервите или закройте его, измените его модель, а также включите или выключите удаленное управление, не выходя из OmO. Простой <code>/remote</code> поможет вам перейти от устройства к сеансу и узнать, что с ним делать. <code>/remote attach</code> называет команду для запуска в новом терминале. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13741">#13741</a>)</li>
+<li>Синхронизация памяти теперь может анализировать, извлекать и редактировать ключи фраз восстановления: 24-словная английская кодировка BIP39 из 32 случайных байтов, ключи, полученные с помощью HKDF-SHA-256, привязанные к учетной записи, и фиксированные тестовые векторы. Ничто еще не создает ключ фразы; включение синхронизации с фразой восстановления будет позже изменено. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13330">#13330</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Синхронизация памяти может создать первое устройство с фразой восстановления: для включения синхронизации требуется метод (пароль или фраза восстановления), отображается уведомление об аннулировании, которое сохраняется при сбоях, когда показанная фраза не была сохранена, и отправляется заголовок возможности синхронизации. Создание фразы остается выключенным за флагом client и проверкой уровня обслуживания до тех пор, пока сторона обслуживания не будет готова. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13335">#13335</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Синхронизацию памяти можно восстановить с помощью фразы восстановления, а также зарегистрировать, заменить или удалить ключи фразы с устройства-участника; создание фразы остается за флагом client и проверкой уровня обслуживания. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13336">#13336</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS live QA: сценарий набора текста в двух окнах Chrome проверяет, что фоновый ввод текста попадает во второе окно, и оставляет первое нетронутым и ключевым. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>macOS Live QA: сценарий наблюдения с плотным окном проверяет, что страница с более чем 5000 узлами доступности возвращает частичный снимок в срок, детализирует разрез и сохраняет скелет по умолчанию в пределах своего бюджета токенов. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Флаг <code>--list</code> драйвера QA для macOS печатает каждое имя сценария на любом хосте. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)
+— Флаг <code>--dense-rows &lt;n&gt;</code> живого драйвера QA macOS устанавливает, сколько строк отображает страница с плотным окном (по умолчанию 2000). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12823">#12823</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Настольный движок: ограничение размера запроса, ограничение кадра и очистка бездействия ограничивают длинные сеансы (P12b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12807">#12807</a>) (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13627">#13627</a>)</li>
+<li>Использование компьютера v3: Spike SP-B предоставляет контрольный журнал, который классифицирует десять пробелов в хостинге как закрытые, открытые со строкой плана или требующие изменения установщика, а также записывает, какой хост должен выполнить каждое условие, которое он не может измерить. Код двигателя не изменяется, и ничего не меняется, видимое пользователю. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13156">#13156</a>)</li>
+<li>Использование компьютера v3: шиповый зонд SP-T для macOS устанавливается под <code>crates/omo-computer-backend-macos/probes/</code>. Это зонд Bun с помощниками оболочки и реестром, и он спрашивает, какой процесс TCC взимает за программу запуска для использования на компьютере, какие <code>client_type</code> записывает грант, выдерживает ли грант смену поколений и перестройку, и в какой сеанс запуска попадает программа запуска. Каждая строка реестра все еще не измерена, ожидая хоста macOS 26 с учетной записью QA и человека на его сеансе. Никакого кода двигателя и никаких видимых пользователем изменений. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13143">#13143</a>)</li>
+<li>Использование компьютера v3: поддельный бэкэнд с поддержкой сценариев находится в <code>omo-computer-backend-fake</code>. Он предоставляет один формат сценария с типизированными отказами указателя JSON для неизвестного ключа, корня, не являющегося объектом, висячего окна и пары кодов ошибок, которой нет в таблице; приемник записи, который записывает все побочные эффекты уровня ОС в одну строку; поддельные часы, управляемые только <code>OMO_COMPUTER_FAKE_CLOCK</code>; сроки загрузки индикаторов, событий наблюдателя и ввода данных пользователем; FIFO сбоя, отказы которого разрешаются через таблицу <code>COMPUTER_*</code>; и персонажи <code>macos</code>, <code>x11</code>, <code>wayland</code> и <code>win32</code>. Каждое поле сценария имеет фикстуру и нулевой элемент управления. Пока ничего не видно пользователю; существующий движок рабочего стола нетронут. (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/13120">#13120</a>)</li>
+<li>Тест задержки и оценка из 7 задач для использования на компьютере v2 (P13b). (<a href="https://github.com/code-yeongyu/oh-my-openagent/pull/12849">#12849</a>)</li>
+<li>7fcf9db82c ci(publish): Gate-Reuse принимает квитанцию на основе CI сопровождающего для подготовленной главы выпуска (#13886).</li>
+<li>402ffaaa31 Запрос на слияние № 13800 из code-yeongyu/fix/12643-secret-service-none-bus</li>
+<li>aca6ed8280 Запрос на слияние № 13848 из code-yeongyu/docs/13842-mass-ulw-listing-description</li>
+<li>10a7e3692e Запрос на слияние № 13832 из code-yeongyu/rt-u4/s3-on-dev</li>
+<li>8b7fc88cd8 Запрос на слияние № 13813 из code-yeongyu/fix/13406-review-lows</li>
+<li>7b81414589 Запрос на слияние № 13826 из code-yeongyu/fix/13484-parity-pair-test-code-only</li>
+<li>7bc6f43333 Запрос на слияние № 13730 из code-yeongyu/fix/memory-sync-adopt-history-less-13725</li>
+<li>96ecdd62ae Запрос на слияние № 13791 из code-yeongyu/rt-u4/13771-lows</li>
+<li>Тест 9ed7fbc7a8 (удаленный): S3 перечисляет две новые поверхности потоков разработчика (attach-pool.ts, Remote-watch.ts) для U5.</li>
+<li>ab6d027725 Объединить ветку удаленного отслеживания «origin/dev» с rt-u4/s3-on-dev.</li>
+<li>7e0c6da7a0 Запрос на слияние № 13743 из code-yeongyu/feat/remote-session-wait</li>
+<li>тест b24d16770b (удаленный): S3 содержит /remote TUI (компоненты/remote/tui) в качестве поверхности; импорт между файлами поверхностей не является слоем; правило указывает область действия (#13832 просмотр M1, L1, L2)</li>
+<li>7e14985d44 Объединить ветку «dev» в fix/13484-parity-pair-test-code-only</li>
+<li>085b855736 Запрос на слияние № 13852 из code-yeongyu/ci/pr-bots-review-lows</li>
+<li>db18c69ac3 Запрос на слияние № 13843 из code-yeongyu/fix/13801-review-lows</li>
+<li>b0825e9929 test(eq): перенести предложение о листинге масс-ulw в золотой файл darwin-arm64 EQ.omo.</li>
+<li>fa6c467e67 test(eq): перезапишите золотые файлы darwin-arm64 EQ.omo на dev 9af8d30ba8 с физическим временным каталогом.</li>
+<li>871a80863d Запрос на слияние № 13120 из code-yeongyu/feat/cu-v3-row14-fake-backend</li>
+<li>5a7c887ab3 Запрос на слияние № 13833 из code-yeongyu/ci/platform-red-writer-no-drop</li>
+<li>97c5194a96 test(eq): перенести золотые медали darwin-arm64 EQ.omo в объединенный дайджест навыков Computer.md.</li>
+<li>d6a7e0deb7 test(eq): запишите золотые файлы EQ.omo linux-x64 для описания списка масс-ulw.</li>
+<li>b69f5a2bd3 Объединить ветку удаленного отслеживания «origin/dev» в docs/13842-mass-ulw-listing-description</li>
+<li>18e650b3f8 Объединить ветку удаленного отслеживания «origin/dev» с ci/platform-red-writer-no-drop.</li>
+<li>90a79b7694 chore(fmt): сохранить четыре выводаgenerate-assets.ts из Bun fmt (fmt: отметьте красный на dev b9be6e581e)</li>
+<li>9af8d30ba8 Запрос на слияние № 13851 из code-yeongyu/docs/13846-wave-size-floors</li>
+<li>d1f028ea87 ci(pr-bots): добавьте в обзор LOW от #13841 и #13845 (#13840)</li>
+<li>1cf026a09a test(device-service-core): сохраните шаблоны отправки этого PR через слияние разработчиков (слияние использовало более старый send-request-types.ts от разработчика)</li>
+<li>0160ca651a test(eq): запишите золотые золота darwin-arm64 EQ.omo для описания списка масс-ulw.</li>
+<li>b747ebbc32 Объединить ветку удаленного отслеживания «origin/dev» с local/13791-dev.</li>
+<li>e96f0c2465 Запрос на слияние № 13845 из code-yeongyu/ci/fold-pr-bots</li>
+<li>577f3a478c Запрос на слияние № 13841 из code-yeongyu/ci/bot-runs-per-pr-concurrency</li>
+<li>0533b3786a Запрос на слияние № 13771 из code-yeongyu/rt-u4/13491-lows</li>
+<li>b775c1e985 test(eq): перезаписать золотые файлы darwin-arm64 EQ.omo на dev 0543add10f</li>
+<li>8b7d29c926 docs(mass-ulw): количество файлов сбора по индексу узла в запуске.</li>
+<li>214e0d3764 Объединить ветку удаленного отслеживания «origin/dev» в docs/13846-wave-size-floors.</li>
+<li>5622d72c30 Запрос на слияние № 13847 из code-yeongyu/docs/13834-review-lows</li>
+<li>Документы 46bcd4eeba (изменения): назовите фрагмент changelog после #13851.</li>
+<li>документы b8208c1e26 (изменения): добавить фрагмент changelog для #13850.</li>
+<li>5901f88a71 Объединить origin/dev с fix/13801-review-lows</li>
+<li>88f0eac9f0 Объединить origin/dev (b9be6e581e, 5.1.73 #13627) в feat/remote-session-wait</li>
+<li>b82f67d480 документы (навыки): план размера волн для работы в ulw-plan, ulw-execute и Кодексе ulw-loop.</li>
+<li>a9b332f3ba Chore(memory-sync): повторно сгенерировать пакет omo-memory-sync для собственной разницы этого PR.</li>
+<li>6430114195 test(device-service-core): сканирование отправленного запроса сортирует свой несканированный список, поэтому результат не зависит от порядка чтения.</li>
+<li>22fa153e18 Объединить origin/dev с fix/memory-sync-adopt-history-less-13725</li>
+<li>885c2769a2 Объединить ветку удаленного отслеживания «origin/dev» с fix/13406-review-lows.</li>
+<li>b9be6e581e Запрос на слияние № 13627 из code-yeongyu/chore/omo-5173-train</li>
+<li>Документы 24cb52cd2d (изменения): добавьте фрагмент changelog для #13848.</li>
+<li>9decf4ffaa docs(mass-ulw): сделать так, чтобы описание списка навыков соответствовало графикам размера запроса.</li>
+<li>Документы 30283b84ec (изменения): добавьте фрагмент changelog для #13847.</li>
+<li>160f150826 документы (навыки): сложите результаты обзора № 13834 в масс-ulw, ulw-loop, ulw-research и frontend.</li>
+<li>bf84999324 Объединить dev 0543add10f (включая 5775869b93, исправление защиты удаленного импорта #13801 G1) в строку 14 (только объединение)</li>
+<li>0543add10f Запрос на слияние № 13834 из code-yeongyu/docs/mass-ulw-request-sized-graphs</li>
+<li>afb4c34121 revert(remote): удалить редактирование комментария Remote-session-verbs.ts из этого продолжения (обзор № 13843 M1)</li>
+<li>ea718d2acc Отменить исправление формата времени выполнения-зависимости-разрешения.test.ts; #13843 владеет им</li>
+<li>def196b1ed рутина (синхронизация памяти): просмотр LOW на 7b073ca6</li>
+<li>23b700c65f Объединить ветку удаленного отслеживания «origin/dev» с w135/omo-5173-train</li>
+<li>d579ab1835 рутина (релиз): регенерировать пакеты на dev d9ccd6420d для 5.1.73</li>
+<li>bddac67a2f Объединить ветку удаленного отслеживания «origin/dev» с local/13771-dev.</li>
+<li>fd4b11be6a Объединить dev d9ccd6420d (волна 2: #13810 делает dev сгенерированным чистым) в строку 14 (только объединение)</li>
+<li>e6249a4990 Объединить ветку «dev» в fix/13484-parity-pair-test-code-only</li>
+<li>ad6d439ef7 Объединить ветку удаленного отслеживания «origin/dev» с local/13832-dev.</li>
+<li>8d31716821 Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-session-wait</li>
+<li>b321aa9e5c Объединить origin/dev (d9ccd6420d, волна 2 #13810) в feat/remote-session-wait</li>
+<li>2bd6f4bddc работа (удаленно): просмотрите LOW #13801 и #13761 (дублирование теста присоединения, комментарий, мертвая константа)</li>
+<li>b8a3e630b3 Запрос на слияние № 13801 из code-yeongyu/fix/13761-remote-cli-dial</li>
+<li>63c6babbf8 Объединить ветку удаленного отслеживания «origin/dev» с fix/13406-review-lows.</li>
+<li>1a7c81ecaf Объединить origin/dev с Chore/omo-5173-train</li>
+<li>d9ccd6420d Запрос на слияние № 13810 из code-yeongyu/chore/regen-bundles-wave2</li>
+<li>2ecce78060 docs(mass-ulw): опишите предупреждения о запуске, не указывая, какие из них существуют.</li>
+<li>cf0deedbf1 docs(изменения): укажите фрагмент #13834 на его собственный запрос на извлечение.</li>
+<li>92d48de825 Объединить ветку удаленного отслеживания «origin/dev» в docs/mass-ulw-request-size-graphs</li>
+<li>документы e0fe89ec61 (изменения): назовите фрагмент changelog после #13834.</li>
+<li>7d4d078c43 работа (пакет): установите бюджет omo.js из повторной регенерации вершины поезда (1 497 747 Б + 4 КиБ)</li>
+<li>ea791d561f ci(platform-red-tracker): ни одна группа параллелизма не может удалить детали красного запуска (#13802).</li>
+<li>70bb6cbbe4 Chore (релиз): восстановить пакеты на dev 050c1879cb для 5.1.73</li>
+<li>d84da7a654 docs (изменения): добавить фрагмент changelog для #13833.</li>
+<li>Исправление 7b073ca6ce (синхронизация с памятью): удаление никогда не отправленного первого пакета при присоединении его ключа.</li>
+<li>2a3b6ca797 документы (навыки): согласование ulw-execute, ulw-loop и ulw-research с графиками массового ulw размера запроса.</li>
+<li>6cbf0c6066 docs(mass-ulw): размер графа рабочего процесса в соответствии с запросом и проверка проверки, а не узла.</li>
+<li>d5cb453479 Запрос на слияние № 13811 из code-yeongyu/ci/pr-linux-only-13802</li>
+<li>038c469558 Объединить origin/dev с Chore/omo-5173-train</li>
+<li>тест c731edd619 (удаленный): строки S3 и S2 как на dev: расположение потоков еще не изменилось, поэтому S2 сохраняет свои строки, а S3 перечисляет 15 поверхностей разработчика (U5/U6 удаляет их)</li>
+<li>7862411a3a Запрос на слияние № 13809 из code-yeongyu/fix/localpath-test-isolation</li>
+<li>Исправление 89df41d1bf (rpc): сопоставление парных тестов четности на анализируемом TypeScript AST, а не на отсканированном тексте (обзор № 13826 L1-L3)</li>
+<li>36667ee2d3 тест (удаленный): правило G1 S3, граница импорта # 13414: поверхности достигают удаленного слоя только через компоненты/remote/index.ts</li>
+<li>f8a6b6cef8 Объединить коммит '4ebb1a250a44dd3a5b05617ea7f7d3d3177f3447^2' в rt-u4/13771-переформулированный</li>
+<li>050c1879cb Запрос на слияние № 13491 из code-yeongyu/test/device-service-core-13475-lows</li>
+<li>Тест 5775869b93 (удаленный): тест прикрепляющего контакта ожидает удаления конечной точки и называет то, что он доказывает (обзор # 13801 M1, L1)</li>
+<li>c747b846e2 Запрос на слияние № 12876 из code-yeongyu/cu-v2/task-38-on-e</li>
+<li>e202a3fcd5 Запрос на слияние № 13732 из code-yeongyu/fix/is6-x11-hit-test</li>
+<li>исправление c208512c15 (выпуск): удален фильтр состояния только для мертвого рейзера и дубликат # 13482 release note (обзор L1, L2)</li>
+<li>e47b5d59c2 Объединить origin/dev (2bc17a2830) с feat/remote-session-wait</li>
+<li>0978963546 Объединить ветку удаленного отслеживания «origin/dev» с chore/regen-bundles-wave2.</li>
+<li>Исправление 94f3dcf04e (rpc): парный тест засчитывается только там, где тип записи появляется в коде, а не внутри комментария, строки или $type (#13484 обзор L1)</li>
+<li>216a9bf331 test(remote-import-guard): заморозить функцию import() фикстуры ручного браузера, как и ее родственную фикстуру.</li>
+<li>e60b3a798d test(device-service-core): knip Export-checks send-request-types.ts как явная запись вместо того, чтобы перечислять ее как непроверенную (#13491 обзор M1)</li>
+<li>2a028f70e8 Объединить origin/dev с fix/13761-remote-cli-dial</li>
+<li>6e1a29f13a Объединить ветку удаленного отслеживания «origin/dev» с fix/13406-review-lows.</li>
+<li>70e4e490c1 Запрос на слияние № 13484 из code-yeongyu/docs/13478-rpc-relay-parity</li>
+<li>1c122fcf99 Запрос на слияние № 13734 из code-yeongyu/fix/is6-win-bg-chord-truth</li>
+<li>2bc17a2830 Запрос на слияние № 13807 из code-yeongyu/fix/omob-provision-race</li>
+<li>c3b41dff60 Запрос на слияние № 13748 из code-yeongyu/rt/create-options-model-prompt</li>
+<li>Документы ec3f9beec8 (изменения): назовите модуль входа в систему запуска и пакет Bunshin во фрагменте № 13810 (проверка LOW).</li>
+<li>6577e6e84b Запрос на слияние № 13745 из code-yeongyu/fix/11644-stale-owner-enoent</li>
+<li>b1a9f01449 работа (пакеты): восстановить Bunshin-ts sdk после слияния dev 17c48ba996</li>
+<li>8d4fba2892 Объединить ветку удаленного отслеживания «origin/dev» с chore/regen-bundles-wave2.</li>
+<li>17c48ba996 Запрос на слияние № 13736 из code-yeongyu/fix/is6-x11-bg-input-truth</li>
+<li>bbbc6edb9c Запрос на слияние № 13806 из code-yeongyu/fix/thread-list-qa-message-on-dev</li>
+<li>Исправление 7972966fed (синхронизация с памятью): принятие присоединяемого файла происходит в том же цикле.</li>
+<li>7c87052797 работа (выпуск): повторно создать пакеты на dev e478744796 для 5.1.73.</li>
+<li>535173a7ae Объединить ветку удаленного отслеживания «origin/dev» с fix/13406-review-lows.</li>
+<li>08419497ee исправление (защита): G1 перечисляет createDeviceServiceSessions удаленного cli.ts; cu-eval импортирует рабочий стол SDK по буквальному пути</li>
+<li>46706254d7 Запрос на слияние № 13744 из code-yeongyu/fix/13406-typed-device-errors</li>
+<li>c4d13054bf test(device-service-core): проверка входа-экспорта импортируется через нелитеральный путь, поэтому knip продолжает проверять экспорт записи пакета.</li>
+<li>6f6e94f847 рутина (knip): REMOTE_COMMAND_USAGE является локальным для файла (dev # 13412 оставил его экспортированным и неиспользованным; knip: отметьте красный также на dev 2e5a0215)</li>
+<li>11d84d87d5 документы (изменения): фрагмент второй волны регенерации разработчиков (#13810).</li>
+<li>8888fcf3c6 работа (пакеты): регенерировать каждый сгенерированный файл на dev 2e5a0215a7 (волна регенерации 2)</li>
+<li>9a637cba7f Объединить origin/dev с rt/create-options-model-prompt (второй)</li>
+<li>1b7b429c0f работа (релиз): сохранить фрагменты changelog разработчика в поезде 5.1.73.</li>
+<li>2e02d2c4dc Объединить origin/dev (e478744796) с Chore/omo-5173-train</li>
+<li>291e0c3e26 Объединить origin/dev с feat/remote-session-wait</li>
+<li>2e5a0215a7 Запрос на слияние № 13741 из code-yeongyu/feat/13412-remote-tui</li>
+<li>bd2f7250bb Объединить ветку «dev» в docs/13478-rpc-relay-parity</li>
+<li>ea7631e0ce test(device-service-core): вывод экспорта spec-proto также считывает экспорт после ; на той же линии</li>
+<li>504d4fbb9c test(device-service-core): сканирование отправки сообщает о каждом небуквенном первом аргументе (M1) и аргументах вложенного типа (L2); вывод spec-proto видит формы объявления и списка экспорта (L1)</li>
+<li>f9b1a7f324 исправление (qa): сообщение об ошибке удержания-затем-выхода подсчитывает потоки листинга (#13789 / #13394 обзор НИЗКИЙ)</li>
+<li>e478744796 Запрос на слияние № 13786 из code-yeongyu/chore/regen-bundles-after-13494</li>
+<li>75f073a162 Запрос на слияние № 13789 из code-yeongyu/fix/thread-list-merged-devices-on-dev</li>
+<li>b8739edd73 Запрос на слияние № 13143 из code-yeongyu/spike/cu-v3-row9-tcc</li>
+<li>150cf33979 исправление (omo-native): изолировать параллельную подготовку исполняемых файлов (#13795).</li>
+<li>193837882e Запрос на слияние № 12750 из code-yeongyu/feat/remote-approvals</li>
+<li>исправление c09a616319: сохраняйте записи пробных тестов разработчика и вводите уровень мышления в виде его литералов после слияния разработчиков.</li>
+<li>исправление a2f2868890 (собственное omo): удаленное подключение CLI использует новую форму DeviceServiceDial (проверка типа dev красная после # 13761)</li>
+<li>Тест 0bf8752ef8 (удаленный): присоединение по надежному идентификатору заимствует соединение CLI и оставляет его открытым (#13761).</li>
+<li>Исправление 4cb21d9036 (компьютер): xterm распознается также по его ссылке /proc exe, поэтому переименованный xterm отклоняется в фоновом режиме (проверьте LOW на c57bfd61a4)</li>
+<li>Тест 16b6d03d6b (компьютер): xterm, известный только по ссылке exe, должен быть отклонен в фоновом режиме (обзор LOW на c57bfd61a4)</li>
+<li>138d77a76b Запрос на слияние № 13475 из code-yeongyu/feat/device-service-core-vendor-local-api</li>
+<li>034c5890be Объединить коммит '43233d01a3d22ff92f83c3f66f98026a5ffaa8e6' с rt-u4/13491</li>
+<li>9e7b4e15ab Запрос на слияние № 13726 из code-yeongyu/fix/memory-sync-account-default-space-13720</li>
+<li>Тест 80d5decdba (device-service-core): вывод экспорта spec-proto охватывает каждую форму экспорта; сканирование отправки считывает типизированные вызовы request&lt;...&gt;() (#13771 LOW)</li>
+<li>8505581a17 Объединить ветку удаленного отслеживания &quot;origin/dev&quot; с chore/regen-bundles-after-13494.</li>
+<li>5b1e88fed8 Объединить origin/dev с fix/thread-list-merged-devices</li>
+<li>e58ce21728 Запрос на слияние № 13761 из code-yeongyu/adopt/12777-remote-view-double-delta</li>
+<li>0b1843ad3b Объединить origin/dev с rt/create-options-model-prompt.</li>
+<li>c799c37b0f Объединить ветку удаленного отслеживания «origin/dev» с chore/regen-bundles-after-13494.</li>
+<li>43233d01a3 рутинная работа (device-service-core): повторно прикрепите поставляемый local-API client к основному edd2ee49 omo-relay-daemon (relay-daemon#1354 объединен как сквош; байты идентичны 04288f85)</li>
+<li>a7de4fcc8e Запрос на слияние № 13135 из code-yeongyu/fix/13099-guards-lstat-parent</li>
+<li>7471c3da76 Повторно примените «работу (пакеты): перенесите сюда service-auth.generated.js (решено #13766)»</li>
+<li>90a9f781a3 Запрос на слияние № 13156 из code-yeongyu/spike/cu-v3-row11-bunshin</li>
+<li>c8b075451f Отменить «работу (пакеты): перенести сюда service-auth.generated.js (решено #13766)»</li>
+<li>2c9de05152 работа(пакеты): перенесите сюда service-auth.generated.js (решено #13766)</li>
+<li>Исправление 3cc0c3a9eb (синхронизация с памятью): перематывает только настоящий первый снимок и восстанавливает сбойную перемотку.</li>
+<li>996064c945 работа(пакеты): оставьте для service-auth.generated.js значение #13766.</li>
+<li>c50ceb268a docs(изменения): фрагмент для регенерации пакета после #13494 (#13786)</li>
+<li>41cdefb5d3 Объединить коммит '8327954099b6c4969f5afe2b4420eeb8cfd342d8' с rt-u4/13491-lows</li>
+<li>43f443be65 Объединить коммит '8327954099b6c4969f5afe2b4420eeb8cfd342d8' с rt-u4/13491-lows</li>
+<li>6bf353f78b Объединить ветку удаленного отслеживания «origin/fix/13406-typed-device-errors» с fix/13406-review-lows.</li>
+<li>8327954099 исправление (device-service-core): повторно использовать local-api в omo-relay-daemon 04288f85 (relay-daemon#1354): нет глобального Bun, поэтому client работает под Node.</li>
+<li>be1ef0beb8 Запрос на слияние № 13494 из code-yeongyu/fix/thread-set-model-session-scope</li>
+<li>f261b92c2d Запрос на слияние № 13729 из code-yeongyu/fix/13700-lows</li>
+<li>67c3f2ee1c Запрос на слияние № 13385 из code-yeongyu/t1x/test-audit-omo-2</li>
+<li>тест c57bfd61a4 (компьютер): сценарий xterm capture-click clicks на переднем плане (фон для xterm запрещен)</li>
+<li>исправление c6de204c6e (удаленное): только записи содержимого запуска показывают выполнение; обрабатывать отклонения просмотра на обоих путях (проверка #13743 M1, L1)</li>
+<li>тест 945ec25fd4 (удаленный): КРАСНЫЙ — записи простоя сеанса не выполняются; обработан отказ от позднего просмотра (проверка № 13743 по адресу 89c5463)</li>
+<li>0602e9ce93 Объединить ветку удаленного отслеживания «origin/dev» с cf-13135.</li>
+<li>a32254ef2b работа(пакет): установите бюджет omo.js на основе измерения результата слияния (+7946 Б для /remote)</li>
+<li>3dc66046e7 Запрос на слияние № 13466 из code-yeongyu/fix/closed-auth-logout-whoami-help</li>
+<li>cbe1afb5c9 Запрос на слияние № 13460 из code-yeongyu/fix/13449-compiled-kill-guard-dispatch</li>
+<li>4c03fcc568 Запрос на слияние № 13637 из code-yeongyu/fix/remote-wake-default-wording</li>
+<li>3af4577c78 Запрос на слияние № 13632 из code-yeongyu/fix/trust-exec-keeps-startup-pipe</li>
+<li>8d6a1ac2b0 Запрос на слияние № 13666 из code-yeongyu/fix/remote-open-model-session-id</li>
+<li>исправление 2c4c023090 (компьютер): поддельный бэкэнд строит свои отказы на основе типизированной причины, введенной разработчиком # 13137 (Refusal::new принимает причину; нет .wire() на сайте вызова; тесты сравниваются с Some(Reason::...)); никаких изменений в поведении</li>
+<li>568ef3cc5e Запрос на слияние № 13656 из code-yeongyu/test/11778-mid-cycle-rerun</li>
+<li>b8c0ad6eb0 Запрос на слияние № 13698 из code-yeongyu/fix/trust-tests-private-tmpdir</li>
+<li>ce7e624ee7 Запрос на слияние № 13481 из code-yeongyu/fix/13272-stale-stop-reason</li>
+<li>c1a446a9ba Запрос на слияние № 13712 из code-yeongyu/fix/13614-desktop-service-testing-export</li>
+<li>исправление ef9ec6cdb7 (компьютер): отказ от фонового ввода X11 в xterm, чьи разрешенные события не может прочитать client (проверка LOW на 1878d94bbd)</li>
+<li>df093732d8 Объединить dev (a6901c2ebc, с #13137 и #13259) в строку 14 (W2 D1: еще один дубль dev в строке 14, только слияние)</li>
+<li>Тест fc17de8cc4 (компьютер): фоновый ввод xterm отклоняется, что бы ни говорили его видимые ресурсы (обзор LOW, 1878d94bbd)</li>
+<li>исправление 4a226a80f1 (device-service-core): повторно закрепите поставляемый local-API client к основному демону ретрансляции 42078b7c; закрепить экспорт spec-proto.ts (#13475 LOW)</li>
+<li>исправление 228cb11305 (device-service-core): повторно закрепите поставляемый local-API client к основному номеру omo-relay-daemon 42078b7c; закрепить экспорт spec-proto.ts (#13475 LOW)</li>
+<li>a6901c2ebc Запрос на слияние № 13259 из code-yeongyu/ci/computer-live-macos-tier</li>
+<li>исправление f1a6ccc888 (рабочий стол): нечитаемый родительский элемент никогда не учитывает попадания потомка как покрывающий (#13296)</li>
+<li>Исправление 6446bbe8ee (удаленное): запись, адресованная постоянным идентификатором, называет ключ, к которому прикреплен ее сеанс.</li>
+<li>62235fe033 test(device-service-core): сканирование отправленных запросов также сообщает о пустых вызовах request(); проверка входа говорит то, что она проверяет (#13491 LOW)</li>
+<li>Исправление 3a91f3cbef (удаленное): любая запись в середине прогона показывает прогон; только события статуса переопределяют базовый уровень (#13743 просмотр M1, L1)</li>
+<li>24403f4933 тест (удаленный): КРАСНЫЙ - запуск, начавшийся до прикрепленного ожидания, не разрешается тихим окном (обзор #13743 M1)</li>
+<li>55d1b6eda0 docs(изменения): сохранение имени и смещение символов во фрагменте #13734.</li>
+<li>исправление b4398314b0 (компьютер): отказаться от аккорда-модификатора фонового удержания мыши перед отображением его точки.</li>
+<li>Тест 7ec816b4d3 (компьютер): фоновое удержание мыши с помощью ctrl+k отклоняется как аккорд-модификатор, и аккорды, содержащие только модификатор, проходят.</li>
+<li>исправление e7457dde98 (удаленное): постоянный идентификатор, при обнаружении которого произошел сбой, сохраняет этот сбой, а не неизвестный_сессион (обзор M1/L1 из 6ce7397)</li>
+<li>Исправление 3b8aa0497c (удаленное): запуск срока ожидания и прерывание перед подключением; остановить часы, которые открываются поздно (обзор #13743 M1, L1)</li>
+<li>71fe91a37b тест (дистанционный): КРАСНЫЙ - крайний срок ожидания и отмена крышки прикрепления часов (#13743 обзор M1, L1)</li>
+<li>3fbbc17e1a Запрос на слияние № 13137 из code-yeongyu/fix/cu-v3-13118-contract-hardening</li>
+<li>исправление b9ecc90511 (service-auth): тесты проб частной шины используют шину, которая не может активировать службы (# 12643)</li>
+<li>6e56cb78ad test (service-auth): запускайте зонды частной шины рядом с активируемой секретной службой, которая никогда не отвечает (# 12643).</li>
+<li>ff68e56aea работа(пакет): увеличьте бюджет omo.js для /remote в TUI (+6.8 KB, #13412)</li>
+<li>Исправление 11ba0c9519 (удаленное): обрезать строки wait_ms, чтобы omo.js оставался в пределах своего байтового бюджета (#13743).</li>
+<li>6ce7397be3 рутина(пакет): увеличить бюджет omo.js для параметров запуска thread_create (+4.0 КБ)</li>
+<li>исправление b383ba6f11 (удаленное): никогда не отправлять постоянный идентификатор в session.attach; сначала найдите его (relay-daemon#1350)</li>
+<li>25e22cb6e3 docs (changelog): имена фрагментов #12777 #13761, которые принимают #13075.</li>
+<li>920c16f177 chore(omo-native): повторно сгенерировать пакет аутентификации службы для исправления ожидания (#13743).</li>
+<li>0b14d45bb7 Объединить фиксацию '83d42fed42d148abc46550ce8ed71c547860fffa' в rt-u4/13491</li>
+<li>Тест 83d42fed42(скрипт): пол покрытия книпа перестает считать вендорный local-API client (проверено понижением)</li>
+<li>786bbd9f1b build(remote): повторно создать service-auth.generated.js для заимствованного соединения CLI и программы дозвона open_session (#12777).</li>
+<li>стиль d4fae1b810 (тема): отформатировать объединенные тестовые подделки ответов на поиск.</li>
+<li>исправление ddd7614f6a (тема): только open_session использует собственное кратковременное соединение; каждая вторая запись конечной точки повторно использует общую запись (# 12777).</li>
+<li>Тест 6bd4dc05ac (скрипт): защита общего ядра позволяет omo перемещать модуль записи точного DACL для Windows по точному пути.</li>
+<li>8ed7ba3306 Отменить регенерацию service-auth.generated.js; базовое исправление находится в отдельном PR от разработчиков (#13484).</li>
+<li>исправление 1a7cb5a7e7 (удаленное): thread_read wait_ms фиксируется в наблюдаемом конце хода; снимок простоя не один (#13417)</li>
+<li>Тест 69cd9c77b3 (дистанционный): КРАСНЫЙ - ожидание устанавливается в конце наблюдаемого поворота, а не в режиме ожидания снимка (# 13417)</li>
+<li>dbc45b415e рутинная работа (service-auth): повторно создать service-auth.generated.js; dev 3975913beb зафиксировал его устаревшим в отношении script/build-service-auth.ts</li>
+<li>80a5e9b888 Объединить разработку с cu-v2/task-38-on-e</li>
+<li>587f207165 Запрос на слияние № 12849 из code-yeongyu/cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Исправление 0571de8b25 (удаленное): каждая удаленная команда принимает открытый печатный идентификатор сеанса (долговременный или листинговый, пустой или соответствующий устройству)</li>
+<li>исправление f4c3a5313f (удаленное): помечать пересылаемые записи меткой цели монитора (#13743 живое доказательство).</li>
+<li>73336b4587 тест (удаленный): КРАСНЫЙ — отслеживаемая удаленная запись содержит целевую метку, а не идентификатор маршрутизации механизма (# 13743 живое доказательство).</li>
+<li>исправление ec675da6ed (тема): первое приглашение создания обращается к новому удаленному сеансу с помощью ключа ретрансляции с его открытым именем.</li>
+<li>aa9d674a40 Объединить # 13475 head 3c38fd70 (dev + re-vendor в релейном демоне eda08c78) с # 13491</li>
+<li>3c38fd709c Объединить origin/dev с feat/device-service-core-vendor-local-api: повторно использовать local-api в omo-relay-daemon eda08c78 (relay-daemon#1345)</li>
+<li>68d6294781 работа(изменения): назовите фрагмент по его PR (#13748)</li>
+<li>исправление a6da1d8079 (omo-native): список потоков omo --json выводит потоки, устройства и данные Remote_unavailable; в простом списке указано имя каждого устройства (#13392).</li>
+<li>Тест 8ab4ed76c8 (omo-native): список потоков omo печатает весь список с устройствами учетной записи (#13392; КРАСНЫЙ)</li>
+<li>30ff3e818e рутинная работа (omo-native): повторно создать пакет аутентификации службы (#13743).</li>
+<li>исправление b152d6e2df (компьютер): удержание фоновой клавиши принимает тот же отказ от модификатора, что и аккорд.</li>
+<li>Тест 36b2e4d880 (удаленный): открытые тесты владельца модели следуют однооткрытому контракту (# 13409)</li>
+<li>документы e9c9d28735 (изменения): назовите фрагмент по реальному номеру PR (# 13745).</li>
+<li>Документы 926b4eecc0 (изменения): фрагмент № 13744.</li>
+<li>7c52f52267 feat(thread): создать поток с его моделью, рассуждениями, режимом утверждения, рабочим деревом и первым приглашением за один вызов.</li>
+<li>Документы 57cc5c8ad1 (изменения): удаленное пробуждение и ожидание (#13743).</li>
+<li>d168af91cd test(thread): команда закрытой конечной точки использует общее соединение; только open_session набирает свой номер (#12777)</li>
+<li>3659b4eee4 Объединить origin/dev с fix/12777-remote-view-double-delta</li>
+<li>Документы 4dca6c02e9 (изменения): /remote в TUI (#13741).</li>
+<li>Исправление 1878d94bbd (компьютер): trust pid X-Resource только тогда, когда сервер видит этот движок под своим собственным pid (проверка L2).</li>
+<li>16429edf7e feat(remote): проснуться и дождаться сеанса на другом устройстве - смотреть v2, контролировать rpc <device>/<session>, thread_read wait_ms (#12719, #13417)</li>
+<li>34985e9931 тест (удаленный): RED - смотреть v2, отслеживать удаленные цели RPC, thread_read wait_ms (#12719, #13417)</li>
+<li>Тест e317d298ba (компьютер): идентификатор X-Resource из другого пространства имен pid не должен быть trusted (проверка L2).</li>
+<li>Исправление 7e1ed14e3c (компьютер): проверьте client окна, в которое попадает событие фонового указателя, а не только верхнего уровня (обзор L3)</li>
+<li>Исправление 678d313e10 (удаленное): диалог, ожидающий подтверждения перед подключением или через разрыв реле, отвечает из подключения (исправления № 13474).</li>
+<li>Исправление 8700cf0892 (удаленное): ленивая поверхность пропускает через фильтр устройства сеансов.</li>
+<li>Тест 0de89fdddb (удаленный): список одного устройства через ленивую поверхность остается одним устройством (КРАСНЫЙ)</li>
+<li>8754256eeb исправление (поток): thread_list переходит в локальные потоки, когда чтение собственного идентификатора этого устройства завершается неудачно или пусто (#13610).</li>
+<li>исправление d4b7e785de (синхронизация с памятью): перемотка назад неотправленного первого захвата, который соответствует копии пространства.</li>
+<li>Исправление 61ef113018 (компьютер): разрешает xtermallowSendEvents для каждого Xrm для целевого client, принимает только тогда, когда каждая совпадающая запись верна (проверка L1)</li>
+<li>f571da390c docs(rpc): --check завершается сбоем в строке с неработающей парной проверкой; парный тест должен использовать свой метод в качестве типа записи (#13484 обзор L1, L2)</li>
+<li>1c9fa67c72 Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>32ef1612ea test(thread): thread_list, когда чтение собственного идентификатора этого устройства завершается сбоем или пусто (#13394 просмотр L1, L2; КРАСНЫЙ)</li>
+<li>b572386986 Объединить origin/dev с fix/thread-list-merged-devices</li>
+<li>тест cd8c1caef4 (компьютер): xtermallowSendEvents должен следовать за Xrm для целевого client (обзор L1)</li>
+<li>Исправление 2ea5aa7e6f (рабочий стол): собственный потомок цели никогда не закрывает ее при проверке окклюзии (#13296).</li>
+<li>cd01ad202b Объединить ветку «dev» в docs/13478-rpc-relay-parity</li>
+<li>69361aa445 Объединить ветку удаленного отслеживания «origin/dev» в fix/thread-set-model-session-scope.</li>
+<li>307bafaa0a test(service-auth): разрешен вход в систему с закрытых устройств, пропускается удаленная настройка после входа в систему (реальная служба устройства была установлена в тестовый HOME и воссоздана после удаления в macOS CI)</li>
+<li>Тест fc47a5f681 (настольный компьютер): сравните живое попадание с заявленной ролью цели.</li>
+<li>исправление edbc6406f5 (ядро памяти): считать ENOENT на изолированном отсоединении замка мертвого владельца как восстановленное (#11644)</li>
+<li>Тест 448a66cbeb (ядро памяти): блокировка мертвого владельца, которая исчезает до того, как изолированное отсоединение все еще восстанавливается (# 11644)</li>
+<li>32fe58b8c1 Объединить dev 3975913beb с feat/cu-v3-row14-fake-backend (взять dev один раз)</li>
+<li>18d623db45 тест (компьютер): назовите каждое семейство инструментария по его библиотеке; Фрагмент changelog для #13736</li>
+<li>Исправление 83acd27aec (компьютер): прочитайте последнюю настройкуallowSendEvents сзади (clippy)</li>
+<li>c2aa14a7bd docs(изменения): фрагмент #13734</li>
+<li>исправление e4d6fbf046 (компьютер): фоновый ввод X11 отправляется только на clients, которые, как известно, принимают синтетические события (# 9109).</li>
+<li>Рефакторинг cf6b72e455 (компьютер): возвращает отказ от модификатора-аккорда перед разрешением окна фокуса.</li>
+<li>5c7ec7b830 документы (изменения): фрагмент №13732.</li>
+<li>исправление ca7df9c9b3 (компьютер): отказ от фонового аккорда Windows, содержащего модификатор.</li>
+<li>исправление fe9f1f982a (рабочий стол): X11 elementAt опускается до самого глубокого элемента под точкой (# 13296).</li>
+<li>Тест 2d2871c553 (рабочий стол): X11 elementAt должен назвать самый глубокий элемент под точкой (# 13296).</li>
+<li>Тест d7d15c1aed (компьютер): аккорд модификатора фона в Windows должен быть отклонен, прежде чем что-либо будет опубликовано.</li>
+<li>Тест 8f709e2cd0 (компьютер): фоновый ввод X11 с неизвестной квитанцией не должен сообщать о доставке (#9109).</li>
+<li>ae9a9a7e8b Объединить dev 3975913beb с ci/computer-live-macos-tier</li>
+<li>c047f62138 Объединить ветку удаленного отслеживания «origin/dev» с cf-13137.</li>
+<li>46bda809d6 Объединить ветку удаленного отслеживания «origin/dev» с cf-13135.</li>
+<li>0846fd8bbd документы(изменения): фрагмент #13730</li>
+<li>исправление a7472f496c (синхронизация с памятью): устройство, присоединяющееся к пространству, принимает файлы без истории, доступные только для вставки.</li>
+<li>31d47d5650 работа(изменения): фрагмент по PR #13729</li>
+<li>Стиль 421b8f440e (omo-native): форматирование тестов идентификатора среды выполнения нового хоста.</li>
+<li>5336d94402 работа(изменения): фрагмент для #13728</li>
+<li>08fdc0f56e Объединить ветку удаленного отслеживания «origin/dev» с fix/13700-lows.</li>
+<li>3975913beb Запрос на слияние № 13700 из code-yeongyu/fix/7604-compiled-host-launch-profile</li>
+<li>13bd127575 исправление (omo-native): спецификация, в которой не указаны расширения, сохраняет идентификатор своего хоста; охватить каждую команду хоста, которую оболочка дает спецификацию (#13700 обзор LOWs)</li>
+<li>ccb92f9b4e документы (изменения): фрагмент №13726.</li>
+<li>Исправление 6f909940f2 (синхронизация памяти): каждая безымянная память без удаленного доступа синхронизируется через одно пространство учетной записи по умолчанию.</li>
+<li>исправление 07cca166cc (service-auth): тестовый вход в систему omo никогда не устанавливает и не связывает службу устройства на хосте пакета (cli-roundtrip обнаружил реальную службу запуска на macOS CI); восстановить сервис-auth.generated.js</li>
+<li>52fdce2a9e Объединить разработку с cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Исправление 6047c76d36 (удаленное): пропустите настройку устройства после входа в систему в Windows для 5.1.73.</li>
+<li>5a921fed57 chore(knip): экспортируйте и проверьте помощник частного TMPDIR комплектов trust (#13698 CI)</li>
+<li>bf2c5c0e57 работа (изменения): назовите фрагмент после PR # 13712.</li>
+<li>5ce3752b91 test(desktop-service): выявите поддельный движок и используйте его через экспорт ./testing (Исправление № 13614).</li>
+<li>818f408d55 test(omo-native): охранять аргумент спецификации запуска, а не утверждать его.</li>
+<li>Тест 5359da06c8 (omo-native): помощник Private-TMPDIR оценивает предков с помощью представления пространства имен продукта (обзор № 13698 L1).</li>
+<li>Тест 095bf459e3 (удаленный): проверка режима 0600 записи отказа применяется только в POSIX (в Windows нет битов режима; # 13602 в Windows)</li>
+<li>951c683622 работа (изменения): назовите фрагмент после его запроса на извлечение (# 13700).</li>
+<li>исправление f2cde592c1 (omo-native): хост, на котором запускается скомпилированный двоичный файл, сообщает идентификатор времени выполнения CLI.</li>
+<li>документы a44c5bd506 (изменения): пакеты trust работают с частным TMPDIR (# 13698).</li>
+<li>Тест 6eb4bfadb1 (omo-native): пакеты trust работают с частным TMPDIR (#13697).</li>
+<li>e61752b04e Запрос на слияние № 13644 из code-yeongyu/fix/13638-remote-account-error-lines</li>
+<li>22a629e45d работа(релиз): регенерировать пакеты на верху поезда omo-5173 (dev d84b9c2411 + бюджет + тихая установка с подавлением)</li>
+<li>Исправление 9d2a7c8043 (удаленное): подавленная установка службы устройства приводит к бесшумному входу в систему omo (последующее действие № 13602).</li>
+<li>f79a7c382b Объединить ветку удаленного отслеживания «origin/dev» с chore/omo-5173-train</li>
+<li>Тест 0af4ef3c9c (синхронизация памяти): выполните повторный запуск перед любым другим ожиданием в случае # 11778 (проверка LOW)</li>
+<li>d84b9c2411 Запрос на слияние № 13630 из code-yeongyu/release/v5.1.72-source-state</li>
+<li>c342c71842 train(omo-5173): бюджет omo.js -&gt; 1 489 433 (регенерация на вершине поезда измеряется 1 485 337 Б; измерено + 4 КиБ, правило опережения)</li>
+<li>9a492adb77 docs (changelog): исправление контракта записи идентификатора удаленного сеанса (# 13666).</li>
+<li>Исправление 33783d3fab (удаленное): принимать устойчивые идентификаторы сеансов для команд CLI (# 13010).</li>
+<li>45a05f5dff train (omo-5173): отсортируйте строки A3, удалите используемую сейчас строку FIXTURES, исправьте устаревшую запись ignoreFiles и комментарии к строкам (проверьте L1-L3), из t3fn</li>
+<li>574112135b документы (изменения): фрагмент №13656.</li>
+<li>d898650308 train (omo-5173): вырезать строки для стека фраз A3 (приспособление как запись; указан новый ствол/экспорт), от t3fn (владелец № 13336)</li>
+<li>c9798e9495 документы (изменения): фрагмент для #13644</li>
+<li>5e77f8c81b работа (релиз): восстановить связки на вершине поезда omo-5173 (22 участника)</li>
+<li>тест c65eb8ea85 (синхронизация с памятью): закрепите повтор для головы, объявленной во время выполнения цикла (# 11778)</li>
+<li>Исправление 3b81111f60 (omo-native): omo Remote сообщает о строках ошибок хранилища учетных записей на stderr (#13638).</li>
+<li>Тест a630ef21c4 (omo-native): чтение удаленной учетной записи сообщает о строках ошибок магазина (# 13638).</li>
+<li>исправление e6c13ffdddd(omo-native): ожидание реле запуска SIGUSR1; протестируйте частные fds с помощью канала запуска (обзор № 13632 L1, L2)</li>
+<li>8e29220e4a docs(изменения): фрагмент #13637.</li>
+<li>Исправление 849e2fdd0d (omo-native): использование удаленного пробуждения omo дает реальное значение службы устройства по умолчанию (включено).</li>
+<li>d722ec2f33 ci(рабочий стол): печатать ошибку отсутствия базы, когда ни один тег выпуска не разрешается.</li>
+<li>8a7f8027be train(omo-5173): переместите блок журнала изменений № 13334 после текста CHANGELOG и удалите его устаревшее предложение регенерации (проверьте H1, L1)</li>
+<li>a1e1fda54f train(omo-5173): строки #12779 удаляются из сгиба (снимаются за Q, без компьютерного запуска QuickJS)</li>
+<li>Документы 5b3d2898e9 (изменения): повторное выполнение trust сохраняет канал запуска (# 13632).</li>
+<li>исправление d5da11a25c (собственное omo): повторное выполнение trust скоординированного запуска двигателя сохраняет трубку запуска (# 13622)</li>
+<li>def19acebb Revert «Объединить ветку удаленного отслеживания «origin/m-12779» с Chore/omo-5173-train»</li>
+<li>edfb0851ba ci (рабочий стол): запускайте стенд каждую ночь и при отправке, а не при каждом запросе на включение.</li>
+<li>9b4c309100 train(omo-5173): сложить фрагменты членов в 13627.md; удалить устаревшее предложение регенерации из строки #13609 (обзор L2, #13618)</li>
+<li>b2cc84d1a2 Объединить ветку удаленного отслеживания «origin/dev» с chore/omo-5173-train</li>
+<li>84464fc8c4 Объединить ветку удаленного отслеживания «origin/m-12807» с Chore/omo-5173-train</li>
+<li>6abb0835b1 Объединить ветку удаленного отслеживания «origin/m-12823» с Chore/omo-5173-train</li>
+<li>4cbe4fe63b Объединить ветку удаленного отслеживания «origin/m-12849» с Chore/omo-5173-train</li>
+<li>8490d35c0f Объединить ветку удаленного отслеживания «origin/m-12779» с Chore/omo-5173-train</li>
+<li>42022b1664 Объединить ветку удаленного отслеживания «origin/m-10519» с Chore/omo-5173-train</li>
+<li>ad1f2816b6 Объединить ветку удаленного отслеживания «origin/m-12450» с Chore/omo-5173-train.</li>
+<li>5a07569fbd Объединить ветку удаленного отслеживания «origin/m-12339» с Chore/omo-5173-train</li>
+<li>90e3194a66 Объединить ветку удаленного отслеживания «origin/m-12332» с Chore/omo-5173-train</li>
+<li>60a6fc3e2e Объединить ветку удаленного отслеживания «origin/m-12337» с Chore/omo-5173-train</li>
+<li>641a1dbcf3 Объединить ветку удаленного отслеживания «origin/m-12328» с Chore/omo-5173-train</li>
+<li>e10e54fbb2 Объединить ветку удаленного отслеживания «origin/m-12329» с Chore/omo-5173-train</li>
+<li>e336118404 Объединить ветку удаленного отслеживания «origin/m-13101» с Chore/omo-5173-train</li>
+<li>8e2ab5f7f9 Объединить ветку удаленного отслеживания «origin/m-13334» с Chore/omo-5173-train</li>
+<li>3e987f4ac7 Объединить ветку удаленного отслеживания «origin/m-13493» с Chore/omo-5173-train</li>
+<li>e23d79e696 Объединить ветку удаленного отслеживания «origin/m-13336» с Chore/omo-5173-train</li>
+<li>3e49d16bcb Объединить ветку удаленного отслеживания «origin/m-13335» с Chore/omo-5173-train</li>
+<li>a517f21b04 Объединить ветку удаленного отслеживания «origin/m-13330» с Chore/omo-5173-train</li>
+<li>ea9647659e Объединить ветку удаленного отслеживания «origin/m-13481» с Chore/omo-5173-train</li>
+<li>3be8e7d1cc Объединить ветку удаленного отслеживания «origin/m-13482» с Chore/omo-5173-train</li>
+<li>3382e5a226 Объединить ветку удаленного отслеживания «origin/m-12750» с Chore/omo-5173-train</li>
+<li>945abeac4e Объединить ветку удаленного отслеживания «origin/m-13609» с chore/omo-5173-train</li>
+<li>38f318cf6f Объединить ветку удаленного отслеживания «origin/m-13602» с Chore/omo-5173-train</li>
+<li>1ecf6125f3 Объединить ветку удаленного отслеживания «origin/m-13621» с Chore/omo-5173-train</li>
+<li>исправление c52e5ee3ec (синхронизация памяти): дождитесь первой фиксации репозитория в памяти и прекратите повторное чтение учетной записи во время ожидания (# 13486)</li>
+<li>cac5ce192b Объединить dev facd9fa7ea с cu-v2/task-33-p12b-resource-caps-and-idle-flush</li>
+<li>c57d2495a0 Объединить dev facd9fa7ea с cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>468351fc71 Объединить dev facd9fa7ea с fix/docs-chromium-background-input</li>
+<li>e1c1a29b31 Объединить dev facd9fa7ea с cu-v2/task-32-p5b-ii-computer-assert-host-bridge-insid</li>
+<li>12989c371f Объединить dev facd9fa7ea с cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>Стиль d41e5bc054: булочка для файлов O14.</li>
+<li>c7b9685f5d Объединить dev facd9fa7ea со снимком экрана feat/o1d-computer-use-per-call</li>
+<li>169919eaa2 fix (device-service): минимумы обзора #13609.</li>
+<li>3fb668f0c8 Объединить ветку удаленного отслеживания «origin/dev» с fix/13098-memory-sync-provider-reload</li>
+<li>Тест 4cf8cbafa3 (память): загрузка поколений загрузчика времени выполнения учетной записи через один типизированный помощник.</li>
+<li>f19272fdef Объединить dev facd9fa7ea с feat/o14-loopless-composition</li>
+<li>742ee97e03 Объединить feat/a3-phrase-enable (пересобрано на dev facd9fa7ea) в feat/a3-phrase-recovery</li>
+<li>28d748fc0c Объединить feat/a3-phrase-parse-derive (7e801b9de0, dev facd9fa7ea) с feat/a3-phrase-enable</li>
+<li>Стиль eb79fd0b8a: Bun fmt файлы O1a после слияния dev</li>
+<li>3560a10202 Объединить dev facd9fa7ea с feat/o1a-computer-use-scope-revoke</li>
+<li>Стиль d921f312d7: загрузка файлов O12 после слияния dev.</li>
+<li>стиль a53fae5519: Bun fmt файлы O1c после слияния dev</li>
+<li>Стиль 7af60652c9: Bun fmt файлы O1b после слияния dev.</li>
+<li>033e19eb60 Объединить ветку удаленного отслеживания «origin/dev» с fix/13325-rollover-lows.</li>
+<li>Стиль ed7c5a624c (синхронизация памяти): отформатируйте преобразователь сеанса устройства (# 13486).</li>
+<li>7e801b9de0 Объединить origin/dev (facd9fa7ea) с feat/a3-phrase-parse-derive</li>
+<li>1ab85efcff Объединить origin/dev в fix/memory-sync-first-session-repo.</li>
+<li>7f36912aa4 Объединить dev facd9fa7ea с feat/o12-computer-use-hand-permission-report</li>
+<li>8802e8dc65 Объединить dev facd9fa7ea с feat/o1c-computer-use-foreground-lease</li>
+<li>a3705528fe Объединить dev facd9fa7ea с feat/o1b-computer-use-device-exec-policy</li>
+<li>e1751c30df Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>2fa57f61b8 документы(изменения): фрагмент #13609</li>
+<li>2509616fbd Объединить ветку удаленного отслеживания «origin/dev» с fix/13604-review-lows.</li>
+<li>Исправление 6d337d46a2 (удаленное): в уведомлении о несохраненном выборе отключения говорится, что удаленное управление отключено только тогда, когда оно выключено (# 13594).</li>
+<li>исправление ea342c7ad6 (удаленное): отключение сохраняется, если отказ не может быть сохранен; ~/.omo, связанный пользователем, учитывается (#13594)</li>
+<li>Исправление 8cefe72f32 (удаленное): запись записи отказа без перехода по символическим ссылкам (# 13594)</li>
+<li>Исправление 9698c0cf02 (удаленное): вход в систему omo обеспечивает запись отказа, а не только его распечатку (# 13594).</li>
+<li>Исправление 7fb3e20637 (удаленное): отключить запись отказа, даже если служба устройства недоступна (#13594)</li>
+<li>005949332a feat(remote): удаленные сеансы включены по умолчанию; Вход в систему omo включает их и сообщает об этом (#13594).</li>
+<li>исправление c1eb98c3d4 (device-service,changes): #13599 обзор LOW (#13604)</li>
+<li>Документы 336d2ba60c (удаленно): укажите истинный объем гарантии no-id (проверка № 13481 LOW).</li>
+<li>Исправление 9ce5c6100a (удаленное): ожидающая отправка никогда не принимает приглашение, сохраненное до его отправки, как собственное (#13481 delta).</li>
+<li>Исправление 81e33dc9ad (удаленное): передача с идентификатором все равно печатает поворот, а двигатель без идентификаторов завершился до прицеливания (обзор № 13481)</li>
+<li>исправление b0b9a912e2 (удаленное): отправка с идентификатором имеет только собственное приглашение, а прерванная замененная отправка сохраняет ответ (обзор № 13481)</li>
+<li>26bf15f94e Объедините dev с feat/remote-approvals и скажите, что на самом деле делает примечание к диалогу.</li>
+<li>3105102079 тест (прикрепить): обложка GrantSelect и ожидающие вопросы через get_state (# 13482 обзор LOW)</li>
+<li>Исправление 93ac3e6832 (прикрепить): кадры, предназначенные только для рейзера, остаются вне состояния, которое считывает TUI (обзор № 13482).</li>
+<li>исправление e948afe2bf (удаленное): расчет предыдущего запуска никогда не завершает ожидание этой отправки (обзор № 13481)</li>
+<li>Исправление eb3ae5a9ae (прикрепить): отображать ожидающие диалоги и вопросы снимка как зеркальные записи (обзор № 13482).</li>
+<li>Исправление 98cfbc9f58 (attach): показывать диалоговое окно, уже ожидающее, когда начинается вложение (# 13482).</li>
+<li>исправление af079a7413 (удаленное): ожидающая отправка больше не печатает ответ хода дважды (#13481)</li>
+<li>ec841f3f4b документы (изменения): фрагмент для проверки типа отправленного запроса ядра службы устройства (# 13491)</li>
+<li>01bbe97ee4 test(omo-native): доказать, что агент все еще жив; область комментария отправки для этого маршрута (#13449)</li>
+<li>Документы 3cdfb839df (изменения): назовите фрагмент после PR № 13494.</li>
+<li>тест Dad35e24fe (device-service-core): сравнить сканирование отправленного типа со списком с полученным более широким типом (# 13487)</li>
+<li>исправление b52aaca9e2 (синхронизация памяти): отложить синхронизацию первого сеанса до тех пор, пока не появится хранилище памяти (#13486).</li>
+<li>709748e6d4 документы (изменения): фрагмент для заданного потока set_model (#9999999).</li>
+<li>исправление c86ee46963 (тема): область set_model для сеанса и аргументация только для сеанса.</li>
+<li>ce1c21848a test(device-service-core): карта ответов LA21 исчерпывающая по типам запросов, отправляемых omo; проверка исключения необслуженного списка</li>
+<li>76671b24ac docs(rpc): проверьте курируемые парные тесты и форму файла строк; отметить локальное как не измеренное (обзор №13484)</li>
+<li>исправление 2fd3986fc5 (поток): чтение одного файла device.info для каждого потока_списка; заголовки тестов называют отсутствующее поле (#13394 обзор LOWs)</li>
+<li>6c9bb0fe14 docs(rpc): создать таблицу четности локального и релейного устройств из таблицы методов механизма (#13478).</li>
+<li>Тест 142bee6dd9 (удаленный): отображается диалоговое окно, возникающее перед подключением или во время перерыва в ретрансляции (КРАСНЫЙ, # 13474).</li>
+<li>исправление d8f211d8da (удаленное): причина остановки более раннего запуска не отмечает этот запуск отправки (обзор № 13272)</li>
+<li>8f9a36241a device-service-core: повторно прикрепите local-api к основному адресу omo-relay-daemon 4ed58920.</li>
+<li>Исправление 7d3686adce (service-auth): одна карта закрытой справки; формулировка фрагмента, обращенного к пользователю (#13466)</li>
+<li>952e4b66b1 Объединить origin/dev с feat/a3-phrase-parse-derive</li>
+<li>Тест 234b584dfe (device-service-core): LA21 соответствует заданным полям ответа поставщика client.</li>
+<li>52e5525ce4 документы (изменения): фрагмент продаваемого локального api client и охранника G1 (#13475).</li>
+<li>0e9c09f476 device-service-core: повторно прикрепите local-api к основному реле-демона + #1130; добавить удаленную защиту импорта G1</li>
+<li>0d065ee012 test(omo-native): запуск случая отказа в Linux и macOS (#13449)</li>
+<li>c67256c82f docs(changes): фрагмент исправления закрытого выхода из системы/whoami --help (#13466)</li>
+<li>исправление aeca522926 (service-auth): выход из системы и ответ whoami --help, пока учетные записи закрыты (#13461)</li>
+<li>2ffe162d93 Объединить dev 83373dcbb5 с feat/cu-v3-row14-fake-backend</li>
+<li>58d2f5c2f0 docs(изменения): фрагмент скомпилированного исправления отправки kill-guard (#13460)</li>
+<li>Исправление 3179eaba3c (omo-native): отвечайте на проверку __kill-guard функции Kill Guard перед скомпилированной загрузкой (#13449).</li>
+<li>Рефакторинг 3ba81e706b (device-service-core): поставщик реле-демона local-api client байт за байтом.</li>
+<li>исправление e38406bbe6 (тема): сложите # 13394, просмотрите LOW; внести это устройство в список устройств[]</li>
+<li>изменения f60e254acc: фрагмент для #13394</li>
+<li>Исправление 0cabdf12ab (тема): объединять другие устройства в каждый поток_список, возобновлять завершенные строки отчета, присваивать названия устройствам и устройствам, оставшимся без ответа.</li>
+<li>726cab58d1 chore(knip): удалить устаревшую ранее существовавшую неиспользованную строку для Derivate.ts#x25519PublicKey</li>
+<li>901fc947d1 исправление (скрипт): --residue называет каждый путь удаления, который он не может проверить, помимо других результатов, и завершается с ошибкой (проверка L1 # 13135)</li>
+<li>453941aa2a тест (скрипт): RED - --residue сообщает о каждом нечитаемом пути удаления, помимо других результатов, по своей собственной классификации (обзор L1 и L2 # 13135)</li>
+<li>Тест 5691c83b24 (omo-opencode): отбрасывать перехватчики/общие повторы запросов-асинхронных шлюзов тестов утилит.</li>
+<li>711960b17c Объединить коммит '83373dcbb545ae2336e58abb46af028e9ad29a9e' с feat/remote-approvals</li>
+<li>13b1bd01ad Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>Исправление 638868aeba (ядро памяти): свернуть проверку # 13330 (форматирование соляных входов, асинхронный отказ nonce, нулевые ключи при неудачном извлечении)</li>
+<li>eef7bbde28 Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>30a426adb7 Объединить ветку «a3-pr1» с a3-pr2a</li>
+<li>7f3471cd7f Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>a0a21f1dd6 работа (ядро памяти): повторно закрепите предоставленные векторы фраз в основной службе omo-service после слияния # 1068.</li>
+<li>a3cb9cda78 Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>Тест e52d8e7a96 (ядро памяти): указывает, что недоставленное уведомление об аннулировании останавливает регистрацию до того, как будет прочитан флаг client.</li>
+<li>исправление a5e0abab0f (ядро памяти): результаты проверки свертки на #13336 (непроверяемое подтверждение, fmt, lint)</li>
+<li>Стиль 96d8660c4a (скрипт): Bun fmt the Computer-v3 Guards Test (fmt:check #13135)</li>
+<li>080df28a6d Объединить разработку с fix/cu-v3-13118-contract-hardening (взять разработку, только слияние)</li>
+<li>8ed322ccfd Объединить dev с fix/13099-guards-lstat-parent (взять dev, только слить)</li>
+<li>4fccde4fdd Объединить dev 4a26ea1181 с ci/computer-live-macos-tier</li>
+<li>исправление dbf96deb44 (компьютер): защита источника подделки считывает сгруппированный импорт std по строкам; в комментарии захвата указывается, какие половины отказа являются несущими</li>
+<li>Тест 856b7329aa (компьютер): защита источника подделки должна перехватить сгруппированный импорт env, разделенный на строки.</li>
+<li>781dd7df0a Объединить ветку удаленного отслеживания «origin/dev» с omo-13120-take-dev.</li>
+<li>Исправление 4b4b6eb4a7 (ядро памяти): сворачивание LOW на пути переключения отказа от обслуживания (#13335 @ 9b1f3c9f, #13337 @ 6e726034)</li>
+<li>cb93057a80 Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>b9c13ac2d7 Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>тест 9b1f3c9fba(память-ядро): прогоняем строку допуска-отказа через фразовый мост</li>
+<li>исправление 4c886355f0 (ядро памяти): сгиб #13335 проверки LOW (переключение учетной записи только на пустой цепочке, отказ в приеме, ожидание теста)</li>
+<li>91cabffeff Объединить ветку «a3-pr2a» с a3-pr2b</li>
+<li>Исправление 9f9734a872 (ядро памяти): свернутый обзор № 13336 (подтверждаемая регистрация/ротация аннулируется, проверка идентификатора ротации, прерываемый мост)</li>
+<li>0125449afd Объединить ветку «a3-pr2a» с a3-pr2b.
+— 75f47e1145 Объединить коммит «b4f98dadf7863e6ac62cbff028c7365ec3845baa» с a3-13336.</li>
+<li>исправление b4f98dadf7 (ядро памяти): чтение уровня обслуживания из Accepts_phrase_keys (переименование omo-service #1070)</li>
+<li>7aff56268e Объединить фиксацию '364bbf7cced5d1b6494647b138158acf761a7a9d' с a3-pr2a</li>
+<li>Рефакторинг 364bbf7cce (ядро памяти): сложите # 13330 просмотрите LOW (один rp_id, общий зарезервированный префикс)</li>
+<li>9950492e93 документы (изменения): фрагмент № 13336.</li>
+<li>8027ad8f3b Объединить ветку удаленного отслеживания «origin/fix/13325-refusal-reads-signed-out» с fix/13325-rollover-lows.</li>
+<li>663531d97f Объединить ветку удаленного отслеживания «origin/fix/13325-account-rollover-live-channel» с fix/13325-rollover-lows</li>
+<li>9e9325b2b9 feat (ядро памяти): восстановление фразы, регистрация, ротация и удаление (A3, часть 2b)</li>
+<li>3441e5de99 docs(changes): переместите запись журнала пакета #13334 в блок журнала изменений его фрагмента.</li>
+<li>c4f043e42c документы (изменения): фрагмент № 13335.</li>
+<li>Документы e76fee4e13 (изменения): фрагмент #13334</li>
+<li>Стиль 1ae227f121 (синхронизация с памятью): Bun fmt для теста опрокидывания (#13327 обзор LOWs)</li>
+<li>71c0338cb5 Объединить ветку удаленного отслеживания «origin/feat/a3-phrase-parse-derive» с feat/memsync-phrase-genesis-core</li>
+<li>Тест 6702c4c673 (ядро памяти): канарейки утечки соответствуют целым словам; отказ старого участника, прочитанный в цепочке синхронизации (A3, часть 2a)</li>
+<li>исправление b3b06aac5c (синхронизация памяти): замененная учетная запись рабочего стола завершается; Работник, который выходит на пенсию, ничем не владеет (# 13327, просмотрите LOWs)</li>
+<li>75fa8dc994 тест (синхронизация памяти): КРАСНЫЙ - отказ в описании равен нулю в обоих потоках, замененная учетная запись заканчивается, начало перехода на пенсию не имеет ничего (# 13327 просмотр LOWs)</li>
+<li>ad2ee67d08 Объединить ветку удаленного отслеживания «origin/fix/13325-refusal-reads-signed-out» с fix/13325-rollover-lows.</li>
+<li>Тест 08ec33aa91 (ядро памяти): используйте канонический PHRASE_RECOVERY_RP_ID в поддержке фразового теста (knip)</li>
+<li>e4149fca23 feat(memory-core): генезис фраз восстановления при включении, с устойчивым маркером пустоты (A3, часть 2a)</li>
+<li>2cd0221b9f документы (изменения): фрагмент #13330.</li>
+<li>5e648627d2 feat(memory-core): анализировать, извлекать и редактировать ключи фраз восстановления (A3, часть 1)</li>
+<li>Тест 2cf7e2d465 (удаленный): ответ на никогда не отображаемый или установленный диалог не содержит uiRequestId (проверка безопасности #12750)</li>
+<li>bbafd8274e Объединить ветку удаленного отслеживания «origin/dev» с t5-13101.</li>
+<li>51a4e1b268 Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>7edae09f57 Объединить dev с ci/computer-live-macos-tier (take-dev, 97 позади; knip.jsonc сохраняет обе родственные строки ввода)</li>
+<li>20c8781945 docs (компьютер): на данный момент запишите гостевые задания живого уровня macOS как выпадающие.</li>
+<li>88db1cbdb3 ci(компьютер): собственный гостевой пул macOS для живого уровня (часть 1).</li>
+<li>58a7df355c Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>4f85a441e3 test(eq): перезапись базового уровня linux-x64 E21-E24 после слияния dev 8b2916e152 (строка 33, #12807)</li>
+<li>ad767f4485 Отменить «тест (eq): перезаписать linux-x64 E21-E24 после слияния dev 8b2916e152 (дайджест навыков)»</li>
+<li>Стиль de4952a356: применить Bun FMT к файлам, которые разработчики слияли, оставив неформатированными.</li>
+<li>Стиль 71590d02e2: применить Bun FMT к файлам, которые разработчики слияли, оставив неформатированными.</li>
+<li>3f88fc35f5 строка 38: объединить основание № 12849 (сгиб), чтобы стопка носила голову.</li>
+<li>Стиль 31eb4a8607: применить Bun FMT к файлам, которые разработчики слияли, оставив неформатированными.</li>
+<li>Стиль 99fd1963c2: применить Bun FMT к файлам, которые разработчики слияли, оставив неформатированными.</li>
+<li>6843059b5b исправление (компьютер): SP-T каждое значение выхода происходит из EXIT, проверено структурно; Документы README --measure/--коды выхода строк</li>
+<li>Тест 8c790ee0f3 (компьютер): мутанты кода выхода SP-T для каждой формы и коды выхода README --measure/--row (КРАСНЫЙ)</li>
+<li>исправление e44cf6dd44 (компьютер): линии ответвления SP-T должны быть объектами JSON; README документирует коды выхода --cleanup, сверенные с кодом.</li>
+<li>Тест 4378bf09b5 (компьютер): самотестирование на уровне класса SP-T для линий ответвлений, не являющихся объектами, и кодов выхода README (КРАСНЫЙ)</li>
+<li>тест a3647cf375 (компьютер): SP-B полный --запись восстанавливается; BunshinSrc и тайм-аут помощника усилены</li>
+<li>исправление bdb3103cab (компьютер): SP-T считывает файл касания только после его завершения, а --cleanup завершает работу 1 при неудачном получении.</li>
+<li>Тест 1759ea2ae8 (компьютер): самотестирование на уровне класса SP-T для неполных файлов Tap и кода выхода --cleanup (КРАСНЫЙ).</li>
+<li>Тест b19c743af0 (компьютер): зонд SP-B подтверждает результаты только на основе возвращаемых значений.</li>
+<li>Исправление 6cc55f9eba (компьютер): непрочитанные файлы Tap SP-T, проверки грантов без отчетов и неудачные операции очистки никогда не являются отрицательными.</li>
+<li>Тест b5735ecd9a (компьютер): случаи самотестирования SP-T для непрочитанных файлов Tap, проверки разрешений без отчетов и очистка с досрочной остановкой (КРАСНЫЙ)</li>
+<li>исправление bee80230f9 (компьютер): считыватели SP-T никогда не преобразуют неудачную команду в отрицательную (tccLog, tccDb, pgrep, helpers)</li>
+<li>Тест f9152d792e (компьютер): случаи самопроверки SP-T на проглоченные ошибки tccLog, tccDb и pgrep (RED)</li>
+<li>тест c7ef5296da (компьютер): зонд SP-B никогда не превращает ошибку в вердикт.</li>
+<li>Исправление 4b38bd5d52 (компьютер): исправления дельта-проверки SP-T - условия запроса подсказки, отдельная проверка доказательств, проверенные сбросы tccutil, маршрут перед человеком, каталог результатов, принадлежащий QA, отсутствие оценки в части графического интерфейса, ограниченный опрос подсказки и --self-test</li>
+<li>Тест 340ce84b8a (компьютер): зонд SP-B измеряет каждый хост-часы смерти отдельно и сохраняет вердикты в репозитории.</li>
+<li>тест a7cbf72c3d(компьютер): проверка неизвестных/неизвестных квитанций; фрагмент содержит полное правило (#13147)</li>
+<li>dbef14e26e docs(изменения): фрагмент #13156</li>
+<li>a16f1f8982 строка 38: объединить базу № 12849 (автомобиль 35) - сохранить исправление восстановления/удаления и разделить файл run.mjs с добавлением строки 38.</li>
+<li>18fdac8295 работа (changelog): выравнивание фрагмента #12849 с его базовой ветвью (воротом стека).</li>
+<li>4b6ddb98b0 строка 33: объединить dev cabdb895e6</li>
+<li>0a22fbd539 строка 32: объединить dev cabdb895e6</li>
+<li>9a3c81a54f строка 38: объединить dev cabdb895e6</li>
+<li>be5ade71cf test(компьютер): запустить зонд SP-B как запись книпа</li>
+<li>7726943a00 строка 35: объединить dev cabdb895e6</li>
+<li>Исправление 2d1295a494 (компьютер): отказ от квитанции при неизвестном/неизвестном (постановление LEAD R13, № 13147)</li>
+<li>Тест 6187dd9d7b (компьютер): в квитанции неизвестно/неизвестно отказано (RED, LEAD постановление R13, #13147)</li>
+<li>тест 93d305a6f9 (компьютер): сложите нит #13137 delta-review; прикрепить неизвестный/неизвестный ожидающий поступления #13147</li>
+<li>исправление ff923f8205 (компьютер): исправления обзора SP-T - запуск крана по вратам и по обходному пути, удаление связки ключей T3 из списка поиска, наконец, сброс строк подсказок</li>
+<li>7ddad082f8 документы (модель угрозы): причина ошибки запуска рабочего сбоя, соответствующая коду (предполетное обнаружение CI)</li>
+<li>исправление 2fb19d192e (компьютер): захват отказывается от неположительного масштаба или отрицательного размера перед умножением; защита источника перехватывает сгруппированный импорт env</li>
+<li>Тест 21ab5ba9f1 (компьютер): КРАСНЫЙ - экстенты захвата субпикселей и отрицательного масштаба, сгруппированный импорт env в исходной защите.</li>
+<li>Документы 78398b67fc (изменения): сложите #13133 во фрагмент #13120.</li>
+<li>a049b460ee работа(изменения): фрагмент для #13143</li>
+<li>Тест cc95f96eeb (компьютер): строки реестра SP-T ожидают хоста macOS 26 с учетной записью контроля качества.</li>
+<li>a3df36a9e0 Запрос на слияние № 13133 из code-yeongyu/fix/cu-v3-13121-fake-followups</li>
+<li>исправление ce12ee0026 (память): укажите имя обновления на месте и перезапустите средство, когда старая сборка omo удерживает поставщика (проверка # 13101 LOW)</li>
+<li>301b33f503 строка 34: объединить dev 29847d45c6</li>
+<li>bf434f1435 Объединить origin/dev с fix/12777-remote-view-double-delta</li>
+<li>тест a48ab6873d (компьютер): строки SP-T, которые нужно прочитать человеку ОЖИДАЮЩИЙ ЧЕЛОВЕК</li>
+<li>тест bb846f3550(компьютер): журнал зондов для SP-T</li>
+<li>474a2feb00 тест (скрипт): нечитаемый путь удаления (ELOOP) сообщается как находка с именем (#13135 обзор LOW)</li>
+<li>07fe926e4d Объединить ветку удаленного отслеживания «origin/dev» с feat/cu-v3-row14-fake-backend.</li>
+<li>тест c2b8990e8f (компьютер): журнал зондов для SP-B</li>
+<li>4d99fae9dc строка 33: объединить dev 29847d45c6</li>
+<li>Тест 9ff759e398 (компьютер): поступления за проданные единицы остаются в неопределенном частичном отчете (постановление LEAD от 11 ноября 2026 г., № 13118)</li>
+<li>49ce61b7a3 документы (изменения): фрагмент #13137.</li>
+<li>cfa102703c docs(изменения): фрагмент #13133 охватывает отказ с пустым объемом</li>
+<li>e09b1c0612 test(компьютер): переместите два новых поддельных теста из модуля ported-test.</li>
+<li>Исправление 5bbc9b3628 (компьютер): фальшивый захват отказывается от нулевого или отрицательного экстента, например, от неограниченного.</li>
+<li>Тест 894fccc8fb (компьютер): ложный захват должен отклонять нулевую или отрицательную степень.</li>
+<li>17532e73ad исправление (скрипт): --residue рассматривает путь удаления в родительском файле как отсутствующий (последующее действие № 13099).</li>
+<li>4923a763ec документы (изменения): фрагмент № 13133.</li>
+<li>исправление a9d7bceeda (компьютер): введите Refusal.reason с закрытым словарем Reason (#13118).</li>
+<li>a141eb5b37 Объединить ветку удаленного отслеживания «origin/feat/cu-v3-row14-fake-backend» с fix/cu-v3-13121-fake-followups.</li>
+<li>тест ceea65b550(компьютер): причина отказа вне закрытого словаря не компилируется (RED, #13118)</li>
+<li>исправление f6cfcd0b94 (компьютер): отказ от квитанции при not_delivered или Delivered_unverified (#13118)</li>
+<li>Исправление 0848acd960 (компьютер): защита источника фейка запрещает чтение среды.</li>
+<li>тест f0e0c4a757 (компьютер): защита источника подделки должна перехватывать операции чтения из среды.</li>
+<li>Исправление 8cef02f516 (компьютер): fake inject() отклоняет неудачную пару без строки таблицы ошибок, как это делает загрузчик.</li>
+<li>13a3b37e0e test(компьютер): квитанция с надписью not_delivered или доставлено_непроверено отклонена (RED, #13118)</li>
+<li>f0fb135141 тест (компьютер): inject должен отклонить неудачную пару без строки таблицы ошибок.</li>
+<li>eda4c5fb73 строка 38: объединить dev 04e22c0b6b (после Bun-FMT)
+— be48ad7d1c строка 35: объединить dev 04e22c0b6b (после Bun-FMT)</li>
+<li>832f58d7b7 строка 34: объединить dev 04e22c0b6b (пост Bun-FMT; исходники автомобилей переформатированы)</li>
+<li>10e2c94dea строка 33: объединить dev 04e22c0b6b (после Bun-FMT; исходники автомобилей переформатированы)</li>
+<li>тест a8bc42ef03 (desktop-service): случай мостового ограничения вызовов завершается ограничением, а не 5-секундным таймером работы.</li>
+<li>55b9054e37 строка 32: объединить dev 04e22c0b6b (пост Bun-FMT; исходники автомобилей переформатированы)</li>
+<li>f6a7f12069 Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>исправление fb4689a3db (компьютер): отказ от неконечного фальшивого захвата и сохранение идентификаторов фокус-записей.</li>
+<li>e183279e43 исправление (ci): оставлять частный каталог прикрепляемой тестовой установки неэкспортированным.</li>
+<li>86460083c5 Объединить ветку удаленного отслеживания «origin/dev» с feat/remote-approvals.</li>
+<li>81daf8160e исправление (ci): экспортируйте-проверьте тестовую установку диалогового окна подключения и напишите сводку задания по собственному контракту.</li>
+<li>614b640865 тест (компьютер): значения v2 охватывают идентификатор 101 и полный список эффектов; запись с фокусным чтением заменена AC-70</li>
+<li>Тест a577202f84 (компьютер): тест захвата слишком большого размера сообщает только размер кадра.</li>
+<li>Исправление 3bc219ca91 (компьютер): фальшивый захват отказывается от композиции с превышением лимита перед выделением</li>
+<li>Тест 6a2dfbbf9e (компьютер): портированные строки четности ссылаются на тесты, которые не работают для старого поведения.</li>
+<li>Документы 6f66e5dbd3 (изменения): добавить фрагмент строки 14.</li>
+<li>868372c47f Объединить ветку удаленного отслеживания «origin/dev» с feat/cu-v3-row14-fake-backend</li>
+<li>5c21dcf160 строка 38: объединить dev 8b2916e152</li>
+<li>51dc257efb test(eq): перезапись linux-x64 E21-E24 после слияния dev 8b2916e152 (дайджест навыков)</li>
+<li>7407de76b7 строка 33: объединить dev 8b2916e152
+— ef0eb90784 строка 34: объединить dev 8b2916e152</li>
+<li>b4e72190b4 строка 34: объединить dev ade9aa69f3</li>
+<li>9e073b79fd строка 33: объединить dev ade9aa69f3</li>
+<li>308944e388 Объединить ветку удаленного отслеживания «origin/dev» с feat/cu-v3-row14-fake-backend.</li>
+<li>d12cb4ed2f строка 35: объединить dev ade9aa69f3</li>
+<li>626e994a73 строка 35: объединить dev c70f66f84a</li>
+<li>рефакторинг fb767bb14f(компьютер): fake использует ядро Refusal::bare и row(); отказаться от простого обходного пути</li>
+<li>b7ae338a17 Объединить ветку 'feat/cu-v3-row13-core-contract' с feat/cu-v3-row14-fake-backend</li>
+<li>832b596c97 feat(компьютер): ложные отказы через закрытую таблицу EngineCode; неотвеченные записи AX являются AxUnconfirmed</li>
+<li>0aa2360599 Объединить ветку удаленного отслеживания «origin/dev» с fix/10519-assets.</li>
+<li>607b336676 Объединить ветку 'feat/cu-v3-row13-core-contract' с feat/cu-v3-row14-fake-backend</li>
+<li>65ef2b374f Объединить ветку 'feat/cu-v3-row12-core-protocol' с feat/cu-v3-row14-fake-backend</li>
+<li>6fdbd8cd92 рутина (omo-native): повторно создать пакет аутентификации службы для зеркала диалогового окна подключения.</li>
+<li>3ee57c1e38 test(computer): портирует старые поддельные тесты бэкэнда в манифест четности; отказы в контактной ссылке</li>
+<li>628d018a9b Объединить ветку 'feat/cu-v3-row12-core-protocol' с feat/cu-v3-row14-fake-backend</li>
+<li>c02049357c test(eq): перезаписать linux-x64 E21-E24 после слияния dev 89deb5358e (дайджест навыков)</li>
+<li>39f016942b документы (изменения): обратите внимание на удаленные диалоги для каждого прикрепления (# 12750).</li>
+<li>c4f1cb9d0c feat(remote): omo Remote Attach показывает диалог, поднятый другим client, и отвечает на него по uiRequestId (#12749)</li>
+<li>Тест c58907b5fd (удаленный): зритель, который не вызывал диалог, видит и отвечает на него в удаленном подключении omo (КРАСНЫЙ)</li>
+<li>f05f27c358 строка 32: объединить dev 89deb5358e</li>
+<li>Документы af80df8e68 (changelog): описывают только исправление дубликатов дельты во фрагменте № 13075.</li>
+<li>6d59090611 строка 32: объединить dev ff3097f21d</li>
+<li>исправление a1658f2d9c (компьютер): поддельный корень сценария должен быть объектом; должен соответствовать _replay строке 28</li>
+<li>71366a0dac Chore (changelog): отбросить фрагмент № 12737, уже отправленный в v5.1.69 (поезд F)</li>
+<li>Документы ebb6bc95dd (изменения): обратите внимание на исправление регистрации горячей перезагрузки памяти (# 13101).</li>
+<li>c41cad1b96 строка 34: объединить dev 6dca74badd</li>
+<li>исправление a393fd921d (память): сохраняйте защиту поставщика синхронизации памяти во всем процессе во время горячих перезагрузок (# 13098)</li>
+<li>464782021f работа (компьютер): удалить повторно отложенную линию ноги C1 (она принадлежит строке 12)</li>
+<li>8456d3bcce строка 33: объединить dev 6dca74badd</li>
+<li>558ee0479f feat(компьютер): поддельный бэкэнд со скриптами v3
+— e0d44dd56f строка 35: объединить dev 6dca74badd</li>
+<li>тест a49f693894 (компьютер): RED - поддельные серверные тесты v3 (только заглушки подписи)</li>
+<li>исправление aca0e27b63 (cu-eval): восстановление и удаление текущих задач на каждом пути выхода (обзор № 12849)</li>
+<li>1f25d28042 строка 32: объединить dev 6dca74badd</li>
+<li>Исправление 90703680b0 (desktop-service): отбрасывать конечные неопределенные аргументы на границе песочницы, чтобы fastjs соответствовал vm (обзор № 12779).</li>
+<li>Исправление 60262c8e07 (удаленное): оставляйте соединение общего устройства-службы CLI открытым во время open_session.</li>
+<li>23085ff0cc строка 35: объединить dev c40c98690d</li>
+<li>dae30bf94c строка 32: объединить dev 17f633cb43</li>
+<li>Fede5bea23 строка 32: объединить dev a68fc1b0dd</li>
+<li>b65429ca71 строка 33: объединить dev a68fc1b0dd</li>
+<li>документы b530e2b446 (changelog): фрагмент № 13075.</li>
+<li>исправление c5503548ea (тема): отправлять удаленный open_session при кратковременном соединении (# 12777).</li>
+<li>992c5e739d строка 35: объединить dev f177a773b1</li>
+<li>28629ed003 строка 33: объединить dev e0fc0ff4f3</li>
+<li>c3490e68a8 строка 38: объединить dev e0fc0ff4f3</li>
+<li>6edcd23bae строка 38: объединить dev def0749b63</li>
+<li>b28779965e строка 34: объединить dev def0749b63</li>
+<li>f318539887 строка 32: объединить dev def0749b63</li>
+<li>7c37d1476c строка 33: объединить dev def0749b63</li>
+<li>0b4887cbcc строка 35: объединить dev def0749b63</li>
+<li>10afe96d1e работа (изменения): удалить 4 фрагмента версии v5.1.66, уже использованной в разработке.</li>
+<li>51ca5a1574 ряд 35: совместить 4 контура с просмотренной головой 1e4cf94e56 (сгенерированный + голденс + фрагмент)</li>
+<li>686a4e2684 строка 35: восстановить пакеты на подлинной базе разработки.</li>
+<li>e8efe1005f test(eq): перезапись linux-x64 E21-E24 после слияния dev a96a51d8fc (дайджест навыков)</li>
+<li>Исправление 97a4fafa65 (cu-eval): доказать RealStateUntouched с помощью дайджеста sha256, а не длины (строка 35)</li>
+<li>исправление f9b30a000b (cu-eval): наблюдайте за состоянием оракула до того, как демонтаж восстановит поверхность (строка 35)</li>
+<li>8d7db3c534 docs(изменения): назовите фрагмент #12849.</li>
+<li>b8eb5160d0 исправление (qa): маршрут запуска cu-eval и запуска двигателя через withTelemetryOptOut.</li>
+<li>Документы 3ff545d3d7 (изменения): фрагмент для строки плана 35 (номер заполнителя; переименован в номер PR, как только он существует)</li>
+<li>00e5057d8e строка 38: объединить dev 5a582a49e1</li>
+<li>01f4c8facc строка 34: объединить dev 5a582a49e1</li>
+<li>9833415b9e test(eq): перезапись linux-x64 E21-E24 после слияния dev a96a51d8fc (дайджест навыков)</li>
+<li>0e5a6e85ee строка 32: объединить dev a96a51d8fc</li>
+<li>cd7b7715ac строка 33: объединить dev a96a51d8fc</li>
+<li>1dbaf6c56e Объединить ветку удаленного отслеживания «origin/dev» в HEAD.</li>
+<li>Документы e131e1fb96 (изменения): назовите фрагмент № 12876.</li>
+<li>72c60057f4 ряд 38: объединить 35 ряд 80668d320c (сложить + жгут E)</li>
+<li>4da93248f8 строка 38: объединить поезд E 7461ea5f23 (перемещение расширения GNOME, исправление размещения, заполнители приспособлений)</li>
+<li>d8226b55af строка 33: регенерация сгенерированных пакетов после слияния поезда E.</li>
+<li>95cb26521c строка 33: объединить поезд E 7461ea5f23 (перемещение расширения GNOME, исправление размещения, заполнители приспособлений)</li>
+<li>4716a95884 строка 32: объединить поезд E 7461ea5f23 (перемещение расширения GNOME, исправление размещения, заполнители приспособлений)</li>
+<li>62a570efd9 строка 34: объединить поезд E 7461ea5f23 (перемещение расширения GNOME, исправление размещения, заполнители приспособлений)</li>
+<li>6de9a53a15 строка 35: объединить поезд E 7461ea5f23 (перемещение расширения GNOME, исправление размещения, заполнители приспособлений)</li>
+<li>0b406607d9 chore(regen): перестроить сгенерированные пакеты для просмотра строки 32.</li>
+<li>тест e337d08388 (настольный сервис): охватить оставшиеся случаи моста строки 32 (строка 32)</li>
+<li>Исправление 87e2400bc2 (desktop-service): связанные ошибки переносят код, engineRestarted и метод в тело QuickJS (строка 32).</li>
+<li>c48e801abc docs(песочница): имена моделей угроз resultSize и таблица дескрипторов для каждого запуска (строка 32).</li>
+<li>исправление bcfdf3eafa (desktop-service): мостовой вызов, возвращающий неопределенное значение, достигает тела QuickJS как неопределенное (строка 32).</li>
+<li>исправление a7b3c2669d (desktop-session): освобождает сеансы v1 от ограничения кадра, как это делает очистка бездействия (строка 33)</li>
+<li>Исправление 66e50ebe43 (рабочий движок): отвечайте на request_too_large с идентификатором запроса, чтобы clients его видели (строка 33)</li>
+<li>Исправление 818e86dd15 (cu-eval): доказать RealStateUntouched с помощью дайджеста sha256, а не длины (строка 35)</li>
+<li>f27a4e67be fix(cu-eval): наблюдайте за состоянием оракула до того, как демонтаж восстановит поверхность (строка 35)</li>
+<li>224a8f217e документы (изменения): назовите фрагмент #12807.</li>
+<li>c1f39a495d docs(изменения): назовите фрагмент #12779.</li>
+<li>f353203501 docs (изменения): добавить фрагмент строки 38 (заполнитель нового PR)</li>
+<li>efc076c054 ci (настольный компьютер): рабочий процесс стендовой регрессии для использования на компьютере (с контролем пути, база против головы)</li>
+<li>4886b06250 документы (изменения): назовите фрагмент № 12849.</li>
+<li>Документы 30e38b3738 (изменения): фрагмент ограничения ресурсов P12b и сброса простоя.</li>
+<li>64ea701c7d feat (desktop-engine): крышки запроса, рамки и ссылки с промывкой на холостом ходу.</li>
+<li>7d180ea9fc chore(regen): перестроить сгенерированные пакеты в поезде E для P5b-ii.</li>
+<li>3749333b92 документы (изменения): фрагмент для компьютера P5b-ii / моста подтверждения хоста.</li>
+<li>исправление aae2e9c5f2 (служба рабочего стола): SANDBOX_MAX_HANDLES остается закрытым для модуля.</li>
+<li>02b378c5bd feat(desktop-service): соединить компьютер и подключиться к ячейке запуска QuickJS.</li>
+<li>7e43522b3e docs (изменения): назовите фрагмент строки 35 с помощью заполнителя new-PR.</li>
+<li>477675a756 строка 35: сесть на поезд E, переименовать cbd44b9736</li>
+<li>Исправление 40fb3e8be9 (qa): объявить рабочий стол sdk рядом с его родственными пакетами рабочего стола (строка 34).</li>
+<li>1d5bc73694 Объединить ветку удаленного отслеживания «origin/dev» 8af3fae188 в стек строки 35.
+— 8c8c28293b строка 35: стопка на поезде E 7314d7fc6f</li>
+<li>a50a256a67 Объединить ветку удаленного отслеживания «origin/dev» 8af3fae188 в стек строки 34.</li>
+<li>b99fe53692 Объединить ветку удаленного отслеживания 'origin/dev' 1954eabe87 в стек строки 34.</li>
+<li>исправление a0b97833c0 (qa): свернуть обзор ошибок в реальных сценариях macOS (строка 34)</li>
+<li>a63241e782 строка 34: сложить на #12737 c453e40928.</li>
+<li>c54219ee05 строка 34: стопка на поезде E 7314d7fc6f</li>
+<li>29157a555f Объединить ветку удаленного отслеживания «origin/dev» в cu-v2/task-35-p13b-latency-bench-and-cu-eval-7-tasks-3</li>
+<li>f865f21be1 docs(изменения): назовите фрагмент #12823.</li>
+<li>9801654657 работа(knip): удалить строки Computer-Control-Live-Macos-Scenarios, которые теперь используются этой машиной.</li>
+<li>712d113540 Объединить ветку удаленного отслеживания «origin/dev» в cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>bea1bb798c Объединить ветку удаленного отслеживания «origin/dev» в cu-v2/task-34-macos-live-qa-scenarios-chrome-two-windo</li>
+<li>документы bd69caea43 (для использования на компьютере): правильная подпись отказа X11 и приведение macOS right-click.</li>
+<li>49f6b88709 test(eq): перезаписать золотые золота darwin-arm64 E21-E24 для перенесенного дайджеста навыков</li>
+<li>95371e8682 исправление (desktop-macos): связывание и классификация фокусных чтений прайминга, уровень журнала 1.</li>
+<li>974ba0e51b test(eq): перезаписать золотые медали EQ.omo linux для хэша навыков использования компьютера.</li>
+<li>005d9018d9 документы (изменения): назовите фрагмент № 12737.</li>
+<li>318f73ebd6 Объединить ветку удаленного отслеживания «origin/dev» в cu-v2/task-16-p7b-exact-window-key-priming-steps-1-6-8</li>
+<li>797769c533 исправление (qa): маршрут запуска cu-eval и запуска двигателя через withTelemetryOptOut.</li>
+<li>Исправление 0abc2cf237 (qa): маршрутизация проверки согласия на захват и среды сценария вне космоса через withTelemetryOptOut.</li>
+<li>Исправление 40af05deae (qa): маршрутизация проверки согласия на захват и среды сценария вне космоса через withTelemetryOptOut.</li>
+<li>Исправление 83cc52e2a4 (qa): маршрутизация проверки согласия на захват и среды сценария вне космоса через withTelemetryOptOut.</li>
+<li>0485d70601 документы (изменения): фрагмент для строки плана 35 (номер заполнителя; переименован в номер PR, как только он существует)</li>
+<li>fb142084d8 документы (изменения): фрагмент для строки плана 34 (номер-заполнитель; переименован в номер PR, как только он существует)</li>
+<li>7d0dcfa434 документы (изменения): фрагмент для строки плана 16 (номер-заполнитель; переименован в номер PR, как только он существует)</li>
+<li>Документы 5945057d9a (для использования на компьютере): добавьте область действия платформы Windows/X11, обратите внимание на отказ macOS right-click и восстановите ресурсы.</li>
+<li>Тест 0aee1df3a7 (использование на компьютере): обновить приспособление COMPUTER_DOCUMENTATION sha256 для #10410.</li>
+<li>be3d2a91be build (использование на компьютере): синхронизировать подготовленные ресурсы плагина и удалить повторяющиеся общие навыки.</li>
+<li>c846a314ab docs (для использования на компьютере): документ «Отказ ввода данных в фоновом режиме Chromium» (# 10410).</li>
+<li>c732f00319 работа (пакет): восстановить расширение O12 после синхронизации с разработчиком.</li>
+<li>Синхронизация eff2db93d6 dev: объединить dev f2a520fff5 с feat/o12-computer-use-hand-permission-report</li>
+<li>0d0a023ebf Chore(bundle): восстановить расширение O12 после синхронизации разработчика #12598.</li>
+<li>Синхронизация разработчика 5e2fcd4bfa: объединить dev efd4734e48 с feat/o12-computer-use-hand-permission-report</li>
+<li>65ee58164d работа (пакет): восстановить расширение O12 после синхронизации с разработчиком.</li>
+<li>Синхронизация 061ea8dac6: объединить dev b4e373cd0a с feat/o12-computer-use-hand-permission-report</li>
+<li>29576a3980 Объединить origin/dev в feat/o14-loopless-composition</li>
+<li>8e85cfe874 Объединить origin/dev с feat/o14-loopless-composition</li>
+<li>9f9294692d тест (аудит): в список разрешенных приспособление дочернего процесса, размещаемого вручную в браузере (# 12329).</li>
+<li>16c00f3d44 Объединить origin/dev с feat/o14-loopless-composition</li>
+<li>366b1e9256 работа (пакет): восстановить расширение O12 после синхронизации разработчика.</li>
+<li>e8cbee7ad2 Объединить ветку удаленного отслеживания «origin/dev» в feat/o12-computer-use-hand-permission-report</li>
+<li>1b169b9402 работа(изменения): фрагмент для #12450</li>
+<li>1fd4562fd0 feat(использование компьютера): сообщать об отказах в разрешениях ОС из области выполнения руки (O12)</li>
+<li>Тест 2dd0429c8c (использование компьютера): сообщения об отказе в разрешении ОС сообщается из области выполнения руки (O12, RED)</li>
+<li>83d12fdfd5 работа(изменения): фрагмент для #12339</li>
+<li>4b2b8ce568 работа(изменения): фрагмент для #12337</li>
+<li>Тест 91c3e2f9d9 (desktop-service): поддельный маркер экрана движка, который меняется между захватами (O1d, W3)</li>
+<li>Тест 0253d5adfa (использование на компьютере): один скриншот за звонок сохраняется при переносе вручную под сегодняшними колпачками (O1d, RED)</li>
+<li>85e620ba97 работа(изменения): фрагмент для #12332</li>
+<li>944d66c047 работа(изменения): фрагмент для #12329</li>
+<li>8007c7968a работа(изменения): фрагмент для #12328</li>
+<li>7bf1f3ab2b feat (использование компьютера): аренда переднего плана с ключом (эмитент, область действия) для сеансов, размещаемых вручную (O1c)</li>
+<li>Тест 93b6d5f58a (использование на компьютере): одна аренда переднего плана между сеансами на устройстве (O1c, RED)</li>
+<li>816b21eeab feat (использование на компьютере): политика выполнения устройства определяет управление передним планом на руке (O1b, C3(b))</li>
+<li>Тест 9267973a37 (использование на компьютере): управление передним планом с помощью руки соответствует настройке выполнения устройства (O1b, RED)</li>
+<li>5601b71001 feat (использование компьютера): отозвать и закрыть через источник жизненного цикла сеанса удержания (O1a)</li>
+<li>Тест 323ffbde1b (использование на компьютере): отзыв гранта следует за жизненным циклом сеанса удержания, включая ручные области (O1a, RED)</li>
+</ul>
+<pre><code class="language-bash">bun add -g omo-ai
+</code></pre></section>  <p class="upstream-link"> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> Список изменений · Оригинал на GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Источник · Рассмотрено </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Источник</dt> <dd><a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener">code-yeongyu/oh-my-openagent<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Список изменений</dt> <dd><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener">Оригинал на GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Источник</dt> <dd>Источник</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/oh-my-openagent/5.1.74/"> <span class="k">← Следующий</span> <span class="t">v5.1.74</span> </a> <a href="/releases/oh-my-openagent/5.1.72/"> <span class="k">Предыдущий →</span> <span class="t">v5.1.72</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Источник</div> <ul class="rail-list"> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.73" target="_blank" rel="noopener"> <span>Оригинал на GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener"> <span>code-yeongyu/oh-my-openagent</span> <span class="d" aria-hidden="true">↗</span> </a> </li>   </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">История версий</summary> <ul class="rail-list"> <li> <a href="/releases/oh-my-openagent/5.1.83/"> <span class="v">v5.1.83</span> <span class="d">26-11-24</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.82/"> <span class="v">v5.1.82</span> <span class="d">26-11-23</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.81/"> <span class="v">v5.1.81</span> <span class="d">26-11-21</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.79/"> <span class="v">v5.1.79</span> <span class="d">26-11-19</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.78/"> <span class="v">v5.1.78</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.77/"> <span class="v">v5.1.77</span> <span class="d">26-11-18</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.75/"> <span class="v">v5.1.75</span> <span class="d">26-11-16</span> </a> </li><li> <a href="/releases/oh-my-openagent/5.1.74/"> <span class="v">v5.1.74</span> <span class="d">26-11-16</span> </a> </li> </ul> <a href="/ru/releases/oh-my-openagent/" class="mono rail-all"> Показать все (23) →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/ru/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Информация о релизах с открытым исходным кодом, публикуемая ежедневно.</p> </div> <div class="footer-col"> <h3>Отслеживать</h3> <ul> <li><a href="/ru/releases/">Релизы</a></li> <li><a href="/ru/projects/">Проекты</a></li> <li><a href="/ru/releases.xml">RSS-канал</a></li> </ul> </div> <div class="footer-col"> <h3>Архив</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">Китайский архив</a></li>   </ul> </div> <div class="footer-col"> <h3>Мета</h3> <ul> <li><a href="/privacy/">Политика конфиденциальности</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note относятся к их добывающим проектам.</span> <a href="/privacy/">Политика конфиденциальности</a> <span>Статический сайт · Астро</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Поиск релизов"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Поиск релизов, проектов, версий…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

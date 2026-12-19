@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>netdata v2.10.0 Release review — STAGS NextStack</title><meta name="description" content="netdata v2.10.0 Release review: from machine-translated upstream notes"><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/netdata/2.10.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="netdata v2.10.0 Release review — STAGS NextStack"><meta property="og:description" content="netdata v2.10.0 Release review: from machine-translated upstream notes"><meta property="og:url" content="https://www.stags.cn/fi/releases/netdata/2.10.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/netdata/2.10.0/#article","headline":"netdata v2.10.0 Release review","datePublished":"2026-04-09","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/netdata/netdata"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/netdata/2.10.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/netdata/netdata_v2.10.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/netdata/">netdata</a> </nav> <h1 class="detail-title"> <span class="p">netdata</span> v2.10.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/netdata/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>3019 se · 14 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年4月9日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/netdata/2.10.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：netdata v2.10.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">netdata v2.10.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New user-fac</text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--live)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nagios Pl</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="70" r="5" fill="var(--live)"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets M</text>
+<text x="663.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">New documentat</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="70" r="5" fill="var(--accent)"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Custom Da</text>
+<text x="896.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Limited compon</text>
+<text x="1088.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Metrics, Logs,</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Alerting wor</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="202" r="5" fill="var(--accent)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Sil</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Basic silencin</text>
+<text x="387.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Complete recur</text>
+<rect x="415.5" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="202" r="5" fill="var(--live)"/>
+<text x="429.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Tes</text>
+<text x="429.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Test alert def</text>
+<rect x="649.0" y="186" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="202" r="5" fill="var(--live)"/>
+<text x="663.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert Ack</text>
+<text x="663.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Acknowledge al</text>
+<rect x="882.5" y="186" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="202" r="5" fill="var(--accent)"/>
+<text x="896.5" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">AI Conver</text>
+<text x="896.5" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Standalone AI </text>
+<text x="1088.0" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="896.5" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Resume/expand </text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">New collecto</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Nagios Pl</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Runs any Nagio</text>
+<rect x="415.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="334" r="5" fill="var(--live)"/>
+<text x="429.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="429.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="621.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Automatic reso</text>
+<rect x="649.0" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="852.5" cy="334" r="5" fill="var(--live)"/>
+<text x="663.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets R</text>
+<text x="663.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="854.5" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="663.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Environment va</text>
+<rect x="882.5" y="318" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="1086.0" cy="334" r="5" fill="var(--live)"/>
+<text x="896.5" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Secrets B</text>
+<text x="896.5" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="1088.0" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="896.5" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">AWS Secrets Ma</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Collector co</text>
+<rect x="182.0" y="450" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="385.5" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Azure Mon</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">none</text>
+<text x="387.5" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">38 default ser</text>
+<rect x="415.5" y="450" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="619.0" cy="466" r="5" fill="var(--accent)"/>
+<text x="429.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">go.d coll</text>
+<text x="429.5" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">Existing go.d </text>
+<text x="621.0" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="429.5" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">Extended with </text>
+<rect x="649.0" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Time-seri</text>
+<text x="663.0" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="450" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Alert his</text>
+<text x="896.5" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">Feature-rich upgrade adding secrets management, Nagios/Azure collectors, and major alerting/dashboard enhancements with broad stability fixes.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>netdata v2.10.0</h1>
+<h2>Sisällysluettelo</h2>
+<ul>
+<li><a href="#v2100-release-summary">Yhteenveto</a></li>
+<li><a href="#v2100-release-highlights">Highlights</a></li>
+<li><a href="#v2100-kiitokset">Kiitokset</a></li>
+<li><a href="#v2100-ehdotukset">Sivut</a>
+<ul>
+<li><a href="#v2100-contributions-collectors">Keräilijät</a></li>
+<li><a href="#v2100-contributions-packaging">Pakkaus/asennus</a></li>
+<li><a href="#v2100-contributions-documentation">Dokumentaatio</a></li>
+<li><a href="#v2100-contributions-other">Muut merkittävät muutokset</a></li>
+</ul>
+</li>
+<li><a href="#v2100-deprecation-notice">Poistamisilmoitus</a></li>
+<li><a href="#v2100-support-options">Tukivaihtoehdot</a></li>
+</ul>
+<h2>Julkaisuyhteenveto <a id="v2100-release-summary"></a></h2>
+<p>Netdata v2.10.0 esittelee salaisuuksien hallinnan, Nagios-laajennusten kerääjän, Azure Monitor -tuen ja laajoja vakauden parannuksia.
+| Ominaisuus | Kohokohdat | Tiedot |
+|:------------------------------------------------------------------------------------- ----------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------- -------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management">Salaisuuksien hallinta</a> | 4 ratkaisijatyyppiä, 4 taustaohjelmaa | • Ympäristömuuttujat, tiedostot, komennot ja salasäilytysviitteet<br/>• AWS Secrets Manager, Azure Key Vault, GCP Secret Manager, HashiCorp Vault |
+| Enhanced AI Conversations | Raporttien ja hälytysten integrointi | • Jatka ja laajenna luotuja tekoälyraportteja <br/> • Kysy tekoälyltä aktiivisista hälytyksistä tai kaavioista, niiden syistä ja suositelluista korjaustoimenpiteistä |
+| Tarkennettu hälytys | Hiljentäminen, arviointi ja kuittaus | • Täysi tuki hälytysten vaimentamiseen liittyville toistumissäännöille <br/> • Testaa hälytysmääritykset historiallisiin tietoihin ennen käyttöönottoa <br/> • Kuittaa tekemäsi hälytykset |
+| Parannetut mukautetut hallintapaneelit | Täydellinen räätälöinti | • Lisää mittareita, lokeja, tapahtumia, solmuluetteloa, hälytyksiä, reaaliaikaisia ​​toimintoja ja tekstikomponentteja <br/> • Kopioi mukautettuja hallintapaneeleja |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins">Nagios Plugins Collector</a> | Suorita mikä tahansa Nagios-yhteensopiva tarkistus | • Automaattiset suorituskykydatakaaviot<br/>• Kynnysarvoihin perustuva hälytys soft/hard state -logiikalla<br/>• Suoritusmittarit (kesto, CPU, muisti) |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor">Azure Monitor Collector</a> | <a href="https://github.com/netdata/netdata/tree/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default">38 palveluprofiilia</a>, yli 1 300 mittaria | • Automaattinen resurssien etsintä Azure Resource Graphin kautta<br/>• Useita tilauksia, joustava kattavuus resurssiryhmien/alueiden/tunnisteiden mukaan |
+| Azure AD tietokannan kerääjille | MSSQL, PostgreSQL, yleinen SQL | • Palvelun pääasiallinen, hallittu identiteetti ja oletustunnisteketju<br/>• Salasanaton todennus Azure-isännöimille tietokannoille |
+| Uudet varastonkerääjät | <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/storage-and-filesystems/dell-powerstore">Dell PowerStore</a>, <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/storage-and-filesystems/dell-powervault-me4-me5">Dell PowerVault</a> | • Laitteiston kunnon, suorituskyvyn, kapasiteetin ja anturin valvonta<br/>• Rakennettu V2-keräinkehykseen |
+| Laajennettu keräilijän kattavuus | vSphere, MSSQL, SNMP, Docker | • vSphere-tietovarastot/klusterit/resurssivarastot<br/>• MSSQL Always On AG -valvonta<br/>• SNMP IPSec/VPN -profiilit FortiGate-, Juniper-, MikroTik- ja Check Point -laitteille<br/>• Docker <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/containers-and-vms/docker#containers">säilön listaus</a>-toiminto |
+| OpenTelemetry Parannukset | Mittarien putkilinjan kunnostus | • Oikea paikkapohjainen yhdistäminen määritettävillä aikaväleillä<br/>• Useiden paikkojen käsittely epäjärjestyksessä olevalla tuella |
+| Vakaus ja suorituskyky | Tuotannon luotettavuus | • Agentin nopeampi käynnistys<br/>• ML-ennusteen optimointi<br/>• Hälytykset API:n nopeuttaminen<br/>• Useita kolari- ja kilpailutilanteen korjauksia |</p>
+<h2>Julkaisun kohokohdat <a id="v2100-release-highlights"></a></h2>
+<h3>Salaisuuksien hallinta <a id="v2100-highlight-secrets-management"></a></h3>
+<p>Pidä keräilijän tunnistetiedot poissa tekstimuotoisista määritystiedostoista. Netdatan avulla voit nyt <strong>viitata salaisuuksia</strong> kerääjämäärityksissä sen sijaan, että tallennat niitä suoraan. Salasanat, tunnukset ja API-avaimet ratkaistaan ​​suorituksen aikana valitsemastasi lähteestä.</p>
+<h4>Ratkaisijat</h4>
+<p>Netdata tarjoaa neljä ratkaisijatyyppiä yksinkertaisesta yritystasoon:
+| Ratkaisija | Syntaksi | Paras |
+|:---------------------------------------------------------------|:--------------- ---------------------------------------------------------------------------------|
+| <strong>Ympäristömuuttuja</strong> | <code>${env:VAR_NAME}</code> | Netdata-palveluympäristöön jo lisätyt salaisuudet |
+| <strong>Tiedosto</strong> | <code>${file:/absolute/path}</code> | Levyllä oleviin paikallisiin tiedostoihin tallennetut salaisuudet (Docker Secrets, Kubernetes Secrets, jotka on asennettu taltioiksi) |
+| <strong>Komento</strong> | <code>${cmd:/absolute/path args}</code> | Paikallisen trusted-komennon palauttamat salaisuudet (esim. 1Password CLI, mukautetut komentosarjat) |
+| <strong>Secretstore</strong> | <code>${store:&lt;kind&gt;:&lt;name&gt;:&lt;operand&gt;}</code> | Salaisuuksia hallitaan keskitetysti pilvipalveluntarjoajissa tai Holvissa |</p>
+<h4>Tuetut Secretstore-taustaohjelmat</h4>
+<p>Organisaatioille, jotka hallitsevat salaisuuksia keskitetysti, Netdata integroituu neljään Secretstore-taustajärjestelmään:
+| Backend | Kiltti | Operandimuoto | Todennustilat |
+|:----------------------------------------------------------- ------------------------------------------------------------- --------------|:------------|:----------------------------|:-- --------------------------------------------------------------|
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/aws-secrets-manager">AWS Secrets Manager</a> | <code>aws-sm</code> | <code>secret-name[#key]</code> | Ympäristön tunnistetiedot, ECS-tehtävärooli, EC2-ilmentymän profiili |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/azure-key-vault">Azure Key Vault</a> | <code>azure-kv</code> | <code>vault-name/secret-name</code> | Palvelun päämies, hallittu identiteetti, oletustunnisteketju |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/google-secret-manager">Google Secret Manager</a> | <code>gcp-sm</code> | <code>project/secret[/version]</code> | Metatietopalvelin, palvelutilitiedosto |
+| <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management/secret-stores/vault">HashiCorp Vault</a> | <code>vault</code> | <code>path#key</code> | Token, Token-tiedosto |
+Määritä salaisuudet <strong>Netdata Dynamic Configuration -käyttöliittymän</strong> (<code>Collectors → go.d → SecretStores</code>) tai <code>/etc/netdata/go.d/ss/</code>-asetustiedostojen kautta.</p>
+<h4>Esimerkki</h4>
+<p>MySQL-keräilijä, joka viittaa HashiCorp Vaultin salasanaansa:</p>
+<pre><code class="language-yaml"># /etc/netdata/go.d/mysql.conf
+jobs:
+  - name: mysql_prod
+    dsn: &quot;netdata:${store:vault:vault_prod:secret/data/netdata/mysql#password}@tcp(127.0.0.1:3306)/&quot;
+</code></pre>
+<p>Voit sekoittaa solutyyppejä vapaasti. Voit esimerkiksi lukea käyttäjänimen ympäristömuuttujasta ja salasanan salasäilöstä samassa asetusarvossa:</p>
+<pre><code class="language-yaml">jobs:
+  - name: mysql_prod
+    dsn: &quot;${env:MYSQL_USER}:${store:vault:vault_prod:secret/data/netdata/mysql#password}@tcp(127.0.0.1:3306)/&quot;
+</code></pre>
+<h4>Kuinka se toimii</h4>
+<ul>
+<li>Salaisuudet selvitetään aina, kun keräilytyö alkaa tai käynnistetään uudelleen.</li>
+<li>Salasäilön päivittäminen käynnistää automaattisesti uudelleen sitä käyttävät keräilytyöt, jotta ne poimivat uusia tunnistetietoja.</li>
+<li>Secretstore-määritysarvot itsessään tukevat myös <code>${env:...}</code>-, <code>${file:...}</code>- ja <code>${cmd:...}</code>-selvittäjiä, joten backend-tunnistetietoja ei tarvitse myöskään tallentaa pelkkänä tekstinä.</li>
+</ul>
+<blockquote>
+<p>[!VINKKI]
+Katso yksityiskohtaiset asetukset, taustajärjestelmäkohtaiset todennusoppaat ja vianetsintä <a href="https://learn.netdata.cloud/docs/collecting-metrics/secrets-management">Secrets Management -dokumentaatiosta</a>.</p>
+</blockquote>
+<h3>Tehostetut tekoälykeskustelut <a id="v2100-highlight-enhanced-ai-conversations"></a></h3>
+<p>Netdata AI -keskustelut ovat nyt tehokkaampia.
+Voit nyt lisätä aktiivisia hälytyksiä, kaavioita tai tekoälyn luomia raportteja aloittaaksesi tekoälykeskustelun ja tarjota parempia ja merkityksellisempiä vastauksia keskusteluihisi.
+<img width="622" height="498" alt="Kuva" src="https://github.com/user-attachments/assets/4330512b-51fe-445c-b1b9-7c398122de2c" /></p>
+<h3>Lisähälytykset <a id="v2100-highlight-advanced-alerting"></a></h3>
+<p>Tämän julkaisun myötä Netdata tarjoaa käyttäjillemme mahdollisuuden:</p>
+<ul>
+<li>Arvioi graafisesti hälytykset historiallisista tiedoista ennen niiden käyttöönottoa
+<img width="1185" height="841" alt="Kuva" src="https://github.com/user-attachments/assets/521ff06b-d808-4b12-93f9-4d5c5ef23952" /></li>
+<li>Luo monimutkaisia toistumissääntöjä hälytysten vaimentamiseen ylläpitoikkunoiden hallitsemiseksi
+<img width="1166" height="816" alt="Kuva" src="https://github.com/user-attachments/assets/a6c3f41c-ae50-4022-88f9-00b8decf87b5" /></li>
+<li>Hyväksy hälytykset, joiden parissa tiimisi työskentelevät
+<img width="1244" height="332" alt="Kuva" src="https://github.com/user-attachments/assets/5af470bb-bafc-41a0-b60f-2226e8b20284" /></li>
+</ul>
+<h3>Parannetut mukautetut hallintapaneelit <a id="v2100-improved-custom-dashboards"></a></h3>
+<p>Tämän julkaisun myötä olemme parantaneet mukautettuja hallintapaneelien tukea:</p>
+<ul>
+<li>Lisää mittauskaavioita, lokeja, live-toimintoja, tapahtumasyötteitä, aktiivisten hälytysten lukumäärää, solmuluetteloa jne.</li>
+<li>Kopioi hallintapaneeleja, jotta voit luoda uusia mukautettuja hallintapaneeleja olemassa olevista
+<img width="1285" height="777" alt="Kuva" src="https://github.com/user-attachments/assets/8e1469bc-3a1b-49d1-b761-c6a639582490" /></li>
+</ul>
+<h3>Nagios Plugins Collector <a id="v2100-highlight-nagios-plugins"></a></h3>
+<p>Suorita [Nagios-yhteensopivia laajennuksia] (https://www.nagios-plugins.org/) ja mukautettuja komentosarjoja suoraan Netdatassa uudella [Nagios Plugins -keräilijällä] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins). Kaikki suoritettavat tiedostot, jotka noudattavat <a href="https://nagios-plugins.org/doc/guidelines.html">Nagios-laajennuksen tulostusmuotoa</a>, toimivat heti valmiina: pakatut Nagios-laajennukset, mukautetut komentotulkkikomentosarjat tai käännetyt binaarit.</p>
+<h4>Mitä saat</h4>
+<p>| Ominaisuus | Tiedot |
+|:-------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------|
+| <strong>Tarkista tilan valvonta</strong> | Jäljittää OK-, WARNING-, CRITICAL- ja UNKNOWN-tilat prosessin poistumiskoodista |
+| <strong>Automaattiset tehokkuustiedot</strong> | Nagiosin suorituskykytietojen arvot jäsennetään ja kaavioidaan automaattisesti |
+| <strong>Kynnykseen perustuva hälytys</strong> | Kun perfdata sisältää varoitus-/kriittisiä kynnysarvoja, Netdata johtaa kynnystilakaavion (ok/warning/critical) ja luo sisäänrakennettuja hälytyksiä |
+| <strong>Suoritusmittarit</strong> | Mittaa jokaisen tarkistuksen ajon keston, suorittimen ajan ja muistin käytön |
+| <strong>Nagios-tyylinen aikataulutus</strong> | Muokattavat tarkistusvälit, uudelleenyritysten välit, enimmäistarkistusyritykset ja ajanjaksot |
+| <strong>Soft/Hard State Logic</strong> | Ei-OK-tulokset Yritä uudelleen <code>retry_interval</code>-<code>max_check_attempts</code>-numerolla ennen hälytysten laukaisemista, mikä estää vääriä hälytyksiä ohimenevistä vioista |</p>
+<h4>Sisäänrakennetut hälytykset</h4>
+<p>Keräilijä toimittaa neljä varastovaroitusta:
+| Varoitus | Laukaisee kun |
+|:-----------------------------------------------------------------------------------------------|
+| <code>nagios_job_execution_state_warn</code> | Sekki on kovassa tilassa VAROITUS |
+| <code>nagios_job_execution_state_crit</code> | Sekki on KRIITTINEN kovassa tilassa |
+| <code>nagios_job_perfdata_threshold_state_warn</code> | Perfdata-mittari ylittää varoitusrajansa |
+| <code>nagios_job_perfdata_threshold_state_crit</code> | Perfdata-mittari ylittää kriittisen kynnysarvonsa |
+Kaikki osakehälytykset estävät pehmeät uudelleenyritystilat. Hälyttää palosta vain määritettyjen <code>max_check_attempts</code> peräkkäisten vikojen jälkeen.</p>
+<h4>Esimerkki</h4>
+<pre><code class="language-bash"># /usr/local/lib/netdata/checks/check_api.sh
+#!/bin/sh
+resp=$(curl -s -o /dev/null -w &quot;%{http_code} %{time_total}&quot; --max-time 5 &quot;$1&quot; 2&gt;/dev/null)
+code=$(echo &quot;$resp&quot; | cut -d' ' -f1)
+time=$(echo &quot;$resp&quot; | cut -d' ' -f2)
+
+[ &quot;$code&quot; -ge 500 ] &amp;&amp; echo &quot;CRITICAL - HTTP $code | response_time=${time}s;~:2;~:5&quot; &amp;&amp; exit 2
+[ &quot;$code&quot; -ne 200 ] &amp;&amp; echo &quot;WARNING - HTTP $code | response_time=${time}s;~:2;~:5&quot; &amp;&amp; exit 1
+echo &quot;OK - HTTP $code | response_time=${time}s;~:2;~:5&quot;
+exit 0
+</code></pre>
+<pre><code class="language-yaml"># /etc/netdata/scripts.d/nagios.conf
+jobs:
+  - name: api_health
+    plugin: /bin/sh
+    args: [&quot;/usr/local/lib/netdata/checks/check_api.sh&quot;, &quot;http://localhost:8080/health&quot;]
+    check_interval: 1m
+    retry_interval: 15s
+    max_check_attempts: 3
+</code></pre>
+<p>Tämä tuottaa tarkistustilakaavioita, suoritusmittareita ja koska komentosarja lähettää perfdataa kynnyksillä (<code>response_time</code> varoitus &gt;2s / crit &gt;5s), automaattisen vasteaikakaavion, jossa on kynnystilakaavio ja sisäänrakennetut hälytykset.</p>
+<blockquote>
+<p>[!VINKKI]
+Katso täydellinen asennusopas, mukautettujen komentosarjojen esittely ja ajanjakson määritykset <a href="https://learn.netdata.cloud/docs/collecting-metrics/collectors/synthetic-testing/nagios-plugins">Nagios Plugins -kokoelman dokumentaatiosta</a>.</p>
+</blockquote>
+<h3>Azure Monitor Collector <a id="v2100-highlight-azure-monitor"></a></h3>
+<p>Valvo koko Azure-infrastruktuuriasi Netdatasta uudella [Azure Monitor -keräilijällä] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor). Se kerää alustamittareita Azure Monitor Metrics -sovelluksesta API <strong>automaattisella resurssien etsinnällä</strong>: osoita se tilauksillesi ja se löytää resurssit, sovittaa ne [sisäänrakennettuihin profiileihin] (https://github.com/netdata/netdata/tree/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default) (esimääritettyihin mittareihin) ja alkaa kerätä mittareita.</p>
+<blockquote>
+<p>[!TÄRKEÄÄ]
+Tämä on <strong>alfa-ominaisuus</strong>. Kokoonpanomuoto voi muuttua tulevissa julkaisuissa.</p>
+</blockquote>
+<h4>Mitä saat</h4>
+<p>| Ominaisuus | Tiedot |
+|:---------------------------------|:-------------------------------------- --------------------------------------------------------------------------|
+| <strong>38 sisäänrakennettua palveluprofiilia</strong> | Yli 1 300 metriikkaa laskennassa, tietokannassa, verkotuksessa, tallennustilassa, tekoälyn/ML:n, analytiikan, säilöjen ja muiden välillä |
+| <strong>Automaattinen etsintä</strong> | Löytää resurssit Azure Resource Graphin avulla ja mahdollistaa profiilien täsmäytykset ilman resurssikohtaista määritystä |
+| <strong>Monitilaus</strong> | Valvo useiden Azure-tilausten resursseja yhdessä keräystyössä |
+| <strong>Joustava Discovery Scoping</strong> | Rajaa etsintää resurssiryhmien, alueiden tai tunnisteiden mukaan tai käytä mukautettua Azure Resource Graph KQL -kyselyä |
+| <strong>Sisäänrakennetut hälytykset</strong> | Valmiiksi määritetyt hälytykset kriittisistä Azure-resurssiolosuhteista |
+| <strong>Käyttöliittymän määritykset</strong> | Määritä Netdata Dynamic Configuration -käyttöliittymän kautta ilman tiedostojen muokkaamista |</p>
+<h4>Tuetut palvelut</h4>
+<p>| Luokka | Palvelut profiilien kautta |
+|:-------------------------|:------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------- ----------------------------------------------------------------------------|
+| <strong>Laske</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/virtual_machines.yaml">Virtuaalikone</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/vmss.yaml">Virtual Machine Scale Set</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/app_service.yaml">App Service</a> (sis. toiminnot), <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_apps.yaml">Säilösovellukset</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_instances.yaml">Säilöinstanssit</a> |
+| <strong>Kubernetes</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/aks.yaml">AKS</a> |
+| <strong>Tietokannat</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_database.yaml">SQL-tietokanta</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_elastic_pool.yaml">SQL Elastic Pool</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/sql_managed_instance.yaml">SQL Managed Instance</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/mysql_flexible.yaml">MySQL Flexible</a>, [PostgreSQL Joustava](https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/postgres_flexible.yaml Joustava](https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/postgres_flexible.yaml), <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/redis_cache.yaml">ZZC46), [CZZC44] Redis</a> |
+| <strong>Verkottuminen</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/load_balancers.yaml">Kuormantasaus</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/application_gateway.yaml">Sovellusyhdyskäytävä</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/front_door.yaml">Etuovi</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/firewall.yaml">Palomuuri</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/nat_gateway.yaml">NAT-yhdyskäytävä</a>, [VPN-yhdyskäytävä](https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/vpn_gateway.yamlZute CircuExpress2) Yhdyskäytävä](https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/express_route_gateway.yaml) |
+| <strong>Tallennus &amp; Analytics</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/storage_accounts.yaml">Tallennustili</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/data_explorer.yaml">Data Explorer</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/data_factory.yaml">Data Factory</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/stream_analytics.yaml">Stream Analytics</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/synapse.yaml">Synapse Analytics</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/log_analytics.yaml">Lokianalyysi</a> |
+| <strong>Viestit</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/event_hubs.yaml">Event Hubs</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/service_bus.yaml">Service Bus</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/event_grid.yaml">Event Grid</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/iot_hub.yaml">IoT Hub</a> |
+| <strong>AI &amp; ML</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/cognitive_services.yaml">Kognitiiviset palvelut</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/machine_learning.yaml">koneoppiminen</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/application_insights.yaml">Application Insights</a> |
+| <strong>Integraatio</strong> | <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/api_management.yaml">API Management</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/logic_apps.yaml">Logic Apps</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/key_vault.yaml">Key Vault</a>, <a href="https://github.com/netdata/netdata/blob/master/src/go/plugin/go.d/config/go.d/azure_monitor.profiles/default/container_registry.yaml">Container Registry</a> |</p>
+<blockquote>
+<p>[!VINKKI]
+Katso yksityiskohtaiset asennusohjeet, todennusasetukset, mukautetut profiilit ja viritys [Azure Monitorin keräilijän asennusoppaassa] (https://learn.netdata.cloud/docs/collecting-metrics/collectors/cloud-and-devops/azure-monitor#setup).</p>
+</blockquote>
+<h2>Kiitokset <a id="v2100-acnowledgements"></a></h2>
+<ul>
+<li>@kiwixz statsd UDP -puskurin koon kasvattamiseksi vastaamaan localhost MTU:ta, mikä estää pakettien katkaisun.</li>
+<li>@DarkByteZero MongoDB:n suosituimpien kyselyjen aikakatkaisun, netdev_mutex-umpikuman ja apps.plugin use-after-free -kaatumisen korjaamiseen.</li>
+</ul>
+<h2>Avustukset <a id="v2100-contributions"></a></h2>
+<h3>Keräilijät <a id="v2100-contributions-collectors"></a></h3>
+<tiedot auki>
+<summary><b>Parannuksia</b></summary>
+- Uusittu OpenTelemetry-mittausputki, jossa on oikea paikkapohjainen aggregointi, useiden paikkojen tiedonkeruu, jossa on epäjärjestyksessä tuki, määritettävissä olevat aikavälit ja optimoitu JSON-käsittely (otel.plugin). ([#21771](https://github.com/netdata/netdata/pull/21771), [#21893](https://github.com/netdata/netdata/pull/21893), [#21896](https://github.com/netdata/netdata/pull/21896), [#22085](https://github.com/netdata/netdata/pull/22085), [@vkalintiris](https://github.com/vkalintiris))
+- Lisätty salaisuuksien hallinnan tuki, joka mahdollistaa kerääjien valtuustietojen tallentamisen ulkoisiin salaisiin varastoihin, kuten AWS Secrets Manageriin, Azure Key Vaultiin, GCP Secret Manageriin ja HashiCorp Holviin (go.d). ([#21951](https://github.com/netdata/netdata/pull/21951), [#22081](https://github.com/netdata/netdata/pull/22081), [#22083](https://github.com/netdata/netdata/pull/22083), [@ilyam8](https://github.com/ilyam8))
+- Kirjoitti scripts.d-keräilijän uudelleen V2-kehykseen, jossa on varoittava valtion tuki Nagios-tyylisille mukautetuille komentosarjoille (go.d/scripts.d). ([#21908](https://github.com/netdata/netdata/pull/21908), [#22008](https://github.com/netdata/netdata/pull/22008), [@ilyam8](https://github.com/ilyam8))
+- Lisätty Azure Monitor -keräilijä Azure-pilviresurssien valvontaa varten sisäänrakennetuilla hälytyksillä (go.d/azure_monitor). ([#21993](https://github.com/netdata/netdata/pull/21993), [#22007](https://github.com/netdata/netdata/pull/22007), [#22095](https://github.com/netdata/netdata/pull/22095), [@ilyam8](https://github.com/ilyam8))
+- Lisätty Azure AD -todennustuki MSSQL:lle, PostgreSQL:lle ja yleisille SQL-keräilijöille (go.d). ([#21905](https://github.com/netdata/netdata/pull/21905), [#21995](https://github.com/netdata/netdata/pull/21995), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+- Lisätty Dell PowerVault ME4/ME5 -tallennusjärjestelmän kerääjä järjestelmän kunnon, laitteiston tilan, suorituskyvyn ja kapasiteetin valvonnalla (go.d/powervault). ([#21936](https://github.com/netdata/netdata/pull/21936), [@ktsaou](https://github.com/ktsaou))
+- Lisätty Dell PowerStore -tallennusjärjestelmän kerääjä klusterin, laitteen, taltion, solmun ja laitteiston valvonnalla (go.d/powerstore). ([#21929](https://github.com/netdata/netdata/pull/21929), [@ktsaou](https://github.com/ktsaou))
+- Lisätty Always On Availability Group -valvonta MSSQL-keräilijälle, jossa on AG:n kunto, replikan tilat, synkronointitiedot ja WSFC-klusterin tila (go.d/mssql). ([#21927](https://github.com/netdata/netdata/pull/21927), [@ktsaou](https://github.com/ktsaou))
+- Lisätty IPSec/VPN-valvontaprofiilit FortiGatelle, Juniperille, MikroTikille ja Check Pointille (go.d/snmp). ([#21926](https://github.com/netdata/netdata/pull/21926), [@ktsaou](https://github.com/ktsaou))
+- Lisätty Windows-palvelukohtainen prosessipuun ryhmittely apps.pluginiin automaattisen haun avulla Service Control Managerin (apps.plugin) kautta. ([#21925](https://github.com/netdata/netdata/pull/21925), [@ktsaou](https://github.com/ktsaou))
+- Lisätty tietovaraston, klusterin ja resurssivarannon valvonta vSphere-keräilijään kapasiteetin, IOPS:n ja viiveen mittareilla (go.d/vsphere). ([#21924](https://github.com/netdata/netdata/pull/21924), [@ktsaou](https://github.com/ktsaou))
+- Lisätty Docker-säilöluettelotoiminto interaktiivista säilöä varten kojelautaan (go.d/docker). ([#21868](https://github.com/netdata/netdata/pull/21868), [@ilyam8](https://github.com/ilyam8))
+- Suurempi statsd UDP -puskurin koko vastaamaan localhost MTU:ta, mikä estää pakettien katkaisun (statsd). ([#21822](https://github.com/netdata/netdata/pull/21822), [@kiwixz](https://github.com/kiwixz))
+- Parannettu Windows-laajennus, jossa on suorittimen lämpötilakaavion näkyvyys ja ohjauspaneelin parannukset (windows.plugin). ([#21797](https://github.com/netdata/netdata/pull/21797), [@thiagoftsm](https://github.com/thiagoftsm))
+</details>
+<tiedot auki>
+<summary><b>Virheenkorjauksia</b></summary>
+- Korjattu dynaamisen kokoonpanon palautus häiritsemättömien Service Discovery -päivitysvirheiden varalta (go.d). ([#21861](https://github.com/netdata/netdata/pull/21861), [@ilyam8](https://github.com/ilyam8))
+- Fixed Service Discovery -putkilinjan nimen johtaminen lähdekontekstista (go.d). ([#22105](https://github.com/netdata/netdata/pull/22105), [@ilyam8](https://github.com/ilyam8))
+- Kiinteät keräimen staattiset toiminnot, jotka eivät rekisteröidy ensimmäisen työn alkaessa (go.d). ([#21894](https://github.com/netdata/netdata/pull/21894), [@ilyam8](https://github.com/ilyam8))
+- Korjattu MongoDB:n huippukyselyiden toiminnon aikakatkaisu väärän oletusaikakatkaisun vuoksi (go.d/mongodb). ([#21860](https://github.com/netdata/netdata/pull/21860), [@DarkByteZero](https://github.com/DarkByteZero))
+- Korjattu smartctl-keräilijä, joka käsittelee ei-tahottavia poistumiskoodeja virheinä, kun levyn kuntotiedot ovat edelleen voimassa (go.d/smartctl). ([#21858](https://github.com/netdata/netdata/pull/21858), [@ilyam8](https://github.com/ilyam8))
+- Korjattu netdev_mutex lukkiutuminen, kun /proc/net/dev luku epäonnistuu, mikä estää pysyvästi verkkoliitännät (proc.plugin). ([#21839](https://github.com/netdata/netdata/pull/21839), [@DarkByteZero](https://github.com/DarkByteZero))
+- Korjattu apps.plugin use-af-free kaatuminen pääosoittimen viittauksesta prosessin keräämisen aikana (apps.plugin). ([#21838](https://github.com/netdata/netdata/pull/21838), [@DarkByteZero](https://github.com/DarkByteZero))
+- Korjattu palvelun etsintä, joka ohittaa ei-tuetut etsijämääritykset epäonnistumisen sijaan (go.d). ([#21818](https://github.com/netdata/netdata/pull/21818), [@ilyam8](https://github.com/ilyam8))
+- Korjattu DCGM-vientipalvelun etsintä (go.d). ([#21800](https://github.com/netdata/netdata/pull/21800), [@ilyam8](https://github.com/ilyam8))
+</details>
+<tiedot>
+<summary><b>Muu</b></summary>
+- Uusittu Azure Monitor -etsintä ja -profiilien valinta oikeilla määritystiloilla (go.d/azure_monitor). ([#22088](https://github.com/netdata/netdata/pull/22088), [#22095](https://github.com/netdata/netdata/pull/22095), [@ilyam8](https://github.com/ilyam8))
+- Parannettu Windows-laajennusten koodikanta sisäisillä parannuksilla ja korjauksilla (windows.plugin). ([#22039](https://github.com/netdata/netdata/pull/22039), [@thiagoftsm](https://github.com/thiagoftsm))
+- Esitelty V2-mittauskeruukehys, jossa on float-ulottuvuuden tuki, jäsennelty perheen käsittely ja uusittu toimintojen hallinta (go.d). ([#21769](https://github.com/netdata/netdata/pull/21769), [#21825](https://github.com/netdata/netdata/pull/21825), [#21850](https://github.com/netdata/netdata/pull/21850), [#21851](https://github.com/netdata/netdata/pull/21851), [#21859](https://github.com/netdata/netdata/pull/21859), [#ZPH157ZZ, PH9] (ZZZ01) [#21979](https://github.com/netdata/netdata/pull/21979), [@ilyam8](https://github.com/ilyam8))
+- Muutettiin "ei instansseja määritetty" -funktion vastauskoodiksi 422 (go.d). ([#21903](https://github.com/netdata/netdata/pull/21903), [@ilyam8](https://github.com/ilyam8))
+- Poistettu vanha MSSQL-keräilijä Windows-laajennuksesta, jolloin siirtyminen tiedostoon go.d (windows.plugin) on valmis. ([#21876](https://github.com/netdata/netdata/pull/21876), [#21886](https://github.com/netdata/netdata/pull/21886), [@thiagoftsm](https://github.com/thiagoftsm))
+- Uudelleenjärjestetty go.d-agentin sisäosat parannetulla dyncfg:n elinkaarella, loggerin attribuutiolla ja koodikannan organisaatiolla (go.d). ([#21803](https://github.com/netdata/netdata/pull/21803), [#21808](https://github.com/netdata/netdata/pull/21808), [#21817](https://github.com/netdata/netdata/pull/21817), [#21821](https://github.com/netdata/netdata/pull/21821), [#21830](https://github.com/netdata/netdata/pull/21830), [#218ZPH1](ZZZ3) [#21840](https://github.com/netdata/netdata/pull/21840), [#21842](https://github.com/netdata/netdata/pull/21842), [@ilyam8](https://github.com/ilyam8))
+- Lisätty ehdollinen ja nopeusrajoitettu kirjaus go.d loggeriin (go.d). ([#21813](https://github.com/netdata/netdata/pull/21813), [@ilyam8](https://github.com/ilyam8))
+</details>
+### Pakkaus/asennus <a id="v2100-contributions-packaging"></a>
+<tiedot auki>
+<summary><b>Kaikki muutokset</b></summary>
+- Optimoitu julkaisun koontiprofiili ajonaikaiselle nopeudelle fat LTO:lla ja opt-level=3 (build). ([#22046](https://github.com/netdata/netdata/pull/22046), [@vkalintiris](https://github.com/vkalintiris))
+- Korjattu Windowsin asetuseditori oletuksena asennusohjelmassa (pakkaus). ([#21957](https://github.com/netdata/netdata/pull/21957), [@stelfrag](https://github.com/stelfrag))
+- Korjattu systemd-journal.plugin käyttöoikeudet offline-asennuksiin (pakkaus). ([#21953](https://github.com/netdata/netdata/pull/21953), [@ralphm](https://github.com/ralphm))
+- Lisätty Fedora 44 CI:hen ja pakettikoontiversioihin (CI). ([#21943](https://github.com/netdata/netdata/pull/21943), [@Ferroin](https://github.com/Ferroin))
+- Korjatut ohjaustiedostot DEB-paketteille, jotka aiheuttavat asennuksen poistoongelmia (pakkaus). ([#21940](https://github.com/netdata/netdata/pull/21940), [@Ferroin](https://github.com/Ferroin))
+- Lisätty Ubuntu 26.04 CI:hen ja pakettikoontiversioihin (CI). ([#21939](https://github.com/netdata/netdata/pull/21939), [@Ferroin](https://github.com/Ferroin))
+- Korjattu Windows-asennusohjaimen asennus eri Windows-versioihin (pakkaus). ([#21911](https://github.com/netdata/netdata/pull/21911), [@thiagoftsm](https://github.com/thiagoftsm))
+- Päivitetty Go-työkaluketju muotoon v1.26.0 (koonti). ([#21866](https://github.com/netdata/netdata/pull/21866), [@ilyam8](https://github.com/ilyam8))
+- Poistettiin Ubuntu 20.04 CI:stä ja pakettien koontiversiot ylävirran EOL:n (CI) jälkeen. ([#21647](https://github.com/netdata/netdata/pull/21647), [@Ferroin](https://github.com/Ferroin))
+- Vähimmäiskielistandardit nostettu tasolle C17 ja C++17 päivitetyillä Protobuf- ja Abseil-versioilla (build). ([#21574](https://github.com/netdata/netdata/pull/21574), [@Ferroin](https://github.com/Ferroin))
+- Päivitetty libbpf ja synkronoidut eBPF-arkistot (build). ([#21982](https://github.com/netdata/netdata/pull/21982), [@thiagoftsm](https://github.com/thiagoftsm))
+</details>
+### Dokumentaatio <a id="v2100-contributions-documentation"></a>
+<tiedot auki>
+<summary><b>Kaikki muutokset</b></summary>
+- Lisätty ja paranneltu Secrets Management -dokumentaatio, jossa on salaisen myymälän taustaoppaat ([#22028](https://github.com/netdata/netdata/pull/22028), [#22030](https://github.com/netdata/netdata/pull/22030), [#22099](https://github.com/netdata/netdata/pull/22099), [#22106](https://github.com/netdata/netdata/pull/22106), [ZZ)PH28](ZZZilyam)0
+- Lisätty Windows-todennuksen asennusopas MSSQL-keräilijälle ([#22089](https://github.com/netdata/netdata/pull/22089), [@ilyam8](https://github.com/ilyam8))
+- Lisätty osio oletusportin muuttamisesta ([#22084](https://github.com/netdata/netdata/pull/22084), [@nedi-app](https://github.com/apps/nedi-app))
+- NVIDIA/Cumulus/Mellanox lisättiin SNMP-keräilijöiden luetteloon ([#22063](https://github.com/netdata/netdata/pull/22063), [@nedi-app](https://github.com/apps/nedi-app))
+- SEND_EMAIL oletusarvo korjattu KYLLÄ arvoon AUTO ([#22057](https://github.com/netdata/netdata/pull/22057), [@nedi-app](https://github.com/apps/nedi-app))
+- Selvennetty suoratoistoprotokollaarkkitehtuuri ei-HTTP/HTTPS-muodossa ([#22055](https://github.com/netdata/netdata/pull/22055), [@nedi-app](https://github.com/apps/nedi-app))
+- Kirjoitti uudelleen kaaviomallin README käyttäjälähtöisellä sisällöllä ([#22049](https://github.com/netdata/netdata/pull/22049), [@ilyam8](https://github.com/ilyam8))
+- Lisätty asennusosio metriics-centralization-points -kohtaan README ([#22036](https://github.com/netdata/netdata/pull/22036), [@nedi-app](https://github.com/apps/nedi-app))
+- Lisätty Space Settings -navigointiohjeet tiedostoon remove-node.md ([#22035](https://github.com/netdata/netdata/pull/22035), [@nedi-app](https://github.com/apps/nedi-app))
+- Uudelleenjärjestetyt keräilijän README-osiot parantamaan käyttöönottoa ([#22033](https://github.com/netdata/netdata/pull/22033), [@ilyam8](https://github.com/ilyam8))
+- Korjattu integroinnin nimien törmäys ([#22031](https://github.com/netdata/netdata/pull/22031), [@ilyam8](https://github.com/ilyam8))
+- Päivitetty Windows-asennusohjelman ja laajennuksen dokumentaatio ([#21888](https://github.com/netdata/netdata/pull/21888), [#22021](https://github.com/netdata/netdata/pull/22021), [@thiagoftsm](https://github.com/thiagoftsm))
+- Parannettu Nagios-keräilijädokumentaatio ja metatiedot ([#22014](https://github.com/netdata/netdata/pull/22014), [#22016](https://github.com/netdata/netdata/pull/22016), [#22020](https://github.com/netdata/netdata/pull/22020), [@ilyam8](https://github.com/ilyam8))
+- Lisätty tiedoston käyttöoikeudet ja omistusasiakirjat tiedostolle pretenzij.conf ([#22017](https://github.com/netdata/netdata/pull/22017), [@nedi-app](https://github.com/apps/nedi-app))
+- Lisätty poistumisilmoitus /api/v1/charts-päätepisteelle ([#21974](https://github.com/netdata/netdata/pull/21974), [@nedi-app](https://github.com/apps/nedi-app))
+- Lisätty cloud.d-hakemiston sisältöosio README-vaatimusta varten ([#21966](https://github.com/netdata/netdata/pull/21966), [@nedi-app](https://github.com/apps/nedi-app))
+- Lisätty usean laitteen SNMPv3-kokoonpanoesimerkki YAML-ankkureilla ([#21955](https://github.com/netdata/netdata/pull/21955), [@ilyam8](https://github.com/ilyam8))
+- Päivitetty aloitus-URL-osoite kanoniseen get.netdata.cloudiin ([#21938](https://github.com/netdata/netdata/pull/21938), [@Ancairon](https://github.com/Ancairon))
+- Parannettu hälytysautomaation asiakirjojen löydettävyys ([#21932](https://github.com/netdata/netdata/pull/21932), [@shyamvalsan](https://github.com/shyamvalsan))
+- Linkitetty asetusvaihtoehtojen nimet yksityiskohtaisiin määritysosiin integrointidokumenteissa ([#21897](https://github.com/netdata/netdata/pull/21897), [@ilyam8](https://github.com/ilyam8))
+- Selkeä säilytys ylätasolla porrastetuilla tallennusesimerkeillä ([#21887](https://github.com/netdata/netdata/pull/21887), [@ralphm](https://github.com/ralphm))
+- Ylin välilehti nimettiin uudelleen Live-välilehdeksi kaikissa asiakirjoissa ([#21872](https://github.com/netdata/netdata/pull/21872), [#21873](https://github.com/netdata/netdata/pull/21873), [#21875](https://github.com/netdata/netdata/pull/21875), [@shyamvalsan](https://github.com/shyamvalsan), [@ZZ)PH28](ZZZ)PH28]
+- Lisätty kyselymittareiden taitojen dokumentaatio vianetsinnän usein kysytyineen ([#21834](https://github.com/netdata/netdata/pull/21834), [#21836](https://github.com/netdata/netdata/pull/21836), [#21837](https://github.com/netdata/netdata/pull/21837), [@ktsaou](https://github.com/ktsaou))
+- Lisätty käyttäjätilastojen edellytys MySQL käyttäjäkohtaisille mittareille ([#21814](https://github.com/netdata/netdata/pull/21814), [@ilyam8](https://github.com/ilyam8))
+- Lisätty TV-tilan dokumentaatio-osio ([#21812](https://github.com/netdata/netdata/pull/21812), [@Ancairon](https://github.com/Ancairon))
+- Päivitetyt konsuliavainsanat haun löydettävyyttä varten ([#21787](https://github.com/netdata/netdata/pull/21787), [@Ancairon](https://github.com/Ancairon))
+– Selvennetyt oletustallennusrajat dokumentaatiossa ([#21780](https://github.com/netdata/netdata/pull/21780), [@ktsaou](https://github.com/ktsaou))
+</details>
+### Muita merkittäviä muutoksia <a id="v2100-contributions-other"></a>
+<tiedot auki>
+<summary><b>Parannuksia</b></summary>
+- Optimoitu ML-ennustuskyky pyöreällä puskurilla, parannetulla mallin lataamisella ja turvallisemmalla klusterikeskuksen käsittelyllä (ML). ([#21795](https://github.com/netdata/netdata/pull/21795), [#22042](https://github.com/netdata/netdata/pull/22042), [#22073](https://github.com/netdata/netdata/pull/22073), [#22104](https://github.com/netdata/netdata/pull/22104), [@stelfrag](https://github.com/stelfrag))
+- Nopeutettu hälytyksiä API-suodatus isäntätilan tilannevedoksilla tehokkaan esisuodatuksen (terveyden) varmistamiseksi. ([#21984](https://github.com/netdata/netdata/pull/21984), [@stelfrag](https://github.com/stelfrag))
+- Parannettu suoratoiston vakautta vähentämällä sammutusajoitusongelmia (suoratoisto). ([#21992](https://github.com/netdata/netdata/pull/21992), [@thiagoftsm](https://github.com/thiagoftsm))
+- Parannettu netdatacli-ping, joka raportoi agentin valmiudesta oikein erillisillä poistumiskoodeilla (0 = valmis, 1 = alustetaan, 255 = ei tavoitettavissa) (daemon). ([#21965](https://github.com/netdata/netdata/pull/21965), [@stelfrag](https://github.com/stelfrag))
+- Lisätty säännöllinen aikavyöhykkeen päivitys oikean DST-käsittelyn varmistamiseksi kaikissa komponenteissa (daemon). ([#21944](https://github.com/netdata/netdata/pull/21944), [@stelfrag](https://github.com/stelfrag))
+- Parannettu loggeri poistamalla spinlock I/O:n aikana lukkiutumien estämiseksi (daemon). ([#21928](https://github.com/netdata/netdata/pull/21928), [@stelfrag](https://github.com/stelfrag))
+- Parannettu agentin käynnistys- ja uudelleenkäynnistysaika optimoiduilla mmap-asetuksilla ja esihaulla (dbengine). ([#21891](https://github.com/netdata/netdata/pull/21891), [@stelfrag](https://github.com/stelfrag))
+- Lisätty saapuvien suoratoistoyhteyksien hylkääminen paikallisesti kerätyille vnodeille (suoratoisto). ([#21889](https://github.com/netdata/netdata/pull/21889), [@stelfrag](https://github.com/stelfrag))
+- Pakotetut Pushover API -kentän pituusrajoitukset estämään pitkien URL-osoitteiden ilmoitusvirheet (terveys/ilmoitukset). ([#21882](https://github.com/netdata/netdata/pull/21882), [@Copilot](https://github.com/Copilot))
+- Lisätty SOCKS5- ja SOCKS5H-välityspalvelintuki ACLK:hen ympäristöissä, jotka vaativat SOCKS-välityspalvelimia (ACLK). ([#21831](https://github.com/netdata/netdata/pull/21831), [@stelfrag](https://github.com/stelfrag))
+- Lisätty ympäristömuuttujan laajennus isäntätunnisteisiin ${VAR}- ja ${VAR:-default}-syntaksilla (daemon). ([#21796](https://github.com/netdata/netdata/pull/21796), [@ktsaou](https://github.com/ktsaou))
+- Lisätty SNI-tuki SSL/TLS-yhteyksien suoratoistoon, mikä mahdollistaa käänteisen välityspalvelimen yhteensopivuuden (suoratoiston). ([#21715](https://github.com/netdata/netdata/pull/21715), [@Copilot](https://github.com/Copilot))
+- Säilytetty UTF-8-merkit RRD-merkkijonokentissä sen sijaan, että ne olisi korvattu alaviivoilla (daemon). ([#21694](https://github.com/netdata/netdata/pull/21694), [@ktsaou](https://github.com/ktsaou))
+- Lisätty YAML-tuki libnetdataan ja siirretty log2journal jaettuun YAML-jäsentimeen (libnetdata). ([#20544](https://github.com/netdata/netdata/pull/20544), [@ktsaou](https://github.com/ktsaou))
+</details>
+<tiedot auki>
+<summary><b>Virheenkorjauksia</b></summary>
+- Korjattu eBPF PID -puhdistus, jotta vältytään uudelleenkäytöltä iteroinnin aikana (ebpf.plugin). ([#22098](https://github.com/netdata/netdata/pull/22098), [@stelfrag](https://github.com/stelfrag))
+- Korjattu määrittelemätön käyttäytyminen aikavyöhykkeen TZif 64-bittisessä jäsennyksessä (daemon). ([#22097](https://github.com/netdata/netdata/pull/22097), [@stelfrag](https://github.com/stelfrag))
+- Korjattu ACLK SIGABRT sammutuksen aikana, mikä voi johtaa tietokannan vioittumiseen (ACLK). ([#22051](https://github.com/netdata/netdata/pull/22051), [@thiagoftsm](https://github.com/thiagoftsm))
+- Korjattu välimuisti SIGSEGV aralissa Journal v2 -käsittelyn aikana (dbengine). ([#22026](https://github.com/netdata/netdata/pull/22026), [@thiagoftsm](https://github.com/thiagoftsm))
+- Korjattu SIGSEGV kontekstiulottuvuuden merkinnän haussa (dbengine). ([#22025](https://github.com/netdata/netdata/pull/22025), [@thiagoftsm](https://github.com/thiagoftsm))
+- Korjattu kellonkäsittely eBPF:ssä ja muissa laajennuksissa kaatumisten estämiseksi (ebpf.plugin). ([#22009](https://github.com/netdata/netdata/pull/22009), [@thiagoftsm](https://github.com/thiagoftsm))
+- Kiinteä lukitusjärjestys kontekstin käsittelyn aikana lukkiutumisen välttämiseksi (dbengine). ([#21996](https://github.com/netdata/netdata/pull/21996), [@stelfrag](https://github.com/stelfrag))
+- Korjattu alustamaton vnode vanhentunut aikakatkaisu isäntämäärittelyjen välillä (streaming). ([#21983](https://github.com/netdata/netdata/pull/21983), [@stelfrag](https://github.com/stelfrag))
+- Korjattu lankojen turvallisuus ja alustuksen käsittely Windowsin laitteistotietokokoelmassa (windows.plugin). ([#21885](https://github.com/netdata/netdata/pull/21885), [#21958](https://github.com/netdata/netdata/pull/21958), [@stelfrag](https://github.com/stelfrag))
+- Korjattu kunto API RRD-esiintymien (terveys) hankkimiseksi ja vapauttamiseksi oikein. ([#21952](https://github.com/netdata/netdata/pull/21952), [@stelfrag](https://github.com/stelfrag))
+- Korjattu datakilpailu ML-harjoituksessa isäntäpysähdyksen (ML) aikana. ([#21844](https://github.com/netdata/netdata/pull/21844), [@stelfrag](https://github.com/stelfrag))
+- Korjattu kontekstikeskittimen puhdistus jonojen rajoituksella ja vanhentuneiden merkintöjen käsittelyllä (dbengine). ([#21832](https://github.com/netdata/netdata/pull/21832), [@stelfrag](https://github.com/stelfrag))
+- Kiinteä potentiaalisen käytön jälkeen-free RAM-tilassa metrijärjestelmän vapautus (dbengine). ([#21809](https://github.com/netdata/netdata/pull/21809), [@stelfrag](https://github.com/stelfrag))
+- Korjattu URL-tarkistus pilvikokoonpanossa, joka hylkäsi virheellisesti kelvolliset URL-osoitteet (ACLK). ([#21805](https://github.com/netdata/netdata/pull/21805), [@stelfrag](https://github.com/stelfrag))
+- Korjattu kaatuminen vioittuneiden päiväkirjatiedostojen käsittelyssä (dbengine). ([#21794](https://github.com/netdata/netdata/pull/21794), [@stelfrag](https://github.com/stelfrag))
+- Korjattu välimuistisivun jonokilpailutilanne, jossa on voimassaolo uudelleen lukituksen alla (dbengine). ([#21793](https://github.com/netdata/netdata/pull/21793), [@stelfrag](https://github.com/stelfrag))
+- Korjattu FreeBSD 15.0 -koontivirhe, joka johtuu ipfw-rakenteen muutoksista (daemon). ([#21843](https://github.com/netdata/netdata/pull/21843), [@Copilot](https://github.com/Copilot))
+- Korjattu kilpailutilanne pluginsd-ulottuvuustaulukkotoimintojen aikana (plugins.d). ([#21628](https://github.com/netdata/netdata/pull/21628), [@stelfrag](https://github.com/stelfrag))
+</details>
+<tiedot>
+<summary><b>Muu</b></summary>
+- Poistettu käännösvaroitukset Linux-, Windows- ja BSD-alustoista ja poistettu muuttuvapituiset taulukot C11+-yhteensopivuuden (build) vuoksi. ([#21827](https://github.com/netdata/netdata/pull/21827), [#21961](https://github.com/netdata/netdata/pull/21961), [#22024](https://github.com/netdata/netdata/pull/22024), [#22066](https://github.com/netdata/netdata/pull/22066), [#22091](https://github.com/netdata/netdata/pull/22091), [#221,ZPH3](ZZ03) [@thiagoftsm](https://github.com/thiagoftsm), [@stelfrag](https://github.com/stelfrag))
+- Parannetut DBENGINE-lokiviestit jäsennellyillä tunnisteilla, tason etuliitteillä ja oikeilla tiedostonimillä (dbengine). ([#22045](https://github.com/netdata/netdata/pull/22045), [#22047](https://github.com/netdata/netdata/pull/22047), [#22053](https://github.com/netdata/netdata/pull/22053), [#22086](https://github.com/netdata/netdata/pull/22086), [@stelfrag](https://github.com/stelfrag))
+- Optimoitu eBPF-muistin käsittely sisäisellä Judy-tallennustilalla ja vähentyneellä pirstoutumisella (ebpf.plugin). ([#22050](https://github.com/netdata/netdata/pull/22050), [@stelfrag](https://github.com/stelfrag))
+- Lisätty ML-yksikkötestit poikkeamien havaitsemisominaisuuksille (ML). ([#22043](https://github.com/netdata/netdata/pull/22043), [@stelfrag](https://github.com/stelfrag))
+- Lisätty sanakirjan vertailutyökalu (libnetdata). ([#22041](https://github.com/netdata/netdata/pull/22041), [@stelfrag](https://github.com/stelfrag))
+- Luotu päiväkirjahakemisto, jos se puuttuu ennen inotify kellon asetuksia (otel.plugin). ([#22019](https://github.com/netdata/netdata/pull/22019), [@vkalintiris](https://github.com/vkalintiris))
+- Korjattu useita kattavuusongelmia aikavyöhyke-, ML- ja terveysmoduuleissa (useita). ([#21777](https://github.com/netdata/netdata/pull/21777), [#21878](https://github.com/netdata/netdata/pull/21878), [#21971](https://github.com/netdata/netdata/pull/21971), [#21986](https://github.com/netdata/netdata/pull/21986), [#22054](https://github.com/netdata/netdata/pull/22054), [#ZPH357ZZ, PH4](ZZ9) [@thiagoftsm](https://github.com/thiagoftsm), [@stelfrag](https://github.com/stelfrag))
+- Puuttuvan käyttäjän asetushakemiston loki muutettu tietotasolle (daemon). ([#21969](https://github.com/netdata/netdata/pull/21969), [@vkalintiris](https://github.com/vkalintiris))
+- Uudelleen muotoiltu stream-yhteyden määritelmän jäsentäminen uudelleenkäytettävyyttä varten (suoratoisto). ([#21921](https://github.com/netdata/netdata/pull/21921), [@stelfrag](https://github.com/stelfrag))
+- Optimoitu UID/GID-välimuistin päivitykset apps-laajennuksessa kerran sykliä kohden (apps.plugin). ([#21864](https://github.com/netdata/netdata/pull/21864), [@stelfrag](https://github.com/stelfrag))
+- Lisätty syötteen validointi socket-yhteysmäärityksiin (libnetdata). ([#21881](https://github.com/netdata/netdata/pull/21881), [@stelfrag](https://github.com/stelfrag))
+- Vähentynyt lokikohina lehtien indeksoinnin rajavaroituksissa online-tiedostoissa (journal-viewer). ([#21816](https://github.com/netdata/netdata/pull/21816), [@vkalintiris](https://github.com/vkalintiris))
+- Parannettu ACLK-välityspalvelimen kirjaaminen protokollatietojen ja valtuustietojen tilalla (ACLK). ([#21789](https://github.com/netdata/netdata/pull/21789), [@stelfrag](https://github.com/stelfrag))
+- Korjattu mahdollinen kaatuminen lausekkeen arvioinnin tulostustoiminnossa (libnetdata). ([#21790](https://github.com/netdata/netdata/pull/21790), [@stelfrag](https://github.com/stelfrag))
+- Parannettu tiedostojen poistaminen uudelleenyritysmekanismilla ja synkronoinnilla (dbengine). ([#21781](https://github.com/netdata/netdata/pull/21781), [@stelfrag](https://github.com/stelfrag))
+- Säädetty eBPF-käyttäjärenkaan puskurin käsittely (ebpf.plugin). ([#21676](https://github.com/netdata/netdata/pull/21676), [@thiagoftsm](https://github.com/thiagoftsm))
+- Parannettu metatietojen tallennus valmiilla lausunnoilla kaavio- ja isäntätunnisteille (dbengine). ([#21492](https://github.com/netdata/netdata/pull/21492), [@stelfrag](https://github.com/stelfrag))
+- Lisätty kelluvan ulottuvuuden tuki plugins.d-protokollaan ja go.d-kehykseen (plugins.d, go.d). ([#21349](https://github.com/netdata/netdata/pull/21349), [#21825](https://github.com/netdata/netdata/pull/21825), [@ktsaou](https://github.com/ktsaou), [@ilyam8](https://github.com/ilyam8))
+</details>
+## Vanhentumisilmoitus <a id="v2100-deprecation-notice"></a>
+### Muutettu tässä julkaisussa
+### Tärkeitä muutoksia seuraavassa pienessä julkaisussa
+### Tärkeitä muutoksia seuraavassa suuressa julkaisussa
+**Käytöstä poistetut komponentit**
+| Komponenttityyppi | Käytöstä poistuvat versiot |
+|----------------|----------------------------|
+| APIs | v1, v2 |
+**Mitä tämä tarkoittaa**
+Vain v3 API ja v3 Dashboard tuetaan seuraavasta suuresta julkaisusta alkaen. Nämä uudemmat versiot tarjoavat paremman suorituskyvyn, parannetut ominaisuudet ja paremman suojauksen.
+## Tukivaihtoehdot <a id="v2100-support-options"></a>
+Kasvaessamme pysymme sitoutuneena tarjoamaan parhaan mahdollisen tuen avoimen lähdekoodin ratkaisulta. Jos kohtaat ongelmia tässä julkaisussa tehdyissä muutoksissa tai missä tahansa Netdata Agentin ominaisuudessa, ota meihin yhteyttä jonkin seuraavista kanavista:
+- [Premium-tuki](https://www.netdata.cloud/support/): Asiakkaat, jotka haluavat suoran kanavan Netdatan kanssa ja ensisijaisen tuen määritellyillä SLA-sopimuksilla, voivat ottaa meihin yhteyttä.
+- [Netdata Learn](https://learn.netdata.cloud): Löydä asiakirjoja, oppaita ja viitemateriaalia järjestelmien valvontaan ja vianetsintään Netdatan avulla.
+- [GitHub Issues](https://github.com/netdata/netdata/issues): Käytä Netdata-tietovarastoa virheiden ilmoittamiseen tai uuden ominaisuuspyynnön avaamiseen.
+- [GitHub-keskustelut](https://github.com/netdata/netdata/discussions): Liity keskusteluun Netdata-kehitysprosessista ja ole osa sitä.
+- [Yhteisöfoorumit](https://community.netdata.cloud/): Vieraile yhteisön foorumeilla ja edistä yhteistyön tietopohjaa.
+- [Discord Server](https://discord.gg/2eduZdSeC7): Hyppää Netdata Discordiin ja vietä aikaa samanhenkisten järjestelmänvalvojien, DevOps-, SRE- ja muiden vianetsintäohjelmien kanssa. Yli 2000 insinööriä käyttää sitä jo!
+---
+> **Lähde** [netdata/netdata](https://github.com/netdata/netdata) · `v2.10.0` · 2026-04-09 · [alkuvirran julkaisu](https://github.com/netdata/netdata/releases/tag/v2.10.0)
+*Pilattu sanatarkasti indeksointia varten. Kaikki oikeudet kuuluvat alkupään projektille.*</section>  <p class="upstream-link"> <a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/netdata/netdata" target="_blank" rel="noopener">netdata/netdata<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/netdata/2.10.1/"> <span class="k">← Seuraavaksi</span> <span class="t">v2.10.1</span> </a> <a href="/releases/netdata/2.9.0/"> <span class="k">Edellinen →</span> <span class="t">v2.9.0</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/netdata/netdata/releases/tag/v2.10.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/netdata/netdata" target="_blank" rel="noopener"> <span>netdata/netdata</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/netdata/netdata_v2.10.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/netdata/2.12.3/"> <span class="v">v2.12.3</span> <span class="d">26-11-04</span> </a> </li><li> <a href="/releases/netdata/2.12.2/"> <span class="v">v2.12.2</span> <span class="d">26-10-23</span> </a> </li><li> <a href="/releases/netdata/2.12.1/"> <span class="v">v2.12.1</span> <span class="d">26-10-08</span> </a> </li><li> <a href="/releases/netdata/2.12.0/"> <span class="v">v2.12.0</span> <span class="d">26-09-30</span> </a> </li><li> <a href="/releases/netdata/2.11.1/"> <span class="v">v2.11.1</span> <span class="d">26-09-16</span> </a> </li><li> <a href="/releases/netdata/2.11.0/"> <span class="v">v2.11.0</span> <span class="d">26-08-12</span> </a> </li><li> <a href="/releases/netdata/2.10.4/"> <span class="v">v2.10.4</span> <span class="d">26-07-15</span> </a> </li><li> <a href="/releases/netdata/2.10.3/"> <span class="v">v2.10.3</span> <span class="d">26-04-27</span> </a> </li> </ul> <a href="/fi/releases/netdata/" class="mono rail-all"> Näytä kaikki 21 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>

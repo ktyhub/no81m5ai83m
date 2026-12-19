@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="fi" dir="ltr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>peft v0.20.0 Release review — STAGS NextStack</title><meta name="description" content="This release adds no less than nine new PEFT methods and puts a lot of work into the surrounding infrastructure, for example adding a new image generation"><meta name="keywords" content="avoimen lähdekoodin release note:t, julkaisujen seuranta, changelog-aggregaattori, rikkoutuvat muutokset, vanhenemisen seuranta, Kafka-julkaisut, Spring Boot-julkaisut, Kubernetes-julkaisut"><meta name="generator" content="Astro v5.18.2"><link rel="canonical" href="https://www.stags.cn/fi/releases/peft/0.20.0/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="STAGS NextStack — releases" href="/fi/releases.xml"><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="STAGS"><meta property="og:type" content="article"><meta property="og:title" content="peft v0.20.0 Release review — STAGS NextStack"><meta property="og:description" content="This release adds no less than nine new PEFT methods and puts a lot of work into the surrounding infrastructure, for example adding a new image generation"><meta property="og:url" content="https://www.stags.cn/fi/releases/peft/0.20.0/"><meta property="og:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><meta property="og:locale" content="fi"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://www.stags.cn/img/stags-tracker-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.stags.cn/#website","name":"STAGS","url":"https://www.stags.cn/","inLanguage":"fi","description":"STAGS indeksoi infrastruktuuri- ja tekoälyprojektien release note:t – murtaa muutoksia, käytöstä poistamista ja siirtymiä – yhdessä englanninkielisessä syötteessä.","publisher":{"@id":"https://www.stags.cn/#org"}},{"@type":"Organization","@id":"https://www.stags.cn/#org","name":"STAGS","alternateName":"NextStack","url":"https://www.stags.cn/"},{"@type":"TechArticle","@id":"https://www.stags.cn/fi/releases/peft/0.20.0/#article","headline":"peft v0.20.0 Release review","datePublished":"2026-07-28","inLanguage":"en","isPartOf":{"@id":"https://www.stags.cn/#website"},"about":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/huggingface/peft"}}]}</script><!-- 第三方脚本的连接预热：这两个域名几乎每页都要连，
+         提前建连能省掉 DNS + TCP + TLS 一个往返（移动网络 100~300ms）。
+         AdSense 只在开关打开时预热——关掉广告后连这个域名都没必要。 --><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin="anonymous"><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><!-- Google AdSense：站点所有权校验与广告投放共用同一段脚本，全站只加载一次。
+         未创建广告单元时页面上不渲染任何广告容器，站点保持干净。
+         fetchpriority=low：它不参与首屏渲染，不该跟正文抢带宽。 --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4184355057086168" crossorigin="anonymous" fetchpriority="low"></script><!-- Google Tag Manager：容器 GTM-K248C2MM，与下方 GA4 共用同一个 dataLayer。
+         dataLayer 初始化与 gtag() 定义只做一次，避免重复定义覆盖。 --><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K248C2MM" fetchpriority="low"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RFRF1TVRMP" fetchpriority="low"></script><script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RFRF1TVRMP");
+    </script><!-- 百度统计（国内流量统计）。官方标准片段，is:inline 原样输出，
+         hm.js 动态插到首个 script 前，异步不阻塞首屏渲染。 --><script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?299e5b4e65b86ed16879bdcbe70531d6";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script><link rel="stylesheet" href="/assets/index.CVII2SpM.css"></head> <body> <a class="skip" href="#main">Siirry sisältöön</a> <header class="hdr" data-header> <div class="wrap hdr-inner"> <a href="/fi/" class="brand" aria-label="STAGS NextStack — Avoimen lähdekoodin julkaisuäly"> <span class="brand-mark" aria-hidden="true">S</span> <span class="brand-main">STAGS</span> <span class="brand-sub" aria-hidden="true">NextStack</span> </a> <nav class="nav" aria-label="Primary"> <a href="/fi/projects/">Projektit</a><a href="/fi/releases/">Julkaisut</a> </nav>  <details class="navmenu" data-navmenu> <summary class="navmenu-btn" aria-label="Open menu"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"> <path d="M4 7h16M4 12h16M4 17h16"></path> </svg> </summary> <div class="navmenu-panel" role="group" aria-label="Primary"> <a href="/fi/projects/" class="navmenu-item">Projektit</a><a href="/fi/releases/" class="navmenu-item">Julkaisut</a> </div> </details> <div class="hdr-tools"> <button class="searchbtn" type="button" data-search-open aria-label="Hae julkaisuja"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <span class="lbl">Haku</span> <span class="kbd">⌘K</span> </button> <details class="langmenu" data-langmenu> <summary class="langmenu-btn" aria-label="Kieli"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"> <circle cx="12" cy="12" r="9"></circle> <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"></path> </svg> <span class="langmenu-cur">FI</span> <svg class="langmenu-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg> </summary> <div class="langmenu-panel" role="group" aria-label="Kieli"> <p class="langmenu-head">Kieli</p> <a class="langmenu-item" href="/fi/releases/peft/0.20.0/" hreflang="fi" lang="fi" aria-current="true" data-on="true"> <span class="langmenu-label">suomi</span> <span class="langmenu-code">FI</span> </a><a class="langmenu-item" href="/zh/release_note/peft/peft_0.20.0/" hreflang="zh-Hans" lang="zh-CN" data-on="false"> <span class="langmenu-label">中文</span> <span class="langmenu-code">中</span> </a> </div> </details> <a class="iconlink" href="/releases.xml" aria-label="RSS"> <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"> <path d="M2 12.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0ZM2 7.5a6.5 6.5 0 0 1 6.5 6.5h-2A4.5 4.5 0 0 0 2 9.5v-2ZM2 2.5A11.5 11.5 0 0 1 13.5 14h-2A9.5 9.5 0 0 0 2 4.5v-2Z"></path> </svg> </a> </div> </div> </header> <main id="main">  <div class="wrap"> <div class="detail"> <article> <header class="detail-hd"> <nav class="crumbs" aria-label="Breadcrumb"> <a href="/fi/">Kotiin</a> <span class="sep">/</span> <a href="/fi/projects/">Projektit</a> <span class="sep">/</span> <a href="/fi/releases/peft/">peft</a> </nav> <h1 class="detail-title"> <span class="p">peft</span> v0.20.0 </h1>  <p class="proj-ctx"><a class="proj-ctx-link" href="/fi/releases/peft/">Project release records<span aria-hidden="true">→</span></a></p>  <div class="byline" role="group" aria-label="文章信息"> <span class="by-origin">Tämä sivu on konekäännetty. Englanninkielinen alkuperäisteksti on ohjeellinen.</span>  <span class="sep" aria-hidden="true"></span> <span class="k">Ylävirta</span> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">huggingface/peft<span class="ext" aria-hidden="true">↗</span></a>  <span class="sep" aria-hidden="true"></span> <span>2806 se · 13 min lukea</span>    </div> <div class="detail-meta"> <span class="chip chip--minor">alaikäinen</span> <span><span class="k">Julkaistu</span>2026年7月28日</span>  <span class="sep" aria-hidden="true"></span> <button class="btn btn--ghost btn--sm" type="button" data-copy="https://www.stags.cn/fi/releases/peft/0.20.0/">Kopioi linkki</button> </div> </header> <div class="article-body">    <figure data-strength="strong" aria-labelledby="map-h" class="diagram">  <h2 id="map-h">Muuta arkkitehtuuria</h2> <div class="diagram-scroll"><svg viewBox="0 0 1160 652" width="100%" role="img" aria-label="Change Architecture：peft v0.20.0" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:var(--s8) 0">
+<defs><marker id="layerArrow" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L5 8L8 2" fill="none" stroke="var(--ink-4)" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+<text x="20" y="24" font-family="var(--sans)" font-size="17" font-weight="600" fill="var(--ink)">peft v0.20.0 · Change Architecture</text>
+<rect x="560" y="12" width="11" height="11" rx="2" fill="var(--accent)"/>
+<text x="577" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Changed</text>
+<rect x="688" y="12" width="11" height="11" rx="2" fill="var(--amber)"/>
+<text x="705" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Removed/Breaking</text>
+<rect x="933" y="12" width="11" height="11" rx="2" fill="var(--live)"/>
+<text x="950" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Added/Fixed</text>
+<rect x="1113" y="12" width="11" height="11" rx="2" fill="var(--ink-4)"/>
+<text x="1130" y="22" font-family="var(--sans)" font-size="11.5" fill="var(--ink-3)">Unchanged</text>
+<rect x="20" y="40" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="40" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="40" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="80" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">User</text>
+<text x="36" y="104" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">User-facing </text>
+<path d="M95 162L95 174" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="54" width="221.5" height="96" rx="7" fill="var(--accent-wash)" stroke="var(--accent)" stroke-width="1.6"/>
+<circle cx="385.5" cy="70" r="5" fill="var(--accent)"/>
+<text x="196.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Documenta</text>
+<text x="196.0" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">previous docum</text>
+<text x="387.5" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--accent)">→</text>
+<text x="196.0" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--accent)">greatly restru</text>
+<rect x="415.5" y="54" width="221.5" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="619.0" cy="70" r="5" fill="var(--live)"/>
+<text x="429.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">target_mo</text>
+<text x="429.5" y="104" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">manual guesswo</text>
+<text x="621.0" y="104" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="429.5" y="124" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">condition-numb</text>
+<text x="621.0" y="124" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3106</text>
+<rect x="649.0" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="663.0" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">PEFT conf</text>
+<text x="663.0" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="882.5" y="54" width="221.5" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="896.5" y="82" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Vanilla L</text>
+<text x="896.5" y="110" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="172" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="172" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="172" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="212" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Application</text>
+<text x="36" y="236" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Benchmark/or</text>
+<path d="M95 294L95 306" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="186" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="202" r="5" fill="var(--live)"/>
+<text x="196.0" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Method compa</text>
+<text x="196.0" y="236" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">suite without </text>
+<text x="465.3" y="236" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="256" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">adds a new ima</text>
+<rect x="493.3" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="507.3" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Fine-tuning </text>
+<text x="507.3" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="804.7" y="186" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="214" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Inference de</text>
+<text x="818.7" y="242" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="304" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="304" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="304" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="344" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Capability</text>
+<text x="36" y="368" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Core PEFT en</text>
+<path d="M95 426L95 438" fill="none" stroke="var(--ink-4)" stroke-width="1.5" marker-end="url(#layerArrow)"/>
+<rect x="182.0" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="338.8" cy="334" r="5" fill="var(--live)"/>
+<text x="196.0" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">HiRA adap</text>
+<text x="196.0" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">no Hadamard hi</text>
+<text x="340.8" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">elementwise Ha</text>
+<text x="340.8" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2668</text>
+<rect x="368.8" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="525.6" cy="334" r="5" fill="var(--live)"/>
+<text x="382.8" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">GLoRA ada</text>
+<text x="382.8" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">only vanilla L</text>
+<text x="527.6" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="382.8" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">configurable w</text>
+<text x="527.6" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3098</text>
+<rect x="555.6" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="712.4" cy="334" r="5" fill="var(--live)"/>
+<text x="569.6" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">BEFT adap</text>
+<text x="569.6" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">bias terms not</text>
+<text x="714.4" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="569.6" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">bias-efficient</text>
+<text x="714.4" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3195</text>
+<rect x="742.4" y="318" width="174.8" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="899.2" cy="334" r="5" fill="var(--live)"/>
+<text x="756.4" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Additiona</text>
+<text x="756.4" y="368" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">not supported</text>
+<text x="901.2" y="368" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="756.4" y="388" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">Monte Carlo re</text>
+<text x="901.2" y="388" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#2943, #3257, #3270, #3260, #3342</text>
+<rect x="929.2" y="318" width="174.8" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="943.2" y="346" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoRA</text>
+<text x="943.2" y="374" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="436" width="1120" height="124" rx="10" fill="var(--paper-2)" stroke="var(--line-2)" stroke-width="0.8"/>
+<rect x="20" y="436" width="150" height="124" rx="10" fill="var(--surface)"/>
+<rect x="160" y="436" width="10" height="124" fill="var(--surface)"/>
+<text x="36" y="476" font-family="var(--sans)" font-size="14.5" font-weight="600" fill="var(--ink)">Data</text>
+<text x="36" y="500" font-family="var(--sans)" font-size="11" fill="var(--ink-4)">Weight, acti</text>
+<rect x="182.0" y="450" width="299.3" height="96" rx="7" fill="var(--live-wash)" stroke="var(--live)" stroke-width="1.6"/>
+<circle cx="463.3" cy="466" r="5" fill="var(--live)"/>
+<text x="196.0" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Activation c</text>
+<text x="196.0" y="500" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)" text-decoration="line-through">full intermedi</text>
+<text x="465.3" y="500" text-anchor="end" font-family="var(--sans)" font-size="12" fill="var(--live)">→</text>
+<text x="196.0" y="520" font-family="var(--mono)" font-size="11.5" font-weight="600" fill="var(--live)">rank-1 sub-tok</text>
+<text x="465.3" y="520" text-anchor="end" font-family="var(--mono)" font-size="10" fill="var(--ink-3)">#3159</text>
+<rect x="493.3" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="507.3" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">Base model w</text>
+<text x="507.3" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="804.7" y="450" width="299.3" height="96" rx="7" fill="var(--surface)" stroke="var(--line-2)" stroke-width="0.8"/>
+<text x="818.7" y="478" font-family="var(--sans)" font-size="13" font-weight="600" fill="var(--ink)">LoRA adapter</text>
+<text x="818.7" y="506" font-family="var(--mono)" font-size="10.5" fill="var(--ink-4)">Unchanged</text>
+<rect x="20" y="578" width="1120" height="58" rx="8" fill="var(--paper-2)"/>
+<rect x="20" y="578" width="5" height="58" rx="2" fill="var(--amber)"/>
+<text x="42" y="602" font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--ink-3)">Upgrade verdict</text>
+<text x="42" y="624" font-family="var(--sans)" font-size="15" font-weight="500" fill="var(--ink)">A feature-heavy release: nine new PEFT methods plus benchmark and documentation infrastructure, expanding capability with no breaking changes reported.</text>
+</svg></div> <figcaption>Piirtänyt STAGS Research</figcaption> </figure>  <section data-strength="weak" class="prose analysis-body"><h1>peft v0.20.0</h1>
+<h1>Kohokohdat</h1>
+<img width="1250" height="560" alt="peft-v0 20 0" src="https://github.com/user-attachments/assets/6194fae9-f3c3-48ca-b43b-40c774bfe6eb" />
+Tämä julkaisu lisää peräti yhdeksän uutta PEFT-menetelmää ja panee paljon työtä ympäröivään infrastruktuuriin, esimerkiksi lisäämällä uuden kuvan sukupolven benchmarkin menetelmävertailusarjaan ja parantamalla huomattavasti dokumentaatiorakennetta.
+## Uusia menetelmiä
+### HiRA
+@hqsiswiliam lisäsi ["HiRA: Parameter-Efficient Hadamard High-Rank Adaptation for Large Language Models"](https://openreview.net/forum?id=TwJrTz9cRS) PEFT:hen (#2668). Sen sijaan, että HiRA lisäisi matala-arvoisen tuotteen `BA` peruspainoon, HiRA kertoo sen alkuaineittain (Hadamard-tuote) jäädytetyllä peruspainolla. Koska itse peruspaino on täysi, tuloksena olevaa päivitystä ei enää pakoteta olemaan alhainen, kun taas harjoitettavien parametrien määrä pysyy samana kuin LoRA:n.
+### GLoRA
+@not-lain toimitti GLoRA:n: ["One-for-all: Generalized LoRA for Parameter-Efficient Fine-Tuning"](https://arxiv.org/abs/2306.07967) numerossa 3098. Se on joustava PEFT-menetelmä, joka laajentaa LoRA:ta konfiguroitavalla painolla, aktivoinnilla ja bias-sovituksella, mikä tarjoaa monipuolisemman hienosäädön ilman ylimääräisiä päättelykuluja. Käytä sitä, kun tarvitset kerroksittain joustavuutta tai vahvempaa sopeutumista kuin vanilja LoRA. Ohita se ei-lineaarisille tasoille (esim. Conv/Embedding) tai kun standardi LoRA on jo riittävä ja yksinkertaisuus on tärkeää.
+### BEFT
+@whubaichuan lisäsi ["BEFT: Bias-Efficient Fine-Tuning of Language Models"](https://arxiv.org/abs/2509.15974v2) numeroon 3195. BEFT perustuu havaintoon, jonka mukaan hienosäätöehdot yksinään voivat olla kilpailukykyisiä matalan datan järjestelmissä, mutta menee pidemmälle: sen sijaan, että se harjoittaisi *kaikkia* harhoja, se kohdistaa oletusarvoisesti arvoprojisointiin, koska kirjoittajat pitivät tätä tehokkaimpana. Tämä laskee koulutettavien parametrien lukumäärän noin 0.01 prosenttiin kokonaisparametreista.
+### MonteCLoRA
+@victor7246 integroi MonteCLoRA:n, ["Järkeä ja tehokas LLM:ien hienosäätö matalan tason mukautuksen Bayes-parametrisaatiolla"](https://openreview.net/forum?id=2HFmicB8kh) numerossa 2943. LoRA:n tiedetään olevan herkkä hyperparametreille, kuten oppimisnopeudelle ja eräkokolle. Tämä uusi LoRA-variantti käsittelee tätä käsittelemällä matalan tason parametreja jakaumana pisteestimaatin sijaan käyttämällä Monte Carlo -estimaattia pienen varianssin posterioriestimaatin saamiseksi. Tämän pitäisi tehdä koulutuksesta huomattavasti tehokkaampaa, vain _O(rank)_ lisäparametrien kustannuksella.
+### VeLoRA
+@roymiles lisäsi VeLoRA:n: ["Memory Efficient Training using Rank-1 Sub-Token Projections"](https://arxiv.org/abs/2405.17991) numerossa 3159. Toisin kuin useimmat PEFT-menetelmät, tämä LoRA-variantti tähtää aktivointimuistiin parametrien lukumäärän sijaan: väliaktivoinnit jaetaan alitunnisteiksi ja pakataan kiinteällä rank-1-projektiolla ennen kuin ne tallennetaan välimuistiin taaksepäin siirtymistä varten, minkä jälkeen ne rekonstruoidaan takaisin leviämisen aikana. Käsitteellisesti se on samanlainen kuin gradienttitarkistus, jossa on vähemmän muistia, mutta se toimii nopeammin.
+### Uni-LoRA
+@KaiyangLi1992 lisäsi Uni-LoRAa: ["Yksi vektori on kaikki mitä tarvitset"](https://arxiv.org/abs/2506.00799) numerossa 3257. Paperi osoittaa, että parametritehokkaat LoRA-muunnelmat, kuten VeRA ja VB-LoRA, voidaan kuvailla niin, että ne projisoivat koko LoRA-parametriavaruuden paljon pienempään aliavaruuteen, jotka eroavat vain projektion valinnasta. Uni-LoRA käyttää yhtä globaalia projektiota koko mallissa kerroskohtaisten projektioiden sijaan, mikä mahdollistaa parametrien välisen jakamisen ja siten erittäin alhaisen parametrien määrän.
+### FROD
+@Bane-Elvin lisäsi FRoD:n, ["Full-Rank Efficient Fine-Tuning with Rotational Degrees for Fast Convergence"](https://arxiv.org/abs/2512.23485), numeroon 3270. Sen sijaan, että lisättäisiin matala-arvoisia deltoja, kuten LoRA, se rekonstruoi valitut painot jaetuilla kiertoavaruuksilla ja harvoilla koulutettavilla kertoimilla. Se on erityisen hyödyllinen, kun nopea konvergenssi ja korkeampi täyden luokan kapasiteetin katto ovat tärkeitä, ja sen suuri harva kiertoavaruus saattaa myös olla lupaava mallien yhdistämiselle. Tärkeimmät kompromissit ovat kallis yhteishajottamisen alustus ja hieman hitaammat eteenpäin-/taakse-siirrot kuin LoRA, joten se voi olla vähemmän houkutteleva kertaluonteiselle yhden tehtävän hienosäädölle.
+### MiCA
+@sr-networks toimitti MiCA:n, ["MiCA oppii enemmän tietoa kuin LoRA ja Full Fine-Tuning"](https://arxiv.org/abs/2604.01694), numerossa 3260. MiCA on LoRA-variantti, joka alustaa `B`:n peruspainon SVD:stä ottamalla *pienimpiin* singulaariarvoihin kuuluvat vasemmanpuoleiset yksikkövektorit ja harjoittelee sitten vain `A`:n. Ajatuksena on, että näiden vajaakäyttöisten suuntien mukauttaminen integroi uutta tietoa tehokkaammin kuin hallitsevan aliavaruuden mukauttaminen, mikä häiritsee vähemmän olemassa olevia ominaisuuksia.
+### OIKEASTI
+@MAXNORM8650 lisäsi DEFT:n, ["Decompositional Efficient Fine-Tuning for Text-to-Image Models"](https://arxiv.org/abs/2509.22793), numeroon 3342. Tämä PEFT-menetelmä jakaa painopäivityksen kahteen opetettuun matalaluokkaiseen osaan: projektioon, joka poistaa jäädytetyn painon alitilan, ja matalan tason päivitykseen, joka lisää uutta sisältöä tilalleen. Käytä DEFT-toimintoa tekstistä kuvaksi -mallin mukauttamiseen muutamasta kuvasta säilyttäen samalla perusmallin ohjeiden seuraamisen/muokattavuuden ja unohtamatta sitä mahdollisimman vähän. Se sopii vähemmän, jos sinun ei tarvitse säilyttää perusmallin muita ominaisuuksia (pelkkä lisäainesovitin on yksinkertaisempi) tai Linear/Conv1D:n ulkopuolisille tasoille. [PaRa-menetelmä] (https://arxiv.org/abs/2406.05641) on myös tuettu DEFT:n erikoistapauksena.
+## Parannukset
+### Automaattinen LoRA-kohteen valinta
+@oswaldoludwig lisäsi `KappaTuneSelector`:n numeroon 3106 ["Ehtonumero asteikolla muuttumattomana välityspalvelimena tiedon koodaamiseen hermoyksiköissä"](https://arxiv.org/abs/2506.16289) perusteella. PR lisää uuden funktion, `find_kappa_target_modules`, joka tunnistaa automaattisesti, mitkä moduulit parhaiten kohdistetaan peruspainomatriisien ehtonumeron perusteella. Tämä poistaa osan arvailusta `target_modules`:n valinnassa määritettäessä LoRAa tai muita PEFT-menetelmiä.
+### Laajempi kvantisointituki
+#3117 lisää yleisen kvantisointituen BOFTille, MiSS:lle ja Veralle, ja #3321 tekee saman SHiRA:lle. Aikaisemmin kvantisointituki oli otettava käyttöön menetelmää ja taustajärjestelmää kohti; lisää menetelmiä toimii nyt yleisten kvantisoinnin taustaohjelmien kanssa. Huomaa, että tämän seurauksena VeRA käyttää nyt yleistä kvantisointitaustaa aiemman bittijatavujen kvantisoinnin taustaohjelman sijaan. Jos kohtaat ongelmia tämän vuoksi, ilmoita siitä meille.
+### Useita sovittimia `target_parameters`:lla
+`target_parameters`, joka mahdollistaa `nn.Parameter`-kohdistuksen suoraan (hyödyllinen MoE-malleille, jotka pakaavat asiantuntijat yhteen parametriin), tukee nyt useiden sovittimien lisäämistä ja lataamista (#3350).
+### AdaLoRA for Conv2d
+@Anai-Guo lisäsi `SVDConv2d`:n numeroon 3196, joten AdaLoRA voi nyt kohdistaa `torch.nn.Conv2d`-tasoihin.
+### Dokumentaation uudelleenjärjestely
+[PEFT-dokumentaatio](https://huggingface.co/docs/peft/index) järjestettiin uudelleen kohdissa #3300 ja #3325, minkä pitäisi helpottaa navigointia huomattavasti nyt, kun PEFT tukee niin monia menetelmiä. Jokainen PEFT-menetelmä tarjoaa myös yleiskatsauksen siitä, kuinka hyvin se pärjää PEFT-benchmarkissa. Tässä julkaisussa on myös paljon dokumentaatioparannuksia monilta avustajilta, kiitos kaikille niiden parissa työskenteleville.
+## Muutoksia
+### AutoGPTQ:n poistuminen
+Kun edellisessä julkaisussa vaihdettiin [GPT-QModel](https://github.com/ModelCloud/GPTQModel) taustajärjestelmään, AutoGPTQ on nyt virallisesti vanhentunut (#3190) @Qubitiumin ansiosta.
+## Vertailuarvot
+### Kuvan luomisen vertailukohta
+Menetelmävertailusarjassa on nyt kuvanluontivertailu (#3082). Tämä täydentää olemassa olevaa MetaMathQA-benchmarkia ja mahdollistaa PEFT-menetelmien vertailun täysin erilaisessa tehtävässä. Tämä antaa meille täydellisemmän kuvan eri PEFT-menetelmien ominaisuuksista. Tarkista tulokset vierailemalla [Gradio Space] (https://huggingface.co/spaces/peft-internal-testing/PEFT-method-comparison) -sivustolla ja valitsemalla vasemmasta yläkulmasta tehtävä "image-gen".
+<img width="925" height="631" alt="Kuvakaappaus 2026-07-28 15-48-53" src="https://github.com/user-attachments/assets/e6260b44-9b83-45b7-bd6c-d15bd429e006" />
+_Katso tuloksia kuvanluontivertailusta_
+### MetaMathQA
+Edellisen julkaisun jälkeen olemme myös tehneet useita parannuksia [MetaMathQA-benchmark] (https://github.com/huggingface/peft/method_comparison/MetaMathQA). Tarkista päivitetyt tulokset [Gradio Space] -sovelluksesta (https://huggingface.co/spaces/peft-internal-testing/PEFT-method-comparison). Yhteisön avulla katamme nyt paljon laajemman valikoiman kokeiluja. Lisäksi havaitsimme virheen unohdusmittarissa – uudet luvut kuvastavat nyt tarkasti, kuinka paljon hienosäätö säilyttää alkuperäisen perusmallin tietämyksen.
+### PEFT-kauppa
+#3317 lisää uuden [Gradio Spacen](https://huggingface.co/spaces/peft-internal-testing/PEFT-shop), jonka tavoitteena on tehdä eri PEFT-menetelmien vertailusta erittäin helppoa paitsi suorituskyvyn myös ominaisuuksien suhteen (esim. jos kvantisointia tuetaan). Vieraile tässä Spacessa saadaksesi selville, mikä PEFT-menetelmä sopii parhaiten käyttötilanteeseesi.
+<img width="1013" height="697" alt="Kuvakaappaus 2026-07-28 15-30-21" src="https://github.com/user-attachments/assets/bd9ad132-a44f-4a2f-b28d-e499c9a5eaea" />
+_Selaa PEFT-kauppaa parhaan PEFT-menetelmän löytämiseksi käyttötilanteeseesi_
+## Kaikki muutokset
+* askare: bump doc-builder SHA PR-lataustyönkulkua varten, @rtrompier in https://github.com/huggingface/peft/pull/3162
+* @githubnemon uusien menetelmien vertailutulokset https://github.com/huggingface/peft/pull/3160:ssä
+* Korjaus: suojaa UPCAST_DTYPES-haku hasattr:llä tukeaksesi vanhempaa PyTorchia, kirjoittaja @Anai-Guo kohteessa https://github.com/huggingface/peft/pull/3161
+* Yhdistä versio 0.19.1.dev0:hen @BenjaminBossanin julkaisemana https://github.com/huggingface/peft/pull/3156:ssä
+* ENH: Vaihtoehto gradientin tarkistuspisteisiin MetaMathissa, kirjoittaja @BenjaminBossan, https://github.com/huggingface/peft/pull/3157
+* MetaMathQA: lataa tarkistuspiste ämpäriin harjoituksen jälkeen @githubnemo:ssa https://github.com/huggingface/peft/pull/3163
+* KORJAA kuinka vaihtaa sisään/pois ominaisuudet @BenjaminBossanin transponoimista varten https://github.com/huggingface/peft/pull/3165:ssä
+* Ota käyttöön tuonti sallittujen luettelo AutoPeftModelissa, rajoita pääsyä megatronissa @githubnemo:ssa https://github.com/huggingface/peft/pull/3090
+* Refaktorikerroksen alustus: PR 2960 jatkoi @BenjaminBossan julkaisussa https://github.com/huggingface/peft/pull/3047
+* Korjaa SVDQuantLinear __repr__, joka on sisäkkäinen sisäänpäin eteenpäin luokan @Chessing234:n sijaan https://github.com/huggingface/peft/pull/3174:ssä
+* Ratkaisu #2944: varmistaa_weight_tiing kunnioittaa konfiguraatiota + @Adya-Prasadin parannetut testit kohteessa https://github.com/huggingface/peft/pull/3171
+* KORJAA Clip-moduulirakenne, koska muuntajat > 5.5, tekijä @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3179
+* Pakkaa versio 0.19.2.dev0:hen @BenjaminBossanin julkaisemisen jälkeen https://github.com/huggingface/peft/pull/3178:ssä
+* KORJAA @BenjaminBossanin TinyLoRA-epädeterminismi kohteessa https://github.com/huggingface/peft/pull/3180
+* KORJAA Vera- ja OFT-virhe kerroksen init-refaktorin jälkeen @BenjaminBossan:ssa https://github.com/huggingface/peft/pull/3187
+* korjaa test_hotswapping_compiled_model_xxx diffuusorivian tapaus… kirjoittaja @sywangyi kohteessa https://github.com/huggingface/peft/pull/3183
+* CI Fix GPTQ-mallin asennus Docker-koontiversioon, jonka on tehnyt @BenjaminBossan, https://github.com/huggingface/peft/pull/3188
+* Korjaa aux4 kwargs-only -moduulit kohdassa modules_to_save @ved1beta:ssa https://github.com/huggingface/peft/pull/3199
+* askare: bump doc-builder SHA pääasiakirjan rakennustyönkulkuun @rtrompier https://github.com/huggingface/peft/pull/3198:ssä
+* KORJAA PVeRA-välitystoteutus bittijatavuille @BenjaminBossanin toimesta kohteessa https://github.com/huggingface/peft/pull/3189
+* Päivitä GPT-QModel-viittaukset ja poista AutoGPTQ käytöstä @Qubitium:ssa https://github.com/huggingface/peft/pull/3190
+* KORJAA Transformersin painon muunnosregressio @BenjaminBossanissa https://github.com/huggingface/peft/pull/3197:ssä
+* Lisää generaattori PVeRA-parametrisointitoimintoon. kirjoittanut @leofillioux paikassa https://github.com/huggingface/peft/pull/3200
+* Lisää BEFT uudeksi PEFT-menetelmäksi @whubaichuanin julkaisussa https://github.com/huggingface/peft/pull/3195
+* feat(adalora): lisää SVDConv2d tukemaan @Anai-Guon torch.nn.Conv2d-kohdemoduuleja kohteessa https://github.com/huggingface/peft/pull/3196
+* @Joluckin MiSS-päivitys paikassa https://github.com/huggingface/peft/pull/3194
+* @dependabot[bot] lisää toimintojen/välimuistin 5.0.4:stä 5.0.5:hen ci-actions-ryhmässä https://github.com/huggingface/peft/pull/3206:ssä
+* Täytä kolmannen osapuolen toimintoryhmä 7 päivityksellä @dependabot[bot]:ssa https://github.com/huggingface/peft/pull/3207
+* KORJAA @BenjaminBossanin Gemma 4:n etuliitevirityksen virhe https://github.com/huggingface/peft/pull/3205:ssä
+* KORJAA Käytä pientä Gemma 4 -mallia nopeampiin testeihin @BenjaminBossan:ssa https://github.com/huggingface/peft/pull/3215
+* FIX State dict -injektio painonmuunnolla @BenjaminBossanin https://github.com/huggingface/peft/pull/3212:ssä
+* Korjaus: käytä torch.div-tiedostoa tiedostossa _ConvNd.unmerge puolueellisuuteen (oli torch.mul), jonka tekijä on @Chessing234 kohteessa https://github.com/huggingface/peft/pull/3216
+* Pull Request: HiRA-integraation lisääminen PEFT-kirjastoon, tekijä @hqsiswiliam kohteessa https://github.com/huggingface/peft/pull/2668
+* Lisää KappaTuneSelector: ehtonumeroihin perustuva automaattinen LoRA-kohteen valinta @oswaldoludwig:ssa https://github.com/huggingface/peft/pull/3106:ssä
+* Ota VeLoRA käyttöön ja lisää testejä. kirjoittanut @roymiles paikassa https://github.com/huggingface/peft/pull/3159
+* Lisää tyyppivihjeitä aputoimintoihin merge_utilsissa ja muissa moduuleissa @RudrenduPaul sovelluksessa https://github.com/huggingface/peft/pull/3144
+* Korjaa yhteensopiva ongelma tietojoukkoversion kanssa beft-esimerkissä @kaixuanliu sovelluksessa https://github.com/huggingface/peft/pull/3218
+* tarkenna @kaixuanliu:n `test_lora_seq2seq_lm_multi_gpu_inference`:n testikotelo https://github.com/huggingface/peft/pull/3226:ssä
+* @kaixuanliu:n https://github.com/huggingface/peft/pull/3228:n usean laitteen kohtauksen CI-virheen korjaaminen
+* tarkenna @kaixuanliu test_causal_lm_training_multi_accelerator testitapausta https://github.com/huggingface/peft/pull/3225:ssä
+* TYÖ: Päivitä @BenjaminBossanin ruffi 0.15.12 mallissa https://github.com/huggingface/peft/pull/3202
+* DOC Improve LoHa-asiakirjat, joissa on yleiskatsaus, käyttöajat ja pika-aloituskoe… kirjoittaja @Dhruv-1710 in https://github.com/huggingface/peft/pull/3224
+* fix(xlora): kopioinut "for" sovittimien varoitusviestissä @vip892766gma tiedostossa https://github.com/huggingface/peft/pull/3235
+* asiakirjat: paranna MiSS-dokumentaatiota käytännön ohjeilla ja LLM-esimerkillä @vedantnavle13:ssa https://github.com/huggingface/peft/pull/3231
+* CI Remove Transformer Engine Docker-tiedostosta, kirjoittaja @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3248
+* Integroi MonteCLoRA (TMLR 2025 hyväksytty) PEFT:hen @victor7246:ssa https://github.com/huggingface/peft/pull/2943
+* Viritä diffuusorit 0.34.0:stä 0.38.0:hen /examples/hra_dreamboothissa, tekijä @dependabot[bot] kohteessa https://github.com/huggingface/peft/pull/3250
+* askare: lisää puuttuvat palautustyyppimerkinnät import_utils-tiedostoon ja muut kirjoittaja @lphuc2250gma tiedostoon https://github.com/huggingface/peft/pull/3245
+* TST Poista @BenjaminBossanin trust_remote_code-koodin tarpeeton käyttö kohteessa https://github.com/huggingface/peft/pull/3242
+* Valmistelumallin korjaaminen käännettyä hotswapia varten vaatii @BenjaminBossanin suorittaman arvosanan kohteessa https://github.com/huggingface/peft/pull/3241
+* DOC Korjaa virheelliset tuonnit helpers.py-dokumenttimerkkijono-esimerkeissä, tekijä @blipbyte kohteessa https://github.com/huggingface/peft/pull/3249
+* KORJAA Transformersin painomuunnos kumoaa virheellisen avaimen uudelleennimeämisen @BenjaminBossanissa https://github.com/huggingface/peft/pull/3262:ssä
+* [BUG FIX]-virittimet/lora/eva: korjaa etiketin maskin suoja käyttämällä 'in'-komentoa hasattr-komennolla @Dev-X25874:n dict:lle https://github.com/huggingface/peft/pull/3247:ssä
+* urakka: lisää puuttuvat palautustyyppimerkinnät tekijältä @lphuc2250gma kenttään https://github.com/huggingface/peft/pull/3272
+* TST Ratkaise @BenjaminBossanin GLUE-tietojoukko oikein kohteessa https://github.com/huggingface/peft/pull/3263
+* SEC Lisää 7 päivän viilennys Dependabotiin, kirjoittaja @BenjaminBossan paikassa https://github.com/huggingface/peft/pull/3273
+* DOC Korjaa rikkinäiset docstring-esimerkit viritin model.py-tiedostoissa, tekijä @blipbyte kohteessa https://github.com/huggingface/peft/pull/3254
+* Korosta kolmannen osapuolen toimintoryhmä neljällä @dependabot[bot]-päivityksellä https://github.com/huggingface/peft/pull/3276:ssä
+* korjaus(virittimet/lora/torchao): tee get_apply_tensor_subclass valinnaiseksi (#3223), kirjoittaja @Anai-Guo in https://github.com/huggingface/peft/pull/3234
+* FIX Transformersin painon muunnos PEFT-mallin etuliite, @BenjaminBossan, https://github.com/huggingface/peft/pull/3230
+* KORJAA Transformers-argumentin nimi kohdassa rename_source_key, kirjoittaja @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3284
+* DOC Korjaa virheelliset luokkaviittaukset virittimen konfigurointidokumenteissa, kirjoittaja @javierdejesusda kohteessa https://github.com/huggingface/peft/pull/3286
+* Vältä @jiqing-fengin TP-apuohjelman tuontia muille kuin TP-hajautetuille LoRA-kuormille https://github.com/huggingface/peft/pull/3261:ssä
+* Lisää BEFT- ja HiRA-tulokset kirjoittajalta @githubnemo kentässä https://github.com/huggingface/peft/pull/3277
+* Lisää @anrohanron PVeRA-luokan ablaatiovertailukokeet kohteeseen https://github.com/huggingface/peft/pull/3256
+* kokeilumenetelmien vertailu #2310 : adaptation_prompt, @Adya-Prasad, https://github.com/huggingface/peft/pull/3301
+* Lisää erotettu painon heikkenemisen yksivaiheinen päivitystesti, jonka teki @eSVeeF kohteessa https://github.com/huggingface/peft/pull/3296
+* @BenjaminBossanin kuvanluontivertailu https://github.com/huggingface/peft/pull/3082:ssä
+* @BenjaminBossanin https://github.com/huggingface/peft/pull/3117:n yleinen kvantisointituki BOFT:lle, MiSS:lle, Veralle
+* CI GPU-ajo: Poista gptmodel Docker-tiedostosta @BenjaminBossanin pcre:n takia tiedostossa https://github.com/huggingface/peft/pull/3253
+* DOC Korjaa väärän funktion nimi dokumenttimerkkijonossa, kirjoittaja @BenjaminBossan tiedostossa https://github.com/huggingface/peft/pull/3281
+* KORJAA Tallennussovitin, kun muut sovittimet vastaavat osittain @BenjaminBossanin https://github.com/huggingface/peft/pull/3282:n nimeä
+* TST-regressiotestit lataavat laiskasti @BenjaminBossanin regressioartefakteja kohteessa https://github.com/huggingface/peft/pull/3285
+* CHORE Lisää ohjeet koodausagenteille, kirjoittaja @BenjaminBossan tiedostoon https://github.com/huggingface/peft/pull/3288
+* KORJAA TST:n epäonnistuneet HiRA- ja EETQ GPU-testit. kirjoittanut @BenjaminBossan paikassa https://github.com/huggingface/peft/pull/3287
+* @githubnemon erillinen upotettava menetelmävertailutila kohteessa https://github.com/huggingface/peft/pull/3303
+* KORJAA kuvavertailutietojoukon väärä kehotejärjestys @BenjaminBossan:ssa https://github.com/huggingface/peft/pull/3308
+* Korjaa @githubnemon sovelluksen käyttöönotto-CI-ongelma kohteessa https://github.com/huggingface/peft/pull/3312
+* Menetelmien vertailu: @BenjaminBossanin kuvanluontitulokset https://github.com/huggingface/peft/pull/3313:ssä
+* Menetelmien vertailu: @BenjaminBossanin https://github.com/huggingface/peft/pull/3314:n kuvagen benchmarkin arviointiskripti
+* Korjaa @githubnemon sovelluksen käyttöönotto-CI-ongelma kohteessa https://github.com/huggingface/peft/pull/3316
+* Menetelmien vertailu: Kuvavertailu näyttää esimerkkikuvat, jonka on kirjoittanut @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3309
+* KORJAA layers_to_transform vastaava väärä indeksi MoE-malleissa @MichalMraz:ssa https://github.com/huggingface/peft/pull/3318
+* @githubnemon dokumentaation uudelleenjärjestely kohteessa https://github.com/huggingface/peft/pull/3300
+* Asiakirjat: korjaa kirjoitusvirheet OFTConfig-dokumenttimerkkijonossa (parametrit, speficy), kirjoittaja @DaoyuanLi2816 asiakirjassa https://github.com/huggingface/peft/pull/3326
+* KORJAA AdaMSS-tallennus/lataa toisto tekemällä slice_pca SVD:stä deterministinen @AshNicolus-ohjelmassa https://github.com/huggingface/peft/pull/3310
+* Dokumentit: Tee API-viittauksesta lajiteltu ja tiivistetty @githubnemo kohteessa https://github.com/huggingface/peft/pull/3325
+* FEAT Lisää PEFT shop Gradio space by @BenjaminBossan https://github.com/huggingface/peft/pull/3317
+* KORJAA PEFT Shopin käyttöönoton työnkulun virhe, jonka teki @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3332
+* KORJAA PEFT Shopin käyttöönoton työnkulkuvirhe 2, @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3334
+* KORJAA PEFT-kauppasovelluksen kuvauksen purku, jonka teki @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3335
+* asiakirjat: synkronoi PEFT-määritysdokumentit niiden kenttien kanssa @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3319:ssä
+* MetaMathQA: Optimoidut konfiguraatiot IA3:lle @githubnemo:ssa https://github.com/huggingface/peft/pull/3337
+* Korjaa kirjoitusvirheet asiakirjoissa, kommenteissa ja asiakirjoissa @DaoyuanLi2816 asiakirjassa https://github.com/huggingface/peft/pull/3328
+* Ominaisuus/lisää Frod by @Bane-Elvin malliin https://github.com/huggingface/peft/pull/3270
+* Refaktori: poista nopean oppimisen kwarg-säädöt peft_modelissa @eSVeeF:ssä https://github.com/huggingface/peft/pull/3336:ssä
+* asiakirjat: selvennä subtract_mutated_init @githubnemo:ssa https://github.com/huggingface/peft/pull/3343
+* DOC Korjaa virheelliset LoRA-viittaukset hira- ja ln_tuning-mallidokumenttijonoissa, kirjoittaja @javierdejesusda kohteessa https://github.com/huggingface/peft/pull/3291
+* KORJAA virhe kohdistettaessa nn.-parametriin juurimoduulissa, kirjoittanut @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3302
+* DOC: korjaa adapterin_names-parametrin nimi set_requires_grad docstrings-tiedostoissa @kratos0718:ssa https://github.com/huggingface/peft/pull/3271:ssä
+* TST Lisää testejä hotswap-kohdistettujen LoRA-parametrien vaihtamiseksi, kirjoittaja @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3304
+* Mica by @sr-networks kohteessa https://github.com/huggingface/peft/pull/3260
+* TST Laajenna useita aktiivisia sovittimen testejä @BenjaminBossanin toimesta https://github.com/huggingface/peft/pull/3361:ssä
+* korjaus: lisää FRoD init_weights=Väärä std estääksesi @peft-jambotin hilseilevän testin https://github.com/huggingface/peft/pull/3353:ssä
+* CI-testit: Laajenna @BenjaminBossanin ohittamia polkuja kohteessa https://github.com/huggingface/peft/pull/3339
+* CI Ohita EETQ-testi, jos @BenjaminBossan ei löydä ydintä tiedostosta https://github.com/huggingface/peft/pull/3351
+* Lisää DoRA-kokeilu image-gen-vertailua varten, tekijä @spideyashith kohteessa https://github.com/huggingface/peft/pull/3341
+* KORJAA Upcast bf16 -sovittimet fp32:een prosessorissa MultiheadAttentionissa ja VBLoRA-deltapainossa @DaoyuanLi2816:lla https://github.com/huggingface/peft/pull/3364:ssä
+* KORJAUS Mixed: Honor bias='<prefix>_only' kaikille yhteensopiville virittimille (ei vain lora_only), kirjoittaja @DaoyuanLi2816 kohteessa https://github.com/huggingface/peft/pull/3366
+* @DaoyuanLi2816:n https://github.com/huggingface/peft/pull/3329:n @DaoyuanLi2816 synkronoi funktion dokumenttimerkkijonot niiden allekirjoitusten kanssa
+* TST Lisää erillinen BD-LoRA matemaattisen oikeellisuuden testipaketti (jatkoa numeroon #2895), jonka tekijä on @eSVeeF kohteessa https://github.com/huggingface/peft/pull/3362
+* KORJAA kutsu super().__post_init__() CPTConfigissa ja RandLoraConfig @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3365
+* Lisää glora by @not-lain sovellukseen https://github.com/huggingface/peft/pull/3098
+* Lisää UniLora-viritin PEFTiin, by @KaiyangLi1992, https://github.com/huggingface/peft/pull/3257
+* KORJAA Poista päällekkäinen VBLoRAConfig-merkintä tiedostosta peft.__all__, tekijä @SHAI-Akshay-Tripathi kohteessa https://github.com/huggingface/peft/pull/3279
+* Lisää ci-actions-ryhmää neljällä @dependabot[bot]-päivityksellä https://github.com/huggingface/peft/pull/3374:ssä
+* DOC Fix LoRA-GA:n käyttövihjeiden alaosio, kirjoittaja @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3331
+* FEAT Add DEFT (Decompositional Efficient Fine-Viening (NeurIPS'25) by @MAXNORM8650 in https://github.com/huggingface/peft/pull/3342
+* ENH Salli useat sovittimet, kun käytät @BenjaminBossanin kohdeparametria kohteessa https://github.com/huggingface/peft/pull/3350
+* Docs: Paranna VerAn käsitteellistä selitystä ja parametrien skaalausta, @SanjayMuthuswamy https://github.com/huggingface/peft/pull/3386:ssä
+* asiakirjat: korjaa puuttuva polttimen tuonti ja muuttujan nimi README-esimerkeissä kirjoittaja @lxcxjxhx tiedostossa https://github.com/huggingface/peft/pull/3392
+* @BenjaminBossanin CI Pin -ytimien versio muodossa https://github.com/huggingface/peft/pull/3377
+* KORJAA Ratkaise regex target_modules MoE config -muunnoksessa @1fanwangilla https://github.com/huggingface/peft/pull/3232:ssä
+* Nopeuta asiakirjojen rakentamista @mishig25:llä https://github.com/huggingface/peft/pull/3393:ssä
+* TST Ohita epäonnistuneet diffuusoritestit v0.40.0 asti, kirjoittaja @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3394
+* fix(utils): kutsu empty_cache() fp16→fp32-lähetyksen jälkeen @umutonuryasarin valmistamassa ready_model_for_kbit_trainingissa https://github.com/huggingface/peft/pull/3293:ssä
+* Lisää oletuskohdemoduulit nemotron_h hybridi Mamba-MoE -malleille @A1c0r-Z:ssä https://github.com/huggingface/peft/pull/3289
+* CI Fix -virhe, kun Windows lataa vakaita diffuusiomalleja @BenjaminBossanissa https://github.com/huggingface/peft/pull/3399:ssä
+* saavutus: Rekisteripohjainen resoluution_lora_variant-lähetys lineaarisessa kerroksessa @isha822:lla https://github.com/huggingface/peft/pull/3219
+* Korjaa: poista kuollut koodi LoRA get_delta_weight -tiedostosta ja korjaa vaarallisen yhdistämisen dtype epäjohdonmukaisuus tekijällä @lxcxjxhx tiedostossa https://github.com/huggingface/peft/pull/3396
+* Korjaa kirjoitusvirheet esimerkeissä, testeissä ja asiakirjoissa @DaoyuanLi2816, https://github.com/huggingface/peft/pull/3398
+* DOC Laajenna mukana tuleva asennusopas haarukalla ja asennusvaiheilla @Strongich in https://github.com/huggingface/peft/pull/3406
+* KORJAA Rekisteröi sovitinkohtaiset säiliöt, joten delete_adapter poistaa ne (unilora, fourierft, psoft) kirjoittaja @DaoyuanLi2816 kohteessa https://github.com/huggingface/peft/pull/3376
+* KORJAA Fp16/bf16-sovittimien reduction_intruder_dimension kaatuminen autocast_adapter_dtype=False, @DaoyuanLi2816, https://github.com/huggingface/peft/pull/3410
+* KORJAA GLoRA safe_merge, joka mutatoi peruskerroksen ennen isfinite-tarkistusta, jonka teki @DaoyuanLi2816 kohteessa https://github.com/huggingface/peft/pull/3411
+* Korjaa @kaixuanliu:n Bnb-dekvantisoinnin laitevirhe https://github.com/huggingface/peft/pull/3418:ssä
+* Pienet sovelluksen upotusparannukset @githubnemo:ssa https://github.com/huggingface/peft/pull/3322
+* Paranna IA3-dokumentaatiota: lisää käyttöohjeita, moduulien valintavinkkejä ja @DresdenGmanin LoRA-vertailu kohteessa https://github.com/huggingface/peft/pull/3417
+* KORJAA virheen unohdettaessa MetaMathQA:ssa @BenjaminBossan, https://github.com/huggingface/peft/pull/3419
+* Luo @githubnemo SECURITY.md tiedostossa https://github.com/huggingface/peft/pull/3432
+* Päivitä @githubnemon MetaMAthQA-tulokset kohteessa https://github.com/huggingface/peft/pull/3445
+* korjaus: päivitä http:// https://:ksi README:ssä @hanu-14:ssä https://github.com/huggingface/peft/pull/3454
+* CI: Yhdistä kolmannen osapuolen toimintoryhmä yhteen hakemistoon @dependabot[bot]:n seitsemällä päivityksellä https://github.com/huggingface/peft/pull/3375:ssä
+* Palauta False osoitteesta is_gptqmodel_available, kun @c-tonneslan ei ole asentanut gptqmodel-mallia tiedostoon https://github.com/huggingface/peft/pull/3255
+* Menetelmien vertailu: @BenjaminBossanin korjauskehotekokeilu kohteessa https://github.com/huggingface/peft/pull/3463
+* Korjaa: vaihda paljas paitsi paitsi Poikkeus @lxcxjxhx:lla https://github.com/huggingface/peft/pull/3462
+* Korjaa BdLoraConfig.nblocks oletuksena monikko int:n sijaan, tekijä @Osamaali313 tiedostossa https://github.com/huggingface/peft/pull/3456
+* ENH: Varoittaa get_peft_modelissa, kun perusmallin parametrit ovat meta-laitteessa @immu4989:llä https://github.com/huggingface/peft/pull/3415:ssä
+* Seuraa git dirty -tilaa method_comparison -vertailutuloksissa (#3384), kirjoittaja @eduanmoldeep kohteessa https://github.com/huggingface/peft/pull/3464
+* KORJAA DeLoRA-kaatumiset, joissa on UnboundLocalError ei-tuetuilla tasoilla, tekijä @DaoyuanLi2816 kohteessa https://github.com/huggingface/peft/pull/3434
+* KORJAA HiRA ConvNd -tasot, joissa ryhmät > 1 kaatuminen eteenpäin, älä vain yhdistä @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3430
+* KORJAA TinyLoRA-painonsidontavirhe, kun lisätään päällekkäisiä sovittimia @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3422:ssä
+* KORJAA DEFTin välimuistissa oleva yhdistämistekijä: tarkkuushäviö ja laitteen vanheneminen, @DaoyuanLi2816 https://github.com/huggingface/peft/pull/3412:ssä
+* KORJAA MiSS bat init -virheen kanssa joidenkin kvantisointitaustaohjelmien avulla, @BenjaminBossan kohteessa https://github.com/huggingface/peft/pull/3381
+* @BenjaminBossanin julkaisu 0.20.0 julkaisussa https://github.com/huggingface/peft/pull/3388
+* Päivitä @githubnemon AdaptionPrompt-tulokset kohteessa https://github.com/huggingface/peft/pull/3466
+* Lisää kvantisointituki SHiRA:lle @githubnemon sovelluksessa https://github.com/huggingface/peft/pull/3321
+* Korjaa ryhmitellyt konvoluutit LoHassa ja LoKrissa @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3440
+* korjaus: kunnioita kerroskohtaista LoRA-FA-skaalausta @eSVeeF:n optimoijassa https://github.com/huggingface/peft/pull/3315:ssä
+* KORJAA @eSVeeF:n https://github.com/huggingface/peft/pull/3427:n ryhmitelty Conv2d LoRA -sijoitustäyttö hotswapia varten (#3416)
+* Korjaa Gemma4-etuliiteviritys @peft-jambotin per_layer_config-toiminnolla https://github.com/huggingface/peft/pull/3471:ssä
+* AI: Päivitä osallistumisopas @BenjaminBossanin viimeaikaiseen kokemukseen https://github.com/huggingface/peft/pull/3459
+* CI Ota testikattavuus käyttöön vain yhdessä @BenjaminBossanin suorituksista kohteessa https://github.com/huggingface/peft/pull/3469
+* Vahvista GraLoRA-, AdaLoRA-, WaveFT- ja AdaMSS-määritykset @DaoyuanLi2816:lla https://github.com/huggingface/peft/pull/3438:ssä
+* Lähetä versio ja tunnus AutoPeftModel-latauksessa @DaoyuanLi2816:ssa https://github.com/huggingface/peft/pull/3442
+* Lisää hae perusmallin tila, jonka on kirjoittanut @Isalia20, https://github.com/huggingface/peft/pull/3000
+* @githubnemon uusien PEFT-menetelmien kuvatulokset https://github.com/huggingface/peft/pull/3483:ssä
+## Uusia avustajia
+* @rtrompier teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3162:ssä
+* @Anai-Guo teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3161:ssä
+* @Adya-Prasad teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3171:ssä
+* @whubaichuan teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3195:ssä
+* @hqsiswiliam teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/2668:ssä
+* @oswaldoludwig teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3106:ssä
+* @roymiles teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3159:ssä
+* @RudrenduPaul teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3144:ssä
+* @Dhruv-1710 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3224:ssä
+* @vip892766gma teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3235:ssä
+* @vedantnavle13 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3231:ssä
+* @victor7246 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/2943:ssä
+* @lphuc2250gma teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3245:ssä
+* @blipbyte teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3249:ssä
+* @Dev-X25874 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3247:ssä
+* @javierdejesusda teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3286:ssä
+* @anrohanro teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3256:ssä
+* @eSVeeF teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3296:ssä
+* @MichalMraz teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3318:ssä
+* @DaoyuanLi2816 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3326:ssä
+* @AshNicolus teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3310:ssä
+* @Bane-Elvin teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3270:ssä
+* @kratos0718 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3271:ssä
+* @sr-networks teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3260:ssä
+* @peft-jambot teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3353:ssä
+* @spideyashith teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3341:ssä
+* @not-lain teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3098:ssä
+* @KaiyangLi1992 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3257:ssä
+* @SHAI-Akshay-Tripathi teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3279:ssä
+* @MAXNORM8650 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3342:ssä
+* @SanjayMuthuswamy teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3386:ssä
+* @lxcxjxhx teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3392:ssä
+* @1fanwang teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3232:ssä
+* @umutonuryasar teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3293:ssä
+* @A1c0r-Z teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3289:ssä
+* @isha822 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3219:ssä
+* @Strongich teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3406:ssä
+* @DresdenGman teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3417:ssä
+* @hanu-14 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3454:ssä
+* @c-tonneslan teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3255:ssä
+* @Osamaali313 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3456:ssä
+* @immu4989 teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3415:ssä
+* @eduanmoldeep teki ensimmäisen panoksensa https://github.com/huggingface/peft/pull/3464:ssä
+**Täysi Changelog**: https://github.com/huggingface/peft/compare/v0.19.0...v0.20.0
+---
+> **Lähde** [halauskasvot/peft](https://github.com/huggingface/peft) · `v0.20.0` · 28.07.2026 · [julkaisu alkupäässä](https://github.com/huggingface/peft/releases/tag/v0.20.0)
+*Pilattu sanatarkasti indeksointia varten. Kaikki oikeudet kuuluvat alkupään projektille.*</section>  <p class="upstream-link"> <a href="https://github.com/huggingface/peft/releases/tag/v0.20.0" target="_blank" rel="noopener"> Muuta listaa · Alkuperäinen GitHub <span class="ext" aria-hidden="true">↗</span> </a> </p>  <section class="trust-source" aria-labelledby="trust-source-h"> <div class="trust-source-hd"> <h2 class="trust-source-eyebrow" id="trust-source-h"> Lähde · Arvosteltu </h2>  </div> <dl class="trust-source-dl"> <div> <dt>Ylävirta</dt> <dd><a href="https://github.com/huggingface/peft" target="_blank" rel="noopener">huggingface/peft<span class="ext" aria-hidden="true">↗</span></a></dd> </div> <div> <dt>Muuta listaa</dt> <dd><a href="https://github.com/huggingface/peft/releases/tag/v0.20.0" target="_blank" rel="noopener">Alkuperäinen GitHub<span class="ext" aria-hidden="true">↗</span></a></dd> </div>  <div> <dt>Lähde</dt> <dd>Ylävirta</dd> </div> </dl> </section> </div> <p class="muted attribution"> Release records are compiled from public project notes; upgrade verdicts and analysis are written by STAGS. Copyright remains with the original authors. </p> <nav class="pager" aria-label="Release navigation"> <a href="/releases/peft/0.21.0/"> <span class="k">← Seuraavaksi</span> <span class="t">v0.21.0</span> </a> <a href="/releases/peft/0.19.1/"> <span class="k">Edellinen →</span> <span class="t">v0.19.1</span> </a> </nav> <aside class="ad-slot" aria-label="Advertisement"><div class="ad-slot-label">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4184355057086168" data-ad-slot="9133765584" data-ad-format="auto" data-full-width-responsive="true"></ins><script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script></aside> </article> <aside class="rail">  <div class="rail-card" data-rail-source="nav"> <div class="rail-title">Lähde</div> <ul class="rail-list"> <li> <a href="https://github.com/huggingface/peft/releases/tag/v0.20.0" target="_blank" rel="noopener"> <span>Alkuperäinen GitHub</span> <span class="d" aria-hidden="true">↗</span> </a> </li> <li> <a href="https://github.com/huggingface/peft" target="_blank" rel="noopener"> <span>huggingface/peft</span> <span class="d" aria-hidden="true">↗</span> </a> </li>  <li> <a href="/zh/release_note/peft/peft_0.20.0/" hreflang="zh-Hans"> <span>kiinalainen käännös</span> <span class="d" aria-hidden="true">→</span> </a> </li> </ul> </div>   <details class="rail-card rail-fold" data-rail-fold> <summary class="rail-title">Versiohistoria</summary> <ul class="rail-list"> <li> <a href="/releases/peft/0.21.3/"> <span class="v">v0.21.3</span> <span class="d">26-11-13</span> </a> </li><li> <a href="/releases/peft/0.21.2/"> <span class="v">v0.21.2</span> <span class="d">26-10-01</span> </a> </li><li> <a href="/releases/peft/0.21.1/"> <span class="v">v0.21.1</span> <span class="d">26-09-29</span> </a> </li><li> <a href="/releases/peft/0.21.0/"> <span class="v">v0.21.0</span> <span class="d">26-09-15</span> </a> </li><li> <a href="/releases/peft/0.20.0/" aria-current="true"> <span class="v">v0.20.0</span> <span class="d">26-07-28</span> </a> </li><li> <a href="/releases/peft/0.19.1/"> <span class="v">v0.19.1</span> <span class="d">26-04-16</span> </a> </li><li> <a href="/releases/peft/0.19.0/"> <span class="v">v0.19.0</span> <span class="d">26-04-14</span> </a> </li><li> <a href="/releases/peft/0.18.1/"> <span class="v">v0.18.1</span> <span class="d">26-01-09</span> </a> </li> </ul> <a href="/fi/releases/peft/" class="mono rail-all"> Näytä kaikki 11 →
+</a> </details> </aside> </div> </div>  </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <div class="footer-brand"> <a href="/fi/" class="brand" aria-label="STAGS NextStack"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-main">STAGS</span><span class="brand-sub" aria-hidden="true">NextStack</span></a> <p>Avoimen lähdekoodin julkaisutieto, julkaistaan ​​päivittäin.</p> </div> <div class="footer-col"> <h3>Seurata</h3> <ul> <li><a href="/fi/releases/">Julkaisut</a></li> <li><a href="/fi/projects/">Projektit</a></li> <li><a href="/fi/releases.xml">RSS-syöte</a></li> </ul> </div> <div class="footer-col"> <h3>Arkisto</h3> <ul>  <li><a href="/zh/release_note/" hreflang="zh-Hans">kiinalainen arkisto</a></li>   </ul> </div> <div class="footer-col"> <h3>Meta</h3> <ul> <li><a href="/privacy/">Tietosuojakäytäntö</a></li> <li><a href="/sitemap-index.xml">Sitemap</a></li> </ul> </div> </div> <div class="footer-btm"> <span>© 2026 STAGS NextStack</span> <span>Release note:t kuuluvat heidän alkupään projekteihinsä.</span> <a href="/privacy/">Tietosuojakäytäntö</a> <span>Staattinen sivusto · Astro</span> </div> </div> </footer> <!-- 搜索面板 --> <div class="palette-bg" data-palette-bg data-open="false"> <div class="palette" role="dialog" aria-modal="true" aria-label="Hae julkaisuja"> <div class="palette-in"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="icon-muted"> <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path> </svg> <input type="search" data-palette-input placeholder="Hae julkaisuja, projekteja, versioita…" autocomplete="off" spellcheck="false"> <span class="kbd">esc</span> </div> <ul class="palette-res" data-palette-res></ul> <div class="palette-ft"> <span>↑↓ navigate</span> <span>↵ open</span> <span class="palette-count" data-palette-count></span> </div> </div> </div> <script type="module" src="/assets/Shell.astro_astro_type_script_index_0_lang.0ZkKXV47.js"></script> </body> </html> <script type="module">function e(){const n=window.matchMedia("(min-width: 960px)"),t=()=>{document.querySelectorAll("[data-rail-fold]").forEach(a=>{a.open=n.matches})};t(),n.addEventListener?.("change",t)}e();</script>
